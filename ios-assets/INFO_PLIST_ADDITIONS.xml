@@ -1,0 +1,69 @@
+<!-- 
+  iOS Info.plist Privacy Descriptions
+  
+  INSTRUCTIONS:
+  1. Open your project: ios/App/App/Info.plist
+  2. Copy the entries below
+  3. Paste them inside the main <dict> tag, before the closing </dict>
+  4. Customize the description text to match your app's specific use cases
+  
+  These privacy descriptions are REQUIRED by Apple App Store for apps that:
+  - Access the camera
+  - Access photo library
+  - Use health data
+  - Request other system permissions
+-->
+
+<!-- Camera Permission (REQUIRED - your app uses camera for biomarker scanning) -->
+<key>NSCameraUsageDescription</key>
+<string>We need camera access to scan biomarkers and capture health data using your device's camera. This enables contactless health monitoring through our AI-powered analysis.</string>
+
+<!-- Photo Library Permission (REQUIRED - for saving scan results) -->
+<key>NSPhotoLibraryUsageDescription</key>
+<string>We need photo library access to save your biomarker scan results, health reports, and ECG images for your records.</string>
+
+<!-- Photo Library Add Permission - iOS 11+ (REQUIRED) -->
+<key>NSPhotoLibraryAddUsageDescription</key>
+<string>We need permission to save health scan results and reports to your photo library so you can access them anytime.</string>
+
+<!-- Health Data Permissions (Optional - if using HealthKit integration) -->
+<key>NSHealthShareUsageDescription</key>
+<string>We would like to read your health data from the Health app to provide comprehensive health insights and track your wellness journey.</string>
+
+<key>NSHealthUpdateUsageDescription</key>
+<string>We need permission to save your health measurements to the Health app to help you track your progress over time.</string>
+
+<!-- Microphone Permission (Optional - for speech analysis features) -->
+<key>NSMicrophoneUsageDescription</key>
+<string>We need microphone access for speech analysis features in our AI neuropsychiatric assessments and cognitive evaluations.</string>
+
+<!-- Location Permission (Optional - if using location-based features) -->
+<key>NSLocationWhenInUseUsageDescription</key>
+<string>We use your location to provide location-based health services, find nearby healthcare providers, and enable emergency assistance features.</string>
+
+<!-- Face ID / Touch ID Permission (Optional - for biometric authentication) -->
+<key>NSFaceIDUsageDescription</key>
+<string>We use Face ID to securely authenticate and protect access to your sensitive health data.</string>
+
+<!-- Bluetooth Permission (Optional - for health device connectivity) -->
+<key>NSBluetoothAlwaysUsageDescription</key>
+<string>We need Bluetooth access to connect to your health monitoring devices such as ECG monitors, glucose meters, and other medical devices.</string>
+
+<key>NSBluetoothPeripheralUsageDescription</key>
+<string>We need Bluetooth access to connect to health monitoring devices for real-time data collection.</string>
+
+<!-- Motion & Fitness Permission (Optional - for activity tracking) -->
+<key>NSMotionUsageDescription</key>
+<string>We use motion data to track your physical activity, steps, and movement patterns as part of your comprehensive health assessment.</string>
+
+<!-- Contacts Permission (Optional - for emergency contacts) -->
+<key>NSContactsUsageDescription</key>
+<string>We need access to your contacts to help you designate emergency contacts and share health information with your healthcare providers.</string>
+
+<!-- Notifications Permission (Optional - for health reminders) -->
+<key>NSUserNotificationsUsageDescription</key>
+<string>We would like to send you notifications for medication reminders, health check-ins, and important health alerts.</string>
+
+<!-- Speech Recognition (Optional - for voice commands) -->
+<key>NSSpeechRecognitionUsageDescription</key>
+<string>We use speech recognition to enable voice commands and improve accessibility for our health assessment features.</string>

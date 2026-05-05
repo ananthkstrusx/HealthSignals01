@@ -1,0 +1,57 @@
+name: Mobile CI
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build React app
+        run: npm run build
+
+      - name: Install Capacitor
+        run: npm install @capacitor/core @capacitor/cli
+
+      # Initialize ONLY if not already done
+      - name: Init Capacitor (safe)
+        run: |
+          if [ ! -f capacitor.config.json ]; then
+            npx cap init "SmartForeCura" "com.smartforecura.app"
+          fi
+
+      - name: Add platforms (safe)
+        run: |
+          npx cap add android || echo "Android already exists"
+          npx cap add ios || echo "iOS already exists"
+
+      - name: Sync Capacitor
+        run: npx cap sync
+
+      - name: Build Android (APK)
+        run: |
+          cd android
+          ./gradlew assembleDebug
+
+      # Upload APK so you can download it
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v3
+cache: 'npm'
+
+        with:
+          name: app-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk

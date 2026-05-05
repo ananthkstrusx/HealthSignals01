@@ -1,0 +1,45 @@
+
+{
+  "name": "Forecura Health Connect",
+  "short_name": "Forecura",
+  "description": "Comprehensive health data management and AI-powered medical insights platform",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#262683",
+  "orientation": "portrait-primary",
+  "categories": ["health", "medical", "productivity"],
+  "screenshots": [
+    {
+      "src": "/lovable-uploads/62bcf94f-24ab-4719-a29f-57956ebf5a98.png",
+      "sizes": "1200x630",
+      "type": "image/png",
+      "platform": "wide"
+    }
+  ],
+  "icons": [
+    {
+      "src": "/lovable-uploads/62bcf94f-24ab-4719-a29f-57956ebf5a98.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/lovable-uploads/62bcf94f-24ab-4719-a29f-57956ebf5a98.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "prefer_related_applications": false,
+  "related_applications": [
+    {
+      "platform": "play",
+      "id": "app.lovable.d25f92268e6c4d08825ce4cd25affa8a"
+    },
+    {
+      "platform": "itunes",
+      "id": "app.lovable.d25f92268e6c4d08825ce4cd25affa8a"
+    }
+  ]
+}

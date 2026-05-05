@@ -1,0 +1,1 @@
+ALTER TABLE public.fairness_audit_logs ADD COLUMN IF NOT EXISTS details JSONB;

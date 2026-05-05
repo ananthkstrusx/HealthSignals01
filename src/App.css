@@ -1,0 +1,210 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+/* Hide sidebar during scanning */
+body.hide-sidebar [data-sidebar] {
+  display: none !important;
+}
+
+body.hide-sidebar [data-sidebar-trigger] {
+  display: none !important;
+}
+
+body.hide-sidebar main {
+  margin-left: 0 !important;
+  width: 100% !important;
+  padding: 0 !important;
+}
+
+/* Ensure scan interface takes full screen when needed */
+.scan-fullscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  background: white;
+  overflow-y: auto;
+}
+
+/* Enhanced responsive optimizations */
+@media (max-width: 767px) {
+  /* Mobile-specific optimizations */
+  .scan-fullscreen {
+    padding: 0.5rem;
+  }
+  
+  /* Optimize touch interactions */
+  button, 
+  [role="button"], 
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+    touch-action: manipulation;
+  }
+  
+  /* Improve text readability on mobile */
+  body {
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+  
+  /* Optimize form inputs for mobile */
+  input, 
+  textarea, 
+  select {
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+}
+
+/* Tablet-specific optimizations */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .scan-fullscreen {
+    padding: 1rem;
+  }
+  
+  /* iPad-specific touch optimizations */
+  button {
+    min-height: 48px;
+    min-width: 48px;
+  }
+  
+  /* Optimize for both orientations */
+  @media (orientation: portrait) {
+    .tablet-portrait {
+      display: block;
+    }
+    .tablet-landscape {
+      display: none;
+    }
+  }
+  
+  @media (orientation: landscape) {
+    .tablet-portrait {
+      display: none;
+    }
+    .tablet-landscape {
+      display: block;
+    }
+  }
+}
+
+/* iPad Pro specific optimizations */
+@media (min-width: 1024px) and (max-width: 1366px) and (-webkit-min-device-pixel-ratio: 2) {
+  .scan-fullscreen {
+    padding: 2rem;
+  }
+  
+  /* Enhanced text scaling for iPad Pro */
+  .responsive-text-lg {
+    font-size: 1.25rem;
+  }
+  
+  .responsive-text-xl {
+    font-size: 1.5rem;
+  }
+}
+
+/* High-DPI display optimizations */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  /* Ensure crisp rendering on retina displays */
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Performance optimizations for all browsers */
+video {
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+canvas {
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+/* Safari-specific optimizations */
+@supports (-webkit-touch-callout: none) {
+  /* Disable callouts on long press */
+  * {
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  /* Allow callout for text content */
+  p, span, div:not([role]), 
+  h1, h2, h3, h4, h5, h6 {
+    -webkit-touch-callout: default;
+  }
+  
+  /* Optimize video performance on Safari */
+  video {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    -webkit-perspective: 1000;
+    perspective: 1000;
+  }
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .border {
+    border-width: 2px;
+  }
+  
+  button {
+    border: 2px solid;
+  }
+}
+
+/* Dark mode optimizations */
+@media (prefers-color-scheme: dark) {
+  /* Ensure proper contrast in dark mode */
+  :root {
+    color-scheme: dark;
+  }
+}
+
+/* Focus management for keyboard navigation */
+.focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+/* Smooth scrolling for better UX */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Print optimizations */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  * {
+    background: white !important;
+    color: black !important;
+  }
+}

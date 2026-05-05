@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Forecura Health Connect</title>
+    <meta name="description" content="Comprehensive health data management and AI-powered medical insights platform" />
+    <meta name="author" content="Forecura Health" />
+    <meta name="keywords" content="health, medical, AI, diagnostics, telemedicine, health data" />
+    <!-- App Store Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Forecura Health Connect">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Forecura Health Connect">
+    <!-- Set favicon to Forecura logo -->
+    <link rel="icon" href="/lovable-uploads/62bcf94f-24ab-4719-a29f-57956ebf5a98.png" type="image/png">
+    <link rel="apple-touch-icon" href="/lovable-uploads/62bcf94f-24ab-4719-a29f-57956ebf5a98.png">
+    <!-- iOS Launch Screen -->
+    <link rel="apple-touch-startup-image" href="/lovable-uploads/62bcf94f-24ab-4719-a29f-57956ebf5a98.png">
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    <!-- Theme Colors -->
+    <meta name="theme-color" content="#262683">
+    <meta name="msapplication-navbutton-color" content="#262683">
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Forecura Health Connect" />
+    <meta property="og:description" content="Comprehensive health data management and AI-powered medical insights platform" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/lovable-uploads/62bcf94f-24ab-4719-a29f-57956ebf5a98.png" />
+    <meta property="og:url" content="https://forecura-health.com" />
+    <!-- Twitter Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Forecura Health Connect" />
+    <meta name="twitter:description" content="Comprehensive health data management and AI-powered medical insights platform" />
+    <meta name="twitter:image" content="/lovable-uploads/62bcf94f-24ab-4719-a29f-57956ebf5a98.png" />
+    <!-- App Store Optimization -->
+    <meta name="format-detection" content="telephone=no">
+    <meta name="msapplication-tap-highlight" content="no">
+    <style>
+      :root {
+        --safe-area-inset-top: env(safe-area-inset-top);
+        --safe-area-inset-right: env(safe-area-inset-right);
+        --safe-area-inset-bottom: env(safe-area-inset-bottom);
+        --safe-area-inset-left: env(safe-area-inset-left);
+      }
+      .native-app {
+        padding-top: var(--safe-area-inset-top);
+        padding-bottom: var(--safe-area-inset-bottom);
+        padding-left: var(--safe-area-inset-left);
+        padding-right: var(--safe-area-inset-right);
+      }
+      .ios-app {
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .android-app {
+        -webkit-tap-highlight-color: transparent;
+      }
+      body.keyboard-open {
+        height: calc(100vh - var(--keyboard-height, 0px));
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- IMPORTANT: DO NOT REMOVE THIS SCRIPT TAG OR THIS VERY COMMENT! -->
+    <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

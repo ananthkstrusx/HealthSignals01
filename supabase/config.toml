@@ -1,0 +1,243 @@
+# A string used to distinguish different Supabase projects on the same host. Defaults to the
+# working directory name when running `supabase init`.
+project_id = "zoqyxfvwyxeufqeiltad"
+
+# JWT verification enabled for security - only super_user role can access
+# [functions.generate-age-training-data]
+# verify_jwt = true (default - enabled by removing override)
+
+[api]
+enabled = true
+# Port to use for the API URL.
+port = 54321
+# Schemas to expose in your API. Tables, views and stored procedures in this schema will get API
+# endpoints. public and storage are always included.
+schemas = ["public", "storage", "graphql_public"]
+# Extra schemas to add to the search_path of every request. public is always included.
+extra_search_path = ["public", "extensions"]
+# The maximum number of rows returns from a view, table, or stored procedure. Limits payload size
+# for accidental or malicious requests.
+max_rows = 1000
+
+[db]
+# Port to use for the local database URL.
+port = 54322
+# Port used by db diff command to initialize the shadow database.
+shadow_port = 54320
+# The database major version to use. This has to be the same as your remote database's. Run `SHOW
+# server_version` on the remote database to check.
+major_version = 15
+
+[db.pooler]
+enabled = false
+# Port to use for the local connection pooler.
+port = 54329
+# The maximum number of connections the pooler will keep open with the backend server. Default is 100.
+pool_size = 100
+# The amount of time spent (in milliseconds) waiting for a client to determine what it wants to do
+# with a connection. Default is 30000 ms which is 30 seconds.
+pool_mode = "transaction"
+# The maximum number of connections the pooler will open to the Postgres server. Default is 100 total
+# connections.
+default_pool_size = 20
+# Maximum time to wait when all connections are busy. 0 means wait indefinitely.
+max_client_conn = 100
+
+[realtime]
+enabled = true
+# Bind realtime via either IPv4 or IPv6. (default: IPv6)
+# ip_version = "IPv6"
+
+[studio]
+enabled = true
+# Port to use for Supabase Studio.
+port = 54323
+# External URL of the API server that frontend connects to.
+api_url = "http://127.0.0.1"
+
+# Email testing server. Emails sent with the local dev setup are not actually sent - rather, they
+# are monitored, and you can view the emails that would have been sent from the web interface.
+[inbucket]
+enabled = true
+# Port to use for the email testing server web interface.
+port = 54324
+# Uncomment to expose additional ports for testing user applications that send emails.
+# smtp_port = 54325
+# pop3_port = 54326
+
+[storage]
+enabled = true
+# The maximum file size allowed (e.g. "5MB", "500KB").
+file_size_limit = "50MiB"
+
+[auth]
+enabled = true
+# The base URL of your website. Used as an allow-list for redirects and for constructing URLs used
+# in emails.
+site_url = "http://127.0.0.1:3000"
+# A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
+additional_redirect_urls = ["https://127.0.0.1:3000"]
+# How long tokens are valid for, in seconds. Defaults to 3600 (1 hour), maximum 604,800 (1 week).
+jwt_expiry = 3600
+# If disabled, the refresh token will never expire.
+enable_refresh_token_rotation = true
+# Allows refresh tokens to be reused after expiry, up to the specified interval in seconds.
+# Requires enable_refresh_token_rotation = true.
+refresh_token_reuse_interval = 10
+# Allow/disallow new user signups to your project.
+enable_signup = true
+
+[auth.email]
+# Allow/disallow new user signups via email to your project.
+enable_signup = true
+# If enabled, a user will be required to confirm any email change on both the old, and new email
+# addresses. If disabled, only the new email is required to confirm.
+double_confirm_changes = true
+# If enabled, users need to confirm their email address before signing in.
+enable_confirmations = false
+
+[auth.sms]
+# Allow/disallow new user signups via SMS to your project.
+enable_signup = true
+# If enabled, users need to confirm their phone number before signing in.
+enable_confirmations = false
+
+# Configure one of the supported SMS providers: Twilio, MessageBird, Vonage (Nexmo), or Textlocal.
+[auth.sms.twilio]
+enabled = false
+account_sid = ""
+message_service_sid = ""
+# Find this in your Twilio dashboard: https://www.twilio.com/console
+auth_token = ""
+
+# Use an external OAuth provider. The full list of providers are: apple, azure, bitbucket,
+# discord, facebook, github, gitlab, google, keycloak, linkedin, notion, twitch, twitter,
+# slack, spotify, workos, zoom.
+[auth.external.apple]
+enabled = false
+client_id = ""
+# Hex-encoded 10 byte secret key. Find this in your Apple developer dashboard.
+secret = ""
+
+[auth.external.github]
+enabled = false
+client_id = ""
+secret = ""
+
+[auth.external.google]
+enabled = false
+client_id = ""
+secret = ""
+
+[functions]
+verify_jwt = true  # SECURITY: Require authentication by default
+enabled = true
+# SECURITY: Enforce JWT verification for sensitive functions
+[functions.get-user-risk-assessments]
+verify_jwt = true
+[functions.suicide-risk-assessment]
+verify_jwt = true
+[functions.disease-progression-api]
+verify_jwt = true
+[functions.delete_users]
+verify_jwt = true
+[functions.get-languages]
+verify_jwt = true
+[functions.wearable-oauth]
+verify_jwt = false
+[functions.neuro-diagnosis-engine]
+verify_jwt = true
+[functions.ingest-population-scan]
+verify_jwt = true
+[functions.ingest_population_scan]
+verify_jwt = true
+[functions.update_user_password]
+verify_jwt = true
+[functions.security-monitor]
+verify_jwt = true  # SECURITY: Admin-only security monitoring
+[functions.auto-secure-tables]
+verify_jwt = true  # SECURITY: Admin-only table security enforcement
+[functions.genomic-risk-analysis]
+verify_jwt = true  # SECURITY: Population health admin access only
+[functions.population-analytics]
+verify_jwt = true  # SECURITY: Population health admin access only
+[functions.ai-wellbeing-langgraph-agent]
+verify_jwt = true
+[functions.ai-biomarker-training]
+verify_jwt = false  # System triggers, no JWT required
+[functions.llm-fine-tuning]
+verify_jwt = false  # System triggers, no JWT required
+[functions.langgraph-report-generator]
+verify_jwt = true  # SECURITY: Requires authentication for report generation
+[functions.cognitive-generate-questions]
+verify_jwt = true
+[functions.cognitive-score-response]
+verify_jwt = true
+[functions.cognitive-fusion-score]
+verify_jwt = true
+[functions.chat-avatar]
+verify_jwt = true
+[functions.generate-avatar-speech]
+verify_jwt = true
+[functions.avatar-enroll]
+verify_jwt = true
+[functions.avatar-biomarker-summary]
+verify_jwt = true
+[functions.cardio-bio-age-inference]
+verify_jwt = true  # SECURITY: Requires authentication for age assessment
+[functions.neuro-risk-ai-interpretation]
+verify_jwt = true  # SECURITY: Requires authentication for AI interpretation
+[functions.cognitive-assessment-scoring]
+verify_jwt = true  # SECURITY: Requires authentication for cognitive scoring
+[functions.teams-oauth-callback]
+verify_jwt = false  # OAuth callback doesn't have JWT yet
+[functions.teams-refresh-token]
+verify_jwt = true  # SECURITY: Requires authentication to refresh tokens
+[functions.teams-create-meeting]
+verify_jwt = true  # SECURITY: Requires authentication to create meetings
+[functions.teams-sync-calendar]
+verify_jwt = true  # SECURITY: Requires authentication to sync calendar
+[functions.secure-auth]
+verify_jwt = false  # Public endpoint for authentication with built-in rate limiting
+[functions.send-unlock-email]
+verify_jwt = false  # Public endpoint called by secure-auth function
+[functions.send-password-change-email]
+verify_jwt = false  # Public endpoint for sending password change notifications
+[functions.auth-password-change-webhook]
+verify_jwt = false  # Auth webhook endpoint called by Supabase Auth
+[functions.create_user]
+verify_jwt = true  # SECURITY: Requires authentication to create users
+[functions.vitalfusion-quick-interpretation]
+verify_jwt = true  # SECURITY: Requires authentication for AI interpretation
+[functions.vitalfusion-llm-insights]
+verify_jwt = true  # SECURITY: Requires authentication for biomarker insights
+[functions.check-biometric-enrollment]
+verify_jwt = false  # Public endpoint for pre-auth biometric check with rate limiting
+[functions.abse-stabilize-biomarkers]
+verify_jwt = true  # SECURITY: Requires authentication for biomarker stabilization
+[functions.vfse-stabilize-signals]
+verify_jwt = true  # SECURITY: Requires authentication for signal stabilization
+[functions.vbse-stabilize-vitals]
+verify_jwt = true  # SECURITY: Requires authentication for signal stabilization
+[functions.cloud-sync-external]
+verify_jwt = true  # SECURITY: Requires authentication for cloud sync
+[functions.multi-horizon-forecast]
+verify_jwt = true  # SECURITY: Requires authentication for health predictions
+[functions.pllm-engine]
+verify_jwt = true  # SECURITY: PLLM learning engine requires authentication
+[functions.pllm-therapy-simulator]
+verify_jwt = true  # SECURITY: Therapy simulation requires authentication
+[functions.synthetic-remediation-processor]
+verify_jwt = false  # Called by cron/service role for background processing
+[functions.remediate-synthetic-data]
+verify_jwt = false  # Uses service role key for server-side processing
+[functions.inject-phenotype-labels]
+verify_jwt = false  # Uses service role key for server-side processing
+[functions.realtime-session]
+verify_jwt = false  # Ephemeral token endpoint for OpenAI Realtime WebRTC
+[functions.support-ai-triage]
+verify_jwt = true  # SECURITY: Requires authentication for AI triage
+[functions.send-patient-notification]
+verify_jwt = false  # Uses service role key for server-side notification dispatch
+[functions.neural-rppg-inference]
+verify_jwt = true  # SECURITY: Requires authentication for neural rPPG inference

@@ -1,0 +1,3 @@
+npm run build
+npm cap sync
+fastalne android deploy

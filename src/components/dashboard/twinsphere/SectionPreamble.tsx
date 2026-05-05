@@ -1,0 +1,115 @@
+import React, { useState } from 'react';
+import { Info, ChevronDown, ChevronUp } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import { useAutoHidePanelSettings } from '@/contexts/AutoHidePanelContext';
+
+interface SectionPreambleProps {
+  title: string;
+  description: string;
+  interpretation?: string;
+  className?: string;
+}
+
+export const SectionPreamble: React.FC<SectionPreambleProps> = ({
+  title,
+  description,
+  interpretation,
+  className
+}) => {
+  const { compactMode } = useAutoHidePanelSettings();
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  // In compact mode, show collapsed strip that expands on hover/click
+  if (compactMode) {
+    return (
+      <div 
+        className={cn(
+          "group relative bg-united-blue-muted/30 border border-united-navy/20 rounded-lg mb-4 cursor-pointer transition-all duration-200",
+          isExpanded ? "p-3 sm:p-4" : "p-2",
+          className
+        )}
+        onMouseEnter={() => setIsExpanded(true)}
+        onMouseLeave={() => setIsExpanded(false)}
+        onClick={() => setIsExpanded(!isExpanded)}
+      >
+        {!isExpanded ? (
+          <div className="flex items-center gap-2 text-muted-foreground">
+            <Info className="w-3.5 h-3.5 text-united-navy/60" />
+            <span className="text-xs font-medium truncate">{title}</span>
+            <ChevronDown className="w-3 h-3 ml-auto opacity-50" />
+          </div>
+        ) : (
+          <div className="flex items-start gap-2 animate-in fade-in-0 duration-150">
+            <Info className="w-4 h-4 text-united-navy mt-0.5 flex-shrink-0" />
+            <div className="space-y-1">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-medium text-united-navy dark:text-white">{title}</h3>
+                <ChevronUp className="w-3 h-3 text-muted-foreground" />
+              </div>
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                {description}
+              </p>
+              {interpretation && (
+                <p className="text-xs text-muted-foreground/80 italic mt-2 border-l-2 border-united-gold/50 pl-2">
+                  <span className="font-medium">Interpretation:</span> {interpretation}
+                </p>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  // Normal mode - full display with United Airlines styling
+  return (
+    <div className={cn(
+      "bg-united-blue-muted/50 border border-united-navy/20 rounded-lg p-3 sm:p-4 mb-4",
+      className
+    )}>
+      <div className="flex items-start gap-2">
+        <Info className="w-4 h-4 text-united-navy mt-0.5 flex-shrink-0" />
+        <div className="space-y-1">
+          <h3 className="text-sm font-medium text-united-navy dark:text-white">{title}</h3>
+          <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+            {description}
+          </p>
+          {interpretation && (
+            <p className="text-xs text-muted-foreground/80 italic mt-2 border-l-2 border-united-gold/50 pl-2">
+              <span className="font-medium">Interpretation:</span> {interpretation}
+            </p>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// Predefined preambles for each dashboard section
+export const dashboardPreambles = {
+  healthScores: {
+    title: "Health Overview & TwinSphere™ Scores",
+    description: "Your personalized digital twin provides a holistic view of your health. The Health Score (0-100) represents overall wellness derived from vitals, biomarkers, and lifestyle factors. The Stability Index indicates how consistent your health metrics are over time.",
+    interpretation: "Health Score >80 = Excellent, 60-80 = Good, 40-60 = Fair, <40 = Needs Attention. Higher Stability Index means more predictable health patterns."
+  },
+  primaryVitals: {
+    title: "Real-Time Vitals",
+    description: "Core physiological measurements captured via AcuVital One. Heart Rate shows beats per minute; SpO₂ measures blood oxygen saturation; Stress Score reflects autonomic nervous system balance; Hydration estimates body fluid levels.",
+    interpretation: "Normal ranges: Heart Rate 60-100 bpm, SpO₂ 95-100%, Stress Score >70% (calm), Hydration >65%."
+  },
+  secondaryMetrics: {
+    title: "Extended Health Metrics",
+    description: "Additional vital signs and biomarkers for comprehensive health monitoring. Blood Pressure is systolic/diastolic mmHg; Respiratory Score assesses breathing patterns; Hemoglobin indicates oxygen-carrying capacity.",
+    interpretation: "Target BP <120/80 mmHg. Respiratory Score >70% is optimal. Hemoglobin: Men 13.5-17.5 g/dL, Women 12-15.5 g/dL."
+  },
+  insights: {
+    title: "AI-Generated Insights",
+    description: "TwinSphere™ analyzes your health data patterns and provides personalized recommendations. These insights are generated by comparing your current metrics against your personal baseline and clinical guidelines.",
+    interpretation: "Insights are advisory and should be discussed with healthcare providers for actionable decisions."
+  },
+  drilldownTabs: {
+    title: "Detailed Health Categories",
+    description: "Explore specific health domains in depth. Each tab provides historical trends, detailed metrics, and contextual information for that health category.",
+    interpretation: "Click any tab to view detailed breakdowns. Green indicators = optimal, Yellow = monitor, Red = attention needed."
+  }
+};

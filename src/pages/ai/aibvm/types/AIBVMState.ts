@@ -1,0 +1,15 @@
+export type AIBVMPanel = 
+  | 'onboarding'
+  | 'measurement'
+  | 'bv-validations'
+  | 'lab-linkage'
+  | 'ai-training'
+  | 'screening'
+  | 'data-logging'
+  | 'cloud-sync'
+  | 'dashboard'
+  | 'notifications'
+  | 'gcp-compliance'
+  | 'consent'
+  | 'coefficient-governance'
+  | 'clm-lifecycle';

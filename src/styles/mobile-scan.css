@@ -1,0 +1,156 @@
+/* Mobile-specific styles for scan interface */
+
+/* iOS Safe Area Support */
+@supports (padding: env(safe-area-inset-top)) {
+  .scan-container-mobile {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+/* Responsive scan container */
+@media (max-width: 768px) {
+  .scan-interface-container {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    padding-left: 16px;
+    padding-right: 16px;
+    box-sizing: border-box;
+  }
+
+  .scan-camera-frame {
+    width: calc(100vw - 32px) !important;
+    max-width: 320px !important;
+    height: auto !important;
+    aspect-ratio: 3/4;
+    margin: 0 auto;
+  }
+}
+
+/* =========================================
+   ANIMATED DOTTED CIRCLE FACE GUIDE
+   ========================================= */
+
+/* Breathing animation - expands and contracts */
+@keyframes face-circle-breathing {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.03);
+    opacity: 1;
+  }
+}
+
+/* Rotation animation for dash effect */
+@keyframes face-circle-rotate {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.03) rotate(180deg);
+  }
+  100% {
+    transform: scale(1) rotate(360deg);
+  }
+}
+
+/* Base animated circle styles */
+.face-circle-animated {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  border-style: dashed !important;
+  border-width: 4px !important;
+}
+
+/* Device-Specific Circle Guide Sizing - Smaller circles for 3:4 rectangular frame */
+
+/* iPhone 14 Pro Max / 15 Pro Max (428-440px width) - LARGER circles */
+@media (min-width: 428px) and (max-width: 450px) {
+  .face-circle-guide {
+    width: 210px !important;
+    height: 210px !important;
+  }
+}
+
+/* iPhone 12-14/15 Standard (390-427px width) */
+@media (min-width: 390px) and (max-width: 427px) {
+  .face-circle-guide {
+    width: 190px !important;
+    height: 190px !important;
+  }
+}
+
+/* Smaller iPhones & Android Phones (360-389px) */
+@media (min-width: 360px) and (max-width: 389px) {
+  .face-circle-guide {
+    width: 176px !important;
+    height: 176px !important;
+  }
+}
+
+/* iPad and Tablets (768-1024px) */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .face-circle-guide {
+    width: 220px !important;
+    height: 220px !important;
+  }
+  
+  /* iPad-specific video styling */
+  .ios-video {
+    object-fit: cover !important;
+    object-position: center !important;
+  }
+}
+
+/* Surface and Laptops (1024px+) */
+@media (min-width: 1024px) {
+  .face-circle-guide {
+    width: 256px !important;
+    height: 256px !important;
+  }
+}
+
+/* Landscape orientation handling for phones */
+@media (orientation: landscape) and (max-height: 500px) {
+  .scan-interface-container {
+    flex-direction: row;
+  }
+  
+  .face-circle-guide {
+    width: 160px !important;
+    height: 160px !important;
+  }
+  
+  .scan-camera-frame {
+    aspect-ratio: 4/3 !important;
+  }
+}
+
+/* iPhone, iPad, and Safari specific adjustments */
+@supports (-webkit-touch-callout: none) {
+  .scan-camera-frame {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+  }
+  
+  /* Ensure proper orientation on iPad and Mac Safari */
+  .ios-video {
+    -webkit-transform: scaleX(-1);
+    transform: scaleX(-1);
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
+/* Mac Safari specific */
+@media (min-width: 1024px) {
+  @supports (-webkit-touch-callout: none) {
+    .ios-video {
+      object-fit: cover !important;
+      object-position: center !important;
+    }
+  }
+}
