@@ -99,7 +99,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ requiredRoles = [], childr
             mobile-header
             safe-area-inset-top
             transition-colors
-          " style={isNative ? { paddingTop: 'calc(env(safe-area-inset-top) + 0.75rem)' } : undefined}>
+          " style={isNative ? { paddingTop: 'env(safe-area-inset-top)' } : undefined}>
             <div className="flex items-center min-w-0 flex-1">
               {/* Enhanced Mobile Sidebar Trigger */}
               <div className="flex-shrink-0 mr-2 sm:mr-3">

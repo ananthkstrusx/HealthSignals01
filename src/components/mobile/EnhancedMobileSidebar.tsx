@@ -83,11 +83,11 @@ export const EnhancedMobileSidebar: React.FC<EnhancedMobileSidebarProps> = ({ ch
             height: '100vh',
             transform: open ? 'translateX(0)' : 'translateX(-100%)',
             paddingTop: 'env(safe-area-inset-top, 0px)',
-            paddingBottom: 'env(safe-area-inset-bottom, 0px)'
+            paddingBottom: '8px'
           }}
         >
           {/* Mobile-friendly header with close action - extra top margin for notch/status bar */}
-          <div className="flex items-center justify-between p-4 pt-6 border-b border-gray-200 bg-white min-h-[60px]">
+          <div className="flex items-center justify-between p-4 pt-2 border-b border-gray-200 bg-white min-h-[60px]">
             <h2 className="text-lg font-semibold text-black">Menu</h2>
             <button
               onClick={() => setOpen(false)}
