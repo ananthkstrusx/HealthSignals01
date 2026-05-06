@@ -13,19 +13,6 @@ const config: CapacitorConfig = {
   appId: 'app.lovable.d25f92268e6c4d08825ce4cd25affa8a',
   appName: 'Forecura Health Connect',
   webDir: 'dist',
-  server: {
-    // Development: Live reload from Lovable preview
-    // Production: Remove this block to bundle web assets
-    url: 'https://d25f9226-8e6c-4d08-825c-e4cd25affa8a.lovableproject.com?forceHideBadge=true&appVersion=2.0.3',
-    cleartext: true,
-    iosScheme: 'capacitor',
-    allowNavigation: [
-      'https://*.lovableproject.com',
-      'https://*.lovable.app',
-      'https://*.supabase.co',
-      'https://*.supabase.in',
-    ],
-  },
   plugins: {
     SplashScreen: {
       launchShowDuration: 2000,

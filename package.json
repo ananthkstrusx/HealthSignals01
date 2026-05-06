@@ -15,7 +15,7 @@
     "@biosensesignal/web-sdk": "npm:is-number@^7.0.0",
     "@capacitor/android": "^7.4.3",
     "@capacitor/app": "^7.0.1",
-    "@capacitor/camera": "^6.1.2",
+    "@capacitor/camera": "^7.0.5",
     "@capacitor/cli": "^7.4.3",
     "@capacitor/core": "^7.4.3",
     "@capacitor/device": "^7.0.2",
@@ -109,7 +109,6 @@
     "uuid": "^11.1.0",
     "vaul": "^0.9.3",
     "vitest": "^4.0.18",
-    
     "zod": "^3.23.8",
     "zustand": "^5.0.9",
     "zxcvbn": "^4.4.2"
