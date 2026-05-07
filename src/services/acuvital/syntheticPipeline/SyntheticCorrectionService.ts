@@ -59,21 +59,16 @@ const CORRECTION_THRESHOLDS = {
   // Noise injection scaling per iteration (escalating)
   noiseScaleByIteration: [0.015, 0.025, 0.04],
   // Phenotype coupling strength per iteration
-  couplingStrengthByIteration: [1.0, 1.5, 2.0],
-} as const;
+  couplingStrengthByIteration: [1.0, 1.5, 2.0]} as const;
 
 // Phenotype-specific scaling factors for signal correction
 const PHENOTYPE_SIGNAL_FACTORS: Record<string, Record<string, number>> = {
   fitzpatrick: {
-    I: 0.92, II: 0.95, III: 1.0, IV: 1.04, V: 1.08, VI: 1.12,
-  },
+    I: 0.92, II: 0.95, III: 1.0, IV: 1.04, V: 1.08, VI: 1.12},
   bmi: {
-    underweight: 0.94, normal: 1.0, overweight: 1.03, obese_i: 1.07, obese_ii_plus: 1.12,
-  },
+    underweight: 0.94, normal: 1.0, overweight: 1.03, obese_i: 1.07, obese_ii_plus: 1.12},
   age: {
-    young: 0.96, middle: 1.0, senior: 1.06,
-  },
-};
+    young: 0.96, middle: 1.0, senior: 1.06}};
 
 // ═══════════════════════════════════════════════════════════════
 // Mode Collapse Detection (lightweight inline check)
@@ -155,8 +150,7 @@ function applyPhenotypeCoupling(
       ...metrics,
       hrError: metrics.hrError * nonLinearFactor,
       sqi: Math.min(1.0, metrics.sqi * (2.0 - nonLinearFactor)),
-      p95Error: metrics.p95Error * nonLinearFactor,
-    };
+      p95Error: metrics.p95Error * nonLinearFactor};
   }
 
   return corrected;
@@ -202,8 +196,7 @@ function applyResidualNoise(
       ...metrics,
       hrError: Math.max(0, metrics.hrError + hrNoise),
       sqi: Math.max(0, Math.min(1.0, metrics.sqi + sqiNoise)),
-      p95Error: Math.max(0, metrics.p95Error + p95Noise),
-    };
+      p95Error: Math.max(0, metrics.p95Error + p95Noise)};
   }
 
   return corrected;
@@ -239,8 +232,7 @@ function applyLabPhysiologyLink(
     corrected[name] = {
       ...metrics,
       hrError: Math.max(0, metrics.hrError * labLinkFactor),
-      p95Error: Math.max(0, metrics.p95Error * labLinkFactor),
-    };
+      p95Error: Math.max(0, metrics.p95Error * labLinkFactor)};
   }
 
   return corrected;
@@ -281,8 +273,7 @@ function enforceVariance(
     corrected[name] = {
       ...metrics,
       hrError: targetError,
-      p95Error: metrics.p95Error * Math.max(0.5, Math.min(2.0, scale)),
-    };
+      p95Error: metrics.p95Error * Math.max(0.5, Math.min(2.0, scale))};
   });
 
   // Keep zero-count groups unchanged
@@ -394,8 +385,7 @@ export class SyntheticCorrectionService {
       ...report.fitzpatrickPerformance,
       ...report.regionPerformance,
       ...report.genderPerformance,
-      ...(report.bmiPerformance || {}),
-    };
+      ...(report.bmiPerformance || {})};
 
     // Pre-check: mode collapse detection
     if (detectModeCollapse(allGroupsBefore)) {
@@ -420,8 +410,7 @@ export class SyntheticCorrectionService {
         ...currentReport.fitzpatrickPerformance,
         ...currentReport.regionPerformance,
         ...currentReport.genderPerformance,
-        ...(currentReport.bmiPerformance || {}),
-      };
+        ...(currentReport.bmiPerformance || {})};
 
       if (detectModeCollapse(allGroupsAfter)) {
         // Extra variance enforcement pass
@@ -450,8 +439,7 @@ export class SyntheticCorrectionService {
         scoreBefore,
         scoreAfter: currentAudit.compositeScore,
         details: `Iteration ${iterations}: ${verdictBefore} → ${currentAudit.compositeVerdict} ` +
-          `(score: ${scoreBefore.toFixed(3)} → ${currentAudit.compositeScore.toFixed(3)})`,
-      });
+          `(score: ${scoreBefore.toFixed(3)} → ${currentAudit.compositeScore.toFixed(3)})`});
 
       console.log(
         `🔄 Correction iteration ${iterations}: ${verdictBefore} → ${currentAudit.compositeVerdict} ` +
@@ -465,8 +453,7 @@ export class SyntheticCorrectionService {
       ...currentReport.regionPerformance,
       ...currentReport.genderPerformance,
       ...(currentReport.bmiPerformance || {}),
-      ...(currentReport.diseasePerformance || {}),
-    };
+      ...(currentReport.diseasePerformance || {})};
 
     return {
       correctedMetrics,
@@ -477,8 +464,7 @@ export class SyntheticCorrectionService {
       afterSnapshot: { ...currentAudit.metricScores },
       correctionLog,
       modeCollapseDetected,
-      varianceEnforced,
-    };
+      varianceEnforced};
   }
 
   /**

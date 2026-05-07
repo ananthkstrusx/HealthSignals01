@@ -3,8 +3,7 @@ import {
   Accordion,
   AccordionContent,
   AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
+  AccordionTrigger} from '@/components/ui/accordion';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Activity, Heart, Thermometer, Wind, AlertCircle, User, Stethoscope, Cpu, FileInput } from 'lucide-react';
 import { format } from 'date-fns';

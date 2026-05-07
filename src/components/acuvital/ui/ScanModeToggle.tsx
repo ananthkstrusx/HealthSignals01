@@ -14,8 +14,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
-  TooltipTrigger,
-} from '@/components/ui/tooltip';
+  TooltipTrigger} from '@/components/ui/tooltip';
 import { Target, Globe, HelpCircle, CheckCircle2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { CalibrationState } from '@/services/acuvital/populationBaselineFallback';
@@ -35,8 +34,7 @@ export function ScanModeToggle({
   onModeChange,
   calibrationState,
   hasCalibrationData = false,
-  className,
-}: ScanModeToggleProps) {
+  className}: ScanModeToggleProps) {
   const isCalibrated = mode === 'calibrated';
   
   // Calculate progress for uncalibrated mode

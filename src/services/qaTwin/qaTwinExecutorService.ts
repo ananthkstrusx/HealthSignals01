@@ -560,8 +560,7 @@ export class QATwinExecutorService {
         userId: 'qa-twin-test',
         calibrationState: { hasLabCalibration: true },
         isDiabetic: false,
-        timestamp: new Date().toISOString(),
-      };
+        timestamp: new Date().toISOString()};
       
       const testSignals = {
         perfusionIndex: 0.8,
@@ -570,8 +569,7 @@ export class QATwinExecutorService {
         hydrationIndex: 0.85,
         spo2: 98,
         spo2Variability: 0.5,
-        sqiGlobal: 0.9,
-      };
+        sqiGlobal: 0.9};
       
       // Apply governance to all 12 parameters
       const governanceResults = new Map<string, any>();
@@ -613,8 +611,7 @@ export class QATwinExecutorService {
         failSafeTriggered,
         governanceVersion: LAB_GOVERNANCE_VERSION,
         allAssertionsPassed: guardResult.passed,
-        regressionDetected: guardResult.regressionDetected,
-      };
+        regressionDetected: guardResult.regressionDetected};
     } catch (error) {
       console.error('Lab Governance check failed:', error);
       return {
@@ -627,8 +624,7 @@ export class QATwinExecutorService {
         failSafeTriggered: [],
         governanceVersion: '1.1.0',
         allAssertionsPassed: false,
-        regressionDetected: false,
-      };
+        regressionDetected: false};
     }
   }
 
@@ -646,8 +642,7 @@ export class QATwinExecutorService {
           signalQuality: 0.85,
           sensitivity: entry.sensitivity ? (entry.sensitivity[0] + entry.sensitivity[1]) / 2 : undefined,
           specificity: entry.specificity ? (entry.specificity[0] + entry.specificity[1]) / 2 : undefined,
-          auc: entry.auc ? (entry.auc[0] + entry.auc[1]) / 2 : undefined,
-        });
+          auc: entry.auc ? (entry.auc[0] + entry.auc[1]) / 2 : undefined});
         if (!result.passed) failures.push(`${entry.parameter}: ${result.actual}`);
       }
       return { envelope_passed: failures.length === 0, failures };

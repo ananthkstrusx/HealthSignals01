@@ -38,9 +38,7 @@ export async function startServerRemediation(runId: string, userId: string): Pro
     body: {
       run_id: runId,
       user_id: userId,
-      action: 'start',
-    },
-  });
+      action: 'start'}});
 
   if (error) {
     console.error('❌ Failed to start remediation:', error);
@@ -57,9 +55,7 @@ export async function getRemediationStatus(runId: string): Promise<RemediationJo
   const { data, error } = await supabase.functions.invoke('remediate-synthetic-data', {
     body: {
       run_id: runId,
-      action: 'status',
-    },
-  });
+      action: 'status'}});
 
   if (error) {
     console.error('❌ Failed to get remediation status:', error);
@@ -84,8 +80,7 @@ export function subscribeToRemediationUpdates(
         event: 'UPDATE',
         schema: 'public',
         table: 'acuvital_synthetic_remediation_jobs',
-        filter: `run_id=eq.${runId}`,
-      },
+        filter: `run_id=eq.${runId}`},
       (payload) => {
         console.log('📊 Remediation update:', payload.new);
         onUpdate(payload.new as RemediationJobStatus);
@@ -156,6 +151,5 @@ export function estimateTimeRemaining(
 
   return {
     minutes: Math.floor(remainingSeconds / 60),
-    seconds: Math.round(remainingSeconds % 60),
-  };
+    seconds: Math.round(remainingSeconds % 60)};
 }

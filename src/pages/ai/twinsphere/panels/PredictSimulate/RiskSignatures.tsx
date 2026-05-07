@@ -253,8 +253,7 @@ function useRiskSignatures(patientId: string) {
       return signatures;
     },
     enabled: !!patientId,
-    staleTime: 5 * 60 * 1000,
-  });
+    staleTime: 5 * 60 * 1000});
 }
 
 export function RiskSignatures({ patientId }: RiskSignaturesProps) {

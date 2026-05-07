@@ -20,8 +20,7 @@ const sourceConfig: Record<DataSource, { label: string; icon: typeof FlaskConica
   LAB_RESULTS: { label: "Lab", icon: FlaskConical, colorClass: "text-emerald-500" },
   BLOOD_WORK: { label: "Lab", icon: FlaskConical, colorClass: "text-emerald-500" },
   EMR_VITALS: { label: "EMR", icon: FileText, colorClass: "text-blue-500" },
-  AI_SCAN: { label: "AI", icon: Cpu, colorClass: "text-violet-500" },
-};
+  AI_SCAN: { label: "AI", icon: Cpu, colorClass: "text-violet-500" }};
 
 export function MetricDelta({
   label,
@@ -32,8 +31,7 @@ export function MetricDelta({
   significance = "stable",
   showArrow = true,
   baselineSource,
-  className,
-}: MetricDeltaProps) {
+  className}: MetricDeltaProps) {
   const delta = value !== null && previousValue !== null ? value - previousValue : null;
   
   const getDirectionColor = () => {

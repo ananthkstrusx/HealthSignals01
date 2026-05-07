@@ -20,14 +20,11 @@ export const FALL_RISK_MESSAGES = {
   staff: {
     LOW: 'Movement patterns within normal range.',
     MODERATE: 'Moderate changes in movement stability observed over time.',
-    HIGH: 'Increased fall risk observed due to changes in movement stability over time.',
-  },
+    HIGH: 'Increased fall risk observed due to changes in movement stability over time.'},
   user: {
     LOW: 'Your movement patterns look stable.',
     MODERATE: 'We noticed some changes in movement patterns. Please take care.',
-    HIGH: 'We noticed changes in movement patterns. Please take care.',
-  },
-} as const;
+    HIGH: 'We noticed changes in movement patterns. Please take care.'}} as const;
 
 // ═══════════════════════════════════════════════════════════════════════════
 // MESSAGING FUNCTIONS
@@ -53,8 +50,7 @@ export function getMessaging(
   return {
     staffMessage,
     userMessage,
-    consentRequired,
-  };
+    consentRequired};
 }
 
 /**

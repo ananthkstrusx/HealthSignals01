@@ -84,8 +84,7 @@ const RetinalDiagnosticsPanel: React.FC = () => {
         
         toast({
           title: "Diagnostics Complete",
-          description: "Retinal analysis completed successfully",
-        });
+          description: "Retinal analysis completed successfully"});
       }, 3500);
 
     } catch (error) {

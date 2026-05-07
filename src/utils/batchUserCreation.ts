@@ -14,8 +14,7 @@ export async function createUsersWithWelcomeEmails(users: UserToCreate[]) {
     const { data: createResults, error: createError } = await supabase.functions.invoke(
       'create-users-batch',
       {
-        body: { users },
-      }
+        body: { users }}
     );
 
     if (createError) {
@@ -32,17 +31,14 @@ export async function createUsersWithWelcomeEmails(users: UserToCreate[]) {
           body: {
             email: result.email,
             firstName: user?.firstName || '',
-            resetLink: result.resetLink,
-          },
-        });
+            resetLink: result.resetLink}});
       });
 
     await Promise.all(emailPromises);
 
     return {
       success: true,
-      results: createResults.results,
-    };
+      results: createResults.results};
   } catch (error) {
     secureLog.error('Batch user creation with emails failed', { error });
     throw error;

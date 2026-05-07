@@ -16,32 +16,26 @@ const rhythmConfig: Record<RhythmState, { label: string; badgeClass: string; dot
   NORMAL: {
     label: 'Normal Sinus',
     badgeClass: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30',
-    dotClass: 'bg-emerald-500',
-  },
+    dotClass: 'bg-emerald-500'},
   IRREGULAR: {
     label: 'Irregular',
     badgeClass: 'bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-500/30',
-    dotClass: 'bg-amber-500',
-  },
+    dotClass: 'bg-amber-500'},
   AFIB_LIKELY: {
     label: 'AFib Likely',
     badgeClass: 'bg-red-500/15 text-red-700 dark:text-red-400 border-red-500/30',
-    dotClass: 'bg-red-500',
-  },
-};
+    dotClass: 'bg-red-500'}};
 
 const qualityConfig: Record<SignalQuality, { color: string; dotClass: string }> = {
   HIGH: { color: 'text-emerald-600 dark:text-emerald-400', dotClass: 'bg-emerald-500' },
   MEDIUM: { color: 'text-amber-600 dark:text-amber-400', dotClass: 'bg-amber-500' },
-  LOW: { color: 'text-red-600 dark:text-red-400', dotClass: 'bg-red-500' },
-};
+  LOW: { color: 'text-red-600 dark:text-red-400', dotClass: 'bg-red-500' }};
 
 export const RhythmStatusCard: React.FC<RhythmStatusCardProps> = ({
   rhythmState,
   signalQuality,
   variabilityScore,
-  timestamp,
-}) => {
+  timestamp}) => {
   const rhythm = rhythmConfig[rhythmState];
   const quality = qualityConfig[signalQuality];
 

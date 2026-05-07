@@ -15,8 +15,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
-  TooltipTrigger,
-} from '@/components/ui/tooltip';
+  TooltipTrigger} from '@/components/ui/tooltip';
 import type { SpikeResult } from '@/utils/acuvital/valueBandFormatter';
 
 interface SpikeBadgeProps {

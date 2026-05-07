@@ -1,0 +1,40 @@
+208M	node_modules/onnxruntime-node
+ 91M	node_modules/onnxruntime-web
+ 48M	node_modules/@huggingface
+ 36M	node_modules/lucide-react
+ 36M	node_modules/date-fns
+ 33M	node_modules/@mediapipe
+ 29M	node_modules/tesseract.js-core
+ 29M	node_modules/jspdf
+ 23M	node_modules/typescript
+ 22M	node_modules/@swc
+ 19M	node_modules/@rolldown
+ 16M	node_modules/@img
+ 15M	node_modules/core-js
+ 13M	node_modules/vite
+ 12M	node_modules/es-toolkit
+ 12M	node_modules/@capacitor
+ 11M	node_modules/playwright-core
+ 11M	node_modules/@babel
+ 10M	node_modules/@testing-library
+9.7M	node_modules/@faker-js
+9.5M	node_modules/@esbuild
+8.5M	node_modules/recharts
+8.2M	node_modules/@reduxjs
+8.1M	node_modules/lightningcss-darwin-arm64
+7.8M	node_modules/@supabase
+7.3M	node_modules/@typescript-eslint
+6.3M	node_modules/tailwindcss
+6.2M	node_modules/chart.js
+5.5M	node_modules/framer-motion
+5.3M	node_modules/@radix-ui
+5.0M	node_modules/zod
+4.7M	node_modules/@types
+4.7M	node_modules/@tanstack
+4.4M	node_modules/vitest
+4.4M	node_modules/react-dom
+4.4M	node_modules/html2canvas
+4.3M	node_modules/react-router
+4.2M	node_modules/motion-dom
+4.1M	node_modules/caniuse-lite
+3.8M	node_modules/eslint

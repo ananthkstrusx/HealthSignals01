@@ -46,8 +46,7 @@ export const useSeniorTasks = (seniorId: string | null, todayOnly: boolean = fal
       if (error) throw error;
       return data as unknown as SeniorTask[];
     },
-    enabled: !!seniorId,
-  });
+    enabled: !!seniorId});
 
   const addTask = useMutation({
     mutationFn: async (taskData: Omit<SeniorTask, "id" | "created_at" | "updated_at" | "completed" | "completed_at">) => {
@@ -64,17 +63,14 @@ export const useSeniorTasks = (seniorId: string | null, todayOnly: boolean = fal
       queryClient.invalidateQueries({ queryKey: ["senior-tasks", seniorId] });
       toast({
         title: "Success",
-        description: "Task added successfully",
-      });
+        description: "Task added successfully"});
     },
     onError: (error) => {
       toast({
         title: "Error",
         description: `Failed to add task: ${error.message}`,
-        variant: "destructive",
-      });
-    },
-  });
+        variant: "destructive"});
+    }});
 
   const updateTask = useMutation({
     mutationFn: async ({ id, ...updates }: Partial<SeniorTask> & { id: string }) => {
@@ -92,17 +88,14 @@ export const useSeniorTasks = (seniorId: string | null, todayOnly: boolean = fal
       queryClient.invalidateQueries({ queryKey: ["senior-tasks", seniorId] });
       toast({
         title: "Success",
-        description: "Task updated successfully",
-      });
+        description: "Task updated successfully"});
     },
     onError: (error) => {
       toast({
         title: "Error",
         description: `Failed to update task: ${error.message}`,
-        variant: "destructive",
-      });
-    },
-  });
+        variant: "destructive"});
+    }});
 
   const completeTask = useMutation({
     mutationFn: async (taskId: string) => {
@@ -123,17 +116,14 @@ export const useSeniorTasks = (seniorId: string | null, todayOnly: boolean = fal
       queryClient.invalidateQueries({ queryKey: ["senior-tasks", seniorId] });
       toast({
         title: "Success",
-        description: "Task marked as complete",
-      });
+        description: "Task marked as complete"});
     },
     onError: (error) => {
       toast({
         title: "Error",
         description: `Failed to complete task: ${error.message}`,
-        variant: "destructive",
-      });
-    },
-  });
+        variant: "destructive"});
+    }});
 
   const deleteTask = useMutation({
     mutationFn: async (taskId: string) => {
@@ -148,17 +138,14 @@ export const useSeniorTasks = (seniorId: string | null, todayOnly: boolean = fal
       queryClient.invalidateQueries({ queryKey: ["senior-tasks", seniorId] });
       toast({
         title: "Success",
-        description: "Task deleted successfully",
-      });
+        description: "Task deleted successfully"});
     },
     onError: (error) => {
       toast({
         title: "Error",
         description: `Failed to delete task: ${error.message}`,
-        variant: "destructive",
-      });
-    },
-  });
+        variant: "destructive"});
+    }});
 
   return {
     tasks: tasks || [],
@@ -167,6 +154,5 @@ export const useSeniorTasks = (seniorId: string | null, todayOnly: boolean = fal
     addTask: addTask.mutate,
     updateTask: updateTask.mutate,
     completeTask: completeTask.mutate,
-    deleteTask: deleteTask.mutate,
-  };
+    deleteTask: deleteTask.mutate};
 };

@@ -90,10 +90,8 @@ export function computeBiomarkerOutputs(
       hemoglobin, bilirubin,
       glucose, hba1c, cholesterol, crp, creatinine, urea,
       sodium, potassium,
-      abstentions,
-    },
-    uncertainty,
-  };
+      abstentions},
+    uncertainty};
 }
 
 function computeDirectOptical(latent: number[], type: string, waveform: number[], sampleRate: number, cap: number): DirectOpticalOutput {
@@ -101,8 +99,7 @@ function computeDirectOptical(latent: number[], type: string, waveform: number[]
   const baselines: Record<string, { mean: number; std: number; min: number; max: number }> = {
     spo2: { mean: 97, std: 2, min: 90, max: 100 },
     heartRate: { mean: 72, std: 12, min: 40, max: 180 },
-    respiratoryRate: { mean: 16, std: 4, min: 8, max: 30 },
-  };
+    respiratoryRate: { mean: 16, std: 4, min: 8, max: 30 }};
 
   const params = baselines[type] || baselines.heartRate;
   const latentMean = latent.reduce((a, b) => a + b, 0) / latent.length;
@@ -118,8 +115,7 @@ function computeDirectOptical(latent: number[], type: string, waveform: number[]
     value: Math.round(clampedValue * 10) / 10,
     confidenceInterval: { lower: clampedValue - ciWidth, upper: clampedValue + ciWidth },
     probability: 0.8 + latentMean * 0.1,
-    confidence: Math.min(cap, 0.85 + latentMean * 0.1),
-  };
+    confidence: Math.min(cap, 0.85 + latentMean * 0.1)};
 }
 
 function computeOrdinalClassification(latent: number[], type: string, cap: number): OrdinalOutput {

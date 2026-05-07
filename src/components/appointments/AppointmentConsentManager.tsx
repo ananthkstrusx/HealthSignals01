@@ -32,8 +32,7 @@ interface AppointmentConsentManagerProps {
 export const AppointmentConsentManager: React.FC<AppointmentConsentManagerProps> = ({
   appointmentId,
   physicianId,
-  onConsentUpdate,
-}) => {
+  onConsentUpdate}) => {
   const { toast } = useToast();
   const [consents, setConsents] = useState<ConsentData>({
     appointment_id: appointmentId,
@@ -93,8 +92,7 @@ export const AppointmentConsentManager: React.FC<AppointmentConsentManagerProps>
         setConsents({
           ...data,
           patient_id: user.id,
-          physician_id: physicianId || data.physician_id,
-        });
+          physician_id: physicianId || data.physician_id});
       }
     } catch (error) {
       console.log('Error loading consents:', error);
@@ -106,8 +104,7 @@ export const AppointmentConsentManager: React.FC<AppointmentConsentManagerProps>
       toast({
         title: 'Error',
         description: 'Missing required information to save consents',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -119,8 +116,7 @@ export const AppointmentConsentManager: React.FC<AppointmentConsentManagerProps>
       toast({
         title: 'Warning',
         description: 'Invalid physician ID format',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -133,8 +129,7 @@ export const AppointmentConsentManager: React.FC<AppointmentConsentManagerProps>
         consent_type: 'comprehensive',
         granted: consents.granted,
         consent_details: consents.consent_details,
-        granted_at: consents.granted ? new Date().toISOString() : null,
-      };
+        granted_at: consents.granted ? new Date().toISOString() : null};
 
       const { error } = await supabase
         .from('appointment_consents')
@@ -147,15 +142,13 @@ export const AppointmentConsentManager: React.FC<AppointmentConsentManagerProps>
         toast({
           title: 'Warning',
           description: 'Could not save consent settings to database',
-          variant: 'destructive',
-        });
+          variant: 'destructive'});
         return;
       }
 
       toast({
         title: 'Consents Updated',
-        description: 'Your consent preferences have been saved',
-      });
+        description: 'Your consent preferences have been saved'});
 
       if (onConsentUpdate) {
         onConsentUpdate(consents);
@@ -165,8 +158,7 @@ export const AppointmentConsentManager: React.FC<AppointmentConsentManagerProps>
       toast({
         title: 'Warning',
         description: 'Could not save consent settings',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }

@@ -94,23 +94,18 @@ export function computePrecisionContext(input: ValidationInput): PrecisionContex
     baselineAnchoring: {
       applied: hasPersonalBaseline,
       source: hasPersonalBaseline ? 'personal' : 'population',
-      scanCount,
-    },
+      scanCount},
     medicationModifiers: {
       applied: cvClasses.length > 0,
       classesDetected: cvClasses,
-      cardiovascularlyRelevant: cvClasses.length > 0,
-    },
+      cardiovascularlyRelevant: cvClasses.length > 0},
     calibrationRelevance: {
       applied: calAgeInDays !== null && calAgeInDays <= 30,
       ageInDays: calAgeInDays,
-      postMedicationChange,
-    },
+      postMedicationChange},
     trajectoryPhase: phaseResult.phase,
     trajectoryPhaseExplanation: phaseResult.explanation,
     trendHorizon: {
       scansUsed: scanCount,
-      timeSpanDays,
-    },
-  };
+      timeSpanDays}};
 }

@@ -26,8 +26,7 @@ export function MedicalRecordsViewer() {
       date: '2025-01-15',
       provider: 'City Medical Lab',
       summary: 'All values within normal range',
-      encrypted: true,
-    },
+      encrypted: true},
     {
       id: 2,
       type: 'visit',
@@ -35,8 +34,7 @@ export function MedicalRecordsViewer() {
       date: '2025-01-10',
       provider: 'Dr. Smith',
       summary: 'General health assessment, vitals stable',
-      encrypted: true,
-    },
+      encrypted: true},
     {
       id: 3,
       type: 'prescription',
@@ -44,8 +42,7 @@ export function MedicalRecordsViewer() {
       date: '2025-01-08',
       provider: 'Dr. Smith',
       summary: 'Lisinopril 10mg, once daily',
-      encrypted: true,
-    },
+      encrypted: true},
     {
       id: 4,
       type: 'imaging',
@@ -53,8 +50,7 @@ export function MedicalRecordsViewer() {
       date: '2024-12-20',
       provider: 'Radiology Center',
       summary: 'Clear lungs, no abnormalities detected',
-      encrypted: true,
-    },
+      encrypted: true},
   ]);
 
   const getRecordIcon = (type: string) => {
@@ -166,8 +162,7 @@ export function MedicalRecordsViewer() {
                       {new Date(record.date).toLocaleDateString('en-US', {
                         year: 'numeric',
                         month: 'long',
-                        day: 'numeric',
-                      })}
+                        day: 'numeric'})}
                     </span>
                     <div className="flex gap-2">
                       <Button

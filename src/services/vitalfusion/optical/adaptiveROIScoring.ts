@@ -100,8 +100,7 @@ export class AdaptiveROIScorer {
     console.log('🔗 ROI Fusion:', {
       totalRegions: signals.length,
       activeRegions,
-      bestRegion: scores.reduce((best, s) => s.qualityScore > best.qualityScore ? s : best, scores[0])?.region,
-    });
+      bestRegion: scores.reduce((best, s) => s.qualityScore > best.qualityScore ? s : best, scores[0])?.region});
 
     return fused;
   }
@@ -122,8 +121,7 @@ export class AdaptiveROIScorer {
 
     return {
       signal: signals[bestIdx]?.signal ?? [],
-      region: scores[bestIdx]?.region ?? 'unknown',
-    };
+      region: scores[bestIdx]?.region ?? 'unknown'};
   }
 
   /**
@@ -193,8 +191,7 @@ export class AdaptiveROIScorer {
     console.log('🧬 PCA Signal Fusion:', {
       inputSignals: numSignals,
       outputLength: minLen,
-      weights: eigenvector.map(w => w.toFixed(3)),
-    });
+      weights: eigenvector.map(w => w.toFixed(3))});
 
     return fused;
   }

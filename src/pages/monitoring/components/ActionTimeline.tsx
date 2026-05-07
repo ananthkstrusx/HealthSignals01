@@ -32,22 +32,19 @@ export function ActionTimeline({
   onLoadMore,
   hasMore,
   isLoading,
-  className,
-}: ActionTimelineProps) {
+  className}: ActionTimelineProps) {
   // Combine and sort actions and notes by timestamp
   const timelineItems: TimelineItem[] = [
     ...actions.map(a => ({
       id: a.id,
       type: 'action' as const,
       timestamp: a.completed_time || a.created_at,
-      data: a,
-    })),
+      data: a})),
     ...notes.map(n => ({
       id: n.id,
       type: 'note' as const,
       timestamp: n.created_at,
-      data: n,
-    })),
+      data: n})),
   ].sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
 
   const renderActionItem = (action: PatientAction) => (

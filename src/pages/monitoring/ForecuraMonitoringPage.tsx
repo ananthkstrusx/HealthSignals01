@@ -37,8 +37,7 @@ const tileContentMap: Record<string, React.LazyExoticComponent<React.ComponentTy
   'ecg': ECGAnalysisPage,
   'care-team': CareTeamPage,
   'device-catalog': DeviceCatalogPage,
-  'neurocognitive': NCEMonitoringPanel,
-};
+  'neurocognitive': NCEMonitoringPanel};
 
 const ForecuraMonitoringPage = () => {
   const [activeTile, setActiveTile] = useState<string | null>(null);

@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { memo,  useState, useEffect  } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -103,8 +103,7 @@ const PatientDashboard = () => {
       toast({
         title: 'Error',
         description: 'Failed to load your appointment data',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }
@@ -140,14 +139,12 @@ const PatientDashboard = () => {
         // In a real app, this would call an API to generate the PDF
         toast({
           title: 'Generating Report',
-          description: 'Your consultation report is being prepared for download.',
-        });
+          description: 'Your consultation report is being prepared for download.'});
       } catch (error) {
         toast({
           title: 'Error',
           description: 'Failed to download report',
-          variant: 'destructive',
-        });
+          variant: 'destructive'});
       }
     }
   };

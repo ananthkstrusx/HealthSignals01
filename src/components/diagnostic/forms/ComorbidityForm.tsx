@@ -58,8 +58,7 @@ const ComorbidityForm: React.FC<ComorbidityFormProps> = ({
       category: initialData?.category || '',
       diagnosed_on: initialData?.diagnosed_on || format(new Date(), 'yyyy-MM-dd'),
       status: initialData?.status || 'Diagnosed',
-      notes: initialData?.notes || '',
-    }
+      notes: initialData?.notes || ''}
   });
   
   return (

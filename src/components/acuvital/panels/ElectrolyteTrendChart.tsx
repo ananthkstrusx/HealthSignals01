@@ -16,8 +16,7 @@ import {
   CartesianGrid,
   Tooltip,
   ResponsiveContainer,
-  ReferenceLine,
-} from 'recharts';
+  ReferenceLine} from 'recharts';
 import { format, subDays, subMonths, subYears } from 'date-fns';
 import { TrendingUp, TrendingDown, Minus } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -44,8 +43,7 @@ const PERIOD_LABELS: Record<TimePeriod, string> = {
   week: 'Week',
   month: 'Month',
   quarter: 'Quarter',
-  year: 'Year',
-};
+  year: 'Year'};
 
 export function ElectrolyteTrendChart({
   metricId,
@@ -54,8 +52,7 @@ export function ElectrolyteTrendChart({
   data,
   normalRange,
   color = 'hsl(var(--united-gold))',
-  className,
-}: ElectrolyteTrendChartProps) {
+  className}: ElectrolyteTrendChartProps) {
   const [period, setPeriod] = useState<TimePeriod>('month');
 
   // Filter data by selected time period
@@ -88,8 +85,7 @@ export function ElectrolyteTrendChart({
           new Date(d.timestamp),
           period === 'week' ? 'EEE' : period === 'month' ? 'MMM d' : 'MMM d, yy'
         ),
-        displayValue: d.value,
-      }))
+        displayValue: d.value}))
       .sort((a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime());
   }, [data, period]);
 
@@ -219,8 +215,7 @@ export function ElectrolyteTrendChart({
                   fontSize: 11,
                   backgroundColor: 'hsl(var(--background))',
                   border: '1px solid hsl(var(--border))',
-                  borderRadius: 6,
-                }}
+                  borderRadius: 6}}
                 formatter={(value: number) => [`${value?.toFixed(1)} ${unit}`, label]}
                 labelFormatter={(label) => `Date: ${label}`}
               />

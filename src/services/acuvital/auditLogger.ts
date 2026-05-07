@@ -149,8 +149,7 @@ export class AcuVitalAuditLogger {
         emergencyAccesses: 0,
         uniqueAccessors: 0,
         accessByAction: {},
-        accessByResource: {},
-      };
+        accessByResource: {}};
     }
 
     const uniqueAccessors = new Set(data.map(d => d.accessor_id));
@@ -168,8 +167,7 @@ export class AcuVitalAuditLogger {
       emergencyAccesses: data.filter(d => d.is_emergency_access).length,
       uniqueAccessors: uniqueAccessors.size,
       accessByAction,
-      accessByResource,
-    };
+      accessByResource};
   }
 
   /**
@@ -215,8 +213,7 @@ export class AcuVitalAuditLogger {
         status: flagForFollowup ? 'flagged' : 'reviewed',
         reviewed_by: reviewerId,
         reviewed_at: new Date().toISOString(),
-        review_notes: notes,
-      })
+        review_notes: notes})
       .eq('id', emergencyId);
 
     if (error) {
@@ -242,8 +239,7 @@ export class AcuVitalAuditLogger {
       denied: 'Access denied',
       emergency_access: 'Emergency access',
       consent_grant: 'Consent granted',
-      consent_revoke: 'Consent revoked',
-    };
+      consent_revoke: 'Consent revoked'};
 
     const resourceLabels: Record<string, string> = {
       scan: 'scan data',
@@ -251,8 +247,7 @@ export class AcuVitalAuditLogger {
       trend: 'trend history',
       calibration: 'calibration data',
       consent: 'consent record',
-      all: 'all data',
-    };
+      all: 'all data'};
 
     let status: 'granted' | 'denied' | 'emergency' = 'granted';
     if (!entry.access_granted) status = 'denied';
@@ -264,7 +259,6 @@ export class AcuVitalAuditLogger {
         entry.vital_categories?.length ? ` (${entry.vital_categories.join(', ')})` : ''
       }`,
       timestamp: new Date(entry.timestamp).toLocaleString(),
-      status,
-    };
+      status};
   }
 }

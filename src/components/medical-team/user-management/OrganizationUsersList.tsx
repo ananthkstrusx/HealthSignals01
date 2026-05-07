@@ -16,8 +16,7 @@ interface OrganizationUsersListProps {
 export const OrganizationUsersList: React.FC<OrganizationUsersListProps> = ({
   organizationUsers,
   teamMembers,
-  onCreateUserClick,
-}) => {
+  onCreateUserClick}) => {
   const getStatusBadgeColor = (status: string) => {
     switch (status) {
       case 'active': return 'bg-green-100 text-green-800';

@@ -54,8 +54,7 @@ export async function callPrediabetesAPI(
     const { data, error } = await supabase.functions.invoke('disease-progression-api', {
       body: payload,
       headers: {
-        'x-disease-type': 'prediabetes',
-      }
+        'x-disease-type': 'prediabetes'}
     });
 
     console.log('Prediabetes edge function response:', { hasData: !!data, hasError: !!error });

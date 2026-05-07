@@ -82,8 +82,7 @@ export function detectDrift(
     frozenAutoCorrections: driftDetected,
     baselineMean: baseStats.mean,
     recentMean: recentStats.mean,
-    zScore,
-  };
+    zScore};
 }
 
 /**

@@ -57,6 +57,5 @@ export function computeAmplifiedRAI(
     fatigueAmplifier: mu,
     rhythmPenalty: rho,
     lambda: LAMBDA,
-    drivers,
-  };
+    drivers};
 }

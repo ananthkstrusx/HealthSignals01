@@ -46,22 +46,19 @@ export const BaselineStabilityPanel = ({ className }: BaselineStabilityPanelProp
       value: baseline.baselineHR,
       unit: 'bpm',
       variance: getVarianceLevel(baseline.baselineHR !== null, baseline.baselineConfidence),
-      trend: getTrend(baseline.baselineHR !== null, baseline.baselineConfidence),
-    },
+      trend: getTrend(baseline.baselineHR !== null, baseline.baselineConfidence)},
     {
       label: 'SpO₂',
       value: baseline.baselineSPO2,
       unit: '%',
       variance: getVarianceLevel(baseline.baselineSPO2 !== null, baseline.baselineConfidence),
-      trend: getTrend(baseline.baselineSPO2 !== null, baseline.baselineConfidence),
-    },
+      trend: getTrend(baseline.baselineSPO2 !== null, baseline.baselineConfidence)},
     {
       label: 'Blood Pressure',
       value: baseline.baselineBPSystolic,
       unit: 'mmHg',
       variance: getVarianceLevel(baseline.baselineBPSystolic !== null, baseline.baselineConfidence),
-      trend: getTrend(baseline.baselineBPSystolic !== null, baseline.baselineConfidence),
-    },
+      trend: getTrend(baseline.baselineBPSystolic !== null, baseline.baselineConfidence)},
   ];
 
   const getTrendIcon = (trend: StabilityMetric['trend']) => {

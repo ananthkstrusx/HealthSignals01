@@ -15,8 +15,7 @@ import {
   isReconciliationNeeded,
   getAnchorForMetric,
   formatSourceType,
-  formatSourceDate,
-} from '@/services/acuvital/unifiedAnchorReconciler';
+  formatSourceDate} from '@/services/acuvital/unifiedAnchorReconciler';
 
 interface UseUnifiedAnchorsReturn {
   // Data
@@ -163,8 +162,7 @@ export function useUnifiedAnchors(): UseUnifiedAnchorsReturn {
     reconcile: performReconciliation,
     refresh: fetchAnchors,
     formatSource,
-    formatDate,
-  };
+    formatDate};
 }
 
 export default useUnifiedAnchors;

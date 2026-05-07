@@ -15,8 +15,7 @@ import {
   type SmoothingContext,
   type SmoothingParameter,
   evaluateSmoothingGovernor,
-  createDefaultSmoothingContext,
-} from '../governance/smoothingGovernors';
+  createDefaultSmoothingContext} from '../governance/smoothingGovernors';
 
 export interface EMAState {
   rppg: Record<string, number>;
@@ -41,8 +40,7 @@ export interface GovernoredEMAContext {
 const DEFAULT_CONFIG: EMAConfig = {
   baseAlphaRPPG: 0.3,
   baseAlphaFacial: 0.3,
-  baseAlphaFusion: 0.4,
-};
+  baseAlphaFusion: 0.4};
 
 // TRUTH-ONLY MODE FLAG - Default ON per specification
 let truthOnlyModeEnabled = true;
@@ -79,8 +77,7 @@ export function updateGovernorContext(ctx: GovernoredEMAContext): void {
 let emaState: EMAState = {
   rppg: {},
   facial: {},
-  fused: {},
-};
+  fused: {}};
 
 // Biomarkers that are subject to smoothing governors
 const GOVERNED_BIOMARKERS: Record<string, SmoothingParameter> = {
@@ -93,8 +90,7 @@ const GOVERNED_BIOMARKERS: Record<string, SmoothingParameter> = {
   'respiratory_rate': 'RR',
   'spo2': 'SPO2',
   'SpO2': 'SPO2',
-  'oxygen_saturation': 'SPO2',
-};
+  'oxygen_saturation': 'SPO2'};
 
 /**
  * Check if smoothing is allowed for a governed biomarker
@@ -113,8 +109,7 @@ function checkGovernorForBiomarker(biomarker: string): { allowed: boolean; reaso
     userState: currentGovernorContext.userState ?? 'UNKNOWN',
     motionDetected: currentGovernorContext.motionDetected ?? false,
     lightingChanged: currentGovernorContext.lightingChanged ?? false,
-    consistencyPassed: currentGovernorContext.consistencyPassed ?? true,
-  };
+    consistencyPassed: currentGovernorContext.consistencyPassed ?? true};
   
   const result = evaluateSmoothingGovernor(ctx, 'median_of_last_n_scans');
   return { allowed: result.allowed, reason: result.reason };
@@ -142,8 +137,7 @@ export const applyMultiSignalEMA = (
     return {
       rppg: rppg_raw,
       facial: facial_raw,
-      fused: fused_raw,
-    };
+      fused: fused_raw};
   }
   
   // Check if this biomarker is governed and if smoothing is allowed
@@ -154,8 +148,7 @@ export const applyMultiSignalEMA = (
     return {
       rppg: rppg_raw,
       facial: facial_raw,
-      fused: fused_raw,
-    };
+      fused: fused_raw};
   }
 
   // Legacy mode: Apply EMA smoothing (disabled by default)
@@ -189,8 +182,7 @@ export const applyMultiSignalEMA = (
   return {
     rppg: rppg_smoothed,
     facial: facial_smoothed,
-    fused: fused_smoothed,
-  };
+    fused: fused_smoothed};
 };
 
 /**
@@ -210,8 +202,7 @@ const adjustAlphasBasedOnSQI = (config: EMAConfig, vfsqi: number) => {
   return {
     rppg: Math.min(1.0, config.baseAlphaRPPG * multiplier),
     facial: Math.min(1.0, config.baseAlphaFacial * multiplier),
-    fusion: Math.min(1.0, config.baseAlphaFusion * multiplier),
-  };
+    fusion: Math.min(1.0, config.baseAlphaFusion * multiplier)};
 };
 
 /**
@@ -237,8 +228,7 @@ export const resetEMAState = (): void => {
   emaState = {
     rppg: {},
     facial: {},
-    fused: {},
-  };
+    fused: {}};
 };
 
 /**

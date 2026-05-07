@@ -105,8 +105,7 @@ export const AllergyImageAnalysis: React.FC<AllergyImageAnalysisProps> = ({
         
         toast({
           title: "Analysis Complete",
-          description: "Allergy analysis has been completed successfully.",
-        });
+          description: "Allergy analysis has been completed successfully."});
       }
     }
 

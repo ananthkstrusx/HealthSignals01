@@ -68,8 +68,7 @@ export function PEF_Creatinine(
       source: 'SIGNAL_DERIVED',
       assessedAt: now,
       message: 'Lab baseline required for numeric estimate',
-      isEstimate: true,
-    };
+      isEstimate: true};
   }
   
   const tier = getOutputTier('creatinine', context.labAnchor?.date ?? null, context.isDiabetic);
@@ -83,8 +82,7 @@ export function PEF_Creatinine(
       hydrationIndex: input.hydrationIndex,
       spo2: input.spo2,
       spo2Variability: input.spo2Variability,
-      sqiGlobal: input.sqiGlobal,
-    });
+      sqiGlobal: input.sqiGlobal});
     
     return {
       tier: 3,
@@ -94,8 +92,7 @@ export function PEF_Creatinine(
       source: 'SIGNAL_DERIVED',
       assessedAt: now,
       message: 'Lab baseline required for numeric estimate',
-      isEstimate: true,
-    };
+      isEstimate: true};
   }
   
   // ═══════════════════════════════════════════════════════════════════════════
@@ -126,8 +123,7 @@ export function PEF_Creatinine(
       source: 'DIAGNOSTIC_MEASURED',
       measuredAt: now,
       baselineMeasured: baselineDate,
-      isEstimate: true,
-    };
+      isEstimate: true};
   }
   
   if (tier === 1.5) {
@@ -140,8 +136,7 @@ export function PEF_Creatinine(
       measuredAt: now,
       baselineMeasured: baselineDate,
       advisory: 'Recalibrate for best accuracy',
-      isEstimate: true,
-    };
+      isEstimate: true};
   }
   
   return {
@@ -154,8 +149,7 @@ export function PEF_Creatinine(
     baselineMeasured: baselineDate,
     warning: 'Recalibration recommended',
     daysSinceBaseline: context.baselineAge ?? 0,
-    isEstimate: true,
-  };
+    isEstimate: true};
 }
 
 // ============================================================================
@@ -183,8 +177,7 @@ export function PEF_Urea(
       source: 'SIGNAL_DERIVED',
       assessedAt: now,
       message: 'Lab baseline required for numeric estimate',
-      isEstimate: true,
-    };
+      isEstimate: true};
   }
   
   // Sealed estimation
@@ -204,8 +197,7 @@ export function PEF_Urea(
       source: 'DIAGNOSTIC_MEASURED',
       measuredAt: now,
       baselineMeasured: baselineDate,
-      isEstimate: true,
-    };
+      isEstimate: true};
   }
   
   if (tier === 1.5) {
@@ -218,8 +210,7 @@ export function PEF_Urea(
       measuredAt: now,
       baselineMeasured: baselineDate,
       advisory: 'Recalibrate for best accuracy',
-      isEstimate: true,
-    };
+      isEstimate: true};
   }
   
   return {
@@ -232,8 +223,7 @@ export function PEF_Urea(
     baselineMeasured: baselineDate,
     warning: 'Recalibration recommended',
     daysSinceBaseline: context.baselineAge ?? 0,
-    isEstimate: true,
-  };
+    isEstimate: true};
 }
 
 // ============================================================================
@@ -302,8 +292,7 @@ export function PEF_eGFR(
       source: 'DIAGNOSTIC_MEASURED',
       measuredAt: now,
       baselineMeasured: creatinineOutput.tier === 1 ? creatinineOutput.baselineMeasured : now,
-      isEstimate: true,
-    };
+      isEstimate: true};
   }
   
   return {
@@ -315,8 +304,7 @@ export function PEF_eGFR(
     measuredAt: now,
     baselineMeasured: creatinineOutput.tier === 1.5 ? creatinineOutput.baselineMeasured : now,
     advisory: 'Recalibrate for best accuracy',
-    isEstimate: true,
-  };
+    isEstimate: true};
 }
 
 // ============================================================================

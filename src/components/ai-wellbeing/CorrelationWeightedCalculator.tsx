@@ -121,8 +121,7 @@ export const CorrelationWeightedCalculator: React.FC<CorrelationWeightedCalculat
 
       toast({
         title: "AI Wellbeing Score Calculated",
-        description: `Your correlation-weighted score is ${calculationResult.overall_score}/100 (${calculationResult.score_category})`,
-      });
+        description: `Your correlation-weighted score is ${calculationResult.overall_score}/100 (${calculationResult.score_category})`});
 
     } catch (error) {
       console.error('Calculation error:', error);

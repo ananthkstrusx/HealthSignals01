@@ -89,8 +89,7 @@ export function SyntheticSymptomDataManager() {
       
       toast({
         title: "Success",
-        description: `Generated ${dataCount} synthetic symptom training records`,
-      });
+        description: `Generated ${dataCount} synthetic symptom training records`});
       
       await loadData();
     } catch (error) {
@@ -141,8 +140,7 @@ export function SyntheticSymptomDataManager() {
       
       toast({
         title: "Success",
-        description: "All synthetic symptom data deleted",
-      });
+        description: "All synthetic symptom data deleted"});
       
       await loadData();
     } catch (error) {

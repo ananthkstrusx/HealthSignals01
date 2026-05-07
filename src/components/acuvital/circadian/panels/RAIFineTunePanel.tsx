@@ -81,8 +81,7 @@ export function RAIFineTunePanel() {
     setHasChanges(false);
     toast({
       title: "Weights Reset",
-      description: "All weights have been restored to defaults",
-    });
+      description: "All weights have been restored to defaults"});
   };
 
   const handleSave = async () => {
@@ -93,15 +92,13 @@ export function RAIFineTunePanel() {
       
       toast({
         title: "Weights Saved",
-        description: "RAI calculation weights have been updated",
-      });
+        description: "RAI calculation weights have been updated"});
       setHasChanges(false);
     } catch (error) {
       toast({
         title: "Error",
         description: "Failed to save weights. Please try again.",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     } finally {
       setIsSaving(false);
     }

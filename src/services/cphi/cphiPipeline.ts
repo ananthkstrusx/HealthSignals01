@@ -40,8 +40,7 @@ export function runCPHIPipeline(input: CPHIPipelineInput): CPHIPipelineResult {
     vsi,
     mbi,
     nrc,
-    baselineDeviations: input.baselineDeviations,
-  });
+    baselineDeviations: input.baselineDeviations});
 
   // Layer 4: CPHI unified score
   const cphi = computeCPHIScore({
@@ -49,8 +48,7 @@ export function runCPHIPipeline(input: CPHIPipelineInput): CPHIPipelineResult {
     mbi,
     nrc,
     riskAssessment: risk,
-    baselineDeviationMagnitude: input.baselineDeviationMagnitude,
-  });
+    baselineDeviationMagnitude: input.baselineDeviationMagnitude});
 
   return {
     vsi,
@@ -59,6 +57,5 @@ export function runCPHIPipeline(input: CPHIPipelineInput): CPHIPipelineResult {
     risk,
     cphi,
     timestamp: new Date().toISOString(),
-    processingTimeMs: performance.now() - start,
-  };
+    processingTimeMs: performance.now() - start};
 }

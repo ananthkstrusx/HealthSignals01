@@ -98,8 +98,7 @@ export const useDashboardSectionConfig = (
         isEnabled: row.is_enabled,
         isCollapsible: row.is_collapsible,
         defaultCollapsed: row.default_collapsed,
-        allowedRoles: row.allowed_roles || [],
-      }));
+        allowedRoles: row.allowed_roles || []}));
 
       setSections(mappedSections);
     } catch (err) {
@@ -154,8 +153,7 @@ export const useDashboardSectionConfig = (
     error,
     isSectionVisible,
     getDefaultExpandedSections,
-    refetch: fetchSections,
-  };
+    refetch: fetchSections};
 };
 
 export default useDashboardSectionConfig;

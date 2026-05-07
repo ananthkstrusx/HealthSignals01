@@ -19,7 +19,6 @@ export const applyDeviceAdaptation = (
   const result = engine.applyDeviceCorrections(biomarker, value, deviceProfile.model, {
     r: 128,
     g: 128,
-    b: 128,
-  });
+    b: 128});
   return result.correctedValue;
 };

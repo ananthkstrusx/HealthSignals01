@@ -48,44 +48,38 @@ export function QuickActionsPanel({
   onContact,
   pendingMedications = 0,
   pendingTasks = 0,
-  className,
-}: QuickActionsPanelProps) {
+  className}: QuickActionsPanelProps) {
   const actions: QuickAction[] = [
     {
       id: 'vitals',
       label: 'Log Vitals',
       icon: <ClipboardList className="h-4 w-4" />,
       onClick: onLogVitals,
-      badge: pendingTasks > 0 ? String(pendingTasks) : undefined,
-    },
+      badge: pendingTasks > 0 ? String(pendingTasks) : undefined},
     {
       id: 'medication',
       label: 'Give Meds',
       icon: <Pill className="h-4 w-4" />,
       onClick: onGiveMedication,
-      badge: pendingMedications > 0 ? String(pendingMedications) : undefined,
-    },
+      badge: pendingMedications > 0 ? String(pendingMedications) : undefined},
     {
       id: 'note',
       label: 'Add Note',
       icon: <FileText className="h-4 w-4" />,
       variant: 'outline',
-      onClick: onAddNote,
-    },
+      onClick: onAddNote},
     {
       id: 'alert',
       label: 'Alert',
       icon: <AlertTriangle className="h-4 w-4" />,
       variant: 'destructive',
-      onClick: onRaiseAlert,
-    },
+      onClick: onRaiseAlert},
     {
       id: 'handoff',
       label: mode === 'inpatient' ? 'Handoff' : 'Refer',
       icon: <RefreshCw className="h-4 w-4" />,
       variant: 'outline',
-      onClick: onHandoff,
-    },
+      onClick: onHandoff},
   ];
 
   if (onContact) {
@@ -94,8 +88,7 @@ export function QuickActionsPanel({
       label: 'Contact',
       icon: <Phone className="h-4 w-4" />,
       variant: 'outline',
-      onClick: onContact,
-    });
+      onClick: onContact});
   }
 
   return (

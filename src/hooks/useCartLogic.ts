@@ -48,23 +48,20 @@ export const useCartLogic = (services: any[]) => {
 
     toast({
       title: isTrialMode ? 'Trial Added to Cart' : 'Added to Cart',
-      description: `${service.service_name} has been added to your cart${isTrialMode ? ' as a trial' : ''}`,
-    });
+      description: `${service.service_name} has been added to your cart${isTrialMode ? ' as a trial' : ''}`});
   };
 
   const handleRemoveFromCart = (serviceId: string) => {
     setCartItems(prev => prev.filter(item => item.serviceId !== serviceId));
     toast({
       title: 'Removed from Cart',
-      description: 'Item has been removed from your cart',
-    });
+      description: 'Item has been removed from your cart'});
   };
 
   const handleCheckout = () => {
     toast({
       title: 'Checkout',
-      description: 'Redirecting to payment processor...',
-    });
+      description: 'Redirecting to payment processor...'});
     console.log('Processing checkout for items:', cartItems);
   };
 
@@ -74,8 +71,7 @@ export const useCartLogic = (services: any[]) => {
       setIsCartOpen(false);
       toast({
         title: 'Super User Override',
-        description: 'Payment requirement bypassed. Services are now accessible.',
-      });
+        description: 'Payment requirement bypassed. Services are now accessible.'});
     }
   };
 

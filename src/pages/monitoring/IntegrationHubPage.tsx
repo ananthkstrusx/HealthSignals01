@@ -15,8 +15,7 @@ const statusBadge = (status: string) => {
   const map: Record<string, string> = {
     connected: 'bg-success/20 text-success border-success/30',
     degraded: 'bg-warning/20 text-warning border-warning/30',
-    disconnected: 'bg-destructive/20 text-destructive border-destructive/30',
-  };
+    disconnected: 'bg-destructive/20 text-destructive border-destructive/30'};
   return map[status] ?? '';
 };
 

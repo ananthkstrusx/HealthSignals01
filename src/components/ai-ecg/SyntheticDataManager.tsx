@@ -30,8 +30,7 @@ const SyntheticDataManager: React.FC = () => {
 
       toast({
         title: 'Synthetic Data Generated',
-        description: `Generated ${size} synthetic ECG samples for ${promptType}`,
-      });
+        description: `Generated ${size} synthetic ECG samples for ${promptType}`});
 
       // Update stats
       setStats(result.metadata);
@@ -40,8 +39,7 @@ const SyntheticDataManager: React.FC = () => {
       toast({
         variant: 'destructive',
         title: 'Generation Failed',
-        description: 'Failed to generate synthetic ECG data',
-      });
+        description: 'Failed to generate synthetic ECG data'});
     } finally {
       setIsGenerating(false);
       setGenerationProgress(0);

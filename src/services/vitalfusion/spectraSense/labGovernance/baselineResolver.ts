@@ -53,8 +53,7 @@ export function resolveLabBaseline(
       calibrationState: 'VERIFIED',
       value: clinicalBaseline.value,
       labTimestamp: clinicalBaseline.testDate ?? context.timestamp,
-      source: 'CLINICAL_LAB_BASELINE',
-    };
+      source: 'CLINICAL_LAB_BASELINE'};
   }
   
   // Priority 1: Check lab anchor (highest priority - from lab calibration wizard)
@@ -71,8 +70,7 @@ export function resolveLabBaseline(
       calibrationState: 'VERIFIED',
       value: labAnchor.value,
       labTimestamp: labAnchor.date ?? context.timestamp,
-      source: 'LAB_CALIBRATION',
-    };
+      source: 'LAB_CALIBRATION'};
   }
   
   // Priority 2: Check baselines object
@@ -100,8 +98,7 @@ export function resolveLabBaseline(
       calibrationState: 'VERIFIED',
       value: baselineValue,
       labTimestamp: calibrationDate ?? context.timestamp,
-      source,
-    };
+      source};
   }
   
   // Priority 3: Check for direct anchor value in calibrationState
@@ -117,8 +114,7 @@ export function resolveLabBaseline(
       calibrationState: 'VERIFIED',
       value: directAnchorValue,
       labTimestamp: context.calibrationState?.lastCalibrationDate ?? context.timestamp,
-      source: 'DIAGNOSTIC_MEASURED',
-    };
+      source: 'DIAGNOSTIC_MEASURED'};
   }
   
   // No lab baseline found
@@ -128,8 +124,7 @@ export function resolveLabBaseline(
     calibrationState: 'UNVERIFIED',
     value: null,
     labTimestamp: null,
-    source: null,
-  };
+    source: null};
 }
 
 /**
@@ -150,8 +145,7 @@ export function resolveAllLabBaselines(
       .map(([param]) => param),
     unresolved: Array.from(results.entries())
       .filter(([_, state]) => !state.resolved)
-      .map(([param]) => param),
-  });
+      .map(([param]) => param)});
   
   return results;
 }

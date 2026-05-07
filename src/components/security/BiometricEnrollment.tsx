@@ -110,8 +110,7 @@ const BiometricEnrollment: React.FC = () => {
       console.debug('[BiometricEnrollment] Verifying password with Supabase');
       const { data: signInData, error: signInError } = await supabase.auth.signInWithPassword({
         email: user.email,
-        password: password,
-      });
+        password: password});
 
       if (signInError) {
         console.error('[BiometricEnrollment] Password validation failed:', signInError);
@@ -270,10 +269,8 @@ const BiometricEnrollment: React.FC = () => {
           browser: navigator.userAgent,
           device_fingerprint: deviceFingerprint,
           last_used_at: new Date().toISOString(),
-          enabled_at: new Date().toISOString(),
-        }, {
-          onConflict: 'user_id,device_identifier',
-        });
+          enabled_at: new Date().toISOString()}, {
+          onConflict: 'user_id,device_identifier'});
 
       if (error) throw error;
 

@@ -39,8 +39,7 @@ export function PatientSelector({ selectedPatientId, onSelectPatient }: PatientS
       if (error) throw error;
       return data;
     },
-    enabled: !!currentUserId,
-  });
+    enabled: !!currentUserId});
 
   const { data: patients, isLoading } = useQuery({
     queryKey: ["twinsphere-patients", searchQuery],
@@ -57,8 +56,7 @@ export function PatientSelector({ selectedPatientId, onSelectPatient }: PatientS
       const { data, error } = await query;
       if (error) throw error;
       return data;
-    },
-  });
+    }});
 
   const { data: selectedPatient } = useQuery({
     queryKey: ["twinsphere-selected-patient", selectedPatientId],
@@ -72,8 +70,7 @@ export function PatientSelector({ selectedPatientId, onSelectPatient }: PatientS
       if (error) throw error;
       return data;
     },
-    enabled: !!selectedPatientId,
-  });
+    enabled: !!selectedPatientId});
 
   const getInitials = (firstName?: string | null, lastName?: string | null) => {
     return `${firstName?.[0] || ''}${lastName?.[0] || ''}`.toUpperCase() || 'P';

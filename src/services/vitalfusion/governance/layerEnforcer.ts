@@ -31,8 +31,7 @@ export const LAYER_NAMES: Record<ProcessingLayer, string> = {
   [ProcessingLayer.MEASUREMENT]: 'Measurement',
   [ProcessingLayer.FEATURES]: 'Features',
   [ProcessingLayer.PATTERNS]: 'Patterns',
-  [ProcessingLayer.INSIGHTS]: 'Insights',
-};
+  [ProcessingLayer.INSIGHTS]: 'Insights'};
 
 // ============================================================================
 // ALLOWED OPERATIONS PER LAYER
@@ -79,8 +78,7 @@ export const LAYER_ALLOWED_OPERATIONS: Record<ProcessingLayer, string[]> = {
     'generate_explanation',
     'summarize_findings',
     'create_narrative',
-  ],
-};
+  ]};
 
 // ============================================================================
 // PROHIBITED OPERATIONS PER LAYER
@@ -112,8 +110,7 @@ export const LAYER_PROHIBITED_OPERATIONS: Record<ProcessingLayer, string[]> = {
   ],
   [ProcessingLayer.INSIGHTS]: [
     // Insights can do anything at this layer
-  ],
-};
+  ]};
 
 // ============================================================================
 // ENFORCEMENT RESULT TYPE

@@ -45,8 +45,7 @@ export const useAIWellBeingScores = () => {
       toast({
         title: "Error",
         description: "You must be logged in to save scores",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return false;
     }
 
@@ -100,8 +99,7 @@ export const useAIWellBeingScores = () => {
         toast({
           title: "Error",
           description: "Failed to save Well Being Score",
-          variant: "destructive",
-        });
+          variant: "destructive"});
         return false;
       }
 
@@ -116,8 +114,7 @@ export const useAIWellBeingScores = () => {
         setScores(prev => [typedScore, ...prev]);
         toast({
           title: "Score Saved",
-          description: `Well Being Score of ${overallScore} saved successfully`,
-        });
+          description: `Well Being Score of ${overallScore} saved successfully`});
         return true;
       }
     } catch (error) {
@@ -125,8 +122,7 @@ export const useAIWellBeingScores = () => {
       toast({
         title: "Error", 
         description: "An unexpected error occurred",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     } finally {
       setIsLoading(false);
     }
@@ -149,8 +145,7 @@ export const useAIWellBeingScores = () => {
         toast({
           title: "Error",
           description: "Failed to load Well Being Scores",
-          variant: "destructive",
-        });
+          variant: "destructive"});
         return;
       }
 

@@ -42,8 +42,7 @@ const PatientAvailabilityBrowser: React.FC = () => {
         auto_record: true,
         auto_transcribe: true,
         virtual_waiting_room: false,
-        duration_minutes: calculateDuration(slot.slot_time, slot.slot_end_time),
-      });
+        duration_minutes: calculateDuration(slot.slot_time, slot.slot_end_time)});
 
       setSelectedSlot(slot.id);
       fetchAvailability(selectedDate, selectedProvider);

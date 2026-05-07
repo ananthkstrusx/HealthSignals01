@@ -55,8 +55,7 @@ export const useUserForm = (onUserCreated?: () => void) => {
       
       toast({
         title: 'User Created',
-        description: `Successfully created ${formData.first_name} ${formData.last_name} as ${formData.role}`,
-      });
+        description: `Successfully created ${formData.first_name} ${formData.last_name} as ${formData.role}`});
 
       // Store the created user ID and email BEFORE resetting form
       setCreatedUserEmailStored(formData.contact_email);
@@ -82,8 +81,7 @@ export const useUserForm = (onUserCreated?: () => void) => {
           title: 'Connection Error',
           description: 'Unable to reach the user creation service. The edge function may be deploying. Please wait a moment and try again.',
           variant: 'destructive',
-          duration: 5000,
-        });
+          duration: 5000});
       } else {
         toast({
           title: 'Error',

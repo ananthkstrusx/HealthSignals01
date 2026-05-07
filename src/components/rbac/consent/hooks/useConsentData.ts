@@ -201,8 +201,7 @@ export const useConsentData = () => {
       
       toast({
         title: 'Consent revoked',
-        description: 'You have successfully revoked consent',
-      });
+        description: 'You have successfully revoked consent'});
       
       // Refresh consents
       fetchConsents();

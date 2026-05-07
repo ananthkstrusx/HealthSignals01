@@ -283,8 +283,7 @@ export function normalizeParameterName(name: string): string {
     'mean_arterial_pressure': 'meanArterialPressure',
     'map': 'meanArterialPressure',
     'pulse_pressure': 'pulsePressure',
-    'pp': 'pulsePressure',
-  };
+    'pp': 'pulsePressure'};
   
   const lower = name.toLowerCase().replace(/[_\s-]/g, '');
   return mappings[lower] || name;

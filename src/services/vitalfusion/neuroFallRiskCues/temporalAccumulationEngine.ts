@@ -54,8 +54,7 @@ export class TemporalAccumulationEngine {
         frequencyScore: 0,
         recoverySlowdownScore: 0,
         accumulatedRisk: 0,
-        observationWindowDays: 0,
-      };
+        observationWindowDays: 0};
     }
     
     const observationWindowDays = this.computeWindowDays(deviationHistory);
@@ -79,8 +78,7 @@ export class TemporalAccumulationEngine {
       frequencyScore,
       recoverySlowdownScore,
       accumulatedRisk,
-      observationWindowDays,
-    };
+      observationWindowDays};
   }
   
   /**

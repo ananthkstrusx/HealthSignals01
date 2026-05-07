@@ -56,8 +56,7 @@ const SyntheticDataManager: React.FC = () => {
 
       toast({
         title: 'Comprehensive Data Generated',
-        description: `Generated ${result.totalGenerated} synthetic dermatology images across all categories`,
-      });
+        description: `Generated ${result.totalGenerated} synthetic dermatology images across all categories`});
 
       // Update stats
       await fetchStats();
@@ -66,8 +65,7 @@ const SyntheticDataManager: React.FC = () => {
       toast({
         variant: 'destructive',
         title: 'Generation Failed',
-        description: 'Failed to generate comprehensive synthetic dermatology data',
-      });
+        description: 'Failed to generate comprehensive synthetic dermatology data'});
     } finally {
       setIsGenerating(false);
       setGenerationProgress(0);

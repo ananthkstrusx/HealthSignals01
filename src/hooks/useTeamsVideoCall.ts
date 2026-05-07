@@ -20,8 +20,7 @@ export const useTeamsVideoCall = () => {
     recordingId: null,
     meetingUrl: null,
     meetingId: null,
-    callStartTime: null,
-  });
+    callStartTime: null});
 
   const checkPhysicianRole = useCallback(async (): Promise<boolean> => {
     const { data: { user } } = await supabase.auth.getUser();
@@ -51,8 +50,7 @@ export const useTeamsVideoCall = () => {
         toast({
           title: 'Access Denied',
           description: 'Only physicians can initiate video calls',
-          variant: 'destructive',
-        });
+          variant: 'destructive'});
         return { success: false };
       }
 
@@ -63,9 +61,7 @@ export const useTeamsVideoCall = () => {
           subject,
           startDateTime,
           endDateTime,
-          patientEmail,
-        },
-      });
+          patientEmail}});
 
       if (error) throw error;
 
@@ -85,8 +81,7 @@ export const useTeamsVideoCall = () => {
           physician_id: user?.id,
           teams_meeting_id: data.onlineMeetingId,
           recording_status: 'pending',
-          transcription_status: 'pending',
-        })
+          transcription_status: 'pending'})
         .select()
         .single();
 
@@ -100,13 +95,11 @@ export const useTeamsVideoCall = () => {
         recordingId: recordingData?.id || null,
         meetingUrl: data.joinUrl,
         meetingId: data.onlineMeetingId,
-        callStartTime: new Date(),
-      });
+        callStartTime: new Date()});
 
       toast({
         title: 'Call Started',
-        description: 'Teams meeting created successfully',
-      });
+        description: 'Teams meeting created successfully'});
 
       return { success: true, meetingUrl: data.joinUrl, meetingId: data.onlineMeetingId };
     } catch (error) {
@@ -114,8 +107,7 @@ export const useTeamsVideoCall = () => {
       toast({
         title: 'Error',
         description: 'Failed to start video call',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return { success: false };
     } finally {
       setLoading(false);
@@ -127,8 +119,7 @@ export const useTeamsVideoCall = () => {
       toast({
         title: 'Error',
         description: 'No active call to record',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return false;
     }
 
@@ -138,9 +129,7 @@ export const useTeamsVideoCall = () => {
       const { data, error } = await supabase.functions.invoke('teams-start-recording', {
         body: {
           recordingId: callState.recordingId,
-          meetingId: callState.meetingId,
-        },
-      });
+          meetingId: callState.meetingId}});
 
       if (error) throw error;
 
@@ -148,8 +137,7 @@ export const useTeamsVideoCall = () => {
 
       toast({
         title: 'Recording Started',
-        description: 'Video consultation is being recorded',
-      });
+        description: 'Video consultation is being recorded'});
 
       return true;
     } catch (error) {
@@ -157,8 +145,7 @@ export const useTeamsVideoCall = () => {
       toast({
         title: 'Error',
         description: 'Failed to start recording',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return false;
     } finally {
       setLoading(false);
@@ -174,9 +161,7 @@ export const useTeamsVideoCall = () => {
       const { data, error } = await supabase.functions.invoke('teams-stop-recording', {
         body: {
           recordingId: callState.recordingId,
-          meetingId: callState.meetingId,
-        },
-      });
+          meetingId: callState.meetingId}});
 
       if (error) throw error;
 
@@ -184,24 +169,19 @@ export const useTeamsVideoCall = () => {
 
       toast({
         title: 'Recording Stopped',
-        description: 'Processing recording and transcription...',
-      });
+        description: 'Processing recording and transcription...'});
 
       // Trigger async fetching of recording and transcription
       setTimeout(async () => {
         await supabase.functions.invoke('teams-get-recording', {
           body: {
             recordingId: callState.recordingId,
-            meetingId: callState.meetingId,
-          },
-        });
+            meetingId: callState.meetingId}});
 
         await supabase.functions.invoke('teams-get-transcription', {
           body: {
             recordingId: callState.recordingId,
-            meetingId: callState.meetingId,
-          },
-        });
+            meetingId: callState.meetingId}});
       }, 60000); // Wait 1 minute for Microsoft to process
 
       return true;
@@ -210,8 +190,7 @@ export const useTeamsVideoCall = () => {
       toast({
         title: 'Error',
         description: 'Failed to stop recording',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return false;
     } finally {
       setLoading(false);
@@ -229,13 +208,11 @@ export const useTeamsVideoCall = () => {
       recordingId: null,
       meetingUrl: null,
       meetingId: null,
-      callStartTime: null,
-    });
+      callStartTime: null});
 
     toast({
       title: 'Call Ended',
-      description: 'Video consultation completed',
-    });
+      description: 'Video consultation completed'});
   }, [callState.isRecording, stopRecording, toast]);
 
   return {
@@ -245,6 +222,5 @@ export const useTeamsVideoCall = () => {
     startRecording,
     stopRecording,
     endCall,
-    checkPhysicianRole,
-  };
+    checkPhysicianRole};
 };

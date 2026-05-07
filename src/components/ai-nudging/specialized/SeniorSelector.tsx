@@ -29,8 +29,7 @@ const FAITH_ICONS: Record<string, string> = {
   judaism: '✡️',
   sikhism: '☬',
   other: '🙏',
-  prefer_not_to_say: '🤐',
-};
+  prefer_not_to_say: '🤐'};
 
 const FAITH_LABELS: Record<string, string> = {
   islam: 'Islam',
@@ -40,14 +39,12 @@ const FAITH_LABELS: Record<string, string> = {
   judaism: 'Judaism',
   sikhism: 'Sikhism',
   other: 'Other',
-  prefer_not_to_say: 'Prefer not to say',
-};
+  prefer_not_to_say: 'Prefer not to say'};
 
 export const SeniorSelector: React.FC<SeniorSelectorProps> = ({
   selectedSeniorIds,
   onSelectionChange,
-  filterByFaith,
-}) => {
+  filterByFaith}) => {
   const [seniors, setSeniors] = useState<Senior[]>([]);
   const [loading, setLoading] = useState(true);
   const { toast } = useToast();
@@ -92,8 +89,7 @@ export const SeniorSelector: React.FC<SeniorSelectorProps> = ({
       (profileRows || []).forEach((p: any) => {
         profileBySeniorId.set(p.senior_id, {
           faith: p.faith,
-          date_of_birth: p.date_of_birth,
-        });
+          date_of_birth: p.date_of_birth});
       });
 
       const mappedSeniors: Senior[] = (consentRows || [])
@@ -117,8 +113,7 @@ export const SeniorSelector: React.FC<SeniorSelectorProps> = ({
             senior_name: row.senior_name,
             age,
             faith: (profile as any).faith || undefined,
-            consent_status: row.consent_status,
-          } as Senior;
+            consent_status: row.consent_status} as Senior;
         })
         .filter((s: Senior) => s.senior_id);
 
@@ -133,8 +128,7 @@ export const SeniorSelector: React.FC<SeniorSelectorProps> = ({
       toast({
         title: 'Error',
         description: 'Failed to load enrolled seniors',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }

@@ -40,8 +40,7 @@ function buildContinuationPath(ptiState: PTIState): TrajectoryPath {
       ? 'If current conditions persist, the system maintains its present trajectory with stable adaptation effort.'
       : 'If current conditions persist, the system trends toward increased adaptation effort over the coming period.',
     icon: 'arrow-right',
-    color: 'amber',
-  };
+    color: 'amber'};
 }
 
 function buildAdaptivePath(ptiState: PTIState): TrajectoryPath {
@@ -55,8 +54,7 @@ function buildAdaptivePath(ptiState: PTIState): TrajectoryPath {
       ? 'With successful load reduction and recovery optimization, the system can redirect toward reserve replenishment.'
       : 'With sustained favorable conditions, the system can strengthen its adaptive capacity and widen the reversibility window.',
     icon: 'arrow-up-right',
-    color: 'green',
-  };
+    color: 'green'};
 }
 
 function buildConstrainedPath(ptiState: PTIState): TrajectoryPath {
@@ -72,6 +70,5 @@ function buildConstrainedPath(ptiState: PTIState): TrajectoryPath {
       ? 'Without adjustment, the system may commit additional reserves to maintain function, narrowing the reversibility window.'
       : 'If load continues to exceed recovery capacity, the system may shift toward constrained adaptation over the coming weeks.',
     icon: 'arrow-down-right',
-    color: 'red-orange',
-  };
+    color: 'red-orange'};
 }

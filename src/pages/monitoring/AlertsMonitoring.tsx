@@ -103,8 +103,7 @@ const AlertsMonitoring = () => {
     const variants: Record<string, "destructive" | "secondary" | "default"> = {
       critical: 'destructive',
       warning: 'secondary',
-      info: 'default',
-    };
+      info: 'default'};
     return <Badge variant={variants[severity] || 'default'}>{severity}</Badge>;
   };
 
@@ -122,8 +121,7 @@ const AlertsMonitoring = () => {
     total: alerts.length,
     critical: alerts.filter(a => a.severity === 'critical' && !a.resolved_at).length,
     warning: alerts.filter(a => a.severity === 'warning' && !a.resolved_at).length,
-    unacknowledged: alerts.filter(a => !a.acknowledged_at && !a.resolved_at).length,
-  };
+    unacknowledged: alerts.filter(a => !a.acknowledged_at && !a.resolved_at).length};
 
   // Generate sample alerts for demonstration
   const generateSampleAlerts = async () => {

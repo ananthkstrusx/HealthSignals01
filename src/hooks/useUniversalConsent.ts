@@ -98,8 +98,7 @@ export const useUniversalConsent = (aiServiceKey?: string) => {
       toast({
         title: 'Error',
         description: 'Failed to load consent settings',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }
@@ -154,8 +153,7 @@ export const useUniversalConsent = (aiServiceKey?: string) => {
                   first_name: p.first_name || '',
                   last_name: p.last_name || '',
                   email: p.contact_email,
-                  role: role as 'physician' | 'nurse',
-                });
+                  role: role as 'physician' | 'nurse'});
               }
             });
           }
@@ -186,8 +184,7 @@ export const useUniversalConsent = (aiServiceKey?: string) => {
               last_name: p.last_name || '',
               email: p.contact_email,
               role: 'family_member',
-              relationship_type: (member as any)?.relationship_type || 'Family',
-            });
+              relationship_type: (member as any)?.relationship_type || 'Family'});
           });
         }
       }
@@ -218,8 +215,7 @@ export const useUniversalConsent = (aiServiceKey?: string) => {
           ai_service_key: params.ai_service_key || null,
           grantee_role: params.grantee_role,
           consent_date: new Date().toISOString(),
-          revoked_date: null,
-        })
+          revoked_date: null})
         .select()
         .single();
 
@@ -235,15 +231,13 @@ export const useUniversalConsent = (aiServiceKey?: string) => {
         grantee_role: params.grantee_role,
         consent_type: params.consent_type,
         data_categories: params.data_categories,
-        notes: params.notes,
-      });
+        notes: params.notes});
 
       await fetchConsents();
 
       toast({
         title: 'Consent Granted',
-        description: 'Access has been successfully granted.',
-      });
+        description: 'Access has been successfully granted.'});
 
       return data;
     } catch (err) {
@@ -251,8 +245,7 @@ export const useUniversalConsent = (aiServiceKey?: string) => {
       toast({
         title: 'Error',
         description: 'Failed to grant consent',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       throw err;
     }
   }, [user, toast, fetchConsents]);
@@ -268,8 +261,7 @@ export const useUniversalConsent = (aiServiceKey?: string) => {
         .from('patient_medical_team_consents')
         .update({
           consent_granted: false,
-          revoked_date: new Date().toISOString(),
-        })
+          revoked_date: new Date().toISOString()})
         .eq('id', consentId);
 
       if (error) throw error;
@@ -283,23 +275,20 @@ export const useUniversalConsent = (aiServiceKey?: string) => {
           action: 'revoked',
           ai_service_key: consent.ai_service_key,
           grantee_role: consent.grantee_role,
-          consent_type: consent.consent_type,
-        });
+          consent_type: consent.consent_type});
       }
 
       await fetchConsents();
 
       toast({
         title: 'Consent Revoked',
-        description: 'Access has been successfully revoked.',
-      });
+        description: 'Access has been successfully revoked.'});
     } catch (err) {
       console.error('Error revoking consent:', err);
       toast({
         title: 'Error',
         description: 'Failed to revoke consent',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       throw err;
     }
   }, [user, consents, toast, fetchConsents]);
@@ -351,6 +340,5 @@ export const useUniversalConsent = (aiServiceKey?: string) => {
     hasConsent,
     getActiveConsents,
     refetch: fetchConsents,
-    refetchUsers: fetchEligibleUsers,
-  };
+    refetchUsers: fetchEligibleUsers};
 };

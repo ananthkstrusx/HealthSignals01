@@ -55,8 +55,7 @@ export const IncidentReporting: React.FC<IncidentReportingProps> = ({ seniorId }
     severity: 'medium' as const,
     description: '',
     immediate_action_taken: '',
-    incident_time: new Date().toISOString().slice(0, 16),
-  });
+    incident_time: new Date().toISOString().slice(0, 16)});
 
   const handleSubmit = async () => {
     if (!seniorId || !newIncident.description) return;
@@ -64,8 +63,7 @@ export const IncidentReporting: React.FC<IncidentReportingProps> = ({ seniorId }
     await addIncident({
       senior_id: seniorId,
       status: 'new',
-      ...newIncident,
-    });
+      ...newIncident});
 
     setIsOpen(false);
     setNewIncident({
@@ -73,8 +71,7 @@ export const IncidentReporting: React.FC<IncidentReportingProps> = ({ seniorId }
       severity: 'medium',
       description: '',
       immediate_action_taken: '',
-      incident_time: new Date().toISOString().slice(0, 16),
-    });
+      incident_time: new Date().toISOString().slice(0, 16)});
   };
 
   if (!seniorId) {

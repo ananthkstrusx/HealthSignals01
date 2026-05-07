@@ -29,8 +29,7 @@ export const encryptAadhar = async (
         name: 'PBKDF2',
         salt: encoder.encode('aadhar-encryption-salt'),
         iterations: 100000,
-        hash: 'SHA-256',
-      },
+        hash: 'SHA-256'},
       keyMaterial,
       { name: 'AES-GCM', length: 256 },
       false,
@@ -42,8 +41,7 @@ export const encryptAadhar = async (
     const encryptedData = await crypto.subtle.encrypt(
       {
         name: 'AES-GCM',
-        iv,
-      },
+        iv},
       key,
       encoder.encode(aadharNumber)
     );
@@ -86,8 +84,7 @@ export const decryptAadhar = async (
         name: 'PBKDF2',
         salt: encoder.encode('aadhar-encryption-salt'),
         iterations: 100000,
-        hash: 'SHA-256',
-      },
+        hash: 'SHA-256'},
       keyMaterial,
       { name: 'AES-GCM', length: 256 },
       false,
@@ -103,8 +100,7 @@ export const decryptAadhar = async (
     const decrypted = await crypto.subtle.decrypt(
       {
         name: 'AES-GCM',
-        iv,
-      },
+        iv},
       key,
       encryptedData
     );

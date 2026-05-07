@@ -168,8 +168,7 @@ export const RELEASE_GATE_REQUIREMENTS = {
   sensitivity: { required: 0.90, tolerance: 0 },
   specificity: { required: 0.90, tolerance: 0 },
   accuracy: { required: 0.90, tolerance: 0.02 },
-  falseCrisis: { required: 0.00, tolerance: 0.01 },
-} as const;
+  falseCrisis: { required: 0.00, tolerance: 0.01 }} as const;
 
 // ============================================================================
 // CALIBRATION AUDIT RECORD
@@ -231,8 +230,7 @@ export const DEFAULT_SIMULATION_CONFIG: SimulationConfig = {
   decisionWindowHours: 72,
   minScansPerWindow: 3,
   sqiFloor: 0.35,
-  enableParallelProcessing: true,
-};
+  enableParallelProcessing: true};
 
 // ============================================================================
 // HEMODYNAMICS THRESHOLDS (for calibration UI)
@@ -249,8 +247,7 @@ export const CALIBRATION_PARAMETERS: CalibrationParameterDefinition[] = [
     minValue: 140,
     maxValue: 180,
     step: 5,
-    behaviorImpact: 'Higher values allow more extreme SBP readings before forcing anchor-dominant behavior',
-  },
+    behaviorImpact: 'Higher values allow more extreme SBP readings before forcing anchor-dominant behavior'},
   {
     name: 'URG_DBP_ABSOLUTE_MAX',
     category: 'threshold',
@@ -260,8 +257,7 @@ export const CALIBRATION_PARAMETERS: CalibrationParameterDefinition[] = [
     minValue: 90,
     maxValue: 120,
     step: 5,
-    behaviorImpact: 'Higher values allow more extreme DBP readings before forcing anchor-dominant behavior',
-  },
+    behaviorImpact: 'Higher values allow more extreme DBP readings before forcing anchor-dominant behavior'},
   {
     name: 'URG_HR_ABSOLUTE_MAX',
     category: 'threshold',
@@ -271,8 +267,7 @@ export const CALIBRATION_PARAMETERS: CalibrationParameterDefinition[] = [
     minValue: 80,
     maxValue: 110,
     step: 5,
-    behaviorImpact: 'Higher values allow higher HR readings before triggering reality guard',
-  },
+    behaviorImpact: 'Higher values allow higher HR readings before triggering reality guard'},
   {
     name: 'URG_SBP_ANCHOR_DELTA',
     category: 'threshold',
@@ -282,8 +277,7 @@ export const CALIBRATION_PARAMETERS: CalibrationParameterDefinition[] = [
     minValue: 20,
     maxValue: 50,
     step: 5,
-    behaviorImpact: 'Larger delta allows more deviation from personal baseline before safety intervention',
-  },
+    behaviorImpact: 'Larger delta allows more deviation from personal baseline before safety intervention'},
   {
     name: 'URG_DBP_ANCHOR_DELTA',
     category: 'threshold',
@@ -293,8 +287,7 @@ export const CALIBRATION_PARAMETERS: CalibrationParameterDefinition[] = [
     minValue: 15,
     maxValue: 35,
     step: 5,
-    behaviorImpact: 'Larger delta allows more deviation from personal baseline before safety intervention',
-  },
+    behaviorImpact: 'Larger delta allows more deviation from personal baseline before safety intervention'},
   
   // Persistence Parameters
   {
@@ -306,8 +299,7 @@ export const CALIBRATION_PARAMETERS: CalibrationParameterDefinition[] = [
     minValue: 2,
     maxValue: 5,
     step: 1,
-    behaviorImpact: 'Higher values require more scans to confirm physiological changes, reducing false positives but delaying detection',
-  },
+    behaviorImpact: 'Higher values require more scans to confirm physiological changes, reducing false positives but delaying detection'},
   {
     name: 'PERSISTENCE_WINDOW_HOURS',
     category: 'persistence',
@@ -317,8 +309,7 @@ export const CALIBRATION_PARAMETERS: CalibrationParameterDefinition[] = [
     minValue: 24,
     maxValue: 168,
     step: 24,
-    behaviorImpact: 'Longer windows allow more time between scans while still considering them consecutive',
-  },
+    behaviorImpact: 'Longer windows allow more time between scans while still considering them consecutive'},
   
   // Guard Strength Parameters
   {
@@ -330,8 +321,7 @@ export const CALIBRATION_PARAMETERS: CalibrationParameterDefinition[] = [
     minValue: 0.80,
     maxValue: 0.98,
     step: 0.02,
-    behaviorImpact: 'Higher values trust the anchor more when extreme values are detected',
-  },
+    behaviorImpact: 'Higher values trust the anchor more when extreme values are detected'},
   {
     name: 'EDG_ANCHOR_WEIGHT',
     category: 'guard',
@@ -341,8 +331,7 @@ export const CALIBRATION_PARAMETERS: CalibrationParameterDefinition[] = [
     minValue: 0.70,
     maxValue: 0.95,
     step: 0.05,
-    behaviorImpact: 'Higher values trust the anchor more during extreme deviations',
-  },
+    behaviorImpact: 'Higher values trust the anchor more during extreme deviations'},
   {
     name: 'STABLE_ANCHOR_WEIGHT',
     category: 'guard',
@@ -352,8 +341,7 @@ export const CALIBRATION_PARAMETERS: CalibrationParameterDefinition[] = [
     minValue: 0.60,
     maxValue: 0.85,
     step: 0.05,
-    behaviorImpact: 'Higher values favor anchor over signal even during normal operation',
-  },
+    behaviorImpact: 'Higher values favor anchor over signal even during normal operation'},
   
   // Confidence Mapping Parameters
   {
@@ -365,8 +353,7 @@ export const CALIBRATION_PARAMETERS: CalibrationParameterDefinition[] = [
     minValue: 0.75,
     maxValue: 0.95,
     step: 0.05,
-    behaviorImpact: 'Lower values make it easier to achieve high confidence ratings',
-  },
+    behaviorImpact: 'Lower values make it easier to achieve high confidence ratings'},
   {
     name: 'SQI_MEDIUM_THRESHOLD',
     category: 'confidence',
@@ -376,8 +363,7 @@ export const CALIBRATION_PARAMETERS: CalibrationParameterDefinition[] = [
     minValue: 0.50,
     maxValue: 0.80,
     step: 0.05,
-    behaviorImpact: 'Lower values accept more marginal signals as medium confidence',
-  },
+    behaviorImpact: 'Lower values accept more marginal signals as medium confidence'},
   {
     name: 'SQI_FLOOR',
     category: 'confidence',
@@ -387,8 +373,7 @@ export const CALIBRATION_PARAMETERS: CalibrationParameterDefinition[] = [
     minValue: 0.20,
     maxValue: 0.50,
     step: 0.05,
-    behaviorImpact: 'Lower values allow more low-quality signals through; higher values are more conservative',
-  },
+    behaviorImpact: 'Lower values allow more low-quality signals through; higher values are more conservative'},
   {
     name: 'CONFIDENCE_PENALTY_MARGINAL',
     category: 'confidence',
@@ -398,8 +383,7 @@ export const CALIBRATION_PARAMETERS: CalibrationParameterDefinition[] = [
     minValue: 0.50,
     maxValue: 0.90,
     step: 0.05,
-    behaviorImpact: 'Lower values reduce confidence more aggressively for marginal signals',
-  },
+    behaviorImpact: 'Lower values reduce confidence more aggressively for marginal signals'},
 ];
 
 // Helper function to get parameter definition

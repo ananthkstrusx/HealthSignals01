@@ -110,8 +110,7 @@ export function checkThreshold(param: LOINCParameter, value: number): ThresholdR
       isNormal: false,
       isCritical: true,
       isPanic: true,
-      message: `PANIC: ${value} ${param.unit} is critically low (< ${param.panic_low})`,
-    };
+      message: `PANIC: ${value} ${param.unit} is critically low (< ${param.panic_low})`};
   }
 
   if (param.panic_high !== null && param.panic_high !== undefined && value > param.panic_high) {
@@ -120,8 +119,7 @@ export function checkThreshold(param: LOINCParameter, value: number): ThresholdR
       isNormal: false,
       isCritical: true,
       isPanic: true,
-      message: `PANIC: ${value} ${param.unit} is critically high (> ${param.panic_high})`,
-    };
+      message: `PANIC: ${value} ${param.unit} is critically high (> ${param.panic_high})`};
   }
 
   // Check critical levels
@@ -131,8 +129,7 @@ export function checkThreshold(param: LOINCParameter, value: number): ThresholdR
       isNormal: false,
       isCritical: true,
       isPanic: false,
-      message: `Critical: ${value} ${param.unit} is very low (< ${param.critical_low})`,
-    };
+      message: `Critical: ${value} ${param.unit} is very low (< ${param.critical_low})`};
   }
 
   if (param.critical_high !== null && param.critical_high !== undefined && value > param.critical_high) {
@@ -141,8 +138,7 @@ export function checkThreshold(param: LOINCParameter, value: number): ThresholdR
       isNormal: false,
       isCritical: true,
       isPanic: false,
-      message: `Critical: ${value} ${param.unit} is very high (> ${param.critical_high})`,
-    };
+      message: `Critical: ${value} ${param.unit} is very high (> ${param.critical_high})`};
   }
 
   // Check normal range
@@ -152,8 +148,7 @@ export function checkThreshold(param: LOINCParameter, value: number): ThresholdR
       isNormal: false,
       isCritical: false,
       isPanic: false,
-      message: `Low: ${value} ${param.unit} (normal: ${param.min_normal}-${param.max_normal})`,
-    };
+      message: `Low: ${value} ${param.unit} (normal: ${param.min_normal}-${param.max_normal})`};
   }
 
   if (param.max_normal !== null && param.max_normal !== undefined && value > param.max_normal) {
@@ -162,8 +157,7 @@ export function checkThreshold(param: LOINCParameter, value: number): ThresholdR
       isNormal: false,
       isCritical: false,
       isPanic: false,
-      message: `High: ${value} ${param.unit} (normal: ${param.min_normal}-${param.max_normal})`,
-    };
+      message: `High: ${value} ${param.unit} (normal: ${param.min_normal}-${param.max_normal})`};
   }
 
   return {
@@ -171,8 +165,7 @@ export function checkThreshold(param: LOINCParameter, value: number): ThresholdR
     isNormal: true,
     isCritical: false,
     isPanic: false,
-    message: `Normal: ${value} ${param.unit}`,
-  };
+    message: `Normal: ${value} ${param.unit}`};
 }
 
 // Get status color for threshold

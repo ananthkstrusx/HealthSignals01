@@ -46,8 +46,7 @@ export const InterpretationReadinessPanel = ({ className }: InterpretationReadin
     vitals: 'text-blue-500',
     biomarkers: 'text-purple-500',
     trends: 'text-green-500',
-    patterns: 'text-amber-500',
-  };
+    patterns: 'text-amber-500'};
 
   return (
     <Card className={cn("border-primary/20", className)}>

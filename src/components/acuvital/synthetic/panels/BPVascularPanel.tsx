@@ -23,8 +23,7 @@ import type {
   HemodynamicStateFlags, 
   StructuralFunctionalBP,
   VascularDominantEpisode,
-  VascularDominantTrigger,
-} from '@/types/hemodynamicsTypes';
+  VascularDominantTrigger} from '@/types/hemodynamicsTypes';
 
 interface BPVascularPanelProps {
   individuals: SyntheticIndividual[];
@@ -103,8 +102,7 @@ function generateStructuralFunctionalBP(
     structural: {
       sbp: structuralSBP,
       dbp: structuralDBP,
-      driftRatePerDay,
-    },
+      driftRatePerDay},
     functional: {
       sbpDelta,
       dbpDelta,
@@ -160,8 +158,7 @@ function injectVascularDominantEpisodes(
         20
       ),
       hrVariance: rng.range(0.5, VALIDATION_CONSTRAINTS.vascularDominantHRVarianceMax),
-      trigger: triggers[rng.int(0, triggers.length - 1)],
-    });
+      trigger: triggers[rng.int(0, triggers.length - 1)]});
   }
   
   return episodes;
@@ -203,8 +200,7 @@ export function BPVascularPanel({
   existingPopulationCount,
   ensureRunExists,
   getPopulationBatchCount,
-  loadPopulationBatch,
-}: BPVascularPanelProps) {
+  loadPopulationBatch}: BPVascularPanelProps) {
   const [progress, setProgress] = useState(0);
   const [processedCount, setProcessedCount] = useState(existingCount);
   const [stats, setStats] = useState<{
@@ -302,8 +298,7 @@ export function BPVascularPanel({
         const stateFlags: HemodynamicStateFlags = {
           HR_STABLE: !hasVascularEpisodes || rng.bool(0.8),
           BP_PERSISTENT: isHypertensive && rng.bool(0.6),
-          MEDICATION_ADJUSTMENT: isHypertensive && rng.bool(0.15),
-        };
+          MEDICATION_ADJUSTMENT: isHypertensive && rng.bool(0.15)};
 
         return {
           individualId: individual.id,
@@ -317,8 +312,7 @@ export function BPVascularPanel({
           structuralBP,
           hemodynamicState,
           stateFlags,
-          vascularDominantEpisodes,
-        };
+          vascularDominantEpisodes};
       };
 
       // STREAMING MODE: Load from database if individuals array is empty
@@ -407,8 +401,7 @@ export function BPVascularPanel({
         avgDBP: finalCount > 0 ? totalDBP / finalCount : 0,
         hypertensiveCount,
         invalidCount,
-        vascularDominantCount,
-      });
+        vascularDominantCount});
 
       onGenerationComplete(allBP);
     } catch (err) {

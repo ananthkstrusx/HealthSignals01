@@ -40,8 +40,7 @@ import {
   RPPGSynthesisOutput,
   FairnessReport,
   PipelineValidationResult,
-  NCESyntheticRecord,
-} from '@/types/syntheticPipelineTypes';
+  NCESyntheticRecord} from '@/types/syntheticPipelineTypes';
 
 interface ModuleStatus {
   module: SyntheticPipelineModule;
@@ -94,8 +93,7 @@ export function SyntheticPipelineLayout() {
     saveNCEBatch,
     getNCEBatchCount,
     loadNCEBatch,
-    batchSize,
-  } = useSyntheticPipelinePersistence();
+    batchSize} = useSyntheticPipelinePersistence();
   
   // Pipeline data state
   const [individuals, setIndividuals] = useState<SyntheticIndividual[]>([]);
@@ -377,8 +375,7 @@ export function SyntheticPipelineLayout() {
         module: s.module,
         status: s.status,
         progress: s.progress,
-        recordsProcessed: s.recordsProcessed,
-      })));
+        recordsProcessed: s.recordsProcessed})));
       return updated;
     });
   };

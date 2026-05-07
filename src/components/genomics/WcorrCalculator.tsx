@@ -161,8 +161,7 @@ export const WcorrCalculator: React.FC = () => {
       const scoreDelta = baseline - correctedScore;
       toast({
         title: "Wcorr Calculation Complete",
-        description: `Wellbeing adjusted by ${scoreDelta.toFixed(1)} points`,
-      });
+        description: `Wellbeing adjusted by ${scoreDelta.toFixed(1)} points`});
     }, 1500);
   };
 

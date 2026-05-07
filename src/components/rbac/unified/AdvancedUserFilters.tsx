@@ -8,8 +8,7 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+  SelectValue} from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
 import { Filter, X, Search, Save } from 'lucide-react';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -28,8 +27,7 @@ export const AdvancedUserFilters: React.FC = () => {
     roles: [],
     status: 'all',
     organizations: [],
-    trialStatus: 'all',
-  });
+    trialStatus: 'all'});
   const [savedFilters, setSavedFilters] = useState<{name: string, filters: FilterState}[]>([]);
   const [showFilters, setShowFilters] = useState(false);
 
@@ -52,8 +50,7 @@ export const AdvancedUserFilters: React.FC = () => {
       roles: [],
       status: 'all',
       organizations: [],
-      trialStatus: 'all',
-    });
+      trialStatus: 'all'});
   };
 
   const saveFilter = () => {

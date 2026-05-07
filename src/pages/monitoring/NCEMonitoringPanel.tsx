@@ -37,11 +37,9 @@ const NCEMonitoringPanel: React.FC = () => {
       diastolicBP: latestScan?.vitals?.diastolicBp ?? 91,
       spO2: latestScan?.vitals?.spo2 ?? 95,
       respiratoryRate: latestScan?.vitals?.respiratoryRate ?? 20,
-      signalQualityScore: latestScan?.signalQualityScore ?? 0.78,
-    },
+      signalQualityScore: latestScan?.signalQualityScore ?? 0.78},
     face: latestScan?.nceFeatures?.faceInput ?? undefined,
-    eye: latestScan?.nceFeatures?.eyeInput ?? undefined,
-  }), [latestScan]);
+    eye: latestScan?.nceFeatures?.eyeInput ?? undefined}), [latestScan]);
 
   const getModuleStatus = (id: NCEModuleId): 'active' | 'pending' => {
     if (id === 'face') return hasFace ? 'active' : 'pending';

@@ -25,8 +25,7 @@ export const CTMStatusPanel = ({
   isAuthorizedController,
   onToggleTrialMode,
   isToggling = false,
-  className,
-}: CTMStatusPanelProps) => {
+  className}: CTMStatusPanelProps) => {
   const trialModeEnabled = configuration?.trial_mode_enabled ?? false;
   const lastChange = configuration?.last_mode_change_at 
     ? new Date(configuration.last_mode_change_at).toLocaleString()

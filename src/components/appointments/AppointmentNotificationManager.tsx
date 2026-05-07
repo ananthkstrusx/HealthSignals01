@@ -33,8 +33,7 @@ export const AppointmentNotificationManager: React.FC<AppointmentNotificationMan
   appointmentId,
   appointmentDateTime,
   userEmail,
-  userPhone,
-}) => {
+  userPhone}) => {
   const { toast } = useToast();
   const [settings, setSettings] = useState<NotificationSettings[]>([]);
   const [loading, setLoading] = useState(false);
@@ -42,8 +41,7 @@ export const AppointmentNotificationManager: React.FC<AppointmentNotificationMan
     email_enabled: true,
     sms_enabled: Boolean(userPhone),
     push_enabled: true,
-    reminder_minutes: 30,
-  });
+    reminder_minutes: 30});
 
   useEffect(() => {
     loadNotificationSettings();
@@ -84,8 +82,7 @@ export const AppointmentNotificationManager: React.FC<AppointmentNotificationMan
         toast({
           title: 'Error',
           description: 'User not authenticated',
-          variant: 'destructive',
-        });
+          variant: 'destructive'});
         return;
       }
 
@@ -136,16 +133,14 @@ export const AppointmentNotificationManager: React.FC<AppointmentNotificationMan
           toast({
             title: 'Warning',
             description: 'Could not save notification settings to database',
-            variant: 'destructive',
-          });
+            variant: 'destructive'});
           return;
         }
       }
 
       toast({
         title: 'Settings Saved',
-        description: 'Your notification preferences have been updated',
-      });
+        description: 'Your notification preferences have been updated'});
 
       loadNotificationSettings();
     } catch (error) {
@@ -153,8 +148,7 @@ export const AppointmentNotificationManager: React.FC<AppointmentNotificationMan
       toast({
         title: 'Warning',
         description: 'Could not save notification settings',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }

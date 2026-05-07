@@ -32,8 +32,7 @@ const DAILY_GOALS = {
   steps: 10000,
   active_minutes: 30,
   calories_burned: 2000,
-  sleep_quality: 85,
-};
+  sleep_quality: 85};
 
 export function ActivityPanel({ activity, activityHistory }: ActivityPanelProps) {
   // Only use real data - no mock data generation
@@ -41,8 +40,7 @@ export function ActivityPanel({ activity, activityHistory }: ActivityPanelProps)
     ? activityHistory.slice(0, 7).map(h => ({
         date: new Date(h.date).toLocaleDateString('en-US', { weekday: 'short' }),
         steps: h.steps,
-        active: h.active_minutes,
-      }))
+        active: h.active_minutes}))
     : [];
 
   if (!activity) {
@@ -64,8 +62,7 @@ export function ActivityPanel({ activity, activityHistory }: ActivityPanelProps)
       icon: Footprints,
       unit: '',
       color: 'text-blue-600',
-      bgColor: 'bg-blue-100 dark:bg-blue-900/30',
-    },
+      bgColor: 'bg-blue-100 dark:bg-blue-900/30'},
     {
       key: 'active_minutes',
       label: 'Active Minutes',
@@ -74,8 +71,7 @@ export function ActivityPanel({ activity, activityHistory }: ActivityPanelProps)
       icon: Clock,
       unit: 'min',
       color: 'text-green-600',
-      bgColor: 'bg-green-100 dark:bg-green-900/30',
-    },
+      bgColor: 'bg-green-100 dark:bg-green-900/30'},
     {
       key: 'calories_burned',
       label: 'Calories Burned',
@@ -84,8 +80,7 @@ export function ActivityPanel({ activity, activityHistory }: ActivityPanelProps)
       icon: Flame,
       unit: 'kcal',
       color: 'text-orange-600',
-      bgColor: 'bg-orange-100 dark:bg-orange-900/30',
-    },
+      bgColor: 'bg-orange-100 dark:bg-orange-900/30'},
     {
       key: 'sleep_quality',
       label: 'Sleep Quality',
@@ -94,8 +89,7 @@ export function ActivityPanel({ activity, activityHistory }: ActivityPanelProps)
       icon: Moon,
       unit: '%',
       color: 'text-united-navy dark:text-united-gold-light',
-      bgColor: 'bg-united-navy/10 dark:bg-united-navy/30',
-    },
+      bgColor: 'bg-united-navy/10 dark:bg-united-navy/30'},
   ];
 
   return (

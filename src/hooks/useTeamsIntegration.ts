@@ -49,8 +49,7 @@ export const useTeamsIntegration = () => {
         toast({
           title: 'Microsoft Teams Not Connected',
           description: 'Please connect your Microsoft Teams account first',
-          variant: 'destructive',
-        });
+          variant: 'destructive'});
         return null;
       }
       
@@ -61,9 +60,7 @@ export const useTeamsIntegration = () => {
           subject,
           startDateTime,
           endDateTime,
-          patientEmail,
-        },
-      });
+          patientEmail}});
 
       if (error) throw error;
 
@@ -74,14 +71,12 @@ export const useTeamsIntegration = () => {
           teams_join_url: data.joinUrl,
           teams_event_id: data.eventId,
           teams_online_meeting_id: data.onlineMeetingId,
-          is_synced_to_teams: true,
-        })
+          is_synced_to_teams: true})
         .eq('id', appointmentId);
 
       toast({
         title: 'Success',
-        description: 'Teams meeting created successfully',
-      });
+        description: 'Teams meeting created successfully'});
 
       return { joinUrl: data.joinUrl, eventId: data.eventId };
     } catch (error) {
@@ -89,8 +84,7 @@ export const useTeamsIntegration = () => {
       toast({
         title: 'Error',
         description: 'Failed to create Teams meeting',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return null;
     } finally {
       setLoading(false);
@@ -102,15 +96,13 @@ export const useTeamsIntegration = () => {
       setLoading(true);
 
       const { data, error } = await supabase.functions.invoke('teams-sync-calendar', {
-        body: { providerId },
-      });
+        body: { providerId }});
 
       if (error) throw error;
 
       toast({
         title: 'Success',
-        description: 'Calendar synced with Microsoft Teams',
-      });
+        description: 'Calendar synced with Microsoft Teams'});
 
       return true;
     } catch (error) {
@@ -118,8 +110,7 @@ export const useTeamsIntegration = () => {
       toast({
         title: 'Error',
         description: 'Failed to sync calendar',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return false;
     } finally {
       setLoading(false);
@@ -134,8 +125,7 @@ export const useTeamsIntegration = () => {
         toast({
           title: 'Authentication Required',
           description: 'Please sign in to connect Microsoft Teams',
-          variant: 'destructive',
-        });
+          variant: 'destructive'});
         return
       }
 
@@ -160,8 +150,7 @@ export const useTeamsIntegration = () => {
       toast({
         title: 'Error',
         description: 'Failed to connect Microsoft Teams',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   }, [toast]);
 
@@ -189,6 +178,5 @@ export const useTeamsIntegration = () => {
     createTeamsMeeting,
     syncCalendar,
     connectTeamsAccount,
-    checkConnection,
-  };
+    checkConnection};
 };

@@ -22,8 +22,7 @@ const PrescriptionsTab: React.FC = () => {
     prescriptions,
     addPrescription,
     updatePrescription,
-    deletePrescription,
-  } = usePrescriptions();
+    deletePrescription} = usePrescriptions();
 
   const handleAddPrescription = async (data: any) => {
     setIsSubmitting(true);

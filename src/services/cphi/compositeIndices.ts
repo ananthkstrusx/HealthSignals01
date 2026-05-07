@@ -43,8 +43,7 @@ function getRefRanges() {
     hrvSDNN: ref?.hrvSDNN || { min: 20, max: 120 },
     rr: ref?.rr || { mean: 16, std: 4 },
     pulseAmp: ref?.pulseAmp || { min: 0.5, max: 5.0 },
-    perfusion: ref?.perfusion || { min: 0.1, max: 2.0 },
-  };
+    perfusion: ref?.perfusion || { min: 0.1, max: 2.0 }};
 }
 
 /** Get VSI weights from DB */
@@ -91,8 +90,7 @@ export function computeVSI(input: PhysiologicalVitals): VSIResult {
     hrvNorm,
     hrDeviationNorm,
     rrVariabilityNorm,
-    interpretation: score >= 0.7 ? 'stable' : score >= 0.4 ? 'mild_instability' : 'unstable',
-  };
+    interpretation: score >= 0.7 ? 'stable' : score >= 0.4 ? 'mild_instability' : 'unstable'};
 }
 
 /**
@@ -122,8 +120,7 @@ export function computeMBI(input: PhysiologicalVitals): MBIResult {
     perfusionStability,
     hrvNorm,
     pulseAmplitudeConsistency,
-    interpretation: score >= 0.7 ? 'balanced' : score >= 0.4 ? 'mild_stress' : 'metabolic_stress',
-  };
+    interpretation: score >= 0.7 ? 'balanced' : score >= 0.4 ? 'mild_stress' : 'metabolic_stress'};
 }
 
 /**
@@ -146,8 +143,7 @@ export function computeNRC(input: PhysiologicalVitals): NRCResult {
     score: Math.max(0, Math.min(1, score)),
     coherenceRatio,
     respirationCoupling,
-    interpretation: score >= 0.6 ? 'balanced' : score >= 0.35 ? 'mild_imbalance' : 'autonomic_stress',
-  };
+    interpretation: score >= 0.6 ? 'balanced' : score >= 0.35 ? 'mild_imbalance' : 'autonomic_stress'};
 }
 
 function estimateLFPower(sdnn: number, rmssd: number): number {

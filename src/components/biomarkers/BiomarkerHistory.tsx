@@ -45,8 +45,7 @@ export const BiomarkerHistory: React.FC<BiomarkerHistoryProps> = ({ userId }) =>
           toast({
             title: 'Error',
             description: 'Failed to load your biomarker history.',
-            variant: 'destructive',
-          });
+            variant: 'destructive'});
           return;
         }
 
@@ -95,21 +94,17 @@ export const BiomarkerHistory: React.FC<BiomarkerHistoryProps> = ({ userId }) =>
               systolic_bp: getMetric('systolic_bp'),
               diastolic_bp: getMetric('diastolic_bp'),
               hrv: getMetric('hrv'),
-              temperature: getMetric('temperature'),
-            },
+              temperature: getMetric('temperature')},
             biomarkers: {
               hemoglobin: getMetric('hemoglobin'),
               hbA1c: getMetric('hba1c'),
               blood_glucose: getMetric('glucose'),
-              total_cholesterol: getMetric('cholesterol'),
-            },
+              total_cholesterol: getMetric('cholesterol')},
             risk_scores: {
               cardiovascular: getMetric('cardiovascular_risk'),
               diabetes: getMetric('diabetes_risk'),
-              overall: getMetric('overall_risk'),
-            },
-            confidence_score: scan.signal_quality_score ? scan.signal_quality_score * 100 : 85,
-          };
+              overall: getMetric('overall_risk')},
+            confidence_score: scan.signal_quality_score ? scan.signal_quality_score * 100 : 85};
         });
 
         console.log('Fetched readings:', convertedReadings);
@@ -120,8 +115,7 @@ export const BiomarkerHistory: React.FC<BiomarkerHistoryProps> = ({ userId }) =>
         toast({
           title: 'Error',
           description: 'Failed to load your biomarker history.',
-          variant: 'destructive',
-        });
+          variant: 'destructive'});
       } finally {
         setIsLoading(false);
       }
@@ -144,16 +138,14 @@ export const BiomarkerHistory: React.FC<BiomarkerHistoryProps> = ({ userId }) =>
   const exportReading = (id: string) => {
     toast({
       title: 'Export Started',
-      description: 'Your PDF is being generated and will download shortly.',
-    });
+      description: 'Your PDF is being generated and will download shortly.'});
     // Implement PDF export
   };
 
   const viewDetails = (id: string) => {
     toast({
       title: 'View Details',
-      description: 'Detailed view will be implemented soon.',
-    });
+      description: 'Detailed view will be implemented soon.'});
     // Implement view details functionality
   };
 

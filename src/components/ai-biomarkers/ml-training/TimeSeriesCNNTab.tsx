@@ -31,8 +31,7 @@ export const TimeSeriesCNNTab: React.FC = () => {
             setIsTraining(false);
             toast({
               title: "CNN Training Complete",
-              description: "Time-series CNN model training completed successfully.",
-            });
+              description: "Time-series CNN model training completed successfully."});
             return 100;
           }
           return newProgress;
@@ -45,8 +44,7 @@ export const TimeSeriesCNNTab: React.FC = () => {
       toast({
         variant: "destructive",
         title: "Training Failed",
-        description: "Failed to start CNN training. Please try again.",
-      });
+        description: "Failed to start CNN training. Please try again."});
     }
   };
 

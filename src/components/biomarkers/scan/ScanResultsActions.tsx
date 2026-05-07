@@ -62,14 +62,12 @@ export const ScanResultsActions: React.FC<ScanResultsActionsProps> = ({
       
       toast({
         title: "PDF Exported",
-        description: "Your biomarker results have been exported to PDF successfully.",
-      });
+        description: "Your biomarker results have been exported to PDF successfully."});
     } catch (error) {
       toast({
         title: "Export Failed",
         description: "Failed to export PDF. Please try again.",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     }
   };
 
@@ -86,14 +84,12 @@ export const ScanResultsActions: React.FC<ScanResultsActionsProps> = ({
       
       toast({
         title: "Email Opened",
-        description: "Your default email client has been opened with the results.",
-      });
+        description: "Your default email client has been opened with the results."});
     } catch (error) {
       toast({
         title: "Email Failed",
         description: "Failed to open email client. Please try again.",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     }
   };
 
@@ -109,14 +105,12 @@ export const ScanResultsActions: React.FC<ScanResultsActionsProps> = ({
       
       toast({
         title: "WhatsApp Opened",
-        description: "WhatsApp has been opened with your results ready to share.",
-      });
+        description: "WhatsApp has been opened with your results ready to share."});
     } catch (error) {
       toast({
         title: "WhatsApp Failed",
         description: "Failed to open WhatsApp. Please try again.",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     }
   };
 

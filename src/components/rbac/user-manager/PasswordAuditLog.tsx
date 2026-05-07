@@ -54,8 +54,7 @@ export function PasswordAuditLog({ userId }: { userId?: string }) {
     const variants = {
       admin_reset: { variant: 'default' as const, label: 'Admin Reset' },
       self_change: { variant: 'secondary' as const, label: 'Self Change' },
-      forced_reset: { variant: 'destructive' as const, label: 'Forced Reset' },
-    };
+      forced_reset: { variant: 'destructive' as const, label: 'Forced Reset' }};
     const config = variants[type as keyof typeof variants] || variants.admin_reset;
     return <Badge variant={config.variant}>{config.label}</Badge>;
   };

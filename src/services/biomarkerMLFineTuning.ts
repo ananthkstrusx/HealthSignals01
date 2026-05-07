@@ -66,8 +66,7 @@ export class BiomarkerMLFineTuning {
         diastolicBP: data.actualValues.diastolicBP - data.platformValues.diastolicBP,
         heartRate: data.actualValues.heartRate - data.platformValues.heartRate,
         hbA1c: data.actualValues.hbA1c && data.platformValues.hbA1c ? (data.actualValues.hbA1c - data.platformValues.hbA1c) : 0,
-        hemoglobin: data.actualValues.hemoglobin && data.platformValues.hemoglobin ? (data.actualValues.hemoglobin - data.platformValues.hemoglobin) : 0,
-      };
+        hemoglobin: data.actualValues.hemoglobin && data.platformValues.hemoglobin ? (data.actualValues.hemoglobin - data.platformValues.hemoglobin) : 0};
 
       // Best effort: try to persist a training session; if it fails due to DB constraints, continue locally
       try {

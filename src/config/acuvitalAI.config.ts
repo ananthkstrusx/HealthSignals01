@@ -46,8 +46,7 @@ export const AI_TONE_CONFIG = {
     noEmergencyInstructions: true,
     maxComplexity: 'simple',
     includeLifestyleSuggestions: true,
-    includeConfidenceBands: true,
-  },
+    includeConfidenceBands: true},
   physician: {
     tone: 'clinical_professional' as const,
     includeTrendDeltas: true,
@@ -55,9 +54,7 @@ export const AI_TONE_CONFIG = {
     showConfidenceScores: true,
     showReasoningTrace: true,
     includeTimestamps: true,
-    flagAnomalies: true,
-  },
-} as const;
+    flagAnomalies: true}} as const;
 
 // Prompt templates
 export const AI_PROMPT_TEMPLATES = {
@@ -122,8 +119,7 @@ Respond in JSON format:
   "overallConfidence": 0.0,
   "modelVersion": "...",
   "disclaimer": "Decision support only. Does not replace clinical judgment."
-}`,
-} as const;
+}`} as const;
 
 // Confidence thresholds
 export const AI_CONFIDENCE_THRESHOLDS = {
@@ -137,8 +133,7 @@ export const AI_CONFIDENCE_THRESHOLDS = {
 export const AI_DISCLAIMERS = {
   patient: 'This is an AI-generated interpretation for educational purposes only. It is not a medical diagnosis. Always consult a healthcare provider for medical advice.',
   physician: 'Clinical decision support only. AI does not replace clinical judgment. Verify all findings independently.',
-  audit: 'All AI interpretations are logged for compliance. No PHI is stored in AI systems.',
-} as const;
+  audit: 'All AI interpretations are logged for compliance. No PHI is stored in AI systems.'} as const;
 
 export type AIViewerRole = 'patient' | 'physician';
 export type AIConfidenceLevel = 'high' | 'medium' | 'low';

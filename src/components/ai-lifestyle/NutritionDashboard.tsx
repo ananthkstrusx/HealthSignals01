@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { memo,  useState  } from 'react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { CakeSlice, Utensils, CalendarDays, BarChart3 } from 'lucide-react';

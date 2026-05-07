@@ -94,8 +94,7 @@ export class ValidationPipeline {
         mae: 0,
         r2: 0,
         bias: 0,
-        sampleSize: 0,
-      };
+        sampleSize: 0};
     }
 
     const predicted = samples.map(s => s.predicted);
@@ -107,8 +106,7 @@ export class ValidationPipeline {
       mae: this.calculateMAE(predicted, actual),
       r2: this.calculateR2(predicted, actual),
       bias: this.calculateBias(predicted, actual),
-      sampleSize: samples.length,
-    };
+      sampleSize: samples.length};
   }
 
   /**
@@ -122,8 +120,7 @@ export class ValidationPipeline {
       byLighting: this.getMetricsByCategory(biomarker, 'lighting'),
       byBMI: this.getMetricsByCategory(biomarker, 'bmi'),
       byEthnicity: this.getMetricsByCategory(biomarker, 'ethnicity'),
-      byAge: this.getMetricsByCategory(biomarker, 'age'),
-    };
+      byAge: this.getMetricsByCategory(biomarker, 'age')};
   }
 
   /**
@@ -179,8 +176,7 @@ export class ValidationPipeline {
         mae: this.calculateMAE(predicted, actual),
         r2: this.calculateR2(predicted, actual),
         bias: this.calculateBias(predicted, actual),
-        sampleSize: groupSamples.length,
-      };
+        sampleSize: groupSamples.length};
     });
 
     return result;
@@ -211,7 +207,6 @@ export class ValidationPipeline {
 
     return {
       fair: issues.length === 0,
-      issues,
-    };
+      issues};
   }
 }

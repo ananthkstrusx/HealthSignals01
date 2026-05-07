@@ -14,14 +14,12 @@ export default function CreateUsersUtil() {
       email: 'prema.subramanian22@gmail.com',
       firstName: 'Prema',
       lastName: 'Subramanian',
-      role: 'patient',
-    },
+      role: 'patient'},
     {
       email: 'mmurphy@madriver.com',
       firstName: 'M',
       lastName: 'Murphy',
-      role: 'patient',
-    },
+      role: 'patient'},
   ];
 
   const handleCreateUsers = async () => {
@@ -31,16 +29,14 @@ export default function CreateUsersUtil() {
       
       toast({
         title: 'Users Created',
-        description: `Successfully created ${result.results.filter((r: any) => r.success).length} users and sent welcome emails.`,
-      });
+        description: `Successfully created ${result.results.filter((r: any) => r.success).length} users and sent welcome emails.`});
 
       console.log('User creation results:', result.results);
     } catch (error: any) {
       toast({
         title: 'Error',
         description: error.message || 'Failed to create users',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }

@@ -11,8 +11,7 @@ import { cn } from '@/lib/utils';
 const riskBadge: Record<string, string> = {
   low: 'bg-success/20 text-success border-success/30',
   moderate: 'bg-warning/20 text-warning border-warning/30',
-  high: 'bg-destructive/20 text-destructive border-destructive/30',
-};
+  high: 'bg-destructive/20 text-destructive border-destructive/30'};
 
 const ECGAnalysisPage: React.FC = () => {
   const navigate = useNavigate();

@@ -1,0 +1,4 @@
+src/hooks/useMonitoringRealtime.ts:import { RealtimeChannel } from '@supabase/supabase-js';
+src/hooks/useAuth.ts:import { User } from '@supabase/supabase-js';
+src/hooks/useDocumentIntelligence/ocrService.ts:import { createWorker } from 'tesseract.js';
+src/hooks/useAadharScanner.ts:import Tesseract from 'tesseract.js';

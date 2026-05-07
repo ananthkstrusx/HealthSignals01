@@ -71,14 +71,12 @@ export function resolveMode(params: {
         signalWeight: anchorAging.signalWeight,
         anchorWeight: anchorAging.anchorWeight,
         demographicPriorWeight: 0,
-        confidenceCap: 0.95,
-      },
+        confidenceCap: 0.95},
       anchorAging,
       sbpCeiling: 180,
       dbpCeiling: 110,
       hrMin: 40,
-      hrMax: 180,
-    };
+      hrMax: 180};
   }
 
   // Uncalibrated mode
@@ -88,12 +86,10 @@ export function resolveMode(params: {
       signalWeight: 0.85,
       anchorWeight: 0,
       demographicPriorWeight: 0.15,
-      confidenceCap: 0.70,
-    },
+      confidenceCap: 0.70},
     anchorAging: null,
     sbpCeiling: getAgeSBPCeiling(demographicAge),
     dbpCeiling: getAgeDBPCeiling(demographicAge),
     hrMin: 40,
-    hrMax: 180,
-  };
+    hrMax: 180};
 }

@@ -18,16 +18,14 @@ const DEFAULT_CONFIG: TwinTrajectoryConfig = {
     maxBPChangePerDay: 8,     // mmHg
   },
   baselineAnchoring: true,
-  trendStabilization: true,
-};
+  trendStabilization: true};
 
 // Physiological baseline ranges
 const BASELINE_RANGES = {
   hr: { min: 55, max: 85 },
   hrv: { min: 25, max: 65 },
   systolic: { min: 110, max: 135 },
-  diastolic: { min: 70, max: 85 },
-};
+  diastolic: { min: 70, max: 85 }};
 
 export class TwinTrajectorySynthesizer {
   private config: TwinTrajectoryConfig;
@@ -47,8 +45,7 @@ export class TwinTrajectorySynthesizer {
       baselineAnchor: baseline,
       trendDirection: trend,
       physiologicalConstraintsEnforced: true,
-      generatedAt: new Date().toISOString(),
-    };
+      generatedAt: new Date().toISOString()};
   }
 
   private selectRandomTrend(): 'improving' | 'stable' | 'declining' {
@@ -68,9 +65,7 @@ export class TwinTrajectorySynthesizer {
       hrv: this.randomInRange(BASELINE_RANGES.hrv.min, BASELINE_RANGES.hrv.max),
       bp: {
         systolic: this.randomInRange(BASELINE_RANGES.systolic.min, BASELINE_RANGES.systolic.max),
-        diastolic: this.randomInRange(BASELINE_RANGES.diastolic.min, BASELINE_RANGES.diastolic.max),
-      },
-    };
+        diastolic: this.randomInRange(BASELINE_RANGES.diastolic.min, BASELINE_RANGES.diastolic.max)}};
   }
 
   private generateTimeline(
@@ -108,9 +103,7 @@ export class TwinTrajectorySynthesizer {
         hrv: currentValues.hrv + deltas.hrv,
         bp: {
           systolic: currentValues.bp.systolic + deltas.systolic,
-          diastolic: currentValues.bp.diastolic + deltas.diastolic,
-        },
-      };
+          diastolic: currentValues.bp.diastolic + deltas.diastolic}};
       
       // Enforce physiological bounds
       const boundedValues = this.enforceBounds(newValues);
@@ -125,11 +118,8 @@ export class TwinTrajectorySynthesizer {
           hrv: boundedValues.hrv - currentValues.hrv,
           bp: {
             systolic: boundedValues.bp.systolic - currentValues.bp.systolic,
-            diastolic: boundedValues.bp.diastolic - currentValues.bp.diastolic,
-          },
-        },
-        withinConstraints,
-      });
+            diastolic: boundedValues.bp.diastolic - currentValues.bp.diastolic}},
+        withinConstraints});
       
       currentValues = boundedValues;
     }
@@ -149,22 +139,19 @@ export class TwinTrajectorySynthesizer {
           hr: -0.1,      // HR decreasing (good)
           hrv: 0.2,      // HRV increasing (good)
           systolic: -0.15,
-          diastolic: -0.1,
-        };
+          diastolic: -0.1};
       case 'declining':
         return {
           hr: 0.15,
           hrv: -0.2,
           systolic: 0.2,
-          diastolic: 0.15,
-        };
+          diastolic: 0.15};
       default: // stable
         return {
           hr: 0,
           hrv: 0,
           systolic: 0,
-          diastolic: 0,
-        };
+          diastolic: 0};
     }
   }
 
@@ -192,8 +179,7 @@ export class TwinTrajectorySynthesizer {
       systolic: Math.max(-constraints.maxBPChangePerDay * perSample,
                 Math.min(constraints.maxBPChangePerDay * perSample, sysDelta)),
       diastolic: Math.max(-constraints.maxBPChangePerDay * 0.7 * perSample,
-                 Math.min(constraints.maxBPChangePerDay * 0.7 * perSample, diaDelta)),
-    };
+                 Math.min(constraints.maxBPChangePerDay * 0.7 * perSample, diaDelta))};
   }
 
   private enforceBounds(values: {
@@ -206,9 +192,7 @@ export class TwinTrajectorySynthesizer {
       hrv: Math.max(10, Math.min(100, values.hrv)),
       bp: {
         systolic: Math.max(90, Math.min(180, values.bp.systolic)),
-        diastolic: Math.max(60, Math.min(110, values.bp.diastolic)),
-      },
-    };
+        diastolic: Math.max(60, Math.min(110, values.bp.diastolic))}};
   }
 
   private validateConstraints(
@@ -254,8 +238,7 @@ export class TwinTrajectorySynthesizer {
     return {
       overallStability: (hrStability + hrvStability) / 2,
       constraintCompliance,
-      trendConsistency: constraintCompliance * 0.8 + hrStability * 0.2,
-    };
+      trendConsistency: constraintCompliance * 0.8 + hrStability * 0.2};
   }
 }
 

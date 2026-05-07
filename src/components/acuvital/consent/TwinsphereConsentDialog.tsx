@@ -18,8 +18,7 @@ import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
+  DialogTitle} from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
@@ -37,8 +36,7 @@ import {
   Clock,
   Info,
   AlertTriangle,
-  CheckCircle2,
-} from 'lucide-react';
+  CheckCircle2} from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 // =====================================================
@@ -70,36 +68,31 @@ const CONSENT_CATEGORIES = [
     label: 'Vital Signs',
     description: 'Heart rate, blood pressure, SpO2, respiratory rate, temperature',
     icon: Heart,
-    recommended: true,
-  },
+    recommended: true},
   {
     id: 'metabolic',
     label: 'Metabolic Markers',
     description: 'Glucose, HbA1c, cholesterol estimates',
     icon: Activity,
-    recommended: true,
-  },
+    recommended: true},
   {
     id: 'derived',
     label: 'Derived Signals (HRV)',
     description: 'Heart rate variability, autonomic indices',
     icon: Zap,
-    recommended: true,
-  },
+    recommended: true},
   {
     id: 'composite',
     label: 'Composite Indices',
     description: 'Stress, recovery, fatigue, cardiovascular strain',
     icon: Brain,
-    recommended: false,
-  },
+    recommended: false},
   {
     id: 'contextual',
     label: 'Contextual Data',
     description: 'Activity-adjusted baselines, circadian patterns',
     icon: Clock,
-    recommended: false,
-  },
+    recommended: false},
 ];
 
 // =====================================================
@@ -110,8 +103,7 @@ export function TwinsphereConsentDialog({
   open,
   onOpenChange,
   onGrant,
-  isLoading,
-}: TwinsphereConsentDialogProps) {
+  isLoading}: TwinsphereConsentDialogProps) {
   const [selectedCategories, setSelectedCategories] = useState<string[]>(
     CONSENT_CATEGORIES.filter(c => c.recommended).map(c => c.id)
   );
@@ -138,8 +130,7 @@ export function TwinsphereConsentDialog({
       allowLongitudinalLearning: allowLongitudinal,
       allowModeledInsights: allowInsights,
       allowAiInterpretation: allowAI,
-      expiresAt,
-    });
+      expiresAt});
   };
   
   return (

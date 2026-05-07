@@ -7,8 +7,7 @@ import { useState, useCallback, useEffect } from 'react';
 import {
   calculateVFSQI,
   VFSQIResult,
-  VFSQIInput,
-} from '@/services/vitalfusion/sqi/vfSqiEngine';
+  VFSQIInput} from '@/services/vitalfusion/sqi/vfSqiEngine';
 import { runBiomarkerEngine, BiomarkerEngineInput, BiomarkerEngineOutput } from '@/services/vitalfusion/sqi/biomarkerEngine';
 import { getAllCalibrationCoefficients, CalibrationCoefficients } from '@/services/vitalfusion/sqi/dualPipelineCalibration';
 import { getAllGuardrailRules, GuardrailRule } from '@/services/vitalfusion/sqi/guardrails';
@@ -26,8 +25,7 @@ export const useVFSQI = () => {
     currentSQI: null,
     lastEngineOutput: null,
     isProcessing: false,
-    error: null,
-  });
+    error: null});
 
   /**
    * Calculate VF-SQI from input
@@ -56,8 +54,7 @@ export const useVFSQI = () => {
         ...prev,
         currentSQI: result.vfsqi,
         lastEngineOutput: result,
-        isProcessing: false,
-      }));
+        isProcessing: false}));
       return result;
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Failed to run engine';
@@ -101,6 +98,5 @@ export const useVFSQI = () => {
     getCalibrationCoefficients,
     getGuardrailRules,
     getDiagnostics,
-    generateReport,
-  };
+    generateReport};
 };

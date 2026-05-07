@@ -40,8 +40,7 @@ const ALCOAValidator: React.FC = () => {
         details: noOperatorRecords?.length === 0
           ? 'All records have operator IDs'
           : `${noOperatorRecords?.length} records missing operator ID`,
-        record_count: noOperatorRecords?.length,
-      });
+        record_count: noOperatorRecords?.length});
 
       // Check 2: Records have timestamps
       const { data: noTimestampRecords, error: e2 } = await supabase
@@ -55,8 +54,7 @@ const ALCOAValidator: React.FC = () => {
         details: noTimestampRecords?.length === 0
           ? 'All records have timestamps'
           : `${noTimestampRecords?.length} records missing timestamps`,
-        record_count: noTimestampRecords?.length,
-      });
+        record_count: noTimestampRecords?.length});
 
       // Check 3: Records are immutable
       const { data: mutableRecords, error: e3 } = await supabase
@@ -70,8 +68,7 @@ const ALCOAValidator: React.FC = () => {
         details: mutableRecords?.length === 0
           ? 'All audit logs are immutable'
           : `${mutableRecords?.length} records are mutable`,
-        record_count: mutableRecords?.length,
-      });
+        record_count: mutableRecords?.length});
 
       // Check 4: Data hash present
       const { data: noHashRecords, error: e4 } = await supabase
@@ -85,8 +82,7 @@ const ALCOAValidator: React.FC = () => {
         details: noHashRecords?.length === 0
           ? 'All records have data hashes for integrity verification'
           : `${noHashRecords?.length} records missing data hash`,
-        record_count: noHashRecords?.length,
-      });
+        record_count: noHashRecords?.length});
 
       // Check 5: Total audit log coverage
       const { count: totalLogs } = await supabase
@@ -97,8 +93,7 @@ const ALCOAValidator: React.FC = () => {
         check: 'Audit Trail Coverage',
         status: (totalLogs || 0) > 0 ? 'pass' : 'warning',
         details: `${totalLogs || 0} audit log entries recorded`,
-        record_count: totalLogs || 0,
-      });
+        record_count: totalLogs || 0});
 
       setValidationResults(results);
       setLastRun(new Date());
@@ -108,20 +103,17 @@ const ALCOAValidator: React.FC = () => {
         toast({
           title: 'ALCOA+ Validation Issues',
           description: `${failedChecks} validation checks failed`,
-          variant: 'destructive',
-        });
+          variant: 'destructive'});
       } else {
         toast({
           title: 'ALCOA+ Validation Passed',
-          description: 'All compliance checks passed successfully',
-        });
+          description: 'All compliance checks passed successfully'});
       }
     } catch (error: any) {
       toast({
         title: 'Validation error',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }

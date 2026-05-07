@@ -42,8 +42,7 @@ export function HealthLensMetricHistoryDialog({ metric, open, onOpenChange }: Pr
     return primary.map(h => ({
       date: new Date(h.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
       value: h.value,
-      ...(hasDualLines ? { secondary: secondaryMap.get(h.date) ?? null } : {}),
-    }));
+      ...(hasDualLines ? { secondary: secondaryMap.get(h.date) ?? null } : {})}));
   }, [metric, range, hasDualLines]);
 
   if (!metric) return null;

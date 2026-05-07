@@ -24,8 +24,7 @@ const STATUS_COLORS: Record<string, string> = {
   'Excellent': 'text-green-600 bg-green-500/15 border-green-500/30',
   'Good': 'text-blue-600 bg-blue-500/15 border-blue-500/30',
   'Moderate': 'text-yellow-600 bg-yellow-500/15 border-yellow-500/30',
-  'Poor': 'text-red-600 bg-red-500/15 border-red-500/30',
-};
+  'Poor': 'text-red-600 bg-red-500/15 border-red-500/30'};
 
 function CISGauge({ score, status }: { score: number; status: string }) {
   const pct = score / 100;
@@ -88,8 +87,7 @@ const MODIFIER_BADGE: Record<string, string> = {
   'Unstable': 'bg-red-500/15 text-red-700 border-red-500/30',
   'Adequate': 'bg-green-500/15 text-green-700 border-green-500/30',
   'Strained': 'bg-yellow-500/15 text-yellow-700 border-yellow-500/30',
-  'Depleting': 'bg-red-500/15 text-red-700 border-red-500/30',
-};
+  'Depleting': 'bg-red-500/15 text-red-700 border-red-500/30'};
 
 export function CISDashboardPanel({ cis, crossSystemModifiers }: CISDashboardPanelProps) {
   if (!cis) {

@@ -72,8 +72,7 @@ export class PhysiologySupport {
       supportLevel,
       rationale: used
         ? `Physiology used for context only (${supportReasons.join(', ')}), not primary risk driver`
-        : 'No physiological corroboration available',
-    };
+        : 'No physiological corroboration available'};
   }
   
   /**

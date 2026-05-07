@@ -14,8 +14,7 @@ import type {
   CGLAdjustedMetric,
   CGLContext,
   CGLMetadata,
-  CGLOverlayResult,
-} from './types';
+  CGLOverlayResult} from './types';
 import type { MetricAdjustmentDeltas } from './coefficientReader';
 import { cglConfigLoader } from './cglConfigLoader';
 
@@ -59,8 +58,7 @@ export function applyCGLOverlay(
       mode: anyAdjustmentApplied ? 'uncalibrated_enhanced' : 'uncalibrated_raw',
       coeffVersion: coeffDeltas?.coeffVersion ?? 'none',
       configVersion: config.configVersion,
-      adjustmentApplied: anyAdjustmentApplied,
-    };
+      adjustmentApplied: anyAdjustmentApplied};
 
     return { vitals: adjustedVitals, biomarkers: adjustedBiomarkers, metadata };
   } catch (error) {
@@ -88,8 +86,7 @@ function adjustMetric(
       delta: 0,
       confidence: 0,
       adjustmentApplied: false,
-      skipReason: 'null_or_zero_raw',
-    };
+      skipReason: 'null_or_zero_raw'};
   }
 
   // Look up category from config
@@ -101,8 +98,7 @@ function adjustMetric(
       delta: 0,
       confidence: context.signalQuality,
       adjustmentApplied: false,
-      skipReason: 'unmapped_category',
-    };
+      skipReason: 'unmapped_category'};
   }
 
   // Confidence gating: check threshold from config
@@ -114,8 +110,7 @@ function adjustMetric(
       delta: 0,
       confidence: context.signalQuality,
       adjustmentApplied: false,
-      skipReason: 'below_confidence_threshold',
-    };
+      skipReason: 'below_confidence_threshold'};
   }
 
   // Compute total delta from all sources
@@ -158,8 +153,7 @@ function adjustMetric(
     adjusted,
     delta: totalDelta,
     confidence: context.signalQuality,
-    adjustmentApplied: totalDelta !== 0,
-  };
+    adjustmentApplied: totalDelta !== 0};
 }
 
 /**
@@ -193,8 +187,7 @@ function getRegionDeltaForMetric(metricName: string, regionBias: Record<string, 
     diastolicBp: 'k_bp_bias',
     spo2: 'k_spo2_bias',
     respiratoryRate: 'k_rr_bias',
-    temperature: 'k_temp_bias',
-  };
+    temperature: 'k_temp_bias'};
   const biasKey = keyMap[metricName];
   return biasKey ? (regionBias[biasKey] ?? 0) : 0;
 }
@@ -211,8 +204,7 @@ function getPhenotypeDeltaForMetric(metricName: string, phenoBias: Record<string
     hemoglobin: ['k_skin_gain', 'k_metabolic_bias'],
     glucose: ['k_metabolic_bias'],
     hba1c: ['k_metabolic_bias'],
-    cholesterol: ['k_metabolic_bias'],
-  };
+    cholesterol: ['k_metabolic_bias']};
   const biasKeys = keyMap[metricName] ?? [];
   let total = 0;
   for (const key of biasKeys) {
@@ -238,8 +230,7 @@ function buildRawFallback(
         delta: 0,
         confidence: 0,
         adjustmentApplied: false,
-        skipReason: 'failsafe_fallback',
-      };
+        skipReason: 'failsafe_fallback'};
     }
     return result;
   };
@@ -251,7 +242,5 @@ function buildRawFallback(
       mode: 'uncalibrated_raw',
       coeffVersion: 'failsafe',
       configVersion,
-      adjustmentApplied: false,
-    },
-  };
+      adjustmentApplied: false}};
 }

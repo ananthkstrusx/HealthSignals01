@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { memo,  useState, useEffect  } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/components/ui/use-toast';
@@ -46,8 +46,7 @@ const categoryIcons: Record<string, React.ReactNode> = {
   mental_wellbeing: <span className="text-lg">🧘</span>,
   substance_use: <span className="text-lg">🚭</span>,
   medication_adherence: <span className="text-lg">💊</span>,
-  environmental: <span className="text-lg">🌱</span>,
-};
+  environmental: <span className="text-lg">🌱</span>};
 
 const categoryColors: Record<string, string> = {
   nutrition: 'bg-green-100 border-green-200 text-green-800',
@@ -56,8 +55,7 @@ const categoryColors: Record<string, string> = {
   mental_wellbeing: 'bg-yellow-100 border-yellow-200 text-yellow-800',
   substance_use: 'bg-red-100 border-red-200 text-red-800',
   medication_adherence: 'bg-cyan-100 border-cyan-200 text-cyan-800',
-  environmental: 'bg-emerald-100 border-emerald-200 text-emerald-800',
-};
+  environmental: 'bg-emerald-100 border-emerald-200 text-emerald-800'};
 
 const categoryLabels: Record<string, string> = {
   nutrition: 'Nutrition',
@@ -66,16 +64,14 @@ const categoryLabels: Record<string, string> = {
   mental_wellbeing: 'Mental Well-being',
   substance_use: 'Substance Use',
   medication_adherence: 'Medication',
-  environmental: 'Environmental',
-};
+  environmental: 'Environmental'};
 
 const priorityBadges: Record<number, JSX.Element> = {
   1: <Badge variant="destructive">High</Badge>,
   2: <Badge variant="destructive">High</Badge>,
   3: <Badge variant="secondary">Medium</Badge>,
   4: <Badge variant="secondary">Low</Badge>,
-  5: <Badge variant="secondary">Low</Badge>,
-};
+  5: <Badge variant="secondary">Low</Badge>};
 
 const AIRecommendations = () => {
   const { user } = useAuth();
@@ -95,8 +91,7 @@ const AIRecommendations = () => {
     searchExerciseData,
     updateSleepQuality,
     loadMentalWellbeingTips,
-    loadActivityRecommendations,
-  } = useRealLifestyleData();
+    loadActivityRecommendations} = useRealLifestyleData();
 
   useEffect(() => {
     if (user) {
@@ -132,8 +127,7 @@ const AIRecommendations = () => {
       toast({
         title: 'Error',
         description: 'Could not load your recommendations',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setIsLoading(false);
     }
@@ -151,15 +145,13 @@ const AIRecommendations = () => {
       setRecommendations(recommendations.filter(rec => rec.id !== id));
       toast({
         title: 'Recommendation dismissed',
-        description: 'You can always see it again in your history',
-      });
+        description: 'You can always see it again in your history'});
     } catch (error) {
       console.error('Error dismissing recommendation:', error);
       toast({
         title: 'Error',
         description: 'Could not dismiss the recommendation',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 

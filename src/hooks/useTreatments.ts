@@ -29,8 +29,7 @@ export const useTreatments = () => {
       toast({
         title: "Error",
         description: "Failed to load treatments",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     } finally {
       setIsLoading(false);
     }
@@ -45,8 +44,7 @@ export const useTreatments = () => {
       if (result) {
         toast({
           title: "Success",
-          description: "Treatment added successfully",
-        });
+          description: "Treatment added successfully"});
         await loadTreatments();
         return result;
       }
@@ -56,8 +54,7 @@ export const useTreatments = () => {
       toast({
         title: "Error",
         description: "Could not add treatment",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return null;
     }
   };
@@ -69,8 +66,7 @@ export const useTreatments = () => {
       if (result) {
         toast({
           title: "Success",
-          description: "Treatment updated successfully",
-        });
+          description: "Treatment updated successfully"});
         await loadTreatments();
         return result;
       }
@@ -80,8 +76,7 @@ export const useTreatments = () => {
       toast({
         title: "Error",
         description: "Could not update treatment",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return null;
     }
   };
@@ -93,8 +88,7 @@ export const useTreatments = () => {
       if (success) {
         toast({
           title: "Success",
-          description: "Treatment deleted successfully",
-        });
+          description: "Treatment deleted successfully"});
         await loadTreatments();
         return true;
       }
@@ -104,8 +98,7 @@ export const useTreatments = () => {
       toast({
         title: "Error",
         description: "Could not delete treatment",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return false;
     }
   };

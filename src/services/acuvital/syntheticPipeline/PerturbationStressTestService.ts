@@ -15,8 +15,7 @@
 import {
   PerturbationTestResult,
   PerturbationTestConfig,
-  SYNTHETIC_FAIRNESS_THRESHOLDS,
-} from '@/types/syntheticFairnessTypes';
+  SYNTHETIC_FAIRNESS_THRESHOLDS} from '@/types/syntheticFairnessTypes';
 import { FairnessValidationInput } from './FairnessValidationService';
 import { SubgroupMetrics, FitzpatrickType } from '@/types/syntheticPipelineTypes';
 
@@ -94,8 +93,7 @@ export class PerturbationStressTestService {
       actualChange,
       subgroupStability,
       isOverConstrained,
-      details: this.generateDetails(coefficientsChanged, actualChange, isOverConstrained, robustnessLevel),
-    };
+      details: this.generateDetails(coefficientsChanged, actualChange, isOverConstrained, robustnessLevel)};
   }
 
   /**
@@ -125,8 +123,7 @@ export class PerturbationStressTestService {
       subgroupStability[type] = {
         stableUnderNoise: true,
         stableUnderMotion: true,
-        stableUnderIllumination: true,
-      };
+        stableUnderIllumination: true};
     }
 
     return {
@@ -139,8 +136,7 @@ export class PerturbationStressTestService {
       isOverConstrained,
       details: isOverConstrained 
         ? 'WARNING: Metrics show near-zero variance, suggesting over-regularization.'
-        : 'Quick check passed. Full perturbation test recommended for validation.',
-    };
+        : 'Quick check passed. Full perturbation test recommended for validation.'};
   }
 
   // ============= PERTURBATION METHODS =============
@@ -151,9 +147,7 @@ export class PerturbationStressTestService {
       rppg: {
         ...item.rppg,
         snr: item.rppg.snr * (1 - this.config.noiseInjectionLevel * (Math.random() - 0.5)),
-        sqi: Math.max(0, Math.min(1, item.rppg.sqi * (1 - this.config.noiseInjectionLevel * Math.random()))),
-      },
-    }));
+        sqi: Math.max(0, Math.min(1, item.rppg.sqi * (1 - this.config.noiseInjectionLevel * Math.random())))}}));
   }
 
   private applyMotionPerturbation(data: FairnessValidationInput[]): FairnessValidationInput[] {
@@ -162,9 +156,7 @@ export class PerturbationStressTestService {
       rppg: {
         ...item.rppg,
         // Simulate motion artifact by reducing SQI
-        sqi: Math.max(0, Math.min(1, item.rppg.sqi * (1 - this.config.motionArtifactIntensity))),
-      },
-    }));
+        sqi: Math.max(0, Math.min(1, item.rppg.sqi * (1 - this.config.motionArtifactIntensity)))}}));
   }
 
   private applyIlluminationPerturbation(data: FairnessValidationInput[]): FairnessValidationInput[] {
@@ -174,9 +166,7 @@ export class PerturbationStressTestService {
         ...item.rppg,
         // Simulate illumination change
         melaninNoise: item.rppg.melaninNoise * (1 + this.config.illuminationVariance * (Math.random() - 0.5)),
-        fitzpatrickNoise: item.rppg.fitzpatrickNoise * (1 + this.config.illuminationVariance * (Math.random() - 0.5)),
-      },
-    }));
+        fitzpatrickNoise: item.rppg.fitzpatrickNoise * (1 + this.config.illuminationVariance * (Math.random() - 0.5))}}));
   }
 
   // ============= ANALYSIS METHODS =============
@@ -213,8 +203,7 @@ export class PerturbationStressTestService {
         result[type] = {
           stableUnderNoise: Math.abs(baseline[type].hrError - noiseMetrics[type].hrError) < 0.1,
           stableUnderMotion: Math.abs(baseline[type].hrError - motionMetrics[type].hrError) < 0.1,
-          stableUnderIllumination: Math.abs(baseline[type].hrError - illuminationMetrics[type].hrError) < 0.1,
-        };
+          stableUnderIllumination: Math.abs(baseline[type].hrError - illuminationMetrics[type].hrError) < 0.1};
       }
     }
 

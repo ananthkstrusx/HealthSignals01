@@ -161,8 +161,7 @@ export function calculateProfileCompleteness(profile: {
     hasFitzpatrick,
     completenessScore,
     demographicConfidenceBoost,
-    missingFields,
-  };
+    missingFields};
 }
 
 /**

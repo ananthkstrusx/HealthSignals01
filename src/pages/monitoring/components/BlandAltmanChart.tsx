@@ -17,8 +17,7 @@ const BlandAltmanChart = ({ validations, stats: providedStats }: BlandAltmanChar
       mean: (v.screening_value + v.device_value) / 2,
       difference: v.device_value - v.screening_value,
       biomarker: v.biomarker_name,
-      withinThreshold: v.within_threshold,
-    }));
+      withinThreshold: v.within_threshold}));
 
     const computedStats = providedStats || computeBlandAltmanStats(validations);
 

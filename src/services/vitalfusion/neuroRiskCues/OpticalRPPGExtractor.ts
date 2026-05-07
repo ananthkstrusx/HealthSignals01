@@ -62,8 +62,7 @@ export class OpticalRPPGExtractor {
       snr: qualityMetrics.snr,
       signalStability: qualityMetrics.stability,
       
-      dataSource: 'real_rppg',
-    };
+      dataSource: 'real_rppg'};
   }
   
   private createInsufficientDataResult(): RPPGContext {
@@ -76,8 +75,7 @@ export class OpticalRPPGExtractor {
       parasympatheticTone: 0,
       snr: 0,
       signalStability: 0,
-      dataSource: 'insufficient_data',
-    };
+      dataSource: 'insufficient_data'};
   }
   
   // ═══════════════════════════════════════════════════════════════════════
@@ -128,8 +126,7 @@ export class OpticalRPPGExtractor {
     return {
       rmssd: Math.max(10, Math.min(150, rmssd)),
       lfHf: Math.max(0.2, Math.min(5, lfHf)),
-      sdnn: Math.max(20, Math.min(200, sdnn)),
-    };
+      sdnn: Math.max(20, Math.min(200, sdnn))};
   }
   
   private findPeaks(signal: number[]): number[] {
@@ -214,8 +211,7 @@ export class OpticalRPPGExtractor {
     return {
       balance: Math.min(2, balance),
       sympathetic,
-      parasympathetic,
-    };
+      parasympathetic};
   }
   
   // ═══════════════════════════════════════════════════════════════════════
@@ -239,7 +235,6 @@ export class OpticalRPPGExtractor {
     
     return {
       snr: Math.max(0, Math.min(50, snr)),
-      stability: Math.min(1, stability),
-    };
+      stability: Math.min(1, stability)};
   }
 }

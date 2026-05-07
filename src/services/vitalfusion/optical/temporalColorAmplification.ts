@@ -127,8 +127,7 @@ export function amplifyTemporalColor(
     bufferLength: n,
     amplificationFactor,
     band: `${lowCutoff}-${highCutoff} Hz`,
-    signalRange: `${Math.min(...result).toFixed(2)} - ${Math.max(...result).toFixed(2)}`,
-  });
+    signalRange: `${Math.min(...result).toFixed(2)} - ${Math.max(...result).toFixed(2)}`});
 
   return { amplifiedSignal: result, amplificationFactor, bufferLength: n };
 }

@@ -46,9 +46,7 @@ export class CameraIntegrationService {
           cameraId: config.cameraId,
           streamUrl: config.streamUrl,
           userId: config.userId,
-          metadata: config.metadata,
-        },
-      });
+          metadata: config.metadata}});
 
       if (error) throw error;
 
@@ -71,9 +69,7 @@ export class CameraIntegrationService {
           action: 'start',
           cameraId,
           userId,
-          streamUrl,
-        },
-      });
+          streamUrl}});
 
       if (error) throw error;
 
@@ -95,9 +91,7 @@ export class CameraIntegrationService {
         body: {
           action: 'stop',
           cameraId,
-          userId,
-        },
-      });
+          userId}});
 
       if (error) throw error;
 
@@ -119,9 +113,7 @@ export class CameraIntegrationService {
         body: {
           action: 'status',
           cameraId,
-          userId,
-        },
-      });
+          userId}});
 
       if (error) throw error;
 
@@ -143,9 +135,7 @@ export class CameraIntegrationService {
         body: {
           action: 'snapshot',
           cameraId,
-          userId,
-        },
-      });
+          userId}});
 
       if (error) throw error;
 
@@ -169,9 +159,7 @@ export class CameraIntegrationService {
           userId: request.userId,
           analysisType: request.analysisType,
           videoFrameData: request.videoFrameData,
-          timestamp: new Date().toISOString(),
-        },
-      });
+          timestamp: new Date().toISOString()}});
 
       if (error) throw error;
 

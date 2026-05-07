@@ -18,8 +18,7 @@ const DEFAULT_CONFIG: VideoDomainConfig = {
   rollingShutterEffect: true,
   frameDropProbability: 0.01,
   resolution: { width: 640, height: 480 },
-  fps: 30,
-};
+  fps: 30};
 
 export class VideoDomainSynthesizer {
   private config: VideoDomainConfig;
@@ -60,8 +59,7 @@ export class VideoDomainSynthesizer {
         isDroppedFrame: false,
         rollingShutterOffset: this.config.rollingShutterEffect 
           ? this.calculateRollingShutterOffset(i) 
-          : 0,
-      });
+          : 0});
     }
     
     return frames;
@@ -155,8 +153,7 @@ export class VideoDomainSynthesizer {
       noiseLevel: 1,
       compressionQuality: 0,
       isDroppedFrame: true,
-      rollingShutterOffset: 0,
-    };
+      rollingShutterOffset: 0};
   }
 
   getStatistics(frames: SyntheticVideoFrameOutput[]): {
@@ -171,8 +168,7 @@ export class VideoDomainSynthesizer {
       droppedFrames: frames.length - validFrames.length,
       avgIllumination: validFrames.reduce((s, f) => s + f.illuminationLevel, 0) / validFrames.length,
       avgNoise: validFrames.reduce((s, f) => s + f.noiseLevel, 0) / validFrames.length,
-      avgCompression: validFrames.reduce((s, f) => s + f.compressionQuality, 0) / validFrames.length,
-    };
+      avgCompression: validFrames.reduce((s, f) => s + f.compressionQuality, 0) / validFrames.length};
   }
 }
 

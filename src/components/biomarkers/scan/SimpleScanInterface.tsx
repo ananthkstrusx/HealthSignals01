@@ -46,8 +46,7 @@ export const SimpleScanInterface: React.FC<SimpleScanInterfaceProps> = ({
         if (onScanComplete) {
           onScanComplete({
             ...results,
-            scanMode,
-          });
+            scanMode});
         }
       }}
       onODSignalsUpdate={onODSignalsUpdate}

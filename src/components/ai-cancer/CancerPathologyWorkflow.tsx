@@ -140,15 +140,13 @@ const CancerPathologyWorkflow: React.FC = () => {
   const handleSaveSpecimen = () => {
     toast({
       title: "Specimen Saved",
-      description: "Specimen data has been saved to LIS system.",
-    });
+      description: "Specimen data has been saved to LIS system."});
   };
 
   const handleGenerateReport = () => {
     toast({
       title: "Report Generated",
-      description: "Pathology report has been generated and sent for review.",
-    });
+      description: "Pathology report has been generated and sent for review."});
   };
 
   const handleSpecimenImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {

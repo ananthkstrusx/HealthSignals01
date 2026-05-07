@@ -92,8 +92,7 @@ export const useGenerateLifestyleRecommendations = () => {
 
       toast({
         title: "Recommendations generated",
-        description: "New lifestyle recommendations have been created based on your data.",
-      });
+        description: "New lifestyle recommendations have been created based on your data."});
 
       return true;
     } catch (error) {

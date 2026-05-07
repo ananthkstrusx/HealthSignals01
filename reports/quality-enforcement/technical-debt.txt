@@ -1,0 +1,20 @@
+src/components/biomarkers/scan/StreamPersistentScanInterface.tsx:    fitzpatrickType: 'III', // TODO: Get from user profile
+src/hooks/biomarkers/useLightingQualityMonitor.ts:        undefined // TODO: Add face region detection
+src/modules/neuro/NeuroDataProcessor.ts:    // TODO: Call backend API/edge function running PyEEG for harmonic, entropy, bandpower, etc.
+src/modules/neuro/NeuroDataProcessor.ts:    // TODO: Call backend API/edge function that processes ECG using NeuroKit2, returns SDNN, LF/HF, etc.
+src/modules/neuro/NeuroDataProcessor.ts:    // TODO: Call backend API/edge function for sentiment, depressive markers using SpeechBrain.
+src/modules/neuro/NeuroDataProcessor.ts:    // TODO: Call backend API/edge function for FAU extraction, using DeepLabCut/etc.
+src/pages/WoundCapturePage.tsx:      // TODO: Implement actual upload to Supabase storage
+src/pages/WoundCapturePage.tsx:      // TODO: Call edge function for QC
+src/pages/WoundCapturePage.tsx:      // TODO: Trigger AI inference
+src/pages/monitoring/mobile/InsightSummary.tsx:    // TODO: Fetch actual weekly trend data from database
+src/pages/monitoring/mobile/InsightSummary.tsx:    // TODO: Fetch actual insights from database
+src/services/vitalfusion/hrCorrection/rawGovernors/index.ts:    const userState: 'RESTING' | 'ACTIVE' = 'RESTING'; // TODO: Detect from motion score
+src/services/vitalfusion/accuracy/longitudinalPersonalization.ts:    // In-memory only for now. TODO: Add database persistence
+src/services/vitalfusion/accuracy/longitudinalPersonalization.ts:    // In-memory only for now. TODO: Add database persistence
+src/services/acuvital/hrCorrection/rawGovernors/index.ts:    const userState: 'RESTING' | 'ACTIVE' = 'RESTING'; // TODO: Detect from motion score
+src/services/acuvital/syntheticPipeline/RealDataIntegrationService.ts:      // TODO: In production, fetch actual Fitzpatrick distribution
+src/services/acuvital/rppgPipeline.ts:    roiConfidence: 0.85, // TODO: Get from ROI tracker
+src/services/acuvital/rppgPipeline.ts:    roiStability: 0.85, // TODO: Get from ROI tracker
+src/services/acuvital/rppgPipeline.ts:    signalContinuity: 0.9, // TODO: Calculate from gaps
+src/store/useDashboardStore.ts:// TODO: Replace with real API data when available

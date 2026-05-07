@@ -24,28 +24,27 @@ const CITY_COORDINATES: CityCoordinates = {
   'vancouver,bc,canada': { lat: 49.2827, lng: -123.1207 },
   
   // Europe
-  'london,,uk': { lat: 51.5074, lng: -0.1278 },
-  'paris,,france': { lat: 48.8566, lng: 2.3522 },
-  'berlin,,germany': { lat: 52.5200, lng: 13.4050 },
-  'madrid,,spain': { lat: 40.4168, lng: -3.7038 },
-  'rome,,italy': { lat: 41.9028, lng: 12.4964 },
+  'london,uk': { lat: 51.5074, lng: -0.1278 },
+  'paris,france': { lat: 48.8566, lng: 2.3522 },
+  'berlin,germany': { lat: 52.5200, lng: 13.4050 },
+  'madrid,spain': { lat: 40.4168, lng: -3.7038 },
+  'rome,italy': { lat: 41.9028, lng: 12.4964 },
   
   // Asia
-  'tokyo,,japan': { lat: 35.6762, lng: 139.6503 },
-  'beijing,,china': { lat: 39.9042, lng: 116.4074 },
-  'mumbai,,india': { lat: 19.0760, lng: 72.8777 },
-  'bangalore,,india': { lat: 12.9716, lng: 77.5946 },
-  'singapore,,singapore': { lat: 1.3521, lng: 103.8198 },
-  'dubai,,uae': { lat: 25.2048, lng: 55.2708 },
+  'tokyo,japan': { lat: 35.6762, lng: 139.6503 },
+  'beijing,china': { lat: 39.9042, lng: 116.4074 },
+  'mumbai,india': { lat: 19.0760, lng: 72.8777 },
+  'bangalore,india': { lat: 12.9716, lng: 77.5946 },
+  'singapore,singapore': { lat: 1.3521, lng: 103.8198 },
+  'dubai,uae': { lat: 25.2048, lng: 55.2708 },
   
   // Australia
-  'sydney,,australia': { lat: -33.8688, lng: 151.2093 },
-  'melbourne,,australia': { lat: -37.8136, lng: 144.9631 },
+  'sydney,australia': { lat: -33.8688, lng: 151.2093 },
+  'melbourne,australia': { lat: -37.8136, lng: 144.9631 },
   
   // South America
-  'sao paulo,,brazil': { lat: -23.5505, lng: -46.6333 },
-  'buenos aires,,argentina': { lat: -34.6037, lng: -58.3816 },
-};
+  'sao paulo,brazil': { lat: -23.5505, lng: -46.6333 },
+  'buenos aires,argentina': { lat: -34.6037, lng: -58.3816 }};
 
 /**
  * Get coordinates for a city/state/country combination

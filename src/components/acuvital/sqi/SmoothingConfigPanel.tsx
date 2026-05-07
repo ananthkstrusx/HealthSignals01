@@ -21,8 +21,7 @@ export const SmoothingConfigPanel: React.FC = () => {
   const handleSave = () => {
     toast({
       title: "Smoothing Config Saved",
-      description: "EMA alpha values have been updated.",
-    });
+      description: "EMA alpha values have been updated."});
   };
 
   return (

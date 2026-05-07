@@ -121,15 +121,13 @@ export const useLifestyleData = () => {
       toast({
         title: 'Error',
         description: 'Failed to add physical activity entry',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return false;
     }
     
     toast({
       title: 'Success',
-      description: 'Physical activity added successfully',
-    });
+      description: 'Physical activity added successfully'});
     
     await fetchPhysicalActivities();
     return true;
@@ -188,15 +186,13 @@ export const useLifestyleData = () => {
       toast({
         title: 'Error',
         description: 'Failed to add nutrition entry',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return false;
     }
     
     toast({
       title: 'Success',
-      description: 'Nutrition entry added successfully',
-    });
+      description: 'Nutrition entry added successfully'});
     
     await fetchNutrition();
     return true;
@@ -234,15 +230,13 @@ export const useLifestyleData = () => {
       toast({
         title: 'Error',
         description: 'Failed to add sleep entry',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return false;
     }
     
     toast({
       title: 'Success',
-      description: 'Sleep entry added successfully',
-    });
+      description: 'Sleep entry added successfully'});
     
     await fetchSleep();
     return true;
@@ -280,15 +274,13 @@ export const useLifestyleData = () => {
       toast({
         title: 'Error',
         description: 'Failed to add stress entry',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return false;
     }
     
     toast({
       title: 'Success',
-      description: 'Stress entry added successfully',
-    });
+      description: 'Stress entry added successfully'});
     
     await fetchStress();
     return true;
@@ -326,15 +318,13 @@ export const useLifestyleData = () => {
       toast({
         title: 'Error',
         description: 'Failed to add substance use entry',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return false;
     }
     
     toast({
       title: 'Success',
-      description: 'Substance use entry added successfully',
-    });
+      description: 'Substance use entry added successfully'});
     
     await fetchSubstanceUse();
     return true;
@@ -373,15 +363,13 @@ export const useLifestyleData = () => {
       toast({
         title: 'Error',
         description: 'Failed to update physical activity',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return false;
     }
     
     toast({
       title: 'Success',
-      description: 'Physical activity updated successfully',
-    });
+      description: 'Physical activity updated successfully'});
     
     await fetchPhysicalActivities();
     return true;
@@ -402,15 +390,13 @@ export const useLifestyleData = () => {
       toast({
         title: 'Error',
         description: 'Failed to delete physical activity',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return false;
     }
     
     toast({
       title: 'Success',
-      description: 'Physical activity deleted successfully',
-    });
+      description: 'Physical activity deleted successfully'});
     
     await fetchPhysicalActivities();
     return true;

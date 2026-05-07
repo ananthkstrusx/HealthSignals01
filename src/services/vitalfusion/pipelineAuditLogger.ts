@@ -243,8 +243,7 @@ export function createAuditData(sessionId: string): PipelineAuditData {
     determinismInputHash: '',
     determinismOutputHash: '',
     processingTimeMs: 0,
-    pipelineVersion: '2.0.0',
-  };
+    pipelineVersion: '2.0.0'};
 }
 
 // ============================================
@@ -268,8 +267,7 @@ export function captureRawVitals(
     spo2,
     rr,
     perfusion_index: perfusionIndex,
-    confidence,
-  };
+    confidence};
   console.log('[PipelineAudit] Raw vitals captured:', auditData.rawVitals);
 }
 
@@ -286,8 +284,7 @@ export function captureRawBloodPressure(
     dbp,
     map,
     pulse_pressure: pulsePressure,
-    confidence,
-  };
+    confidence};
   console.log('[PipelineAudit] Raw blood pressure captured:', auditData.rawBloodPressure);
 }
 
@@ -298,8 +295,7 @@ export function captureRawRespiratory(
 ): void {
   auditData.rawRespiratory = {
     rr,
-    confidence,
-  };
+    confidence};
 }
 
 export function captureRawBiomarkers(
@@ -315,8 +311,7 @@ export function captureRawBiomarkers(
     bilirubin,
     cholesterol,
     melanin_index: melaninIndex,
-    confidence,
-  };
+    confidence};
   console.log('[PipelineAudit] Raw biomarkers captured:', auditData.rawBiomarkers);
 }
 
@@ -331,8 +326,7 @@ export function captureRawMetabolic(
     glucose,
     hba1c,
     fasting_state: fastingState,
-    confidence,
-  };
+    confidence};
   console.log('[PipelineAudit] Raw metabolic captured:', auditData.rawMetabolic);
 }
 
@@ -351,8 +345,7 @@ export function captureRawElectrolytes(
     chloride,
     calcium,
     magnesium,
-    confidence,
-  };
+    confidence};
   console.log('[PipelineAudit] Raw electrolytes captured:', auditData.rawElectrolytes);
 }
 
@@ -369,8 +362,7 @@ export function captureRawRenal(
     urea_risk: ureaRisk,
     egfr,
     hydration_index: hydrationIndex,
-    confidence,
-  };
+    confidence};
   console.log('[PipelineAudit] Raw renal captured:', auditData.rawRenal);
 }
 
@@ -389,8 +381,7 @@ export function captureRawCognitive(
     stress,
     alertness,
     cognitive_reserve: cognitiveReserve,
-    confidence,
-  };
+    confidence};
   console.log('[PipelineAudit] Raw cognitive captured:', auditData.rawCognitive);
 }
 
@@ -409,8 +400,7 @@ export function captureRawCircadian(
     phase_alignment: phaseAlignment,
     chronotype,
     current_phase: currentPhase,
-    confidence,
-  };
+    confidence};
   console.log('[PipelineAudit] Raw circadian captured:', auditData.rawCircadian);
 }
 
@@ -427,8 +417,7 @@ export function captureRawTemperature(
     skin_temp_c: skinTempC,
     thermal_variability: thermalVariability,
     fever_risk: feverRisk,
-    confidence,
-  };
+    confidence};
   console.log('[PipelineAudit] Raw temperature captured:', auditData.rawTemperature);
 }
 
@@ -445,8 +434,7 @@ export function captureRawInflammation(
     inflammation_proxy: inflammationProxy,
     inflammatory_state: inflammatoryState,
     autonomic_inflammation_index: autonomicInflammationIndex,
-    confidence,
-  };
+    confidence};
   console.log('[PipelineAudit] Raw inflammation captured:', auditData.rawInflammation);
 }
 
@@ -581,8 +569,7 @@ export function finalizeAudit(
     cognitive: auditData.rawCognitive,
     circadian: auditData.rawCircadian,
     temperature: auditData.rawTemperature,
-    inflammation: auditData.rawInflammation,
-  };
+    inflammation: auditData.rawInflammation};
   
   const processedData = {
     vitals: auditData.processedVitals,
@@ -595,8 +582,7 @@ export function finalizeAudit(
     cognitive: auditData.processedCognitive,
     circadian: auditData.processedCircadian,
     temperature: auditData.processedTemperature,
-    inflammation: auditData.processedInflammation,
-  };
+    inflammation: auditData.processedInflammation};
   
   auditData.determinismInputHash = computeHash(rawData);
   auditData.determinismOutputHash = computeHash(processedData);
@@ -612,8 +598,7 @@ export function finalizeAudit(
     inputHash: auditData.determinismInputHash,
     outputHash: auditData.determinismOutputHash,
     suppressedDomains: countSuppressedDomains(auditData),
-    rulesApplied: governanceRulesApplied.length,
-  });
+    rulesApplied: governanceRulesApplied.length});
 }
 
 function countSuppressedDomains(auditData: PipelineAuditData): number {
@@ -686,8 +671,7 @@ export async function savePipelineAudit(
         determinism_input_hash: auditData.determinismInputHash,
         determinism_output_hash: auditData.determinismOutputHash,
         processing_time_ms: auditData.processingTimeMs,
-        pipeline_version: auditData.pipelineVersion,
-      });
+        pipeline_version: auditData.pipelineVersion});
 
     if (error) {
       console.error('[PipelineAudit] Failed to save:', error);
@@ -775,8 +759,7 @@ export async function fetchPipelineAudits(
       determinismInputHash: row.determinism_input_hash || '',
       determinismOutputHash: row.determinism_output_hash || '',
       processingTimeMs: row.processing_time_ms || 0,
-      pipelineVersion: row.pipeline_version || '2.0.0',
-    }));
+      pipelineVersion: row.pipeline_version || '2.0.0'}));
   } catch (err) {
     console.error('[PipelineAudit] Exception fetching:', err);
     return [];
@@ -809,8 +792,7 @@ export async function getSuppressionAnalytics(
       suppressionsByDomain: {},
       mostCommonReasons: [],
       avgSqiGlobal: 0,
-      avgProcessingTimeMs: 0,
-    };
+      avgProcessingTimeMs: 0};
   }
 
   const suppressionsByDomain: Record<string, number> = {
@@ -823,8 +805,7 @@ export async function getSuppressionAnalytics(
     cognitive: 0,
     circadian: 0,
     temperature: 0,
-    inflammation: 0,
-  };
+    inflammation: 0};
 
   const reasonCounts: Record<string, number> = {};
 
@@ -871,8 +852,7 @@ export async function getSuppressionAnalytics(
     suppressionsByDomain,
     mostCommonReasons,
     avgSqiGlobal,
-    avgProcessingTimeMs,
-  };
+    avgProcessingTimeMs};
 }
 
 // ============================================

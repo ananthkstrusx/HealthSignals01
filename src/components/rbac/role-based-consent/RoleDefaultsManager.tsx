@@ -19,8 +19,7 @@ export const RoleDefaultsManager: React.FC<RoleDefaultsManagerProps> = ({
   applicationPages,
   roleDefaults,
   pagesByCategory,
-  onUpdateRoleDefault,
-}) => {
+  onUpdateRoleDefault}) => {
   const getRoleDefault = (role: string, pageKey: string): boolean => {
     const roleDefault = roleDefaults.find(
       rd => rd.role === role && rd.page_key === pageKey

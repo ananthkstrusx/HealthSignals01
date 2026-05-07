@@ -46,9 +46,7 @@ export function CameraDashboard() {
         metrics: {
           heartRate: config.status === 'active' ? 65 + Math.floor(Math.random() * 20) : undefined,
           respiratoryRate: config.status === 'active' ? 14 + Math.floor(Math.random() * 6) : undefined,
-          alertLevel: config.status === 'active' ? 'normal' : 'warning',
-        },
-      }));
+          alertLevel: config.status === 'active' ? 'normal' : 'warning'}}));
       setCameras(feeds);
     } catch (error) {
       console.error('Error loading cameras:', error);
@@ -58,8 +56,7 @@ export function CameraDashboard() {
   const [dataRetention] = useState({
     currentDays: 45,
     maxDays: 60,
-    storageUsed: 75,
-  });
+    storageUsed: 75});
 
   const getStatusColor = (status: string) => {
     switch (status) {

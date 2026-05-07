@@ -27,21 +27,17 @@ const MODULE_ICONS: Record<NCEModuleId, React.ReactNode> = {
   cross_modal: <Cpu className="h-4 w-4" />,
   temporal: <Navigation className="h-4 w-4" />,
   cognitive: <Brain className="h-4 w-4" />,
-  trust: <ShieldCheck className="h-4 w-4" />,
-};
+  trust: <ShieldCheck className="h-4 w-4" />};
 
 const MODULE_LABELS: Record<NCEModuleId, string> = {
   face: 'Face Encoder', eye: 'Eye Tracker', physio: 'Physio Signals',
   eeg: 'EEG (Optional)', cross_modal: 'Cross-Modal Mapper',
-  temporal: 'Temporal Engine', cognitive: 'Cognitive State', trust: 'Trust Layer',
-};
+  temporal: 'Temporal Engine', cognitive: 'Cognitive State', trust: 'Trust Layer'};
 
 const RISK_COLORS: Record<RiskLevel, string> = {
-  low: 'text-green-600', medium: 'text-yellow-600', high: 'text-orange-600', critical: 'text-red-600',
-};
+  low: 'text-green-600', medium: 'text-yellow-600', high: 'text-orange-600', critical: 'text-red-600'};
 const RISK_BG: Record<RiskLevel, string> = {
-  low: 'bg-green-500', medium: 'bg-yellow-500', high: 'bg-orange-500', critical: 'bg-red-500',
-};
+  low: 'bg-green-500', medium: 'bg-yellow-500', high: 'bg-orange-500', critical: 'bg-red-500'};
 
 function BandedMetric({ label, bv }: { label: string; bv: BandedValue }) {
   return (
@@ -79,12 +75,10 @@ export default function NeuroCognitivePage() {
       spO2: latestScan?.vitals?.spo2 ?? 97,
       respiratoryRate: latestScan?.vitals?.respiratoryRate ?? 16,
       hrvSDNN: latestScan?.vitals?.hrv ?? 42,
-      signalQualityScore: latestScan?.signalQualityScore ?? 0.82,
-    },
+      signalQualityScore: latestScan?.signalQualityScore ?? 0.82},
     face: latestScan?.nceFeatures?.faceInput ?? undefined,
     eye: latestScan?.nceFeatures?.eyeInput ?? undefined,
-    eeg: eegData ?? undefined,
-  }), [latestScan, eegData]);
+    eeg: eegData ?? undefined}), [latestScan, eegData]);
 
   const engine = useMemo(() => new NeuroCognitiveEngine(), []);
 

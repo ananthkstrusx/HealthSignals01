@@ -17,8 +17,7 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
-} from '@/components/ui/dialog';
+  DialogTrigger} from '@/components/ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 interface MedicationsManagementTabProps {
@@ -167,8 +166,7 @@ export const MedicationsManagementTab: React.FC<MedicationsManagementTabProps> =
       queryClient.invalidateQueries({ queryKey: ['senior-medications'] });
       toast({
         title: 'Success',
-        description: 'Medication added successfully',
-      });
+        description: 'Medication added successfully'});
       setIsAddDialogOpen(false);
       resetForm();
     },
@@ -176,8 +174,7 @@ export const MedicationsManagementTab: React.FC<MedicationsManagementTabProps> =
       toast({
         title: 'Error',
         description: `Failed to add medication: ${error.message}`,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   });
 
@@ -209,15 +206,13 @@ export const MedicationsManagementTab: React.FC<MedicationsManagementTabProps> =
       queryClient.invalidateQueries({ queryKey: ['medication-compliance-today'] });
       toast({
         title: 'Success',
-        description: 'Medication compliance recorded',
-      });
+        description: 'Medication compliance recorded'});
     },
     onError: (error: Error) => {
       toast({
         title: 'Error',
         description: `Failed to record: ${error.message}`,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   });
 
@@ -235,15 +230,13 @@ export const MedicationsManagementTab: React.FC<MedicationsManagementTabProps> =
       queryClient.invalidateQueries({ queryKey: ['senior-medications'] });
       toast({
         title: 'Success',
-        description: 'Medication deactivated successfully',
-      });
+        description: 'Medication deactivated successfully'});
     },
     onError: (error: Error) => {
       toast({
         title: 'Error',
         description: `Failed to deactivate: ${error.message}`,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   });
 
@@ -262,8 +255,7 @@ export const MedicationsManagementTab: React.FC<MedicationsManagementTabProps> =
       toast({
         title: 'Error',
         description: 'Please fill in all required fields',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 

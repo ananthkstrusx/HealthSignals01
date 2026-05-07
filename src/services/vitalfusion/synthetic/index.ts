@@ -71,19 +71,15 @@ export class SyntheticPipelineOrchestrator {
       signalQuality: {
         snr: rppgOutput.qualityScore * 25,
         motionArtifact: motionAugmentation.overallMotionScore,
-        illuminationStability: 0.85,
-      },
+        illuminationStability: 0.85},
       stability: {
         temporalConsistency: 0.9,
-        baselineDeviation: 0.1,
-      },
+        baselineDeviation: 0.1},
       modelOutputs: [0.82, 0.85, 0.81, 0.84, 0.83],
       demographicFit: {
         fitzpatrickType: 3,
         ageGroup: '31-45',
-        representationScore: 0.88,
-      },
-    });
+        representationScore: 0.88}});
     
     // Log to governance
     governanceManager.logAudit({
@@ -93,10 +89,8 @@ export class SyntheticPipelineOrchestrator {
       metadata: {
         type: 'complete_sample',
         confidence: confidence.finalConfidence,
-        riskBand: biomarkerFeatures.riskBand,
-      },
-      complianceTags: ['fda'],
-    });
+        riskBand: biomarkerFeatures.riskBand},
+      complianceTags: ['fda']});
     
     return {
       rppg: rppgOutput,
@@ -104,8 +98,7 @@ export class SyntheticPipelineOrchestrator {
       skinAugmentation,
       motionAugmentation,
       biomarkerFeatures,
-      confidence,
-    };
+      confidence};
   }
 }
 

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { memo,  useState  } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -14,8 +14,7 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogTrigger,
-} from '@/components/ui/alert-dialog';
+  AlertDialogTrigger} from '@/components/ui/alert-dialog';
 
 const OccupationEnvironmentTab = () => {
   const { entries, isLoading, addEntry, updateEntry, deleteEntry, addSampleData } = useOccupationEnvironment();

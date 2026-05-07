@@ -122,8 +122,7 @@ export const useITSMData = (filters?: TicketFilters) => {
         assigned_team: ticketData.assigned_team,
         lovable_module: ticketData.lovable_module,
         diagnostic_data: ticketData.diagnostic_data,
-        ai_classification: ticketData.ai_classification,
-      } as any)
+        ai_classification: ticketData.ai_classification} as any)
       .select()
       .single();
 
@@ -134,8 +133,7 @@ export const useITSMData = (filters?: TicketFilters) => {
       ticket_id: (data as any).id,
       action: 'ticket_created',
       new_value: 'Open',
-      performed_by: user.id,
-    } as any);
+      performed_by: user.id} as any);
 
     await fetchTickets();
     return data as unknown as SupportTicket;
@@ -158,8 +156,7 @@ export const useITSMData = (filters?: TicketFilters) => {
         action: 'status_changed',
         field_changed: 'status',
         new_value: updates.status,
-        performed_by: user.id,
-      } as any);
+        performed_by: user.id} as any);
     }
 
     await fetchTickets();
@@ -182,6 +179,5 @@ export const useITSMData = (filters?: TicketFilters) => {
     createTicket,
     updateTicket,
     refreshTickets: fetchTickets,
-    getTicketStats,
-  };
+    getTicketStats};
 };

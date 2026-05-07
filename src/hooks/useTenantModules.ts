@@ -41,8 +41,7 @@ export const useTenantModules = () => {
       return new Set(modules.map(m => m.module_id));
     },
     enabled: !!user && !permissionsLoading,
-    staleTime: 5 * 60 * 1000,
-  });
+    staleTime: 5 * 60 * 1000});
 
   const shouldFilterByTenant = !isSuperUser && enabledModules && enabledModules.size > 0;
 
@@ -56,6 +55,5 @@ export const useTenantModules = () => {
     isLoading,
     isSuperUser,
     shouldFilterByTenant: !!shouldFilterByTenant,
-    isModuleEnabled,
-  };
+    isModuleEnabled};
 };

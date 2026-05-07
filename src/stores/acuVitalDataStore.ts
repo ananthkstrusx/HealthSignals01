@@ -129,8 +129,7 @@ export const useAcuVitalDataStore = create<AcuVitalDataState>()(
         console.log('📊 AcuVital Store: Setting latest scan', {
           scanId: scan.scanId,
           vitals: scan.vitals,
-          biomarkers: scan.biomarkers,
-        });
+          biomarkers: scan.biomarkers});
         return {
           latestScan: scan,
           scanHistory: [scan, ...state.scanHistory].slice(0, MAX_HISTORY),
@@ -145,8 +144,7 @@ export const useAcuVitalDataStore = create<AcuVitalDataState>()(
       }),
       
       setScanInProgress: (inProgress: boolean) => set({
-        isScanInProgress: inProgress,
-      }),
+        isScanInProgress: inProgress}),
       
       getVitals: () => get().latestScan?.vitals ?? null,
       
@@ -154,18 +152,14 @@ export const useAcuVitalDataStore = create<AcuVitalDataState>()(
       
       getSignalQuality: () => get().latestScan?.signalQualityScore ?? 0,
       
-      getLastUpdated: () => get().latestScan?.timestamp ?? null,
-    }),
+      getLastUpdated: () => get().latestScan?.timestamp ?? null}),
     {
       name: 'acuvital-scan-storage',
       storage: createJSONStorage(() => sessionStorage, {
-        reviver: dateReviver,
-      }),
+        reviver: dateReviver}),
       partialize: (state) => ({
         latestScan: state.latestScan,
-        scanHistory: state.scanHistory,
-      }),
-    }
+        scanHistory: state.scanHistory})}
   )
 );
 
@@ -196,15 +190,13 @@ export function populateAcuVitalStore(
     spo2: src.spo2 ?? null,
     respiratoryRate: src.respiratory_rate ?? src.respiratoryRate ?? null,
     hrv: src.hrv ?? src.hrv_sdnn ?? src.hrv_rmssd ?? null,
-    temperature: src.temperature ?? null,
-  });
+    temperature: src.temperature ?? null});
 
   const mapBiomarkers = (src: Record<string, any>): AcuVitalBiomarkersData => ({
     hemoglobin: src.hemoglobin ?? null,
     glucose: src.glucose ?? null,
     hba1c: src.hba1c ?? null,
-    cholesterol: src.cholesterol ?? src.cholesterol_total ?? null,
-  });
+    cholesterol: src.cholesterol ?? src.cholesterol_total ?? null});
 
   const scan: AcuVitalScanRecord = {
     scanId,
@@ -218,8 +210,7 @@ export function populateAcuVitalStore(
     rawBiomarkers: rawBiomarkersInput ? mapBiomarkers(rawBiomarkersInput) : undefined,
     cglMetadata: cglMetadata ?? undefined,
     screeningResult: screeningResult ?? undefined,
-    nceFeatures: nceFeatures ?? undefined,
-  };
+    nceFeatures: nceFeatures ?? undefined};
   
   useAcuVitalDataStore.getState().setLatestScan(scan);
   
@@ -229,6 +220,5 @@ export function populateAcuVitalStore(
     biomarkers: scan.biomarkers,
     cglMode: cglMetadata?.mode ?? 'none',
     screening: screeningResult?.finalPriority ?? 'none',
-    signalQuality: signalQualityScore,
-  });
+    signalQuality: signalQualityScore});
 }

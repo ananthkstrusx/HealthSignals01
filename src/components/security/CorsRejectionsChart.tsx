@@ -58,8 +58,7 @@ export default function CorsRejectionsChart({ timeRange, detailed = false }: Cor
       const chartData: ChartData[] = Array.from(originCounts.entries())
         .map(([origin, rejections]) => ({
           origin: origin.length > 30 ? origin.substring(0, 27) + "..." : origin,
-          rejections,
-        }))
+          rejections}))
         .sort((a, b) => b.rejections - a.rejections)
         .slice(0, detailed ? 15 : 10);
 

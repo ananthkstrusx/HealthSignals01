@@ -46,8 +46,7 @@ export function applyContextualLoad(ptiState: PTIState, context: ContextualInput
     return {
       hasContext: false,
       contextNarrative: 'No contextual factors have been provided.',
-      anchoredInterpretation: ptiState.narrative,
-    };
+      anchoredInterpretation: ptiState.narrative};
   }
 
   const factorStr = factors.join(', ');
@@ -67,6 +66,5 @@ export function applyContextualLoad(ptiState: PTIState, context: ContextualInput
   return {
     hasContext: true,
     contextNarrative,
-    anchoredInterpretation: sanitizeNarrative(anchoredInterpretation),
-  };
+    anchoredInterpretation: sanitizeNarrative(anchoredInterpretation)};
 }

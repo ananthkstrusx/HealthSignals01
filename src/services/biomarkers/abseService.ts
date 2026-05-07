@@ -48,8 +48,7 @@ const VALIDATION_RANGES: Record<string, { min: number; max: number }> = {
   systolic_bp: { min: 70, max: 220 },
   diastolic_bp: { min: 40, max: 140 },
   hemoglobin: { min: 5, max: 20 },
-  glucose: { min: 40, max: 400 },
-};
+  glucose: { min: 40, max: 400 }};
 
 // v8.5.0: Only reject zeros (suppression signals), not valid physiological values
 function isValidValue(type: string, value: number | null | undefined): boolean {
@@ -183,8 +182,7 @@ export async function stabilizeBiomarkers(
         scan_timestamp: new Date().toISOString(),
         signal_quality_score: clampedQualityScore,
         convergence_status: stabilityScore > 0.7 ? 'converged' : 'converging',
-        sqi_threshold_passed: true,
-      })
+        sqi_threshold_passed: true})
       .select('id, created_at')
       .single();
     
@@ -224,8 +222,7 @@ export async function stabilizeBiomarkers(
         stability_score: stabilityScore,
         coherence_score: reading.confidence,
         confidence_score: reading.confidence,
-        environment_score: reading.confidence * 0.9,
-      },
+        environment_score: reading.confidence * 0.9},
       stabilized_values: {
         hemoglobin: reading.hemoglobin,
         hba1c: null, // Not directly measured
@@ -235,12 +232,9 @@ export async function stabilizeBiomarkers(
           heart_rate: reading.heartRate ?? 0,
           systolic_bp: reading.systolicBP ?? 0,
           diastolic_bp: reading.diastolicBP ?? 0,
-          spo2: reading.spo2 ?? 0,
-        },
-      },
+          spo2: reading.spo2 ?? 0}},
       coherence_violations: [],
-      corrections_applied: [],
-    };
+      corrections_applied: []};
   } catch (error) {
     console.error('[ABSE] Stabilization failed:', error);
     return null;
@@ -271,8 +265,7 @@ export async function getUserBaseline(userId: string): Promise<ABSEBaseline | nu
       systolicBP: null,
       diastolicBP: null,
       hemoglobin: null,
-      glucose: null,
-    };
+      glucose: null};
     
     // Map anchor values to baseline
     for (const anchor of data) {
@@ -323,8 +316,7 @@ async function updateBaseline(userId: string, reading: ABSEReading): Promise<voi
           anchor_unit: unit,
           source_type: 'PASSIVE_LEARNING',
           source_table: 'abse_baseline',
-          source_date: now,
-        });
+          source_date: now});
       }
     };
     
@@ -394,8 +386,7 @@ export async function getStabilizedHistory(userId: string, limit = 30): Promise<
         diastolicBP: null,
         hemoglobin: null,
         glucose: null,
-        confidence: (scan.signal_quality_score || 50) / 100,
-      };
+        confidence: (scan.signal_quality_score || 50) / 100};
       
       scanOutputs.forEach((o: any) => {
         switch (o.metric_type) {
@@ -414,8 +405,7 @@ export async function getStabilizedHistory(userId: string, limit = 30): Promise<
         id: scan.id,
         scanDate: scan.created_at,
         stabilityScore: (scan.signal_quality_score || 50) / 100,
-        vitals,
-      };
+        vitals};
     });
   } catch (error) {
     console.error('[ABSE] Failed to fetch history:', error);
@@ -442,8 +432,7 @@ export async function getDeviceCalibration(deviceId: string): Promise<DeviceCali
     return {
       deviceId,
       deviceModel: data.source || 'Unknown',
-      calibrationCoefficients: {},
-    };
+      calibrationCoefficients: {}};
   } catch (error) {
     console.error('[ABSE] Failed to fetch calibration:', error);
     return null;
@@ -470,14 +459,12 @@ export async function ensureDeviceCalibration(): Promise<{ deviceId: string; pro
             user_id: user.data.user.id,
             calibration_type: 'device',
             metric_type: 'device_profile',
-            source: `${deviceInfo.model}|${deviceInfo.manufacturer}|${deviceInfo.os_version}`,
-          });
+            source: `${deviceInfo.model}|${deviceInfo.manufacturer}|${deviceInfo.os_version}`});
         
         profile = {
           deviceId,
           deviceModel: deviceInfo.model,
-          calibrationCoefficients: {},
-        };
+          calibrationCoefficients: {}};
       }
     } catch (error) {
       console.error('[ABSE] Failed to create calibration:', error);

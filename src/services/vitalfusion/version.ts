@@ -11,8 +11,7 @@ export const VITALFUSION_VERSION = {
   core: '2.5.0-deprecated',
   build: '2025-01-26',
   codename: 'AcuVital One Migration',
-  deprecated: true,
-};
+  deprecated: true};
 
 export const VITALFUSION_BUILD_DATE = '2025-01-26';
 export const VITALFUSION_CODENAME = 'AcuVital One Migration';
@@ -23,6 +22,5 @@ export function getVersionInfo() {
     buildDate: VITALFUSION_BUILD_DATE,
     codename: VITALFUSION_CODENAME,
     deprecated: true,
-    migrateTo: 'AcuVital One',
-  };
+    migrateTo: 'AcuVital One'};
 }

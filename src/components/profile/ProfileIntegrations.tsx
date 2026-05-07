@@ -23,8 +23,7 @@ const ProfileIntegrations: React.FC<ProfileIntegrationsProps> = ({
     fhir_patient_resource: profileData?.integrations?.fhir_patient_resource || '',
     external_emr_id: profileData?.integrations?.external_emr_id || '',
     linked_devices: profileData?.integrations?.linked_devices || [],
-    last_sync_date: profileData?.integrations?.last_sync_date || null,
-  });
+    last_sync_date: profileData?.integrations?.last_sync_date || null});
   const [submitting, setSubmitting] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -45,8 +44,7 @@ const ProfileIntegrations: React.FC<ProfileIntegrationsProps> = ({
       
       toast({
         title: "Sync complete",
-        description: "Successfully synchronized with external systems",
-      });
+        description: "Successfully synchronized with external systems"});
     }, 2000);
   };
 

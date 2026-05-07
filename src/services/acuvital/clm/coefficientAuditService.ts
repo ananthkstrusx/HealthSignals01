@@ -45,8 +45,7 @@ class CoefficientAuditService {
         reason,
         source,
         version_from: versionFrom ?? null,
-        version_to: versionTo ?? null,
-      });
+        version_to: versionTo ?? null});
 
     if (error) {
       console.warn('⚠️ CLM Audit: Failed to log change:', error.message);
@@ -89,8 +88,7 @@ class CoefficientAuditService {
       source: row.source as AuditEntry['source'],
       versionFrom: row.version_from,
       versionTo: row.version_to,
-      createdAt: row.created_at,
-    }));
+      createdAt: row.created_at}));
   }
 
   /**

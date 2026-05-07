@@ -5,8 +5,7 @@ import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+  DialogTitle} from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -36,8 +35,7 @@ export function NewAdmissionDialog({
   open,
   onOpenChange,
   mode,
-  onAdmissionCreated,
-}: NewAdmissionDialogProps) {
+  onAdmissionCreated}: NewAdmissionDialogProps) {
   const { user } = useAuth();
   const [patients, setPatients] = useState<Profile[]>([]);
   const [isLoadingPatients, setIsLoadingPatients] = useState(false);
@@ -136,8 +134,7 @@ export function NewAdmissionDialog({
         chief_complaint: chiefComplaint || null,
         admitting_diagnosis_text: admittingDiagnosis || null,
         acuity_level: acuityLevel,
-        code_status: codeStatus,
-      };
+        code_status: codeStatus};
 
       // Add mode-specific fields
       if (mode === "inpatient") {

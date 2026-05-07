@@ -16,8 +16,7 @@ import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
+  DialogTitle} from '@/components/ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { CheckCircle2, XCircle, Clock, AlertCircle, User, ArrowRight } from 'lucide-react';
 import { useRoleApprovals } from '@/hooks/useRoleApprovals';

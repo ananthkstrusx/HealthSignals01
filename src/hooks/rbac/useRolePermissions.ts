@@ -90,8 +90,7 @@ export const useRolePermissions = () => {
       toast({
         title: 'Warning',
         description: 'Using default permissions. Database connection may be unavailable.',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }
@@ -204,8 +203,7 @@ export const useRolePermissions = () => {
         
         toast({
           title: 'Success',
-          description: `Role permissions saved successfully (${successCount} permissions)`,
-        });
+          description: `Role permissions saved successfully (${successCount} permissions)`});
         
         // Update state to match what was actually saved
         setRolePermissions(validRolePermissions);
@@ -213,8 +211,7 @@ export const useRolePermissions = () => {
       } else {
         toast({
           title: 'Success',
-          description: 'Role permissions cleared successfully',
-        });
+          description: 'Role permissions cleared successfully'});
         setInitialized(true);
       }
       

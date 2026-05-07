@@ -23,8 +23,7 @@ import {
   SPO2_RISK_BANDS,
   GLUCOSE_RISK_BANDS,
   RESPIRATORY_RISK_INTERPRETATIONS,
-  NEURO_RISK_INTERPRETATIONS,
-} from '@/config/acuvitalRiskBands.config';
+  NEURO_RISK_INTERPRETATIONS} from '@/config/acuvitalRiskBands.config';
 
 // ============================================================================
 // TYPES
@@ -113,8 +112,7 @@ const POPULATION_BASELINES: Record<MetricType, PopulationRange> = {
   cholesterol: { populationMean: 180, normalMin: 0, normalMax: 200, unit: 'mg/dL' },
   neuro_risk: { populationMean: 20, normalMin: 0, normalMax: 30, unit: 'score' },
   respiratory_risk: { populationMean: 20, normalMin: 0, normalMax: 30, unit: 'score' },
-  temperature: { populationMean: 36.8, normalMin: 36.1, normalMax: 37.2, unit: '°C' },
-};
+  temperature: { populationMean: 36.8, normalMin: 36.1, normalMax: 37.2, unit: '°C' }};
 
 const METRIC_RISK_BANDS: Record<MetricType, RiskBandDefinition[] | null> = {
   heart_rate: HEART_RATE_RISK_BANDS,
@@ -128,8 +126,7 @@ const METRIC_RISK_BANDS: Record<MetricType, RiskBandDefinition[] | null> = {
   cholesterol: null,
   neuro_risk: null, // Uses qualitative
   respiratory_risk: null, // Uses qualitative
-  temperature: null,
-};
+  temperature: null};
 
 // ============================================================================
 // CALIBRATION STATE MANAGEMENT
@@ -204,8 +201,7 @@ function inflateRange(
   
   return {
     inflatedMin: Math.max(0, centerValue - inflatedHalf),
-    inflatedMax: centerValue + inflatedHalf,
-  };
+    inflatedMax: centerValue + inflatedHalf};
 }
 
 // ============================================================================
@@ -317,8 +313,7 @@ export function calculatePopulationBaselineFallback(
     rangeInflationFactor: inflationFactor,
     scansUntilCalibrated: scansRemaining,
     fallbackTooltip,
-    demographicAdjustmentApplied: !!adjustedBaselines,
-  };
+    demographicAdjustmentApplied: !!adjustedBaselines};
 }
 
 // ============================================================================
@@ -335,8 +330,7 @@ export function createInitialCalibrationState(): CalibrationState {
     convergenceScore: 0,
     temporalVariance: 0.3, // High initial variance
     biasUncertainty: DEFAULT_BIAS_UNCERTAINTY,
-    lastCalibrationAt: null,
-  };
+    lastCalibrationAt: null};
 }
 
 /**
@@ -370,8 +364,7 @@ export function updateCalibrationState(
     convergenceScore,
     temporalVariance: newVariance,
     biasUncertainty: newBiasUncertainty,
-    lastCalibrationAt: isStableScan ? new Date() : currentState.lastCalibrationAt,
-  };
+    lastCalibrationAt: isStableScan ? new Date() : currentState.lastCalibrationAt};
 }
 
 // ============================================================================

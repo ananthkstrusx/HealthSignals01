@@ -205,8 +205,7 @@ const AIDeploymentsPage: React.FC = () => {
     const config: Record<string, string> = {
       open: 'bg-red-100 text-red-800',
       fixed: 'bg-yellow-100 text-yellow-800',
-      verified: 'bg-green-100 text-green-800',
-    };
+      verified: 'bg-green-100 text-green-800'};
     return <Badge className={config[status] || config.open}>{status}</Badge>;
   };
 
@@ -215,8 +214,7 @@ const AIDeploymentsPage: React.FC = () => {
       dev: 'bg-blue-100 text-blue-800',
       test: 'bg-amber-100 text-amber-800',
       prod: 'bg-green-100 text-green-800',
-      research: 'bg-purple-100 text-purple-800',
-    };
+      research: 'bg-purple-100 text-purple-800'};
     return <Badge className={config[env] || 'bg-gray-100 text-gray-800'}>{env}</Badge>;
   };
 

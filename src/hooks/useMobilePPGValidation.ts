@@ -72,8 +72,7 @@ export function useMobilePPGValidation() {
       motionLevel,
       context: input.context || 'unknown',
       sqiValid: baseVitals.sqiValid,
-      signalDurationSeconds: input.signalDurationSeconds,
-    });
+      signalDurationSeconds: input.signalDurationSeconds});
     
     // Apply stabilized values
     const stabilizedVitals: PPGValidatedVitals = {
@@ -87,27 +86,22 @@ export function useMobilePPGValidation() {
         ...baseVitals.hrResult,
         value: null,
         status: 'unavailable',
-        reason: emergencyResult.reason,
-      } : baseVitals.hrResult,
+        reason: emergencyResult.reason} : baseVitals.hrResult,
       hrvResult: emergencyResult.blockedVitals.includes('hrv') ? {
         ...baseVitals.hrvResult,
         rmssd: null,
         status: 'unavailable',
-        reason: emergencyResult.reason,
-      } : baseVitals.hrvResult,
+        reason: emergencyResult.reason} : baseVitals.hrvResult,
       spo2Result: emergencyResult.blockedVitals.includes('spo2') ? {
         ...baseVitals.spo2Result,
         value: null,
         status: 'unavailable',
-        reason: emergencyResult.reason,
-      } : baseVitals.spo2Result,
+        reason: emergencyResult.reason} : baseVitals.spo2Result,
       hydrationResult: emergencyResult.blockedVitals.includes('hydration') ? {
         ...baseVitals.hydrationResult,
         value: null,
         status: 'unavailable',
-        reason: emergencyResult.reason,
-      } : baseVitals.hydrationResult,
-    };
+        reason: emergencyResult.reason} : baseVitals.hydrationResult};
     
     // Log for determinism verification
     logDeterministicExecution(
@@ -123,8 +117,7 @@ export function useMobilePPGValidation() {
         spo2: stabilizedVitals.spo2,
         hydration: stabilizedVitals.hydration,
         blockedVitals: emergencyResult.blockedVitals,
-        stabilizationApplied: emergencyResult.shouldBlock,
-      }
+        stabilizationApplied: emergencyResult.shouldBlock}
     );
     
     return {
@@ -133,9 +126,7 @@ export function useMobilePPGValidation() {
       mobileThresholdsUsed: isNative,
       platformInfo: {
         isNative,
-        platform,
-      },
-    };
+        platform}};
   }, [isNative, platform, mobileThresholds]);
   
   /**
@@ -143,14 +134,12 @@ export function useMobilePPGValidation() {
    */
   const getThresholds = useCallback(() => ({
     emergency: EMERGENCY_THRESHOLDS,
-    mobile: mobileThresholds,
-  }), [mobileThresholds]);
+    mobile: mobileThresholds}), [mobileThresholds]);
   
   return {
     validatePPGForMobile,
     getThresholds,
     isNative,
     platform,
-    mobileThresholds,
-  };
+    mobileThresholds};
 }

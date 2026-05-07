@@ -25,8 +25,7 @@ const RELIABILITY_WEIGHTS = {
   sqi: 0.35,
   motion: 0.25,
   amplitude: 0.25,
-  skinExposure: 0.15,
-};
+  skinExposure: 0.15};
 
 /**
  * Compute reliability score for a single ROI signal.
@@ -52,8 +51,7 @@ export function scoreROIReliability(
     motionStability,
     signalAmplitude,
     skinExposure,
-    overallReliability: Math.max(0, Math.min(1, overallReliability)),
-  };
+    overallReliability: Math.max(0, Math.min(1, overallReliability))};
 }
 
 /**

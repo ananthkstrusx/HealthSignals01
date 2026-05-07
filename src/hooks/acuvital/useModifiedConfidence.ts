@@ -57,11 +57,9 @@ export function useModifiedConfidence(
           base: baseConfidence,
           techniqueAdjustment: 0,
           final: baseConfidence,
-          techniquesApplied: [],
-        },
+          techniquesApplied: []},
         wasReduced: false,
-        wasBoosted: false,
-      };
+        wasBoosted: false};
     }
 
     const adjusted = applyConfidenceModifiers(baseConfidence, modifiers);
@@ -73,11 +71,9 @@ export function useModifiedConfidence(
         base: baseConfidence,
         techniqueAdjustment: adjustment,
         final: adjusted,
-        techniquesApplied: modifiers.techniquesComputed,
-      },
+        techniquesApplied: modifiers.techniquesComputed},
       wasReduced: adjustment < 0,
-      wasBoosted: adjustment > 0,
-    };
+      wasBoosted: adjustment > 0};
   }, [baseConfidence, modifiers]);
 }
 

@@ -19,8 +19,7 @@ import {
   PriorLearningResult,
   CoefficientRange,
   TransferGap,
-  SYNTHETIC_FAIRNESS_THRESHOLDS,
-} from '@/types/syntheticFairnessTypes';
+  SYNTHETIC_FAIRNESS_THRESHOLDS} from '@/types/syntheticFairnessTypes';
 import { FairnessReport } from '@/types/syntheticPipelineTypes';
 
 export class FairnessPriorLearningService {
@@ -46,11 +45,9 @@ export class FairnessPriorLearningService {
         hrErrorDelta: report.maxHRErrorDelta,
         sqiDelta: report.maxSQIDelta,
         sbpErrorDelta: report.maxSBPErrorDelta ?? 0,
-        dbpErrorDelta: report.maxDBPErrorDelta ?? 0,
-      },
+        dbpErrorDelta: report.maxDBPErrorDelta ?? 0},
       coefficientSignature: this.generateCoefficientSignature(report),
-      subgroupAffected: this.identifyAffectedSubgroups(report),
-    };
+      subgroupAffected: this.identifyAffectedSubgroups(report)};
 
     console.log('📝 Recording fairness failure pattern:', pattern.id);
 
@@ -75,10 +72,8 @@ export class FairnessPriorLearningService {
         baselineComparison: {
           currentDelta: currentReport.maxHRErrorDelta,
           historicalMeanDelta: 0,
-          improvementPercent: 100,
-        },
-        details: 'No prior failures recorded. Cannot compare to baseline.',
-      };
+          improvementPercent: 100},
+        details: 'No prior failures recorded. Cannot compare to baseline.'};
     }
 
     // Compare to each historical failure
@@ -109,8 +104,7 @@ export class FairnessPriorLearningService {
       riskEscalated: recurrenceDetected,
       outperformsBaseline,
       baselineComparison,
-      details: this.generateDetails(recurrenceDetected, matchedPatterns, baselineComparison),
-    };
+      details: this.generateDetails(recurrenceDetected, matchedPatterns, baselineComparison)};
   }
 
   /**
@@ -124,8 +118,7 @@ export class FairnessPriorLearningService {
     if (historicalBaseline.length === 0) {
       return {
         valid: true,
-        reason: 'No historical baseline available for comparison.',
-      };
+        reason: 'No historical baseline available for comparison.'};
     }
 
     // Calculate mean historical deltas
@@ -139,16 +132,14 @@ export class FairnessPriorLearningService {
     if (hrImproved && sqiImproved) {
       return {
         valid: true,
-        reason: `Current run outperforms historical baseline by ${(this.improvementRequired * 100).toFixed(0)}%+.`,
-      };
+        reason: `Current run outperforms historical baseline by ${(this.improvementRequired * 100).toFixed(0)}%+.`};
     }
 
     return {
       valid: false,
       reason: `Current run does not sufficiently outperform historical baseline. ` +
               `HR: ${(currentReport.maxHRErrorDelta * 100).toFixed(2)}% vs baseline ${(meanHRDelta * 100).toFixed(2)}%. ` +
-              `SQI: ${(currentReport.maxSQIDelta * 100).toFixed(2)}% vs baseline ${(meanSQIDelta * 100).toFixed(2)}%.`,
-    };
+              `SQI: ${(currentReport.maxSQIDelta * 100).toFixed(2)}% vs baseline ${(meanSQIDelta * 100).toFixed(2)}%.`};
   }
 
   // ============= PRIVATE METHODS =============
@@ -229,8 +220,7 @@ export class FairnessPriorLearningService {
       return {
         currentDelta: current.maxHRErrorDelta,
         historicalMeanDelta: 0,
-        improvementPercent: 100,
-      };
+        improvementPercent: 100};
     }
 
     const historicalMeanDelta = history.historicalFailures.reduce(
@@ -244,8 +234,7 @@ export class FairnessPriorLearningService {
     return {
       currentDelta: current.maxHRErrorDelta,
       historicalMeanDelta,
-      improvementPercent,
-    };
+      improvementPercent};
   }
 
   private generateDetails(
@@ -297,8 +286,7 @@ export class FairnessPriorLearningService {
       totalFailures: FairnessPriorLearningService.localCache.length,
       lastFailure: FairnessPriorLearningService.localCache.length > 0
         ? FairnessPriorLearningService.localCache[FairnessPriorLearningService.localCache.length - 1].failedAt
-        : null,
-    };
+        : null};
   }
 
   /**

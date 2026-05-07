@@ -158,8 +158,7 @@ const NeuroPsychAIInterpretation: React.FC<AIInterpretationProps> = ({ assessmen
         title: "PyTorch Analysis Complete",
         description: cognitiveData 
           ? `Analysis with VitalFusion facial analytics integration completed` 
-          : `Model inference completed`,
-      });
+          : `Model inference completed`});
 
     } catch (error) {
       console.error('PyTorch ML analysis error:', error);

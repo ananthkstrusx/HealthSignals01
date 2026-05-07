@@ -5,8 +5,7 @@ import { ApplicationPage, PageConsent } from './pageConsents/types';
 import {
   fetchApplicationPages,
   fetchPageConsents,
-  upsertPageConsent,
-} from './pageConsents/pageConsentsService';
+  upsertPageConsent} from './pageConsents/pageConsentsService';
 import { hasValidConsent, updateConsentInList } from './pageConsents/pageConsentsUtils';
 import { usePageConsentsToasts } from './pageConsents/pageConsentsToasts';
 
@@ -120,8 +119,7 @@ export const usePageConsents = () => {
     revokePageConsent,
     hasConsent,
     refetchPages: loadApplicationPages,
-    refetchConsents: loadPageConsents,
-  };
+    refetchConsents: loadPageConsents};
 };
 
 // Re-export types for convenience

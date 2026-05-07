@@ -13,8 +13,7 @@ import {
   ECGDerivedLabels,
   RPPGSynthesisOutput,
   FairnessReport,
-  FitzpatrickType,
-} from '@/types/syntheticPipelineTypes';
+  FitzpatrickType} from '@/types/syntheticPipelineTypes';
 
 // Memory optimization constants
 const MAX_VALIDATION_SAMPLES = 10000; // Statistically sufficient for fairness audit
@@ -52,11 +51,9 @@ export class FairnessAutoRemediationService {
       rgbSignal: {
         red: downsample(rppg.rgbSignal.red),
         green: downsample(rppg.rgbSignal.green),
-        blue: downsample(rppg.rgbSignal.blue),
-      },
+        blue: downsample(rppg.rgbSignal.blue)},
       cheekSignal: downsample(rppg.cheekSignal),
-      foreheadSignal: downsample(rppg.foreheadSignal),
-    };
+      foreheadSignal: downsample(rppg.foreheadSignal)};
   }
 
   /**
@@ -82,8 +79,7 @@ export class FairnessAutoRemediationService {
         cheekSignal: [], // Empty - not needed for validation
         foreheadSignal: [], // Empty - not needed for validation
       },
-      labels,
-    };
+      labels};
   }
 
   /**
@@ -115,8 +111,7 @@ export class FairnessAutoRemediationService {
         sqiDelta: 0,
         report: this.createEmptyReport(),
         totalRecordsProcessed: 0,
-        passedThreshold: false,
-      };
+        passedThreshold: false};
     }
 
     // Step 1: Regenerate rPPG data with fairness compensation
@@ -216,8 +211,7 @@ export class FairnessAutoRemediationService {
       sqiDelta: report.maxSQIDelta,
       report,
       totalRecordsProcessed: totalProcessed,
-      passedThreshold,
-    };
+      passedThreshold};
   }
 
   /**
@@ -318,8 +312,7 @@ export class FairnessAutoRemediationService {
       sqiDelta: report.maxSQIDelta,
       report,
       totalRecordsProcessed: totalProcessed,
-      passedThreshold: report.allDeltasWithinThreshold,
-    };
+      passedThreshold: report.allDeltasWithinThreshold};
   }
 
   private createEmptyReport(): FairnessReport {
@@ -329,19 +322,16 @@ export class FairnessAutoRemediationService {
       generatedAt: new Date().toISOString(),
       fitzpatrickPerformance: {
         I: emptyMetrics, II: emptyMetrics, III: emptyMetrics,
-        IV: emptyMetrics, V: emptyMetrics, VI: emptyMetrics,
-      },
+        IV: emptyMetrics, V: emptyMetrics, VI: emptyMetrics},
       regionPerformance: {
         US: emptyMetrics, India: emptyMetrics, SE_Asia: emptyMetrics,
-        Middle_East: emptyMetrics, Israel: emptyMetrics, Mixed: emptyMetrics,
-      },
+        Middle_East: emptyMetrics, Israel: emptyMetrics, Mixed: emptyMetrics},
       genderPerformance: { male: emptyMetrics, female: emptyMetrics },
       maxHRErrorDelta: 0,
       maxArrhythmiaRecallDelta: 0,
       maxSQIDelta: 0,
       allDeltasWithinThreshold: false,
-      pipelineFailedOnViolation: true,
-    };
+      pipelineFailedOnViolation: true};
   }
 }
 

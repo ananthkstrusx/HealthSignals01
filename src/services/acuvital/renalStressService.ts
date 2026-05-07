@@ -161,24 +161,19 @@ const NARRATIVES: Record<RSCState, Record<RSCDirection, string>> = {
   LOW: {
     Improving: 'Cardio-renal load patterns appear favorable and continue to improve.',
     Stable: 'Cardio-renal load patterns appear low and stable.',
-    Worsening: 'Cardio-renal patterns are currently low, though recent trends show slight changes worth observing.',
-  },
+    Worsening: 'Cardio-renal patterns are currently low, though recent trends show slight changes worth observing.'},
   TRANSIENT: {
     Improving: 'Transient renal load signals are trending toward resolution.',
     Stable: 'Some patterns consistent with transient renal load were observed. Continued observation is recommended.',
-    Worsening: 'Patterns consistent with increasing renal load are emerging. Monitor for persistence.',
-  },
+    Worsening: 'Patterns consistent with increasing renal load are emerging. Monitor for persistence.'},
   REDUCED_RESILIENCE: {
     Improving: 'Although renal resilience has been reduced, recent patterns suggest gradual improvement.',
     Stable: 'Patterns suggest sustained renal load. Resilience to cardio-renal stress appears reduced.',
-    Worsening: 'Patterns consistent with increasing renal stress continue to persist and show worsening trends.',
-  },
+    Worsening: 'Patterns consistent with increasing renal stress continue to persist and show worsening trends.'},
   PERSISTENT: {
     Improving: 'Persistent renal load patterns are observed, though recent trends show early signs of improvement.',
     Stable: 'Sustained patterns suggest persistent cardio-renal load.',
-    Worsening: 'Persistent and worsening patterns consistent with increasing cardio-renal load.',
-  },
-};
+    Worsening: 'Persistent and worsening patterns consistent with increasing cardio-renal load.'}};
 
 // ============= MAIN COMPUTATION =============
 
@@ -188,8 +183,7 @@ export function computeRSCContext(input: RSCInput): RSCResult {
     return {
       state: 'LOW', direction: 'Stable', confidence: 0, ebraVigilanceModifier: 0,
       narrative: 'Insufficient data for renal stress context assessment.',
-      gatingPassed: false, gatingReason: gating.reason,
-    };
+      gatingPassed: false, gatingReason: gating.reason};
   }
 
   // Persistence validation: exclude non-persistent signals from slope computation

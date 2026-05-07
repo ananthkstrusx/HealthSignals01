@@ -28,8 +28,7 @@ export const ComprehensivePDFExport: React.FC<ComprehensivePDFExportProps> = ({
       // Show loading toast
       toast({
         title: "Generating PDF",
-        description: "Please wait while we prepare your report...",
-      });
+        description: "Please wait while we prepare your report..."});
 
       const element = contentRef.current;
       
@@ -93,8 +92,7 @@ export const ComprehensivePDFExport: React.FC<ComprehensivePDFExportProps> = ({
       toast({
         title: "PDF Generation Failed",
         description: "Failed to generate PDF. Please try again.",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return null;
     }
   };
@@ -113,8 +111,7 @@ export const ComprehensivePDFExport: React.FC<ComprehensivePDFExportProps> = ({
 
       toast({
         title: "PDF Downloaded",
-        description: "Your AI Biomarkers report has been downloaded successfully.",
-      });
+        description: "Your AI Biomarkers report has been downloaded successfully."});
     }
   };
 
@@ -140,14 +137,12 @@ export const ComprehensivePDFExport: React.FC<ComprehensivePDFExportProps> = ({
       
       toast({
         title: "Email Opened",
-        description: "Your email client has been opened. Download the PDF separately to attach it.",
-      });
+        description: "Your email client has been opened. Download the PDF separately to attach it."});
     } catch (error) {
       toast({
         title: "Email Failed",
         description: "Failed to open email client. Please try again.",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     }
   };
 
@@ -167,14 +162,12 @@ export const ComprehensivePDFExport: React.FC<ComprehensivePDFExportProps> = ({
       
       toast({
         title: "WhatsApp Opened",
-        description: "WhatsApp has been opened with your summary. Download the PDF separately to share the full report.",
-      });
+        description: "WhatsApp has been opened with your summary. Download the PDF separately to share the full report."});
     } catch (error) {
       toast({
         title: "WhatsApp Failed",
         description: "Failed to open WhatsApp. Please try again.",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     }
   };
 

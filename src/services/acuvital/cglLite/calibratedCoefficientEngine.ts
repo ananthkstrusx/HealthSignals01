@@ -16,8 +16,7 @@ import type {
   CGLConfig,
   CGLContext,
   CGLMetadata,
-  CGLOverlayResult,
-} from './types';
+  CGLOverlayResult} from './types';
 import type { MetricAdjustmentDeltas } from './coefficientReader';
 import { cglConfigLoader } from './cglConfigLoader';
 
@@ -48,8 +47,7 @@ const METRIC_TO_SYSTEM: Record<string, string> = {
   stressIndex: 'neuro',
   // Circadian
   circadianPhase: 'circadian',
-  sleepReadiness: 'circadian',
-};
+  sleepReadiness: 'circadian'};
 
 /**
  * Get the system dampening cap for a given metric.
@@ -155,8 +153,7 @@ export function applyCGLOverlayCalibratedMode(
       if (rawValue === null || rawValue === 0) {
         return {
           raw: rawValue ?? 0, adjusted: rawValue ?? 0, delta: 0,
-          confidence: 0, adjustmentApplied: false, skipReason: 'null_or_zero_raw',
-        };
+          confidence: 0, adjustmentApplied: false, skipReason: 'null_or_zero_raw'};
       }
 
       // Category check
@@ -164,8 +161,7 @@ export function applyCGLOverlayCalibratedMode(
       if (!category) {
         return {
           raw: rawValue, adjusted: rawValue, delta: 0,
-          confidence: context.signalQuality, adjustmentApplied: false, skipReason: 'unmapped_category',
-        };
+          confidence: context.signalQuality, adjustmentApplied: false, skipReason: 'unmapped_category'};
       }
 
       // Derive coefficient k from deltas (simplified: 1 + delta)
@@ -188,8 +184,7 @@ export function applyCGLOverlayCalibratedMode(
         delta: result.deltaApplied,
         confidence: context.signalQuality,
         adjustmentApplied: result.deltaApplied !== 0,
-        skipReason: result.gated ? 'confidence_gated' : undefined,
-      };
+        skipReason: result.gated ? 'confidence_gated' : undefined};
     };
 
     for (const [name, val] of Object.entries(rawVitals)) {
@@ -203,8 +198,7 @@ export function applyCGLOverlayCalibratedMode(
       mode: anyGated ? 'calibrated_gated' : (anyApplied ? 'calibrated_passive' : 'uncalibrated_raw'),
       coeffVersion: coeffDeltas?.coeffVersion ?? 'none',
       configVersion: cglConfig.configVersion,
-      adjustmentApplied: anyApplied,
-    };
+      adjustmentApplied: anyApplied};
 
     return { vitals: adjustedVitals, biomarkers: adjustedBiomarkers, metadata };
   } catch (error) {
@@ -235,14 +229,12 @@ function buildCalRawFallback(
     for (const [key, val] of Object.entries(values)) {
       result[key] = {
         raw: val ?? 0, adjusted: val ?? 0, delta: 0,
-        confidence: 0, adjustmentApplied: false, skipReason: 'failsafe_fallback',
-      };
+        confidence: 0, adjustmentApplied: false, skipReason: 'failsafe_fallback'};
     }
     return result;
   };
   return {
     vitals: toRaw(rawVitals),
     biomarkers: toRaw(rawBiomarkers),
-    metadata: { mode: 'calibrated_gated', coeffVersion: 'failsafe', configVersion, adjustmentApplied: false },
-  };
+    metadata: { mode: 'calibrated_gated', coeffVersion: 'failsafe', configVersion, adjustmentApplied: false }};
 }

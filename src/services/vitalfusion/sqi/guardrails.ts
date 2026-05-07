@@ -92,8 +92,7 @@ export const applyGuardrails = (biomarker: string, value: number | null): Guardr
         corrected: false,
         isUndefined: true,
         originalValue: value,
-        reason,
-      };
+        reason};
     }
 
     if (rule.max && value > rule.max) {
@@ -104,8 +103,7 @@ export const applyGuardrails = (biomarker: string, value: number | null): Guardr
         corrected: false,
         isUndefined: true,
         originalValue: value,
-        reason,
-      };
+        reason};
     }
 
     // Value is within bounds
@@ -140,8 +138,7 @@ export const applyGuardrails = (biomarker: string, value: number | null): Guardr
     corrected,
     originalValue: corrected ? value : undefined,
     reason,
-    isUndefined: false,
-  };
+    isUndefined: false};
 };
 
 /**

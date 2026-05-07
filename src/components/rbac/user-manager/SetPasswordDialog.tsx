@@ -67,8 +67,7 @@ export const SetPasswordDialog: React.FC<SetPasswordDialogProps> = ({
     
     toast({
       title: 'Secure Password Generated',
-      description: 'A secure 16-character password has been generated. The user will be required to change it on first login.',
-    });
+      description: 'A secure 16-character password has been generated. The user will be required to change it on first login.'});
   };
 
   const copyPasswordToClipboard = async () => {
@@ -77,8 +76,7 @@ export const SetPasswordDialog: React.FC<SetPasswordDialogProps> = ({
         await navigator.clipboard.writeText(password);
         toast({
           title: 'Password Copied',
-          description: 'Password has been copied to clipboard.',
-        });
+          description: 'Password has been copied to clipboard.'});
       } catch (error) {
         toast({
           title: 'Copy Failed',
@@ -156,8 +154,7 @@ export const SetPasswordDialog: React.FC<SetPasswordDialogProps> = ({
 
       toast({
         title: 'Password Set Successfully',
-        description: `Password has been set for ${userEmail}. ${requirePasswordChange ? 'User will be required to change it on first login.' : ''}`,
-      });
+        description: `Password has been set for ${userEmail}. ${requirePasswordChange ? 'User will be required to change it on first login.' : ''}`});
 
       // Call onPasswordSet callback if provided
       if (onPasswordSet) {

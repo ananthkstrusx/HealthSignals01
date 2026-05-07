@@ -28,8 +28,7 @@ export const F_CRC_TRAINING_AUTHORITY: SystemAuthority = {
         'BP variability and persistence',
         'Nighttime non-dipping patterns',
         'Vascular reactivity trends',
-      ],
-    },
+      ]},
     {
       id: 'fcrc_exclusions',
       title: 'Explicit Exclusions',
@@ -39,8 +38,7 @@ export const F_CRC_TRAINING_AUTHORITY: SystemAuthority = {
         '⛔ Diabetes inference — EXCLUDED',
         '⛔ Smoking inference — EXCLUDED (unless explicitly declared)',
         'Missing inputs MUST reduce confidence rather than infer values',
-      ],
-    },
+      ]},
     {
       id: 'fcrc_what_you_learn',
       title: 'What You Learn',
@@ -49,8 +47,7 @@ export const F_CRC_TRAINING_AUTHORITY: SystemAuthority = {
         'How worsening BP trajectories shift population-relative risk',
         'How recovery failure and non-dipping amplify concern',
         'How stable physiology dampens concern',
-      ],
-    },
+      ]},
     {
       id: 'fcrc_what_you_must_not_learn',
       title: 'What You Must NOT Learn',
@@ -59,8 +56,7 @@ export const F_CRC_TRAINING_AUTHORITY: SystemAuthority = {
         '⛔ Absolute 10-year risk percentages',
         '⛔ Disease prediction',
         '⛔ Event prediction (MI, stroke, mortality)',
-      ],
-    },
+      ]},
     {
       id: 'fcrc_internal_labels',
       title: 'Labels You May Produce (Internal Only)',
@@ -69,11 +65,9 @@ export const F_CRC_TRAINING_AUTHORITY: SystemAuthority = {
         'AT_BASELINE_RISK',
         'ABOVE_BASELINE_RISK',
         '⚠️ These labels are INTERNAL — never exposed as clinical scores',
-      ],
-    },
+      ]},
   ],
-  finalRule: 'You are learning CONTEXTUAL RELATIONSHIPS, not diagnostic outcomes.',
-};
+  finalRule: 'You are learning CONTEXTUAL RELATIONSHIPS, not diagnostic outcomes.'};
 
 // ============= F-CRC CALIBRATION AUTHORITY =============
 
@@ -90,8 +84,7 @@ export const F_CRC_CALIBRATION_AUTHORITY: SystemAuthority = {
         '✓ Sensitivity of trajectory interpretation',
         '✓ Influence strength on EBRA prioritization',
         '✓ Thresholds for "worsening vs stable"',
-      ],
-    },
+      ]},
     {
       id: 'fcrc_calibration_prohibitions',
       title: 'You Must NOT',
@@ -101,8 +94,7 @@ export const F_CRC_CALIBRATION_AUTHORITY: SystemAuthority = {
         '⛔ Output percentages',
         '⛔ Introduce subgroup-specific thresholds',
         '⛔ Override EBRA states',
-      ],
-    },
+      ]},
     {
       id: 'fcrc_confidence_rules',
       title: 'Confidence Rules',
@@ -110,8 +102,7 @@ export const F_CRC_CALIBRATION_AUTHORITY: SystemAuthority = {
         'Missing inputs → LOWER confidence',
         'Single-scan trends → IGNORE',
         'Longitudinal consistency → REQUIRED',
-      ],
-    },
+      ]},
     {
       id: 'fcrc_fairness_enforcement',
       title: 'Fairness Enforcement',
@@ -120,8 +111,7 @@ export const F_CRC_CALIBRATION_AUTHORITY: SystemAuthority = {
         'Context bands must remain stable across demographic subgroups',
         'BP trend interpretation must use anchored, fairness-validated vitals only',
         '⚠️ Fairness violations invalidate calibration gains',
-      ],
-    },
+      ]},
     {
       id: 'fcrc_output_constraint',
       title: 'Output Constraint',
@@ -130,11 +120,9 @@ export const F_CRC_CALIBRATION_AUTHORITY: SystemAuthority = {
         '• Adjust EBRA vigilance',
         '• Adjust narrative emphasis',
         '• Adjust persistence thresholds',
-      ],
-    },
+      ]},
   ],
-  finalRule: 'Context may INFLUENCE interpretation, but NEVER decide outcomes.',
-};
+  finalRule: 'Context may INFLUENCE interpretation, but NEVER decide outcomes.'};
 
 // ============= F-CRC RUN AUTHORITY =============
 
@@ -149,8 +137,7 @@ export const F_CRC_RUN_AUTHORITY: SystemAuthority = {
       content: [
         'Only when sufficient longitudinal data exists (≥5 scans over ≥3 days)',
         'Only when BP signals pass fairness and SQI gates',
-      ],
-    },
+      ]},
     {
       id: 'fcrc_run_inputs',
       title: 'Inputs',
@@ -160,16 +147,14 @@ export const F_CRC_RUN_AUTHORITY: SystemAuthority = {
         'Circadian signals (non-dipping, recovery)',
         'User-declared age and sex',
         'Optional: user-declared BP treatment status',
-      ],
-    },
+      ]},
     {
       id: 'fcrc_run_classification',
       title: 'Classification Output',
       content: [
         'Context Band: BELOW BASELINE | COMPARABLE TO BASELINE | ABOVE BASELINE',
         'Direction: Improving | Stable | Worsening',
-      ],
-    },
+      ]},
     {
       id: 'fcrc_run_display',
       title: 'What You Display (User-Facing)',
@@ -177,8 +162,7 @@ export const F_CRC_RUN_AUTHORITY: SystemAuthority = {
         'Relative language only',
         'Trend-oriented explanations',
         'Explicit non-diagnostic framing',
-      ],
-    },
+      ]},
     {
       id: 'fcrc_approved_language',
       title: 'Approved UI Language',
@@ -186,8 +170,7 @@ export const F_CRC_RUN_AUTHORITY: SystemAuthority = {
         '"This pattern suggests cardiovascular strain is higher than expected for similar profiles."',
         '"This pattern appears stable compared to population norms."',
         '"Trends indicate improving cardiovascular resilience."',
-      ],
-    },
+      ]},
     {
       id: 'fcrc_disallowed_language',
       title: 'Disallowed Language',
@@ -197,8 +180,7 @@ export const F_CRC_RUN_AUTHORITY: SystemAuthority = {
         '⛔ "Heart attack risk"',
         '⛔ "Framingham score"',
         '⛔ Any numeric probability',
-      ],
-    },
+      ]},
     {
       id: 'fcrc_ebra_interaction',
       title: 'Interaction with EBRA',
@@ -207,11 +189,9 @@ export const F_CRC_RUN_AUTHORITY: SystemAuthority = {
         'Context may NEVER escalate risk alone',
         'EBRA remains the primary signal',
         '⚠️ F-CRC is additive to EBRA, not a replacement',
-      ],
-    },
+      ]},
   ],
-  finalRule: 'Framingham-Informed Context provides perspective, not prediction.',
-};
+  finalRule: 'Framingham-Informed Context provides perspective, not prediction.'};
 
 // ============= COMBINED EXPORT =============
 

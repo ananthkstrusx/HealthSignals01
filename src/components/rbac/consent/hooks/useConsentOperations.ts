@@ -92,8 +92,7 @@ export const useConsentOperations = () => {
       
       toast({
         title: 'Success',
-        description: 'Consent granted successfully',
-      });
+        description: 'Consent granted successfully'});
 
       return { success: true, data };
       
@@ -145,8 +144,7 @@ export const useConsentOperations = () => {
       
       toast({
         title: 'Success',
-        description: 'Consent revoked successfully',
-      });
+        description: 'Consent revoked successfully'});
       
       return { success: true };
       

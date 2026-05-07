@@ -131,8 +131,7 @@ export function computePTIState(inputs: PTIInput): PTIState {
     compensation,
     narrative,
     adaptationEffort,
-    timestamp: new Date(),
-  };
+    timestamp: new Date()};
 }
 
 function generateNarrative(
@@ -175,6 +174,5 @@ export function getDefaultPTIState(): PTIState {
     compensation: 'stable',
     narrative: 'The system does not yet show a stable direction. More observations are needed to surface trajectory patterns.',
     adaptationEffort: 'low',
-    timestamp: new Date(),
-  };
+    timestamp: new Date()};
 }

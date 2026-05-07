@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { memo,  useState  } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Brain, Settings, Activity, Zap, MessageCircle, Eye } from 'lucide-react';

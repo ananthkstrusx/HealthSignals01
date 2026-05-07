@@ -20,8 +20,7 @@ const organIcons: Record<string, React.ReactNode> = {
   metabolic: <Activity className="h-5 w-5 sm:h-6 sm:w-6" />,
   neurological: <Brain className="h-5 w-5 sm:h-6 sm:w-6" />,
   renal: <Droplets className="h-5 w-5 sm:h-6 sm:w-6" />,
-  hepatic: <Pill className="h-5 w-5 sm:h-6 sm:w-6" />,
-};
+  hepatic: <Pill className="h-5 w-5 sm:h-6 sm:w-6" />};
 
 const couplingPairs = [
   { from: "cardiovascular", to: "respiratory", label: "Cardio-Respiratory" },
@@ -54,8 +53,7 @@ export function StateVisualization({ model, patientId }: StateVisualizationProps
       if (error) throw error;
       return data;
     },
-    enabled: !!patientId,
-  });
+    enabled: !!patientId});
 
   const organSystems = model.organ_systems as Record<string, OrganSystem>;
   const coupling = (snapshot?.inter_system_coupling as Record<string, number>) || {};

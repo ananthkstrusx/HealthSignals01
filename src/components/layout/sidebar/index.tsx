@@ -8,8 +8,7 @@ import {
   SidebarContent,
   SidebarHeader,
   SidebarFooter as ShadcnSidebarFooter,
-  SidebarMenu,
-} from '@/components/ui/sidebar';
+  SidebarMenu} from '@/components/ui/sidebar';
 import { mainMenuItems, menuGroups } from './menuData';
 import { useSidebarPersistence } from '@/hooks/useSidebarPersistence';
 import SidebarMenuItem from './SidebarMenuItem';

@@ -19,8 +19,7 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogTrigger,
-} from '@/components/ui/alert-dialog';
+  AlertDialogTrigger} from '@/components/ui/alert-dialog';
 
 interface CTMDataSeederProps {
   onDataSeeded?: () => void;

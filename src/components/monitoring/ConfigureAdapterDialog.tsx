@@ -71,8 +71,7 @@ const ConfigureAdapterDialog: React.FC<ConfigureAdapterDialogProps> = ({ open, o
       await updateAdapter(adapter.id, {
         api_endpoint: apiEndpoint.trim() || null,
         protocol: protocol.trim(),
-        auth_type: authType,
-      });
+        auth_type: authType});
       toast({ title: 'Connection Updated', description: `${adapter.name} configuration saved.` });
       onUpdated();
     } catch (err: any) {

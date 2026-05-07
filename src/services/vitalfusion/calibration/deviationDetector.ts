@@ -33,8 +33,7 @@ const DEFAULT_THRESHOLDS: Record<string, DeviationThresholds> = {
   spo2: { mild: 0.02, moderate: 0.04, severe: 0.06 },
   hemoglobin: { mild: 0.1, moderate: 0.2, severe: 0.3 },
   blood_glucose: { mild: 0.15, moderate: 0.3, severe: 0.5 },
-  default: { mild: 0.12, moderate: 0.25, severe: 0.4 },
-};
+  default: { mild: 0.12, moderate: 0.25, severe: 0.4 }};
 
 export async function detectDeviation(
   userId: string,
@@ -81,8 +80,7 @@ export async function detectDeviation(
     severity,
     requiresAttention: severity === 'moderate' || severity === 'severe',
     alertType,
-    requiresPhysicianConsult: severity === 'severe',
-  };
+    requiresPhysicianConsult: severity === 'severe'};
 }
 
 // Overloaded function for compatibility - takes measurements object and calibration
@@ -146,8 +144,7 @@ export function detectAllDeviations(
         severity,
         requiresAttention: severity === 'moderate' || severity === 'severe',
         alertType,
-        requiresPhysicianConsult: severity === 'severe',
-      });
+        requiresPhysicianConsult: severity === 'severe'});
     }
 
     return results;

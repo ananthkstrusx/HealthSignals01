@@ -58,8 +58,7 @@ export const MFAManager: React.FC = () => {
       // Step 1: Clean up ALL existing TOTP factors (verified and unverified)
       toast({
         title: 'Preparing Setup',
-        description: 'Cleaning up previous MFA configurations...',
-      });
+        description: 'Cleaning up previous MFA configurations...'});
 
       const { data: factors } = await supabase.auth.mfa.listFactors();
       const allFactors = factors?.totp || [];
@@ -86,13 +85,11 @@ export const MFAManager: React.FC = () => {
       // Step 3: Enroll a new TOTP factor with unique name
       toast({
         title: 'Creating Setup',
-        description: 'Generating new MFA configuration...',
-      });
+        description: 'Generating new MFA configuration...'});
 
       const { data, error } = await supabase.auth.mfa.enroll({
         factorType: 'totp',
-        friendlyName: `Authenticator App ${new Date().getTime()}`,
-      });
+        friendlyName: `Authenticator App ${new Date().getTime()}`});
 
       if (error) throw error;
 
@@ -121,16 +118,14 @@ export const MFAManager: React.FC = () => {
       
       toast({
         title: 'Setup Ready',
-        description: 'Scan the QR code with your authenticator app',
-      });
+        description: 'Scan the QR code with your authenticator app'});
     } catch (error: any) {
       const errorMessage = error.message || 'Failed to generate QR code';
       
       toast({
         title: 'Setup Failed',
         description: `${errorMessage}. Try using the "Reset MFA" button below.`,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       
       console.error('MFA setup error details:', {
         message: error.message,
@@ -148,8 +143,7 @@ export const MFAManager: React.FC = () => {
     try {
       toast({
         title: 'Resetting MFA',
-        description: 'Clearing all MFA factors...',
-      });
+        description: 'Clearing all MFA factors...'});
 
       const { data: factors } = await supabase.auth.mfa.listFactors();
       const allFactors = factors?.totp || [];
@@ -172,8 +166,7 @@ export const MFAManager: React.FC = () => {
       
       toast({
         title: 'MFA Reset Complete',
-        description: 'All MFA configurations have been cleared. You can now set up MFA again.',
-      });
+        description: 'All MFA configurations have been cleared. You can now set up MFA again.'});
       
       // Refresh status after a delay
       setTimeout(() => checkMFAStatus(), 1000);
@@ -182,8 +175,7 @@ export const MFAManager: React.FC = () => {
       toast({
         title: 'Reset Failed',
         description: error.message || 'Failed to reset MFA',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 
@@ -196,8 +188,7 @@ export const MFAManager: React.FC = () => {
       // Verify the TOTP code
       const { data, error } = await supabase.auth.mfa.challengeAndVerify({
         factorId: factorId,
-        code: cleanCode,
-      });
+        code: cleanCode});
 
       if (error) throw error;
 
@@ -208,14 +199,12 @@ export const MFAManager: React.FC = () => {
       
       toast({
         title: 'MFA Enabled',
-        description: 'Two-factor authentication has been successfully enabled.',
-      });
+        description: 'Two-factor authentication has been successfully enabled.'});
     } catch (error: any) {
       toast({
         title: 'Invalid Code',
         description: error.message || 'The verification code is incorrect. Please try again.',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 
@@ -224,8 +213,7 @@ export const MFAManager: React.FC = () => {
 
     try {
       const { error } = await supabase.auth.mfa.unenroll({
-        factorId: factorId,
-      });
+        factorId: factorId});
 
       if (error) throw error;
 
@@ -234,14 +222,12 @@ export const MFAManager: React.FC = () => {
       
       toast({
         title: 'MFA Disabled',
-        description: 'Two-factor authentication has been disabled.',
-      });
+        description: 'Two-factor authentication has been disabled.'});
     } catch (error: any) {
       toast({
         title: 'Error',
         description: error.message || 'Failed to disable MFA',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 

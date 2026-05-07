@@ -23,16 +23,14 @@ export const AddVitalsDialog: React.FC<AddVitalsDialogProps> = ({ seniorId }) =>
     oxygen_saturation: '',
     blood_glucose: '',
     weight: '',
-    notes: '',
-  });
+    notes: ''});
 
   const handleSubmit = async () => {
     if (!seniorId) return;
 
     const reading: any = {
       senior_id: seniorId,
-      reading_date: new Date().toISOString(),
-    };
+      reading_date: new Date().toISOString()};
 
     // Only include values that were entered
     if (vitals.blood_pressure_systolic) reading.blood_pressure_systolic = parseInt(vitals.blood_pressure_systolic);
@@ -57,8 +55,7 @@ export const AddVitalsDialog: React.FC<AddVitalsDialogProps> = ({ seniorId }) =>
       oxygen_saturation: '',
       blood_glucose: '',
       weight: '',
-      notes: '',
-    });
+      notes: ''});
   };
 
   if (!seniorId) {

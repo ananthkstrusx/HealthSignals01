@@ -39,8 +39,7 @@ export function computeTCE(ptiState: PTIState, scanCount: number): TCEResult {
   const narratives: Record<TCEState, string> = {
     Wide: 'The trajectory remains exploratory with multiple viable paths.',
     Narrowing: 'The system is forming directional commitment. Fewer alternative paths remain.',
-    Constrained: 'The system is converging toward a constrained direction with limited alternatives.',
-  };
+    Constrained: 'The system is converging toward a constrained direction with limited alternatives.'};
 
   return { state, narrative: sanitizeNarrative(narratives[state]) };
 }
@@ -68,8 +67,7 @@ export function computePMD(ptiState: PTIState): PMDResult {
   const narratives: Record<PMDState, string> = {
     Shallow: 'Recent load has been absorbed efficiently. The system shows minimal accumulated influence.',
     Moderate: 'The system is responding to stress patterns that extend beyond the immediate period. Recovery is ongoing but incomplete.',
-    Deep: 'Recent recovery has not yet offset accumulated load. The system carries influence from sustained prior demands.',
-  };
+    Deep: 'Recent recovery has not yet offset accumulated load. The system carries influence from sustained prior demands.'};
 
   return { state, narrative: sanitizeNarrative(narratives[state]) };
 }
@@ -97,8 +95,7 @@ export function computeACI(ptiState: PTIState): ACIResult {
   const narratives: Record<ACIState, string> = {
     'Low Adaptive Cost': 'Adaptation remains efficient and low-effort. The system maintains stability with minimal resource expenditure.',
     'Rising Adaptive Cost': 'Stability is being maintained with increasing physiological cost. The system is compensating but effort is rising.',
-    'High Adaptive Cost': 'The system is committing significant resources to maintain current function. Sustained high adaptive cost may narrow future options.',
-  };
+    'High Adaptive Cost': 'The system is committing significant resources to maintain current function. Sustained high adaptive cost may narrow future options.'};
 
   return { state, narrative: sanitizeNarrative(narratives[state]) };
 }
@@ -125,8 +122,7 @@ export function computeCLT(ptiState: PTIState): CLTResult {
       fromDomain: 'Recovery',
       toDomain: 'Autonomic Regulation',
       intensity: ptiState.compensation === 'failing' ? 'high' : 'moderate',
-      narrative: 'Recovery limitation is increasing compensation demand in autonomic regulation.',
-    });
+      narrative: 'Recovery limitation is increasing compensation demand in autonomic regulation.'});
   }
 
   if (ptiState.reserveState === 'depleting' && ptiState.velocity !== 'slow') {
@@ -134,8 +130,7 @@ export function computeCLT(ptiState: PTIState): CLTResult {
       fromDomain: 'Reserve Capacity',
       toDomain: 'Adaptive Systems',
       intensity: 'high',
-      narrative: 'Depleting reserves are shifting load toward adaptive systems.',
-    });
+      narrative: 'Depleting reserves are shifting load toward adaptive systems.'});
   }
 
   if (ptiState.adaptationEffort === 'high') {
@@ -143,8 +138,7 @@ export function computeCLT(ptiState: PTIState): CLTResult {
       fromDomain: 'Sustained Load',
       toDomain: 'Circadian Balance',
       intensity: 'moderate',
-      narrative: 'Sustained adaptive effort appears to be influencing circadian balance.',
-    });
+      narrative: 'Sustained adaptive effort appears to be influencing circadian balance.'});
   }
 
   const summary = vectors.length === 0
@@ -177,32 +171,28 @@ export function computeRTE(ptiState: PTIState): RTEResult {
     events.push({
       description: 'A sustained pattern has reduced the system\'s reversibility window.',
       severity: 'significant',
-      timestamp: now,
-    });
+      timestamp: now});
   }
 
   if (ptiState.compensation === 'failing') {
     events.push({
       description: 'Repeated compensation patterns are narrowing available recovery options.',
       severity: 'moderate',
-      timestamp: now,
-    });
+      timestamp: now});
   }
 
   if (ptiState.reserveState === 'depleting' && ptiState.adaptationEffort === 'high') {
     events.push({
       description: 'Declining reserve responsiveness combined with high adaptive cost.',
       severity: 'moderate',
-      timestamp: now,
-    });
+      timestamp: now});
   }
 
   if (ptiState.reversibility === 'narrowing') {
     events.push({
       description: 'Recovery options remain available but are narrowing.',
       severity: 'minor',
-      timestamp: now,
-    });
+      timestamp: now});
   }
 
   const summary = events.length === 0
@@ -242,8 +232,7 @@ export function computeTrajectoryMode(ptiState: PTIState): TrajectoryModeResult 
     Exploratory: 'The system is in an open state with multiple viable directions. No strong commitment has formed.',
     Compensatory: 'Compensatory mode indicates the system is maintaining stability with increased effort. Trajectory remains flexible.',
     Committed: 'The system shows strong directional commitment. Current trajectory is well-established and momentum is building.',
-    Constrained: 'The system has entered a constrained state. Available paths are limited and adaptive resources are concentrated.',
-  };
+    Constrained: 'The system has entered a constrained state. Available paths are limited and adaptive resources are concentrated.'};
 
   return { mode, narrative: sanitizeNarrative(narratives[mode]) };
 }
@@ -270,12 +259,10 @@ export function computePopulationField(ptiState: PTIState): PopulationFieldResul
   const readinessNarratives: Record<typeof systemReadiness, string> = {
     'High Readiness': 'This cohort maintains strong reserve capacity and stable adaptation patterns.',
     'Moderate Readiness': 'System-wide recovery capacity shows moderate strain. Reserve utilization is elevated.',
-    'Low Readiness': 'This cohort shows accelerating reserve depletion. System-wide recovery capacity is narrowing.',
-  };
+    'Low Readiness': 'This cohort shows accelerating reserve depletion. System-wide recovery capacity is narrowing.'};
 
   return {
     cohortNarrative: sanitizeNarrative(readinessNarratives[systemReadiness]),
     systemReadiness,
-    aggregationNote: 'Population data is anonymized. No vitals, identifiers, or individual trajectories are included.',
-  };
+    aggregationNote: 'Population data is anonymized. No vitals, identifiers, or individual trajectories are included.'};
 }

@@ -18,21 +18,15 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 
 const noteSchema = z.object({
   title: z.string().min(2, {
-    message: 'Title must be at least 2 characters.',
-  }),
+    message: 'Title must be at least 2 characters.'}),
   content: z.string().min(5, {
-    message: 'Content must be at least 5 characters.',
-  }),
+    message: 'Content must be at least 5 characters.'}),
   note_date: z.date({
-    required_error: 'Please select a date.',
-  }),
+    required_error: 'Please select a date.'}),
   author: z.string().min(2, {
-    message: 'Author name must be at least 2 characters.',
-  }),
+    message: 'Author name must be at least 2 characters.'}),
   category: z.string().min(1, {
-    message: 'Category is required.',
-  }),
-});
+    message: 'Category is required.'})});
 
 interface ClinicalNoteFormProps {
   onSuccess?: () => void;
@@ -48,9 +42,7 @@ const ClinicalNoteForm: React.FC<ClinicalNoteFormProps> = ({ onSuccess }) => {
       content: '',
       note_date: new Date(),
       author: '',
-      category: 'Progress Note',
-    },
-  });
+      category: 'Progress Note'}});
 
   async function onSubmit(values: z.infer<typeof noteSchema>) {
     if (!user) return;

@@ -25,8 +25,7 @@ const PyTorchLifestylePanel: React.FC = () => {
           stress_level: Math.random() * 5,
           activity_level: Math.random() * 5,
           diet_quality: Math.random() * 5,
-          social_interaction: Math.random() * 5,
-        };
+          social_interaction: Math.random() * 5};
 
         const generatedRecommendations = await PyTorchLifestyleEngine.generateRecommendations(
           user?.id || 'test_user',
@@ -55,8 +54,7 @@ const PyTorchLifestylePanel: React.FC = () => {
         stress_level: Math.random() * 5,
         activity_level: Math.random() * 5,
         diet_quality: Math.random() * 5,
-        social_interaction: Math.random() * 5,
-      };
+        social_interaction: Math.random() * 5};
 
       const generatedRecommendations = await PyTorchLifestyleEngine.generateRecommendations(
         user?.id || 'test_user',

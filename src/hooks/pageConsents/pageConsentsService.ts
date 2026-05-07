@@ -43,8 +43,7 @@ export const upsertPageConsent = async (
       granted_at: granted ? new Date().toISOString() : null,
       revoked_at: revokedAt || null,
       expires_at: expiresAt || null,
-      notes: notes || null,
-    })
+      notes: notes || null})
     .select()
     .single();
 

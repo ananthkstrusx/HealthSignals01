@@ -22,8 +22,7 @@ const MedicationsTab: React.FC<MedicationsTabProps> = ({ userId }) => {
     isLoading,
     medications,
     addMedication,
-    refreshMedications,
-  } = useMedications();
+    refreshMedications} = useMedications();
 
   useEffect(() => {
     // Refresh medications data when component mounts
@@ -49,8 +48,7 @@ const MedicationsTab: React.FC<MedicationsTabProps> = ({ userId }) => {
       setIsAddDialogOpen(false);
       toast({
         title: "Success",
-        description: "Medication added successfully",
-      });
+        description: "Medication added successfully"});
       // Explicitly refresh medications after adding
       refreshMedications();
     } catch (error) {
@@ -58,8 +56,7 @@ const MedicationsTab: React.FC<MedicationsTabProps> = ({ userId }) => {
       toast({
         title: "Error",
         description: "Failed to add medication",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     }
   };
 

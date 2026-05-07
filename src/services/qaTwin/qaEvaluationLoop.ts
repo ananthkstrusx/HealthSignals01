@@ -60,8 +60,7 @@ function evaluateParameter(entry: PerformanceContractEntry): ParameterEvaluation
     specificity: entry.specificity ? (entry.specificity[0] + entry.specificity[1]) / 2 : undefined,
     auc: entry.auc ? (entry.auc[0] + entry.auc[1]) / 2 : undefined,
     scanCount: entry.minScans + 5,
-    signalQuality: 0.85,
-  };
+    signalQuality: 0.85};
   results.push(QA_PARAMETER_PERFORMANCE_ENVELOPE(entry, syntheticMetrics));
 
   // 2. Engine-specific probes
@@ -69,13 +68,11 @@ function evaluateParameter(entry: PerformanceContractEntry): ParameterEvaluation
     // Verify hard signal gate rejects bad inputs
     results.push(QA_HARD_SIGNAL_GATE({
       psnr: 0.2, motionScore: 0.5, illuminationStability: 0.3, roiConfidence: 0.3,
-      expectedPass: false,
-    }));
+      expectedPass: false}));
     // Verify hard signal gate accepts good inputs
     results.push(QA_HARD_SIGNAL_GATE({
       psnr: 0.7, motionScore: 0.1, illuminationStability: 0.8, roiConfidence: 0.9,
-      expectedPass: true,
-    }));
+      expectedPass: true}));
   }
 
   if (entry.engine === 'EBRA') {
@@ -85,16 +82,14 @@ function evaluateParameter(entry: PerformanceContractEntry): ParameterEvaluation
       autonomicDeviation: false,
       respiratoryDeviation: false,
       recoveryFailure: false,
-      expectedConverged: false,
-    }));
+      expectedConverged: false}));
     // Multi-domain should converge
     results.push(QA_EBRA_MULTI_SYSTEM_CONVERGENCE({
       cardiovascularDeviation: true,
       autonomicDeviation: true,
       respiratoryDeviation: false,
       recoveryFailure: false,
-      expectedConverged: true,
-    }));
+      expectedConverged: true}));
   }
 
   if (entry.engine === 'PhysioTrace') {
@@ -124,8 +119,7 @@ function evaluateParameter(entry: PerformanceContractEntry): ParameterEvaluation
     status,
     testResults: results,
     contractEntry: entry,
-    timestamp: new Date().toISOString(),
-  };
+    timestamp: new Date().toISOString()};
 }
 
 /**
@@ -138,13 +132,11 @@ export function runEvaluationCycle(): EvaluationCycleResult {
     total: results.length,
     passed: results.filter(r => r.status === 'PASS').length,
     warned: results.filter(r => r.status === 'WARN').length,
-    failed: results.filter(r => r.status === 'FAIL').length,
-  };
+    failed: results.filter(r => r.status === 'FAIL').length};
 
   return {
     id: `eval-${Date.now()}`,
     timestamp: new Date().toISOString(),
     results,
-    summary,
-  };
+    summary};
 }

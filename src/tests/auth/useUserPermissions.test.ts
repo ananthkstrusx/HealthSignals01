@@ -11,8 +11,7 @@ jest.mock('@/integrations/supabase/client', () => ({
     select: jest.fn().mockReturnThis(),
     eq: jest.fn().mockReturnThis(),
     in: jest.fn().mockReturnThis(),
-    single: jest.fn(),
-  }
+    single: jest.fn()}
 }));
 
 describe('useUserPermissions', () => {

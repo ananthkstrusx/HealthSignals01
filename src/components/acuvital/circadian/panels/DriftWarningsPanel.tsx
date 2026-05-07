@@ -27,25 +27,21 @@ const SEVERITY_CONFIG = {
     icon: Info,
     iconColor: 'text-united-gold',
     label: 'Early',
-    badgeClass: 'bg-united-gold/20 text-united-gold border-united-gold/40',
-  },
+    badgeClass: 'bg-united-gold/20 text-united-gold border-united-gold/40'},
   moderate: {
     border: 'border-orange-400/50',
     bg: 'bg-orange-400/10',
     icon: AlertCircle,
     iconColor: 'text-orange-500',
     label: 'Moderate',
-    badgeClass: 'bg-orange-500/20 text-orange-600 border-orange-500/40',
-  },
+    badgeClass: 'bg-orange-500/20 text-orange-600 border-orange-500/40'},
   high: {
     border: 'border-red-500/50',
     bg: 'bg-red-500/10',
     icon: AlertTriangle,
     iconColor: 'text-red-500',
     label: 'High Risk',
-    badgeClass: 'bg-red-500/20 text-red-600 border-red-500/40',
-  },
-} as const;
+    badgeClass: 'bg-red-500/20 text-red-600 border-red-500/40'}} as const;
 
 function AlertCard({ alert }: { alert: DriftAlert }) {
   const config = SEVERITY_CONFIG[alert.severity];

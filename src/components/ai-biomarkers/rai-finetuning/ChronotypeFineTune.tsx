@@ -85,8 +85,7 @@ const ChronotypeFineTune: React.FC = () => {
       
       toast({
         title: "Chronotype Updated",
-        description: `Settings saved. New optimal duty window: ${optimalWindow}`,
-      });
+        description: `Settings saved. New optimal duty window: ${optimalWindow}`});
     } catch (error) {
       toast({
         title: "Save Failed",

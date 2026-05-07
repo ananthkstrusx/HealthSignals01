@@ -67,8 +67,7 @@ export function detectFlickerFrequency(
   if (bestFreq !== null) {
     console.log('💡 Flicker Detected:', {
       frequency: `${bestFreq}Hz`,
-      strength: bestPower.toFixed(3),
-    });
+      strength: bestPower.toFixed(3)});
   }
 
   return bestFreq;
@@ -157,8 +156,7 @@ export function applyNotchFilter(
     flickerFreq: `${flickerFreq}Hz`,
     fps: `${fps} fps`,
     bandwidth: `${bandwidth}Hz`,
-    signalLength: signal.length,
-  });
+    signalLength: signal.length});
 
   return filtered;
 }
@@ -217,8 +215,7 @@ export function applyFlickerRejection(
 
   console.log('✅ Flicker Rejection Complete:', {
     flickerDetected: flickerFreq ? `${flickerFreq}Hz` : 'none',
-    inputLength: signal.length,
-  });
+    inputLength: signal.length});
 
   return { filtered, flickerDetected: flickerFreq };
 }

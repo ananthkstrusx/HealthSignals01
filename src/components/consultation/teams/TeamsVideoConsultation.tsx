@@ -14,8 +14,7 @@ export const TeamsVideoConsultation: React.FC<TeamsVideoConsultationProps> = ({
   meetingUrl,
   meetingId,
   isRecording,
-  showChat = true,
-}) => {
+  showChat = true}) => {
   return (
     <div className="space-y-4">
       <Card>

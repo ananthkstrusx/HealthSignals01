@@ -17,8 +17,7 @@ const ICONS: Record<string, any> = {
   Scan,
   Brain,
   Heart,
-  Layers,
-};
+  Layers};
 
 const AIServicesValidationPage = () => {
   const [allSummaries, setAllSummaries] = useState<AIServiceValidationSummary[]>([]);
@@ -64,8 +63,7 @@ const AIServicesValidationPage = () => {
     try {
       const { validations } = await fetchValidations({
         screening_type: selectedService,
-        limit: 100,
-      });
+        limit: 100});
       setServiceValidations(validations);
     } catch (error) {
       console.error("Error loading validations:", error);
@@ -107,8 +105,7 @@ const AIServicesValidationPage = () => {
       totalValidations,
       confirmedCount,
       avgWithinThreshold,
-      avgCorrelation: isNaN(avgCorrelation) ? null : avgCorrelation,
-    };
+      avgCorrelation: isNaN(avgCorrelation) ? null : avgCorrelation};
   };
 
   const getStatusColor = (status: string) => {
@@ -126,8 +123,7 @@ const AIServicesValidationPage = () => {
       excellent: 'default',
       acceptable: 'secondary',
       needs_attention: 'outline',
-      critical: 'destructive',
-    };
+      critical: 'destructive'};
     return <Badge variant={variants[status] || 'outline'}>{status.replace('_', ' ')}</Badge>;
   };
 

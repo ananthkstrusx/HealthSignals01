@@ -55,8 +55,7 @@ export const calculateFacialSQI = (metrics: FacialMetrics): FacialSQIResult => {
     illumination: illuminationScore,
     roi_stability: roiStability,
     texture_clarity: textureClarity,
-    perfusion_contrast: perfusionContrast,
-  };
+    perfusion_contrast: perfusionContrast};
 };
 
 /**

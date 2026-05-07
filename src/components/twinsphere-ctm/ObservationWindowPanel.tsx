@@ -13,8 +13,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
-  TooltipTrigger,
-} from '@/components/ui/tooltip';
+  TooltipTrigger} from '@/components/ui/tooltip';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -23,8 +22,7 @@ import {
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
-  AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
+  AlertDialogTitle} from '@/components/ui/alert-dialog';
 import { cn } from '@/lib/utils';
 import { ObservationWindow, TrialProtocol } from '@/hooks/useCTMData';
 import { ObservationWindowConfigDialog } from './ObservationWindowConfigDialog';
@@ -33,8 +31,7 @@ import {
   useCreateObservationWindow,
   useUpdateObservationWindow,
   useLockObservationWindow,
-  useDeleteObservationWindow,
-} from '@/hooks/useObservationWindowMutations';
+  useDeleteObservationWindow} from '@/hooks/useObservationWindowMutations';
 
 interface ObservationWindowPanelProps {
   windows: ObservationWindow[];
@@ -70,8 +67,7 @@ export const ObservationWindowPanel = ({
   protocols = [],
   isAuthorizedController = false,
   canEdit = false,
-  className,
-}: ObservationWindowPanelProps) => {
+  className}: ObservationWindowPanelProps) => {
   const [configDialogOpen, setConfigDialogOpen] = useState(false);
   const [lockDialogOpen, setLockDialogOpen] = useState(false);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
@@ -110,8 +106,7 @@ export const ObservationWindowPanel = ({
     if (isEdit && windowId) {
       await updateMutation.mutateAsync({
         id: windowId,
-        ...data,
-      });
+        ...data});
     } else {
       await createMutation.mutateAsync(data);
     }

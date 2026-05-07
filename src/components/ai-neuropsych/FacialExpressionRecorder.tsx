@@ -46,14 +46,12 @@ const FacialExpressionRecorder: React.FC = () => {
     if (success) {
       toast({
         title: "Camera Ready",
-        description: "Camera initialized successfully. Ready to record facial expressions.",
-      });
+        description: "Camera initialized successfully. Ready to record facial expressions."});
     } else {
       toast({
         title: "Camera Error",
         description: error || "Failed to initialize camera",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     }
   };
 
@@ -66,8 +64,7 @@ const FacialExpressionRecorder: React.FC = () => {
         if (success) {
           toast({
             title: "Recording Started",
-            description: "2-minute facial expression recording in progress...",
-          });
+            description: "2-minute facial expression recording in progress..."});
         }
       }, 1000);
     } else {
@@ -75,8 +72,7 @@ const FacialExpressionRecorder: React.FC = () => {
       if (success) {
         toast({
           title: "Recording Started",
-          description: "2-minute facial expression recording in progress...",
-        });
+          description: "2-minute facial expression recording in progress..."});
       }
     }
   };
@@ -85,8 +81,7 @@ const FacialExpressionRecorder: React.FC = () => {
     stopRecording();
     toast({
       title: "Recording Stopped",
-      description: "Recording has been stopped and saved locally.",
-    });
+      description: "Recording has been stopped and saved locally."});
   };
 
   const handleSaveRecording = async () => {
@@ -94,8 +89,7 @@ const FacialExpressionRecorder: React.FC = () => {
       toast({
         title: "Error",
         description: "No recording to save or user not authenticated",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return;
     }
 
@@ -144,16 +138,14 @@ const FacialExpressionRecorder: React.FC = () => {
       
       toast({
         title: "Recording Saved",
-        description: "Facial expression recording has been successfully saved to your account.",
-      });
+        description: "Facial expression recording has been successfully saved to your account."});
 
     } catch (error: any) {
       console.error('Save error:', error);
       toast({
         title: "Save Failed",
         description: error.message || "Failed to save recording",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     } finally {
       setIsSaving(false);
     }
@@ -163,8 +155,7 @@ const FacialExpressionRecorder: React.FC = () => {
     resetRecording();
     toast({
       title: "Ready to Record",
-      description: "Previous recording cleared. Ready for new recording.",
-    });
+      description: "Previous recording cleared. Ready for new recording."});
   };
 
   return (

@@ -32,8 +32,7 @@ function detectHRVDrift(nhvHistory: number[]): DriftAlert | null {
       message: 'Significant HRV decline detected over recent period',
       metric: 'NHV',
       timestamp: new Date().toISOString(),
-      isCompound: false,
-    };
+      isCompound: false};
   }
   if (dropPct > 10) {
     return {
@@ -41,8 +40,7 @@ function detectHRVDrift(nhvHistory: number[]): DriftAlert | null {
       message: 'Sustained HRV suppression observed',
       metric: 'NHV',
       timestamp: new Date().toISOString(),
-      isCompound: false,
-    };
+      isCompound: false};
   }
   return null;
 }
@@ -60,8 +58,7 @@ function detectCISDrift(cisHistory: number[]): DriftAlert | null {
       message: 'Circadian integrity declining significantly',
       metric: 'CIS',
       timestamp: new Date().toISOString(),
-      isCompound: false,
-    };
+      isCompound: false};
   }
   if (drop > 8) {
     return {
@@ -69,8 +66,7 @@ function detectCISDrift(cisHistory: number[]): DriftAlert | null {
       message: 'Circadian rhythm weakening',
       metric: 'CIS',
       timestamp: new Date().toISOString(),
-      isCompound: false,
-    };
+      isCompound: false};
   }
   return null;
 }
@@ -91,8 +87,7 @@ function detectRecoveryFailure(
       message: 'Persistent low recovery state detected — elevated night HR with suppressed HRV',
       metric: 'Recovery',
       timestamp: new Date().toISOString(),
-      isCompound: false,
-    };
+      isCompound: false};
   }
   return null;
 }
@@ -113,8 +108,7 @@ function detectCompoundAlerts(input: DriftInput): DriftAlert[] {
       message: 'Sustained fatigue with suppressed recovery detected',
       metric: 'Fatigue+HRV',
       timestamp: new Date().toISOString(),
-      isCompound: true,
-    });
+      isCompound: true});
   }
 
   // Rhythm instability
@@ -124,8 +118,7 @@ function detectCompoundAlerts(input: DriftInput): DriftAlert[] {
       message: 'Cardiac rhythm stability declining',
       metric: 'Rhythm',
       timestamp: new Date().toISOString(),
-      isCompound: true,
-    });
+      isCompound: true});
   }
 
   // Reserve depletion + CIS drop
@@ -135,8 +128,7 @@ function detectCompoundAlerts(input: DriftInput): DriftAlert[] {
       message: 'Physiological reserves constrained during circadian disruption',
       metric: 'Reserve+CIS',
       timestamp: new Date().toISOString(),
-      isCompound: true,
-    });
+      isCompound: true});
   }
 
   return alerts;
@@ -158,8 +150,7 @@ export function generateWarningCues(alerts: DriftAlert[]): WarningCue[] {
       message: highAlerts.length > 1
         ? 'Multiple high-risk physiological patterns detected'
         : highAlerts[0].message,
-      relatedMetrics: highAlerts.map(a => a.metric),
-    });
+      relatedMetrics: highAlerts.map(a => a.metric)});
   }
 
   if (modAlerts.length > 0) {
@@ -168,8 +159,7 @@ export function generateWarningCues(alerts: DriftAlert[]): WarningCue[] {
       message: modAlerts.length > 1
         ? 'Reduced day-night physiological variation with declining stability'
         : modAlerts[0].message,
-      relatedMetrics: modAlerts.map(a => a.metric),
-    });
+      relatedMetrics: modAlerts.map(a => a.metric)});
   }
 
   // Early warning if no alerts but NHV/CIS are borderline (handled by caller)
@@ -211,8 +201,7 @@ export function detectDrift(input: DriftInput): {
         message: 'Slight reduction in recovery (HRV below baseline)',
         metric: 'NHV',
         timestamp: new Date().toISOString(),
-        isCompound: false,
-      });
+        isCompound: false});
     }
     if (input.currentCIS < 60 && input.currentCIS >= 40) {
       alerts.push({
@@ -220,8 +209,7 @@ export function detectDrift(input: DriftInput): {
         message: 'Circadian rhythm weakening',
         metric: 'CIS',
         timestamp: new Date().toISOString(),
-        isCompound: false,
-      });
+        isCompound: false});
     }
   }
 

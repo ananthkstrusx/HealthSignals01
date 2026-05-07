@@ -11,13 +11,11 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import {
   calculateCircadianIntelligence,
-  calculateDataQuality,
-} from '@/services/acuvital/circadian/CircadianIntelligenceCalculators';
+  calculateDataQuality} from '@/services/acuvital/circadian/CircadianIntelligenceCalculators';
 import type {
   CircadianRhythmSession,
   CircadianIntelligenceMetrics,
-  CircadianDataQuality,
-} from '@/types/circadian';
+  CircadianDataQuality} from '@/types/circadian';
 
 interface UseCircadianIntelligenceResult {
   metrics: CircadianIntelligenceMetrics | null;
@@ -89,8 +87,7 @@ export function useCircadianIntelligence(
       console.log('🌙 Circadian Intelligence calculated:', {
         totalSessions: quality.totalSessions,
         hasMinimumData: quality.hasMinimumData,
-        cbiStatus: calculatedMetrics.cbi.status,
-      });
+        cbiStatus: calculatedMetrics.cbi.status});
     } catch (err) {
       console.error('❌ Error calculating Circadian Intelligence:', err);
       setError(err instanceof Error ? err.message : 'Failed to calculate metrics');
@@ -124,8 +121,7 @@ export function useCircadianIntelligence(
     dataQuality,
     isLoading,
     error,
-    refreshMetrics,
-  };
+    refreshMetrics};
 }
 
 export default useCircadianIntelligence;

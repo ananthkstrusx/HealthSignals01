@@ -24,14 +24,12 @@ const SymptomTrendsChart: React.FC = () => {
   const { data: trends = [], isLoading } = useQuery({
     queryKey: ['symptom-trends', user?.id],
     queryFn: () => SymptomTrendsService.getSymptomTrends(user!.id),
-    enabled: !!user,
-  });
+    enabled: !!user});
 
   const { data: insights = [] } = useQuery({
     queryKey: ['symptom-insights', user?.id],
     queryFn: () => SymptomTrendsService.getSymptomInsights(user!.id),
-    enabled: !!user,
-  });
+    enabled: !!user});
 
   const getTrendIcon = (trend: string) => {
     switch (trend) {
@@ -54,8 +52,7 @@ const SymptomTrendsChart: React.FC = () => {
       ? trend.symptom_name.substring(0, 15) + '...' 
       : trend.symptom_name,
     occurrences: trend.total_occurrences,
-    severity: trend.average_severity,
-  }));
+    severity: trend.average_severity}));
 
   if (isLoading) {
     return (

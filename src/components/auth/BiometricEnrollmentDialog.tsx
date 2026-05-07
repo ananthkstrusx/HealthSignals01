@@ -28,8 +28,7 @@ const getPlatformInstructions = (platform: string): { title: string; steps: stri
           'Ensure Windows Hello is configured in Settings > Accounts > Sign-in options',
           'You may need to set up a PIN, fingerprint, or facial recognition first',
           'When prompted, use your configured Windows Hello method to complete enrollment',
-        ],
-      };
+        ]};
     case 'macos':
       return {
         title: 'Touch ID Setup',
@@ -37,8 +36,7 @@ const getPlatformInstructions = (platform: string): { title: string; steps: stri
           'Touch ID must be enabled in System Preferences > Touch ID',
           'Place your finger on the Touch ID sensor when prompted',
           'Complete the authentication to save your credentials securely',
-        ],
-      };
+        ]};
     case 'ios':
       return {
         title: 'Face ID / Touch ID Setup',
@@ -46,8 +44,7 @@ const getPlatformInstructions = (platform: string): { title: string; steps: stri
           'Ensure Face ID or Touch ID is enabled in Settings > Face ID & Passcode',
           'Grant permission when the app requests biometric access',
           'Authenticate with Face ID or Touch ID when prompted',
-        ],
-      };
+        ]};
     case 'android':
       return {
         title: 'Fingerprint Setup',
@@ -55,16 +52,14 @@ const getPlatformInstructions = (platform: string): { title: string; steps: stri
           'Ensure fingerprint is set up in Settings > Security > Fingerprint',
           'Grant permission when the app requests biometric access',
           'Place your finger on the sensor when prompted',
-        ],
-      };
+        ]};
     default:
       return {
         title: 'Biometric Setup',
         steps: [
           'Follow the on-screen prompts to set up biometric authentication',
           'Ensure your device has biometric authentication enabled',
-        ],
-      };
+        ]};
   }
 };
 
@@ -74,8 +69,7 @@ export const BiometricEnrollmentDialog: React.FC<BiometricEnrollmentDialogProps>
   onEnroll,
   email,
   biometricTypeName,
-  isReEnrollment = false,
-}) => {
+  isReEnrollment = false}) => {
   const [password, setPassword] = useState('');
   const [isEnrolling, setIsEnrolling] = useState(false);
   const [error, setError] = useState('');

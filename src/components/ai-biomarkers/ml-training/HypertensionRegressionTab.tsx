@@ -37,8 +37,7 @@ export const HypertensionRegressionTab: React.FC = () => {
             setIsTraining(false);
             toast({
               title: "Training Complete",
-              description: "Hypertension regression model training completed successfully.",
-            });
+              description: "Hypertension regression model training completed successfully."});
             return 100;
           }
           return newProgress;
@@ -51,8 +50,7 @@ export const HypertensionRegressionTab: React.FC = () => {
       toast({
         variant: "destructive",
         title: "Training Failed",
-        description: "Failed to start training. Please try again.",
-      });
+        description: "Failed to start training. Please try again."});
     }
   };
 

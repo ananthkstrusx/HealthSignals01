@@ -30,8 +30,7 @@ import type {
   AnomalyResult,
   AnomalySeverity,
   ConfidenceInputFactors,
-  CohortDemographics,
-} from './types';
+  CohortDemographics} from './types';
 
 /**
  * Execute the full screening pipeline.
@@ -57,8 +56,7 @@ export async function executeScreeningPipeline(
       temporalStability: ctx.temporalStability ?? 0.7,
       sensorConsistency: ctx.sensorConsistency ?? 0.8,
       lighting: ctx.lighting ?? 0.7,
-      physiologicalPlausibility: ctx.physiologicalPlausibility ?? 0.8,
-    };
+      physiologicalPlausibility: ctx.physiologicalPlausibility ?? 0.8};
     const confidence = computeScreeningConfidence(confidenceFactors, config);
 
     if (confidence.gate === 'reject' && !testingMode) {
@@ -71,8 +69,7 @@ export async function executeScreeningPipeline(
     const demographics: CohortDemographics = {
       ...ctx.demographics,
       bmiBand: ctx.demographics.bmiBand ?? deriveBmiBand(undefined),
-      ageBand: ctx.demographics.ageBand ?? deriveAgeBand(undefined),
-    };
+      ageBand: ctx.demographics.ageBand ?? deriveAgeBand(undefined)};
     const cohort = buildCohortKey(demographics);
 
     // 4-5. Distribution + Percentile Engines
@@ -143,8 +140,7 @@ export async function executeScreeningPipeline(
       confidence: confidence.score,
       spikes,
       multiSignal,
-      temporal: temporalType,
-    };
+      temporal: temporalType};
 
     // 10.5 DACL: Disease & Anthropometry Context Layer
     const daclConfig = (config as any).dacl_config as DACLConfig | undefined;
@@ -167,8 +163,7 @@ export async function executeScreeningPipeline(
       decision,
       daclResult,
       testingMode,
-      debugData: testingMode ? { baselines: debugBaselines, cohortKey: cohort.key, spikeDetails: spikes, daclResult } : undefined,
-    };
+      debugData: testingMode ? { baselines: debugBaselines, cohortKey: cohort.key, spikeDetails: spikes, daclResult } : undefined};
 
     // Store results
     await storeScreeningResult(ctx, config, confidence, riskResult, anomaly, decision, testingMode, output.debugData, daclResult);
@@ -186,8 +181,7 @@ export async function executeScreeningPipeline(
       daclResult,
       confidence: confidence.score,
       anomalyFlag: anomaly.flag,
-      populationRisk: riskResult.level,
-    }).catch(e => console.warn('⚠️ Alert generation failed:', e));
+      populationRisk: riskResult.level}).catch(e => console.warn('⚠️ Alert generation failed:', e));
 
     console.log('✅ Screening pipeline complete:', {
       confidence: confidence.score.toFixed(2),
@@ -195,8 +189,7 @@ export async function executeScreeningPipeline(
       risk: riskResult.level,
       daclAdjustedRisk: daclResult?.adjustedRiskLevel,
       anomalyFlag: anomaly.flag,
-      priority: decision.priority,
-    });
+      priority: decision.priority});
 
     return output;
 
@@ -253,9 +246,7 @@ async function storeScreeningResult(
         adjustedRisk: daclResult.adjustedRiskLevel,
         bmiContext: daclResult.bmiContext,
         priorsApplied: daclResult.priorsApplied.map(p => p.condition),
-        amplificationCapped: daclResult.amplificationCapped,
-      } : {},
-    });
+        amplificationCapped: daclResult.amplificationCapped} : {}});
   } catch (e) {
     console.warn('⚠️ Failed to store screening result:', e);
   }
@@ -282,9 +273,7 @@ async function storeAnomalyEvents(
       confidence,
       multi_signal_corroboration: {
         patterns: anomaly.multiSignal.patternsMatched,
-        strong: anomaly.multiSignal.strongCorroboration,
-      },
-    }));
+        strong: anomaly.multiSignal.strongCorroboration}}));
     
     await supabase.from('anomaly_events').insert(events);
   } catch (e) {

@@ -132,8 +132,7 @@ export const useCancerRiskTrends = (timeRange: string = '30d') => {
 
       toast({
         title: 'Report Generated',
-        description: `Cancer risk trends report for ${reportTimeRange} has been generated successfully`,
-      });
+        description: `Cancer risk trends report for ${reportTimeRange} has been generated successfully`});
 
       // Refresh trends data
       await loadTrendsData();

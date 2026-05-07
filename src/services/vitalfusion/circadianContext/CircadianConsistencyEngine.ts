@@ -19,15 +19,13 @@
 import type {
   TimeOfDayBin,
   CircadianSessionContext,
-  CircadianConsistencyContext,
-} from './types';
+  CircadianConsistencyContext} from './types';
 
 import {
   TIME_OF_DAY_RANGES,
   CIRCADIAN_MINIMUM_SESSIONS,
   CROSS_TIME_MINIMUM_BINS,
-  CIRCADIAN_MODULATION_BOUNDS,
-} from './types';
+  CIRCADIAN_MODULATION_BOUNDS} from './types';
 
 export class CircadianConsistencyEngine {
   /**
@@ -56,8 +54,7 @@ export class CircadianConsistencyEngine {
       timeOfDayBin: this.getTimeOfDayBin(timestamp),
       hour: timestamp.getHours(),
       timestamp: timestamp.toISOString(),
-      sessionId,
-    };
+      sessionId};
   }
 
   /**
@@ -80,8 +77,7 @@ export class CircadianConsistencyEngine {
       morning: 0,
       afternoon: 0,
       evening: 0,
-      night: 0,
-    };
+      night: 0};
 
     for (const session of sessionHistory) {
       sessionsPerBin[session.timeOfDayBin]++;
@@ -92,8 +88,7 @@ export class CircadianConsistencyEngine {
       morning: sessionsPerBin.morning / totalSessions,
       afternoon: sessionsPerBin.afternoon / totalSessions,
       evening: sessionsPerBin.evening / totalSessions,
-      night: sessionsPerBin.night / totalSessions,
-    };
+      night: sessionsPerBin.night / totalSessions};
 
     // Compute time-of-day consistency score
     // High concentration in one bin = high consistency
@@ -119,8 +114,7 @@ export class CircadianConsistencyEngine {
       totalSessions,
       isActive: true,
       confidenceModulation: modulation,
-      modulationRationale: rationale,
-    };
+      modulationRationale: rationale};
   }
 
   /**
@@ -163,31 +157,27 @@ export class CircadianConsistencyEngine {
       
       return {
         modulation,
-        rationale: `Patterns observed across ${binsWithSessions} time-of-day contexts, increasing pattern reliability.`,
-      };
+        rationale: `Patterns observed across ${binsWithSessions} time-of-day contexts, increasing pattern reliability.`};
     }
 
     // High consistency but only one bin = time-specific patterns
     if (consistencyScore > 0.8 && binsWithSessions === 1) {
       return {
         modulation: CIRCADIAN_MODULATION_BOUNDS.min,
-        rationale: 'Patterns observed only at one time of day; may be context-specific.',
-      };
+        rationale: 'Patterns observed only at one time of day; may be context-specific.'};
     }
 
     // Moderate consistency
     if (consistencyScore > 0.6) {
       return {
         modulation: 0.95,
-        rationale: 'Patterns interpreted in the context of when scans occur.',
-      };
+        rationale: 'Patterns interpreted in the context of when scans occur.'};
     }
 
     // Low consistency = varied scan times, neutral modulation
     return {
       modulation: CIRCADIAN_MODULATION_BOUNDS.neutral,
-      rationale: 'Scan timing is varied; patterns interpreted without time-of-day adjustment.',
-    };
+      rationale: 'Scan timing is varied; patterns interpreted without time-of-day adjustment.'};
   }
 
   /**
@@ -208,8 +198,7 @@ export class CircadianConsistencyEngine {
       totalSessions,
       isActive: false,
       confidenceModulation: 1.0,
-      modulationRationale: `${sessionsNeeded} more session(s) needed for time-of-day context.`,
-    };
+      modulationRationale: `${sessionsNeeded} more session(s) needed for time-of-day context.`};
   }
 
   /**

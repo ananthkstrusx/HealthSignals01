@@ -34,8 +34,7 @@ export const useSeniorFamilyMembers = (seniorId: string | null) => {
       if (error) throw error;
       return data as unknown as FamilyMember[];
     },
-    enabled: !!seniorId,
-  });
+    enabled: !!seniorId});
 
   const addFamilyMember = useMutation({
     mutationFn: async (memberData: Omit<FamilyMember, "id" | "created_at" | "updated_at">) => {
@@ -52,17 +51,14 @@ export const useSeniorFamilyMembers = (seniorId: string | null) => {
       queryClient.invalidateQueries({ queryKey: ["family-members", seniorId] });
       toast({
         title: "Success",
-        description: "Family member added successfully",
-      });
+        description: "Family member added successfully"});
     },
     onError: (error) => {
       toast({
         title: "Error",
         description: `Failed to add family member: ${error.message}`,
-        variant: "destructive",
-      });
-    },
-  });
+        variant: "destructive"});
+    }});
 
   const updateFamilyMember = useMutation({
     mutationFn: async ({ id, ...updates }: Partial<FamilyMember> & { id: string }) => {
@@ -80,17 +76,14 @@ export const useSeniorFamilyMembers = (seniorId: string | null) => {
       queryClient.invalidateQueries({ queryKey: ["family-members", seniorId] });
       toast({
         title: "Success",
-        description: "Family member updated successfully",
-      });
+        description: "Family member updated successfully"});
     },
     onError: (error) => {
       toast({
         title: "Error",
         description: `Failed to update family member: ${error.message}`,
-        variant: "destructive",
-      });
-    },
-  });
+        variant: "destructive"});
+    }});
 
   const deleteFamilyMember = useMutation({
     mutationFn: async (memberId: string) => {
@@ -105,17 +98,14 @@ export const useSeniorFamilyMembers = (seniorId: string | null) => {
       queryClient.invalidateQueries({ queryKey: ["family-members", seniorId] });
       toast({
         title: "Success",
-        description: "Family member removed successfully",
-      });
+        description: "Family member removed successfully"});
     },
     onError: (error) => {
       toast({
         title: "Error",
         description: `Failed to remove family member: ${error.message}`,
-        variant: "destructive",
-      });
-    },
-  });
+        variant: "destructive"});
+    }});
 
   return {
     familyMembers: familyMembers || [],
@@ -123,6 +113,5 @@ export const useSeniorFamilyMembers = (seniorId: string | null) => {
     error,
     addFamilyMember: addFamilyMember.mutate,
     updateFamilyMember: updateFamilyMember.mutate,
-    deleteFamilyMember: deleteFamilyMember.mutate,
-  };
+    deleteFamilyMember: deleteFamilyMember.mutate};
 };

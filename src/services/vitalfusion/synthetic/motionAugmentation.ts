@@ -15,16 +15,14 @@ const DEFAULT_CONFIG: MotionAugmentationConfig = {
   headRoll: { min: -5, max: 5 },
   talkingProbability: 0.3,
   coughingProbability: 0.02,
-  breathingAmplitude: 0.5,
-};
+  breathingAmplitude: 0.5};
 
 // Motion corruption thresholds
 const CORRUPTION_THRESHOLDS = {
   yaw: 10,      // degrees
   pitch: 8,
   roll: 4,
-  combinedMotion: 12,
-};
+  combinedMotion: 12};
 
 export class MotionAugmenter {
   private config: MotionAugmentationConfig;
@@ -74,8 +72,7 @@ export class MotionAugmenter {
         isCoughing,
         breathingPhase,
         isCorrupted,
-        corruptionReason: reason,
-      });
+        corruptionReason: reason});
       
       // Track segments
       if (isCorrupted !== currentSegmentCorrupted) {
@@ -83,13 +80,11 @@ export class MotionAugmenter {
           corruptedSegments.push({
             start: currentSegmentStart,
             end: i - 1,
-            reason: currentCorruptionReason,
-          });
+            reason: currentCorruptionReason});
         } else if (i > 0) {
           cleanSegments.push({
             start: currentSegmentStart,
-            end: i - 1,
-          });
+            end: i - 1});
         }
         currentSegmentStart = i;
         currentSegmentCorrupted = isCorrupted;
@@ -102,21 +97,18 @@ export class MotionAugmenter {
       corruptedSegments.push({
         start: currentSegmentStart,
         end: frameCount - 1,
-        reason: currentCorruptionReason,
-      });
+        reason: currentCorruptionReason});
     } else {
       cleanSegments.push({
         start: currentSegmentStart,
-        end: frameCount - 1,
-      });
+        end: frameCount - 1});
     }
     
     return {
       frameAnnotations: annotations,
       corruptedSegments,
       cleanSegments,
-      overallMotionScore: this.calculateOverallMotionScore(annotations),
-    };
+      overallMotionScore: this.calculateOverallMotionScore(annotations)};
   }
 
   private generateMotionProfile(
@@ -232,8 +224,7 @@ export class MotionAugmenter {
     
     return {
       isCorrupted: reasons.length > 0,
-      reason: reasons.join(', '),
-    };
+      reason: reasons.join(', ')};
   }
 
   private calculateOverallMotionScore(annotations: MotionFrameAnnotation[]): number {

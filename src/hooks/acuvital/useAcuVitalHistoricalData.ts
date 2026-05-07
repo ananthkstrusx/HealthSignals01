@@ -72,8 +72,7 @@ const METRIC_CATEGORIES: Record<string, keyof CategoryData> = {
   // Respiratory
   respiration_rate: 'respiratory',
   breathing_pattern: 'respiratory',
-  respiratory_strain: 'respiratory',
-};
+  respiratory_strain: 'respiratory'};
 
 function getDateRange(period: TimePeriod, customRange?: CustomDateRange): { start: Date; end: Date } {
   const end = new Date();
@@ -157,8 +156,7 @@ export function useAcuVitalHistoricalData(
         electrolytes: {},
         renal: {},
         neuro: {},
-        respiratory: {},
-      };
+        respiratory: {}};
 
       // Process outputs into categories
       outputs?.forEach((output) => {
@@ -174,8 +172,7 @@ export function useAcuVitalHistoricalData(
           timestamp: output.created_at || '',
           value: output.value,
           confidence: output.confidence_score,
-          scanId: output.scan_id || '',
-        });
+          scanId: output.scan_id || ''});
       });
 
       setData(categoryData);
@@ -217,6 +214,5 @@ export function useAcuVitalHistoricalData(
     error,
     refetch: fetchData,
     getAvailableMetrics,
-    getMetricChartData,
-  };
+    getMetricChartData};
 }

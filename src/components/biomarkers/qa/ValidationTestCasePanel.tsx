@@ -71,11 +71,9 @@ export const ValidationTestCasePanel: React.FC = () => {
       reference_values: JSON.stringify(expected),
       config: JSON.stringify({
         withNoise,
-        n: pred.length,
-      }),
+        n: pred.length}),
       mae: Number(mae.toFixed(3)),
-      notes: null,
-    };
+      notes: null};
     const { error } = await supabase.from("validation_qa_results").insert([payload]);
     if (error) {
       setSaveStatus("fail");

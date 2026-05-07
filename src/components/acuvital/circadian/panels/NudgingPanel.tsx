@@ -33,8 +33,7 @@ const typeConfig: Record<string, { icon: typeof Sun; color: string }> = {
   light_exposure: { icon: Sun, color: 'bg-amber-100 text-amber-700' },
   sleep_hygiene: { icon: Moon, color: 'bg-indigo-100 text-indigo-700' },
   activity_timing: { icon: Activity, color: 'bg-blue-100 text-blue-700' },
-  mood_support: { icon: Heart, color: 'bg-pink-100 text-pink-700' },
-};
+  mood_support: { icon: Heart, color: 'bg-pink-100 text-pink-700' }};
 
 export function NudgingPanel({ nudges, raiScore, onNudgeResponse }: NudgingPanelProps) {
   const [respondedNudges, setRespondedNudges] = useState<Set<string>>(new Set());

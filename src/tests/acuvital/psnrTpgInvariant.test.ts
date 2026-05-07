@@ -52,8 +52,7 @@ function highPSNRInput(overrides: Partial<PSNRInput> = {}): PSNRInput {
     smoothedRed: signal.map(v => v * 0.9),
     samplingRateHz: 30,
     opticalSNR: 0.9,
-    ...overrides,
-  };
+    ...overrides};
 }
 
 /** Helper: minimal valid PSNRInput with a flat (no cardiac energy) signal */
@@ -64,8 +63,7 @@ function lowPSNRInput(overrides: Partial<PSNRInput> = {}): PSNRInput {
     smoothedRed: signal,
     samplingRateHz: 30,
     opticalSNR: 0.9,
-    ...overrides,
-  };
+    ...overrides};
 }
 
 /** A full-pass EBRAGatingContext that allows EBRA to compute normally */
@@ -77,8 +75,7 @@ function passingGatingContext(overrides: Partial<EBRAGatingContext> = {}): EBRAG
     totalScans: 20,
     hasMotionArtifacts: false,
     psnrLevel: 'HIGH',
-    ...overrides,
-  };
+    ...overrides};
 }
 
 /** A minimal EBRAInput representing a stable patient */
@@ -97,8 +94,7 @@ function stableEBRAInput(overrides: Partial<EBRAInput> = {}): EBRAInput {
     has_normalized: true,
     neuro_instability_index: 0,
     electrolyte_values: { sodium: 140, potassium: 4.0, calcium: 9.5, magnesium: 2.0 },
-    ...overrides,
-  };
+    ...overrides};
 }
 
 /** A trajectory input representing a stable PhysioTrace history */
@@ -107,8 +103,7 @@ function stableTrajectory(overrides: Partial<TrajectoryInput> = {}): TrajectoryI
     trajectoryMedian: 72,
     iqr: 5,
     trajectoryConfidence: 0.85,
-    ...overrides,
-  };
+    ...overrides};
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -192,8 +187,7 @@ describe('Block 2 — SNR Paradox Detection', () => {
   it('does NOT flag artifact when OSNR is high even if PSNR rises', () => {
     const result = computePSNR(highPSNRInput({
       opticalSNR: 0.9,        // Good OSNR — no paradox possible
-      previousPSNR: 0.30,
-    }));
+      previousPSNR: 0.30}));
     expect(result.isOpticalArtifact).toBe(false);
   });
 
@@ -343,8 +337,7 @@ describe('Block 3 — TPG Delta Thresholds (locked)', () => {
       const result = runTrajectoryPlausibilityGate({
         psnrLevel: psnr as any,
         heartRate: { value: 150, trajectory: lowConfidenceTrajectory }, // extreme delta
-        systolicBP: { value: 200, trajectory: { ...lowConfidenceTrajectory, trajectoryMedian: 120 } },
-      });
+        systolicBP: { value: 200, trajectory: { ...lowConfidenceTrajectory, trajectoryMedian: 120 } }});
       result.parameters.forEach(p => {
         expect(p.decision).toBe('bypassed');
       });
@@ -375,8 +368,7 @@ describe('Block 4 — EBRA Artifact-Coherence Discriminator', () => {
       bpBandWorsening: true,
       hrvBandWorsening: true,
       psnrLevel: 'LOW',
-      tpgViolated: false,
-    };
+      tpgViolated: false};
     expect(checkArtifactCoherence(context)).toBe(true);
   });
 
@@ -386,8 +378,7 @@ describe('Block 4 — EBRA Artifact-Coherence Discriminator', () => {
       bpBandWorsening: true,
       hrvBandWorsening: true,
       psnrLevel: 'INSUFFICIENT',
-      tpgViolated: false,
-    };
+      tpgViolated: false};
     expect(checkArtifactCoherence(context)).toBe(true);
   });
 
@@ -397,8 +388,7 @@ describe('Block 4 — EBRA Artifact-Coherence Discriminator', () => {
       bpBandWorsening: true,
       hrvBandWorsening: true,
       psnrLevel: 'HIGH',
-      tpgViolated: false,
-    };
+      tpgViolated: false};
     expect(checkArtifactCoherence(context)).toBe(false);
   });
 
@@ -408,8 +398,7 @@ describe('Block 4 — EBRA Artifact-Coherence Discriminator', () => {
       bpBandWorsening: true,
       hrvBandWorsening: false, // HRV not worsening
       psnrLevel: 'LOW',
-      tpgViolated: false,
-    };
+      tpgViolated: false};
     expect(checkArtifactCoherence(context)).toBe(false);
   });
 
@@ -430,8 +419,7 @@ describe('Block 4 — EBRA Artifact-Coherence Discriminator', () => {
       bpBandWorsening: false,
       hrvBandWorsening: false,
       psnrLevel: 'LOW',
-      tpgViolated: false,
-    };
+      tpgViolated: false};
     expect(checkArtifactCoherence(context)).toBe(false);
   });
 
@@ -589,9 +577,7 @@ describe('Block 6 — INVARIANT: HR and BP must not increase when PSNR decreases
             iqr: 5,
             trajectoryConfidence: 0.85, // High confidence
             // delta=8, well within max=15
-          },
-        },
-      });
+          }}});
       // Soft violation requires delta > max (15) — delta=8 is within max, so it passes
       expect(result.parameters[0].decision).toBe('pass');
       expect(result.passes).toBe(true);
@@ -609,9 +595,7 @@ describe('Block 6 — INVARIANT: HR and BP must not increase when PSNR decreases
             iqr: 5,
             trajectoryConfidence: 0.85,
             // delta=28 > hard=25 → hard violation
-          },
-        },
-      });
+          }}});
       expect(result.hasHardViolation).toBe(true);
       expect(result.parameters[0].decision).toBe('hard_violation');
       expect(result.parameters[0].requiresReScan).toBe(true);

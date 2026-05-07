@@ -17,8 +17,7 @@ interface ViewPatientProfileDialogProps {
 export const ViewPatientProfileDialog: React.FC<ViewPatientProfileDialogProps> = ({
   open,
   onOpenChange,
-  patientId,
-}) => {
+  patientId}) => {
   const { data: profile, isLoading } = useQuery({
     queryKey: ['patient-profile', patientId],
     queryFn: async () => {
@@ -31,8 +30,7 @@ export const ViewPatientProfileDialog: React.FC<ViewPatientProfileDialogProps> =
       if (error) throw error;
       return data;
     },
-    enabled: open && !!patientId,
-  });
+    enabled: open && !!patientId});
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

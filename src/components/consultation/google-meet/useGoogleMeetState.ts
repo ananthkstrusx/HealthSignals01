@@ -18,8 +18,7 @@ export const useGoogleMeetState = (
       toast({
         title: 'Error',
         description: 'No appointment ID provided',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -30,16 +29,14 @@ export const useGoogleMeetState = (
       
       toast({
         title: 'Google Meet Created',
-        description: 'Meeting link has been generated successfully',
-      });
+        description: 'Meeting link has been generated successfully'});
 
     } catch (error) {
       console.error('Error generating Google Meet:', error);
       toast({
         title: 'Error',
         description: 'Failed to generate Google Meet',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 
@@ -53,8 +50,7 @@ export const useGoogleMeetState = (
       
       toast({
         title: 'Meeting Started',
-        description: recordingEnabled ? 'Recording will start automatically' : 'Recording is disabled',
-      });
+        description: recordingEnabled ? 'Recording will start automatically' : 'Recording is disabled'});
     }
   };
 
@@ -66,8 +62,7 @@ export const useGoogleMeetState = (
       
       toast({
         title: 'Meeting Ended',
-        description: 'Recording and transcription will be processed',
-      });
+        description: 'Recording and transcription will be processed'});
     }
   };
 
@@ -78,6 +73,5 @@ export const useGoogleMeetState = (
     meetingStartTime,
     generateGoogleMeet,
     startMeeting,
-    endMeeting,
-  };
+    endMeeting};
 };

@@ -103,8 +103,7 @@ export function attemptAutoCorrection(
       corrected: false,
       attempts: [],
       escalation: 'No applicable correction type identified — human review required',
-      rolledBack: false,
-    };
+      rolledBack: false};
   }
   
   // Check if this correction is allowed by the contract
@@ -115,8 +114,7 @@ export function attemptAutoCorrection(
       corrected: false,
       attempts: [],
       escalation: `Correction "${correctionType}" not permitted for "${failedResult.parameter}" — human review required`,
-      rolledBack: false,
-    };
+      rolledBack: false};
   }
   
   // Simulate the correction
@@ -132,8 +130,7 @@ export function attemptAutoCorrection(
     beforeValue,
     afterValue,
     escalation: null,
-    timestamp: new Date().toISOString(),
-  };
+    timestamp: new Date().toISOString()};
   attempts.push(attempt);
   
   // Safety check: would specificity drop below contract minimum?
@@ -149,8 +146,7 @@ export function attemptAutoCorrection(
     corrected: true,
     attempts,
     escalation: null,
-    rolledBack: false,
-  };
+    rolledBack: false};
 }
 
 /**

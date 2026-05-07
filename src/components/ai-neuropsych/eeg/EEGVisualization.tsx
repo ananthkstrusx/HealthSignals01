@@ -30,8 +30,7 @@ const generateWaveformData = () => {
     fp1: Math.sin(i * 0.3) * 10 + Math.random() * 3,
     fp2: Math.cos(i * 0.25) * 12 + Math.random() * 3,
     f3: Math.sin(i * 0.2) * 8 + Math.random() * 2,
-    f4: Math.cos(i * 0.35) * 9 + Math.random() * 2,
-  }));
+    f4: Math.cos(i * 0.35) * 9 + Math.random() * 2}));
 };
 
 // Generate PSD data

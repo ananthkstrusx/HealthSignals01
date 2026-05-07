@@ -24,8 +24,7 @@ export function evaluatePatientProfileCoherence(
   const base: Omit<ChecklistItem, 'status' | 'explanation'> = {
     dimension: 'Patient Profile Coherence',
     timestamp: ts,
-    agentVersion: AGENT_VERSION,
-  };
+    agentVersion: AGENT_VERSION};
 
   // If no baseline data, be conservative
   if (
@@ -37,8 +36,7 @@ export function evaluatePatientProfileCoherence(
       ...base,
       status: 'reduced_confidence',
       explanation: 'No personal baseline on file; estimation compared against population norms only.',
-      score: 0.6,
-    };
+      score: 0.6};
   }
 
   // Personalized envelope multipliers (default 2 SD)
@@ -104,16 +102,14 @@ export function evaluatePatientProfileCoherence(
       ...base,
       status: 'validated',
       explanation: `Estimation aligns with the patient's personal physiological baseline${personalized}.`,
-      score,
-    };
+      score};
   }
 
   return {
     ...base,
     status: 'reduced_confidence',
     explanation: `Estimation shows deviation from personal baseline: ${violations[0]}.`,
-    score,
-  };
+    score};
 }
 
 /** Dim 5: Trend Continuity */
@@ -125,8 +121,7 @@ export function evaluateTrendContinuity(
   const base: Omit<ChecklistItem, 'status' | 'explanation'> = {
     dimension: 'Trend Continuity',
     timestamp: ts,
-    agentVersion: AGENT_VERSION,
-  };
+    agentVersion: AGENT_VERSION};
 
   const hrHistory = trend.hrHistory ?? [];
   const sysHistory = trend.systolicHistory ?? [];
@@ -136,8 +131,7 @@ export function evaluateTrendContinuity(
       ...base,
       status: 'validated',
       explanation: 'Insufficient scan history for trend comparison; no continuity violations detected.',
-      score: 0.8,
-    };
+      score: 0.8};
   }
 
   // Check for sudden direction reversal in HR
@@ -150,8 +144,7 @@ export function evaluateTrendContinuity(
         ...base,
         status: 'reduced_confidence',
         explanation: 'Heart rate trend shows a directional reversal compared to prior readings.',
-        score: 0.55,
-      };
+        score: 0.55};
     }
   }
 
@@ -159,8 +152,7 @@ export function evaluateTrendContinuity(
     ...base,
     status: 'validated',
     explanation: 'Current estimation is consistent with the direction of recent scan history.',
-    score: 0.9,
-  };
+    score: 0.9};
 }
 
 /** Dim 6: Cross-System Physiological Coherence */
@@ -169,8 +161,7 @@ export function evaluateCrossSystemCoherence(estimates: AcuVitalEstimates): Chec
   const base: Omit<ChecklistItem, 'status' | 'explanation'> = {
     dimension: 'Cross-System Physiological Coherence',
     timestamp: ts,
-    agentVersion: AGENT_VERSION,
-  };
+    agentVersion: AGENT_VERSION};
 
   const { spO2, respiratoryRate } = estimates;
 
@@ -181,8 +172,7 @@ export function evaluateCrossSystemCoherence(estimates: AcuVitalEstimates): Chec
         ...base,
         status: 'not_validated',
         explanation: 'Oxygen saturation drop is not accompanied by expected respiratory rate change; physiological coherence cannot be confirmed.',
-        score: 0.2,
-      };
+        score: 0.2};
     }
     // Normal SpO2 with very high RR is also suspicious
     if (spO2 > 97 && respiratoryRate > 25) {
@@ -190,8 +180,7 @@ export function evaluateCrossSystemCoherence(estimates: AcuVitalEstimates): Chec
         ...base,
         status: 'reduced_confidence',
         explanation: 'Elevated respiratory rate without corresponding oxygen saturation change warrants review.',
-        score: 0.55,
-      };
+        score: 0.55};
     }
   }
 
@@ -200,16 +189,14 @@ export function evaluateCrossSystemCoherence(estimates: AcuVitalEstimates): Chec
       ...base,
       status: 'validated',
       explanation: 'Cross-system coherence check not applicable; SpO₂ and respiratory data not available for this scan.',
-      score: 0.85,
-    };
+      score: 0.85};
   }
 
   return {
     ...base,
     status: 'validated',
     explanation: 'Physiological parameters across systems are mutually consistent.',
-    score: 0.92,
-  };
+    score: 0.92};
 }
 
 /** Dim 8: Overall Clinical Plausibility */
@@ -231,8 +218,7 @@ export function evaluateOverallPlausibility(
       explanation: `${notValidatedCount} validation dimensions could not be confirmed; overall physiological plausibility is insufficient.`,
       timestamp: ts,
       agentVersion: AGENT_VERSION,
-      score: Math.min(avgScore, 0.35),
-    };
+      score: Math.min(avgScore, 0.35)};
   }
 
   if (notValidatedCount === 1 || reducedCount >= 3) {
@@ -242,8 +228,7 @@ export function evaluateOverallPlausibility(
       explanation: 'Some validation dimensions indicate reduced confidence; overall plausibility is conditionally supported.',
       timestamp: ts,
       agentVersion: AGENT_VERSION,
-      score: Math.min(avgScore, 0.65),
-    };
+      score: Math.min(avgScore, 0.65)};
   }
 
   return {
@@ -252,8 +237,7 @@ export function evaluateOverallPlausibility(
     explanation: 'All evaluated dimensions support physiological plausibility of this estimation.',
     timestamp: ts,
     agentVersion: AGENT_VERSION,
-    score: avgScore,
-  };
+    score: avgScore};
 }
 
 /** Determine worst overall status from a list of items */

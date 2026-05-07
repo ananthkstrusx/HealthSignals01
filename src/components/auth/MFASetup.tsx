@@ -32,8 +32,7 @@ export const MFASetup: React.FC<MFASetupProps> = ({ onComplete, onCancel }) => {
     try {
       const { data, error: enrollError } = await supabase.auth.mfa.enroll({
         factorType: 'totp',
-        friendlyName: 'Authenticator App',
-      });
+        friendlyName: 'Authenticator App'});
 
       if (enrollError) throw enrollError;
 
@@ -62,16 +61,14 @@ export const MFASetup: React.FC<MFASetupProps> = ({ onComplete, onCancel }) => {
 
     try {
       const { data: challengeData, error: challengeError } = await supabase.auth.mfa.challenge({
-        factorId,
-      });
+        factorId});
 
       if (challengeError) throw challengeError;
 
       const { error: verifyError } = await supabase.auth.mfa.verify({
         factorId,
         challengeId: challengeData.id,
-        code: verificationCode,
-      });
+        code: verificationCode});
 
       if (verifyError) throw verifyError;
 

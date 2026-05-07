@@ -12,14 +12,12 @@ import { cn } from '@/lib/utils';
 import {
   type VolatilityEvent,
   getVolatilityBadgeConfig,
-  getVolatilityNarrative,
-} from '@/services/acuvital/ebra/volatilityDetection';
+  getVolatilityNarrative} from '@/services/acuvital/ebra/volatilityDetection';
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
-  TooltipTrigger,
-} from '@/components/ui/tooltip';
+  TooltipTrigger} from '@/components/ui/tooltip';
 
 interface VolatilityBadgeProps {
   event: VolatilityEvent | null | undefined;

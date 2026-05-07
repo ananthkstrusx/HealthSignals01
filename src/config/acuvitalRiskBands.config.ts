@@ -131,8 +131,7 @@ export const NEURO_RISK_INTERPRETATIONS: Record<RiskBandLevel, string> = {
   'Moderate': 'Minor deviations',
   'Elevated': 'Recurrent instability',
   'High': 'Sustained abnormal cues',
-  'Indeterminate': 'Insufficient data for assessment',
-};
+  'Indeterminate': 'Insufficient data for assessment'};
 
 // ============================================================================
 // RESPIRATORY RISK BANDS
@@ -143,8 +142,7 @@ export const RESPIRATORY_RISK_INTERPRETATIONS: Record<RiskBandLevel, string> = {
   'Moderate': 'Mild irregularity',
   'Elevated': 'Recurrent strain',
   'High': 'Sustained abnormal breathing cues',
-  'Indeterminate': 'Insufficient data for assessment',
-};
+  'Indeterminate': 'Insufficient data for assessment'};
 
 // ============================================================================
 // SpO2 RISK BANDS (%)
@@ -211,8 +209,7 @@ export const UI_FORBIDDEN_ELEMENTS = [
 /** If Confidence < Medium, force these values */
 export const LOW_CONFIDENCE_OVERRIDES = {
   riskBand: 'Indeterminate' as RiskBandLevel,
-  valueRange: 'Unavailable' as ValueRangeDisplay,
-};
+  valueRange: 'Unavailable' as ValueRangeDisplay};
 
 // ============================================================================
 // RISK BAND COLOR MAPPING (United Airlines Theme)
@@ -248,12 +245,10 @@ export const RISK_BAND_COLORS: Record<RiskBandLevel, { bg: string; text: string;
     bg: 'bg-[hsl(199,89%,48%)]/10 dark:bg-[hsl(210,100%,13%)]/30', 
     text: 'text-[hsl(210,100%,13%)] dark:text-[hsl(199,89%,70%)]', 
     border: 'border-[hsl(199,89%,48%)]/30 dark:border-[hsl(199,89%,48%)]/40' 
-  },
-};
+  }};
 
 export const CONFIDENCE_STATE_COLORS: Record<ConfidenceState, { bg: string; text: string }> = {
   'High': { bg: 'bg-[hsl(210,100%,13%)]/15', text: 'text-[hsl(210,100%,13%)]' },
   'Medium': { bg: 'bg-[hsl(45,50%,52%)]/20', text: 'text-[hsl(210,100%,13%)]' },
   'Low': { bg: 'bg-orange-100', text: 'text-orange-800' },
-  'Insufficient': { bg: 'bg-gray-100', text: 'text-gray-600' },
-};
+  'Insufficient': { bg: 'bg-gray-100', text: 'text-gray-600' }};

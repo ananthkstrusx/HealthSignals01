@@ -63,8 +63,7 @@ export function SimulatorPanel() {
       mockResults.push({
         hour,
         actual: Math.max(0, Math.min(1, baseActual + (Math.random() - 0.5) * 0.1)),
-        simulated: Math.max(0, Math.min(1, baseSimulated + (Math.random() - 0.5) * 0.1)),
-      });
+        simulated: Math.max(0, Math.min(1, baseSimulated + (Math.random() - 0.5) * 0.1))});
     }
     
     setResults(mockResults);

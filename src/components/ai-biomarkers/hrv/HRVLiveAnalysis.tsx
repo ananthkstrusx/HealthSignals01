@@ -164,8 +164,7 @@ const HRVLiveAnalysis: React.FC<HRVLiveAnalysisProps> = ({ onNewAnalysis }) => {
       if (savedId) {
         toast({
           title: "HRV Analysis Complete",
-          description: `Processed ${Math.round(recordingTime)}s recording with ${rrIntervals.length} heartbeats`,
-        });
+          description: `Processed ${Math.round(recordingTime)}s recording with ${rrIntervals.length} heartbeats`});
         onNewAnalysis();
       }
     } catch (error) {

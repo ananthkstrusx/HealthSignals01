@@ -26,8 +26,7 @@ export function useCoefficientDeploymentStatus(userId: string | null) {
     version: 'AV1-COEF-DEFAULT',
     deployedAt: null,
     maxSubgroupDelta: null,
-    fairnessValidated: false,
-  });
+    fairnessValidated: false});
 
   const refresh = useCallback(async () => {
     if (!userId) {
@@ -58,8 +57,7 @@ export function useCoefficientDeploymentStatus(userId: string | null) {
           version: data.coefficient_version,
           deployedAt: data.deployed_at,
           maxSubgroupDelta: data.max_subgroup_delta,
-          fairnessValidated: data.fairness_validated,
-        });
+          fairnessValidated: data.fairness_validated});
         
         // Also refresh the cache in case it's stale
         await coefficientLoaderService.refreshCache(userId);
@@ -71,8 +69,7 @@ export function useCoefficientDeploymentStatus(userId: string | null) {
           version: 'AV1-COEF-DEFAULT',
           deployedAt: null,
           maxSubgroupDelta: null,
-          fairnessValidated: false,
-        });
+          fairnessValidated: false});
       }
     } catch (err) {
       console.error('Failed to check coefficient status:', err);

@@ -24,8 +24,7 @@ function formatBiomarkerName(name: string): string {
     'temperature': 'Temperature',
     'hemoglobin': 'Hemoglobin',
     'total_cholesterol': 'Total Cholesterol',
-    'blood_glucose': 'Blood Glucose',
-  };
+    'blood_glucose': 'Blood Glucose'};
   
   return nameMap[name.toLowerCase()] || name.split('_').map(word => 
     word.charAt(0).toUpperCase() + word.slice(1)

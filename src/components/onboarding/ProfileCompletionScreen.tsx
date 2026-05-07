@@ -16,14 +16,12 @@ interface ProfileCompletionScreenProps {
 export const ProfileCompletionScreen: React.FC<ProfileCompletionScreenProps> = ({
   userId,
   onComplete,
-  isLoading: externalLoading = false,
-}) => {
+  isLoading: externalLoading = false}) => {
   const [formData, setFormData] = useState({
     first_name: '',
     last_name: '',
     date_of_birth: '',
-    gender: '',
-  });
+    gender: ''});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const isFormValid = formData.first_name.trim() && 
@@ -46,8 +44,7 @@ export const ProfileCompletionScreen: React.FC<ProfileCompletionScreenProps> = (
           last_name: formData.last_name.trim(),
           date_of_birth: formData.date_of_birth,
           gender: formData.gender,
-          updated_at: new Date().toISOString(),
-        })
+          updated_at: new Date().toISOString()})
         .eq('id', userId);
 
       if (error) throw error;

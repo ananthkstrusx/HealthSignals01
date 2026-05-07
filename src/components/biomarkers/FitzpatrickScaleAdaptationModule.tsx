@@ -38,44 +38,37 @@ const FITZ_PRESETS: Record<FitzpatrickType, Preset> = {
     fitzType: "I",
     baselineMI: 0.06,
     gainBase: 1.00,
-    calibrationCurve: (v) => v,
-  },
+    calibrationCurve: (v) => v},
   II: {
     label: "II (Fair)",
     fitzType: "II",
     baselineMI: 0.13,
     gainBase: 1.08,
-    calibrationCurve: (v) => v * 1.04,
-  },
+    calibrationCurve: (v) => v * 1.04},
   III: {
     label: "III (Medium)",
     fitzType: "III",
     baselineMI: 0.20,
     gainBase: 1.15,
-    calibrationCurve: (v) => v * 1.09,
-  },
+    calibrationCurve: (v) => v * 1.09},
   IV: {
     label: "IV (Olive/Brown)",
     fitzType: "IV",
     baselineMI: 0.28,
     gainBase: 1.22,
-    calibrationCurve: (v) => v * 1.13 + 0.03,
-  },
+    calibrationCurve: (v) => v * 1.13 + 0.03},
   V: {
     label: "V (Dark Brown)",
     fitzType: "V",
     baselineMI: 0.35,
     gainBase: 1.30,
-    calibrationCurve: (v) => v * 1.17 + 0.06,
-  },
+    calibrationCurve: (v) => v * 1.17 + 0.06},
   VI: {
     label: "VI (Deeply Pigmented)",
     fitzType: "VI",
     baselineMI: 0.44,
     gainBase: 1.36,
-    calibrationCurve: (v) => v * 1.22 + 0.10,
-  },
-};
+    calibrationCurve: (v) => v * 1.22 + 0.10}};
 
 function computeMelaninIndex(odRed: number[], odBlue: number[]): number {
   // Calculate MI: mean of (OD_red - OD_blue) / (OD_red + OD_blue) for all frames
@@ -102,8 +95,7 @@ const FitzpatrickScaleAdaptationModule: React.FC<Props> = ({
   odRed,
   odBlue,
   fitzType,
-  children,
-}) => {
+  children}) => {
   const preset = FITZ_PRESETS[fitzType];
   const mi = computeMelaninIndex(odRed, odBlue);
   const gain = adaptiveGain(mi, preset);

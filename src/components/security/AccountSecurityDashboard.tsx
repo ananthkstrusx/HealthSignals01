@@ -37,8 +37,7 @@ const AccountSecurityDashboard: React.FC = () => {
     totalLogins: 0,
     failedAttempts: 0,
     suspiciousActivity: 0,
-    uniqueDevices: 0,
-  });
+    uniqueDevices: 0});
 
   useEffect(() => {
     fetchAuthAttempts();
@@ -85,8 +84,7 @@ const AccountSecurityDashboard: React.FC = () => {
         device: details.user_agent || details.device || extractDevice(details.referer || ''),
         location: details.location || 'Unknown',
         provider: details.provider || details.method || 'email',
-        error: details.error || (isFailed ? log.action : undefined),
-      };
+        error: details.error || (isFailed ? log.action : undefined)};
     });
   };
 
@@ -114,8 +112,7 @@ const AccountSecurityDashboard: React.FC = () => {
       totalLogins: attempts.filter(a => a.status === 'success').length,
       failedAttempts: failed,
       suspiciousActivity: suspicious,
-      uniqueDevices: devices,
-    });
+      uniqueDevices: devices});
   };
 
   if (loading) {

@@ -50,8 +50,7 @@ export function ForecastEnginePanel({ patientId }: ForecastEnginePanelProps) {
       if (error) throw error;
       return data;
     },
-    enabled: !!patientId,
-  });
+    enabled: !!patientId});
 
   // Parse predictions from database predicted_state or return empty array
   const currentForecasts: ForecastMetric[] = forecastData?.predicted_state 

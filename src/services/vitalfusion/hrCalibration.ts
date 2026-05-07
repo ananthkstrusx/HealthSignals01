@@ -268,17 +268,14 @@ export function correctHeartRate(
     quality_flags: {
       vpq_low,
       lqi_low,
-      fps_mismatch: fps < 25,
-    },
+      fps_mismatch: fps < 25},
     correction_breakdown: {
       scale_adjustment: Math.round((scale_adjustment - hr_working) * 10) / 10,
       additive_offset: Math.round(additive_offset * 10) / 10,
       motion_correction: Math.round(motion_correction * 10) / 10,
       lighting_correction: Math.round(lighting_correction * 10) / 10,
       fps_correction: Math.round(fps_correction * 10) / 10,
-      age_correction: Math.round(age_correction * 10) / 10,
-    },
-  };
+      age_correction: Math.round(age_correction * 10) / 10}};
 }
 
 /**
@@ -356,8 +353,6 @@ export class HRCalibrationSession {
       confidence_distribution: {
         low: lowConfidenceCount,
         ok: okConfidenceCount,
-        high: highConfidenceCount,
-      },
-    };
+        high: highConfidenceCount}};
   }
 }

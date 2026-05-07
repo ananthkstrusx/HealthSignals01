@@ -79,8 +79,7 @@ class SyncManager {
       total: scanProgress.total + queueProgress.total,
       completed: scanProgress.completed + queueProgress.completed,
       failed: scanProgress.failed + queueProgress.failed,
-      inProgress: false,
-    };
+      inProgress: false};
 
     console.log('✅ Full sync completed:', combined);
     this.notifyProgress(combined);
@@ -209,8 +208,7 @@ class SyncManager {
       total: pendingScans.length + queueItems.length,
       completed: 0,
       failed: 0,
-      inProgress: this.syncInProgress,
-    };
+      inProgress: this.syncInProgress};
   }
 
   private notifyProgress(progress: SyncProgress) {
@@ -238,8 +236,7 @@ class SyncManager {
       totalOfflineScans: allScans.length,
       storageUsed: 0,
       storageAvailable: 1000000,
-      syncInProgress: this.syncInProgress,
-    };
+      syncInProgress: this.syncInProgress};
   }
 
   private async getPendingScans(userId: string): Promise<any[]> {

@@ -46,8 +46,7 @@ export const ROI_DEFINITIONS: Record<ROIRegion, ROIBounds> = {
   leftCheek:   { x: 0.05, y: 0.40, width: 0.30, height: 0.35 },
   rightCheek:  { x: 0.65, y: 0.40, width: 0.30, height: 0.35 },
   noseBridge:  { x: 0.40, y: 0.30, width: 0.20, height: 0.15 },
-  periorbital: { x: 0.20, y: 0.25, width: 0.60, height: 0.15 },
-};
+  periorbital: { x: 0.20, y: 0.25, width: 0.60, height: 0.15 }};
 
 /**
  * ROI reliability weights (used by fusion layer).
@@ -58,8 +57,7 @@ export const ROI_WEIGHTS: Record<ROIRegion, number> = {
   leftCheek: 1.0,
   rightCheek: 1.0,
   noseBridge: 0.8,
-  periorbital: 0.7,
-};
+  periorbital: 0.7};
 
 /**
  * Motion threshold for frame rejection.
@@ -154,16 +152,14 @@ export function extractMultiROISignals(
     pixelCount: signals[region].pixels,
     skinExposure: signals[region].pixels > 0
       ? signals[region].skinPixels / signals[region].pixels
-      : 0,
-  }));
+      : 0}));
 
   return {
     signals: roiSignals,
     frameCount: frames.length,
     stableFrameCount,
     stableFrameRatio,
-    isValid: stableFrameRatio >= MIN_STABLE_FRAME_RATIO,
-  };
+    isValid: stableFrameRatio >= MIN_STABLE_FRAME_RATIO};
 }
 
 /**

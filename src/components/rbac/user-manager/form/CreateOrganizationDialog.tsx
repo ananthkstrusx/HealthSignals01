@@ -5,8 +5,7 @@ import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
+  DialogTitle} from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -22,15 +21,13 @@ interface CreateOrganizationDialogProps {
 export const CreateOrganizationDialog: React.FC<CreateOrganizationDialogProps> = ({
   open,
   onOpenChange,
-  onOrganizationCreated,
-}) => {
+  onOrganizationCreated}) => {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     industry: '',
-    country: '',
-  });
+    country: ''});
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -39,8 +36,7 @@ export const CreateOrganizationDialog: React.FC<CreateOrganizationDialogProps> =
       toast({
         title: 'Validation Error',
         description: 'Organization name is required',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -61,8 +57,7 @@ export const CreateOrganizationDialog: React.FC<CreateOrganizationDialogProps> =
           code: orgCode,
           access_code: crypto.randomUUID().substring(0, 8).toUpperCase(),
           industry: formData.industry.trim() || null,
-          country_name: formData.country.trim() || null,
-        })
+          country_name: formData.country.trim() || null})
         .select()
         .single();
 
@@ -70,8 +65,7 @@ export const CreateOrganizationDialog: React.FC<CreateOrganizationDialogProps> =
 
       toast({
         title: 'Success',
-        description: 'Organization created successfully',
-      });
+        description: 'Organization created successfully'});
 
       onOrganizationCreated(data.id, data.name);
       onOpenChange(false);
@@ -83,8 +77,7 @@ export const CreateOrganizationDialog: React.FC<CreateOrganizationDialogProps> =
       toast({
         title: 'Error',
         description: error.message || 'Failed to create organization',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }

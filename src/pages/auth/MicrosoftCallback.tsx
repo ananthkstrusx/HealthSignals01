@@ -34,9 +34,7 @@ const MicrosoftCallback: React.FC = () => {
         const { data, error: callbackError } = await supabase.functions.invoke('teams-oauth-callback', {
           body: {
             code,
-            userId: state,
-          },
-        });
+            userId: state}});
 
         if (callbackError) {
           throw callbackError;

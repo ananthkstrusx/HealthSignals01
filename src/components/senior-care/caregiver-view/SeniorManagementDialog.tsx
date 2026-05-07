@@ -5,8 +5,7 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
-} from '@/components/ui/dialog';
+  DialogTrigger} from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
@@ -15,8 +14,7 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+  SelectValue} from '@/components/ui/select';
 import { UserPlus, User } from 'lucide-react';
 import { useToast } from '@/components/ui/use-toast';
 import { supabase } from '@/integrations/supabase/client';
@@ -70,8 +68,7 @@ export const SeniorManagementDialog: React.FC = () => {
         toast({
           title: 'No Organizations',
           description: 'You must be assigned to at least one organization first.',
-          variant: 'destructive',
-        });
+          variant: 'destructive'});
         return;
       }
 
@@ -117,8 +114,7 @@ export const SeniorManagementDialog: React.FC = () => {
             last_name: profile.last_name || '',
             email: profile.contact_email || '',
             role: userRole.role as UserRole,
-            avatar_url: profile.avatar_url || undefined,
-          } as OrganizationUser;
+            avatar_url: profile.avatar_url || undefined} as OrganizationUser;
         })
         .filter((u) => u !== null && u.id) as OrganizationUser[];
 
@@ -128,8 +124,7 @@ export const SeniorManagementDialog: React.FC = () => {
       toast({
         title: 'Error',
         description: 'Failed to load organization users',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoadingUsers(false);
     }
@@ -173,16 +168,14 @@ export const SeniorManagementDialog: React.FC = () => {
           care_plan_type: carePlanType,
           assigned_doctor_id: user.id,
           senior_id: selectedUserId,
-          relationship_type: relationshipType,
-        } as any,
+          relationship_type: relationshipType} as any,
       ]);
 
       if (error) throw error;
 
       toast({
         title: 'Patient assigned',
-        description: `${selectedUser.first_name} ${selectedUser.last_name} has been assigned to your care.`,
-      });
+        description: `${selectedUser.first_name} ${selectedUser.last_name} has been assigned to your care.`});
 
       setOpen(false);
       setSelectedUserId('');

@@ -68,13 +68,10 @@ export function useEBRAWithModifiers(
           totalAmplification: 0,
           techniqueBreakdown: {
             ptv: 0, mra: 0, crpc: 0, rcpl: 0, 
-            obvv: 0, epd: 0, issi: 0, lsli: 0,
-          },
+            obvv: 0, epd: 0, issi: 0, lsli: 0},
           wasAmplified: false,
-          wasSuppressed: false,
-        },
-        riskBand: scoreToRiskBand(baseEbraScore),
-      };
+          wasSuppressed: false},
+        riskBand: scoreToRiskBand(baseEbraScore)};
     }
 
     const amplified = applyEBRAModifiers(baseEbraScore, modifiers);
@@ -92,10 +89,8 @@ export function useEBRAWithModifiers(
         totalAmplification: modifiers.ebraAmplification.total,
         techniqueBreakdown: breakdown,
         wasAmplified,
-        wasSuppressed,
-      },
-      riskBand: scoreToRiskBand(amplified),
-    };
+        wasSuppressed},
+      riskBand: scoreToRiskBand(amplified)};
   }, [baseEbraScore, modifiers]);
 }
 

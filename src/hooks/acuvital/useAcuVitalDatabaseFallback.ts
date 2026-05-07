@@ -63,8 +63,7 @@ const METRIC_TYPE_MAP: Record<string, { category: 'vitals' | 'biomarkers'; key: 
   glucose: { category: 'biomarkers', key: 'glucose' },
   hba1c: { category: 'biomarkers', key: 'hba1c' },
   cholesterol: { category: 'biomarkers', key: 'cholesterol' },
-  cholesterol_total: { category: 'biomarkers', key: 'cholesterol' },
-};
+  cholesterol_total: { category: 'biomarkers', key: 'cholesterol' }};
 
 /**
  * Physiological bounds for rejecting impossible values from historical data
@@ -80,8 +79,7 @@ const PHYSIOLOGICAL_BOUNDS: Record<string, { min: number; max: number }> = {
   hemoglobin: { min: 5, max: 22 },
   glucose: { min: 30, max: 400 }, // Medical max, but we clamp UI to 250
   hba1c: { min: 3, max: 15 },
-  cholesterol: { min: 50, max: 400 },
-};
+  cholesterol: { min: 50, max: 400 }};
 
 /**
  * Check if a value is within physiological bounds
@@ -153,15 +151,13 @@ export function useAcuVitalDatabaseFallback(userId: string | undefined): Databas
             spo2: null,
             respiratoryRate: null,
             temperature: null,
-            hrv: null,
-          };
+            hrv: null};
 
           const biomarkers: DatabaseFallbackBiomarkers = {
             hemoglobin: null,
             glucose: null,
             hba1c: null,
-            cholesterol: null,
-          };
+            cholesterol: null};
 
           // Map outputs to our structure with physiological bounds validation
           for (const output of outputs) {
@@ -196,16 +192,14 @@ export function useAcuVitalDatabaseFallback(userId: string | undefined): Databas
               scanId: scan.id,
               timestamp: scan.scan_timestamp,
               vitals,
-              biomarkers,
-            });
+              biomarkers});
 
             return {
               vitals: hasVitals ? vitals : null,
               biomarkers: hasBiomarkers ? biomarkers : null,
               signalQuality: normalizeToUnitScale(scan.signal_quality_score || 0),
               timestamp: new Date(scan.scan_timestamp),
-              scanId: scan.id,
-            };
+              scanId: scan.id};
           }
         }
       }
@@ -220,8 +214,7 @@ export function useAcuVitalDatabaseFallback(userId: string | undefined): Databas
     gcTime: 60000, // 1 minute garbage collection
     refetchOnWindowFocus: true, // Refetch on focus to catch new scans
     refetchOnMount: true, // Always refetch on mount
-    retry: 1,
-  });
+    retry: 1});
 
   // CRITICAL FIX: Sync Zustand store if database has newer data
   // This prevents "stuck" values when store has stale session data
@@ -242,8 +235,7 @@ export function useAcuVitalDatabaseFallback(userId: string | undefined): Databas
       console.log('🔄 AcuVital DB Fallback: Database has newer data, syncing to store', {
         dbTimestamp: data.timestamp,
         storeTimestamp: storeTimestamp,
-        dbVitals: data.vitals,
-      });
+        dbVitals: data.vitals});
       
       // Update the Zustand store with the fresh database data
       setLatestScan({
@@ -259,15 +251,12 @@ export function useAcuVitalDatabaseFallback(userId: string | undefined): Databas
           spo2: data.vitals.spo2,
           respiratoryRate: data.vitals.respiratoryRate,
           hrv: data.vitals.hrv,
-          temperature: data.vitals.temperature,
-        },
+          temperature: data.vitals.temperature},
         biomarkers: {
           hemoglobin: data.biomarkers?.hemoglobin || null,
           glucose: data.biomarkers?.glucose || null,
           hba1c: data.biomarkers?.hba1c || null,
-          cholesterol: data.biomarkers?.cholesterol || null,
-        },
-      });
+          cholesterol: data.biomarkers?.cholesterol || null}});
     } else if (isStoreFresh) {
       console.log('⏸️ AcuVital DB Fallback: Store is fresh (recent scan), skipping sync to preserve panel values');
     }
@@ -279,6 +268,5 @@ export function useAcuVitalDatabaseFallback(userId: string | undefined): Databas
     signalQuality: data?.signalQuality ?? 0,
     timestamp: data?.timestamp ?? null,
     isLoading,
-    scanId: data?.scanId ?? null,
-  };
+    scanId: data?.scanId ?? null};
 }

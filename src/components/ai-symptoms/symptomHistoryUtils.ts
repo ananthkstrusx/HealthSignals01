@@ -95,8 +95,7 @@ export function toEnhancedSymptomAssessment(item: any) {
     followup_recommendations,
     icd_codes,
     differential_diagnoses,
-    risk_factors,
-  };
+    risk_factors};
 }
 
 export function formatForResults(assessment: any): PyTorchMedalpacaAnalysisResult {

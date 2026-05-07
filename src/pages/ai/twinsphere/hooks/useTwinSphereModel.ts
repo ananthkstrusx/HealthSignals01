@@ -41,15 +41,13 @@ export function useTwinSphereModel(patientId?: string) {
       if (error) throw error;
       return data as unknown as TwinSphereModel | null;
     },
-    enabled: !!patientId,
-  });
+    enabled: !!patientId});
 
   const initializeMutation = useMutation({
     mutationFn: async () => {
       if (!patientId) throw new Error("No patient selected");
       const { data, error } = await supabase.functions.invoke("twinsphere-engine", {
-        body: { action: "initialize_model", patient_id: patientId, data: {} },
-      });
+        body: { action: "initialize_model", patient_id: patientId, data: {} }});
       if (error) throw error;
       return data.model;
     },
@@ -59,15 +57,13 @@ export function useTwinSphereModel(patientId?: string) {
     },
     onError: (error: any) => {
       toast({ title: "Initialization Failed", description: error.message, variant: "destructive" });
-    },
-  });
+    }});
 
   const calibrateMutation = useMutation({
     mutationFn: async () => {
       if (!patientId) throw new Error("No patient selected");
       const { data, error } = await supabase.functions.invoke("twinsphere-engine", {
-        body: { action: "calibrate", patient_id: patientId },
-      });
+        body: { action: "calibrate", patient_id: patientId }});
       if (error) throw error;
       return data.model;
     },
@@ -77,8 +73,7 @@ export function useTwinSphereModel(patientId?: string) {
     },
     onError: (error: any) => {
       toast({ title: "Calibration Failed", description: error.message, variant: "destructive" });
-    },
-  });
+    }});
 
   return {
     model,
@@ -87,6 +82,5 @@ export function useTwinSphereModel(patientId?: string) {
     initializeModel: initializeMutation.mutate,
     calibrateModel: calibrateMutation.mutate,
     isInitializing: initializeMutation.isPending,
-    isCalibrating: calibrateMutation.isPending,
-  };
+    isCalibrating: calibrateMutation.isPending};
 }

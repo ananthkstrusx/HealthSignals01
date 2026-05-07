@@ -22,8 +22,7 @@ export const ReferralIntakePanel: React.FC = () => {
       toast({
         title: 'Error',
         description: 'Please enter referral text',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -72,15 +71,13 @@ export const ReferralIntakePanel: React.FC = () => {
       setParsedData(mockParsedData);
       toast({
         title: 'Success',
-        description: 'Referral processed successfully',
-      });
+        description: 'Referral processed successfully'});
     } catch (error) {
       console.error('Error processing referral:', error);
       toast({
         title: 'Error',
         description: 'Failed to process referral',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setIsProcessing(false);
     }

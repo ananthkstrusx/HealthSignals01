@@ -40,8 +40,7 @@ export function tick(
     speakWithBrowserTTS(output.text, {
       lang: callbacks.language || state.userProfile.language || 'en',
       gender: callbacks.gender,
-      rate: callbacks.rate ?? 0.9,
-    });
+      rate: callbacks.rate ?? 0.9});
   }
 
   return output;

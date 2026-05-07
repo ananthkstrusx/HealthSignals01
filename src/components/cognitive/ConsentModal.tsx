@@ -25,8 +25,7 @@ export const ConsentModal: React.FC<ConsentModalProps> = ({
     videoRecording: false,
     gazeTracking: false,
     aiAnalysis: false,
-    dataRetention: false,
-  });
+    dataRetention: false});
 
   const [retentionPreference, setRetentionPreference] = useState('delete_after_analysis');
 
@@ -42,8 +41,7 @@ export const ConsentModal: React.FC<ConsentModalProps> = ({
         consents,
         retentionPreference,
         timestamp: new Date().toISOString(),
-        language,
-      });
+        language});
     }
   };
 

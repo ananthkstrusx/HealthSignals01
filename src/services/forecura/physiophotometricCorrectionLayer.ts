@@ -69,22 +69,18 @@ const DEFAULT_COEFFICIENTS: CorrectionCoefficients = {
     lightingQuality: 0.12,
     hrvVariance: 0.08,
     temperature: 0.04,
-    motion: 0.10,
-  },
+    motion: 0.10},
   HbA1c: {
     fitzpatrick: 0.08,
     lightingQuality: 0.10,
     bmi: 0.05,
     vascularPulsatility: 0.07,
-    ethnicity: 0.04,
-  },
+    ethnicity: 0.04},
   Bilirubin: {
     fitzpatrick: 0.10,
     lightingQuality: 0.15,
     hydration: 0.05,
-    colorTemperature: 0.03,
-  },
-};
+    colorTemperature: 0.03}};
 
 /**
  * Calculate ethnicity bias for HbA1c correction
@@ -97,8 +93,7 @@ function calculateEthnicityBias(ethnicity: EthnicityType): number {
     "Hispanic": -0.03,
     "Latin": -0.03,
     "Middle Eastern": 0.02,
-    "Other": 0.00,
-  };
+    "Other": 0.00};
   return biasMap[ethnicity] || 0;
 }
 
@@ -118,8 +113,7 @@ export function correctHeartRate(
     hrvInstant = 0.5,
     hrvMean = 0.5,
     temperature = 33,
-    motionIndex,
-  } = context;
+    motionIndex} = context;
 
   const adjustment = 
     1 
@@ -150,8 +144,7 @@ export function correctHbA1c(
     lightingQualityIndex: LQI,
     bmi,
     vascularPulsatilityQuality: VPQ = 0.8,
-    ethnicity,
-  } = context;
+    ethnicity} = context;
 
   const ethnicBias = calculateEthnicityBias(ethnicity);
 
@@ -184,8 +177,7 @@ export function correctBilirubin(
     fitzpatrickType: F,
     lightingQualityIndex: LQI,
     hydration = 0.5,
-    colorTemperature,
-  } = context;
+    colorTemperature} = context;
 
   const adjustment =
     1
@@ -282,8 +274,7 @@ export function generateCorrectionMetadata(
         rawValue,
         correctedValue,
         adjustmentFactor: correctedValue / rawValue,
-        appliedFactors: getAppliedFactors(biomarker, context),
-      });
+        appliedFactors: getAppliedFactors(biomarker, context)});
     }
   }
 
@@ -294,10 +285,8 @@ export function generateCorrectionMetadata(
       bmi: context.bmi,
       ethnicity: context.ethnicity,
       lightingQualityIndex: context.lightingQualityIndex,
-      motionIndex: context.motionIndex,
-    },
-    timestamp: new Date().toISOString(),
-  };
+      motionIndex: context.motionIndex},
+    timestamp: new Date().toISOString()};
 }
 
 function getAppliedFactors(biomarker: BiomarkerType, context: PCLContext): string[] {

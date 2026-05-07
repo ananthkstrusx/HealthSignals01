@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { PatientHeader } from './diagnostic/PatientHeader';
 import { MultimodalResults } from './diagnostic/MultimodalResults';
 import { AIOrchestration } from './diagnostic/AIOrchestration';

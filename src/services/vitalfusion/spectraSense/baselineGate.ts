@@ -66,8 +66,7 @@ const VALIDITY_WINDOWS = {
   dynamic: 90,
   
   // Signal-only parameters (no validity window - always estimated)
-  signalOnly: Infinity,
-};
+  signalOnly: Infinity};
 
 const PARAMETER_VALIDITY: Record<string, number> = {
   hr: VALIDITY_WINDOWS.default,
@@ -85,8 +84,7 @@ const PARAMETER_VALIDITY: Record<string, number> = {
   egfr: VALIDITY_WINDOWS.default,
   // Signal-only (no lab anchoring possible)
   hrv: VALIDITY_WINDOWS.signalOnly,
-  hydration: VALIDITY_WINDOWS.signalOnly,
-};
+  hydration: VALIDITY_WINDOWS.signalOnly};
 
 // ═══════════════════════════════════════════════════════════════════════════
 // BASELINE GATE CONTROLLER
@@ -113,8 +111,7 @@ export function checkBaselineGate(input: BaselineGateInput): BaselineGateResult 
       baselineStatus: 'VALID',
       outputMode: 'normal',
       daysSinceBaseline: null,
-      needsRecalibration: false,
-    };
+      needsRecalibration: false};
   }
   
   // Check recalibration state
@@ -129,8 +126,7 @@ export function checkBaselineGate(input: BaselineGateInput): BaselineGateResult 
       baselineStatus: 'INVALID',
       outputMode: 'suppressed',
       daysSinceBaseline: null,
-      needsRecalibration: true,
-    };
+      needsRecalibration: true};
   }
   
   // Check multi-scan calibration baseline
@@ -144,8 +140,7 @@ export function checkBaselineGate(input: BaselineGateInput): BaselineGateResult 
     perfusionIndex,
     baselineMatch: calibrationBaseline !== null ? 0.9 : 0,
     temporalConsistency: baselineStatus === 'VALID' ? 0.95 : 0.5,
-    restingStateConfidence: signalQuality > 0.7 ? 0.8 : 0.5,
-  });
+    restingStateConfidence: signalQuality > 0.7 ? 0.8 : 0.5});
   
   const outputMode = confidenceResult.level === 'NORMAL' ? 'normal' : 
                      confidenceResult.level === 'BOUNDED' ? 'bounded' : 'suppressed';
@@ -175,8 +170,7 @@ export function checkBaselineGate(input: BaselineGateInput): BaselineGateResult 
         baselineStatus: 'STALE',
         outputMode: 'bounded',
         daysSinceBaseline: daysSince,
-        needsRecalibration: true,
-      };
+        needsRecalibration: true};
     }
   }
   
@@ -189,8 +183,7 @@ export function checkBaselineGate(input: BaselineGateInput): BaselineGateResult 
       baselineStatus: 'VALID',
       outputMode,
       daysSinceBaseline: null,
-      needsRecalibration: false,
-    };
+      needsRecalibration: false};
   }
   
   // No valid baseline - Tier 3 output
@@ -202,8 +195,7 @@ export function checkBaselineGate(input: BaselineGateInput): BaselineGateResult 
     baselineStatus: baselineStatus || 'PENDING',
     outputMode: 'suppressed',
     daysSinceBaseline: null,
-    needsRecalibration: true,
-  };
+    needsRecalibration: true};
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -249,6 +241,5 @@ export function createTier3Output<T>(
     source: 'SIGNAL_DERIVED',
     assessedAt: new Date().toISOString(),
     message: 'Lab baseline required for numeric estimate',
-    isEstimate: true,
-  };
+    isEstimate: true};
 }

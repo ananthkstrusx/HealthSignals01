@@ -39,45 +39,37 @@ const CIRCADIAN_STATUS_CONFIG: Record<CircadianStatus, CircadianStatusConfig> = 
     label: 'Aligned',
     bgClass: 'bg-green-50 dark:bg-green-900/20',
     textClass: 'text-green-700 dark:text-green-400',
-    borderClass: 'border-green-200 dark:border-green-800',
-  },
+    borderClass: 'border-green-200 dark:border-green-800'},
   'Stable': {
     label: 'Stable',
     bgClass: 'bg-green-50 dark:bg-green-900/20',
     textClass: 'text-green-700 dark:text-green-400',
-    borderClass: 'border-green-200 dark:border-green-800',
-  },
+    borderClass: 'border-green-200 dark:border-green-800'},
   'Moderate Drift': {
     label: 'Moderate Drift',
     bgClass: 'bg-yellow-50 dark:bg-yellow-900/20',
     textClass: 'text-yellow-700 dark:text-yellow-400',
-    borderClass: 'border-yellow-200 dark:border-yellow-800',
-  },
+    borderClass: 'border-yellow-200 dark:border-yellow-800'},
   'Variable': {
     label: 'Variable',
     bgClass: 'bg-yellow-50 dark:bg-yellow-900/20',
     textClass: 'text-yellow-700 dark:text-yellow-400',
-    borderClass: 'border-yellow-200 dark:border-yellow-800',
-  },
+    borderClass: 'border-yellow-200 dark:border-yellow-800'},
   'Disrupted': {
     label: 'Disrupted',
     bgClass: 'bg-orange-50 dark:bg-orange-900/20',
     textClass: 'text-orange-700 dark:text-orange-400',
-    borderClass: 'border-orange-200 dark:border-orange-800',
-  },
+    borderClass: 'border-orange-200 dark:border-orange-800'},
   'Insufficient Data': {
     label: 'Insufficient Data',
     bgClass: 'bg-blue-50 dark:bg-blue-900/20',
     textClass: 'text-blue-700 dark:text-blue-400',
-    borderClass: 'border-blue-200 dark:border-blue-800',
-  },
+    borderClass: 'border-blue-200 dark:border-blue-800'},
   'Awaiting Data': {
     label: 'Awaiting Data',
     bgClass: 'bg-muted/50',
     textClass: 'text-muted-foreground',
-    borderClass: 'border-muted',
-  },
-};
+    borderClass: 'border-muted'}};
 
 // ============================================================================
 // HELPER FUNCTIONS

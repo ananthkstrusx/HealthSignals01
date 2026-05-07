@@ -16,8 +16,7 @@ import type {
   AggregatedModifiers, 
   TechniqueName,
   AdvancedTechniquesConfig,
-  ISSIResult,
-} from './types';
+  ISSIResult} from './types';
 import { DEFAULT_TECHNIQUES_CONFIG } from './types';
 
 // Maximum bounds for aggregated modifiers
@@ -39,8 +38,7 @@ export function aggregateModifiers(
   // Track individual technique contributions
   let totalConfidenceAdjustment = 0;
   const ebraBreakdown = {
-    ptv: 0, mra: 0, crpc: 0, rcpl: 0, obvv: 0, epd: 0, issi: 0, lsli: 0,
-  };
+    ptv: 0, mra: 0, crpc: 0, rcpl: 0, obvv: 0, epd: 0, issi: 0, lsli: 0};
   
   // Domain weights start at 1.0 (no modification)
   const domainWeights = {
@@ -49,8 +47,7 @@ export function aggregateModifiers(
     renal: 1.0,
     electrolyte: 1.0,
     neuro: 1.0,
-    respiratory: 1.0,
-  };
+    respiratory: 1.0};
 
   // ISSI-specific for scan acceptance
   let issiScore = 1.0;
@@ -133,20 +130,17 @@ export function aggregateModifiers(
     confidenceAdjustment: clampedConfidence,
     ebraAmplification: {
       total: totalEbra,
-      breakdown: ebraBreakdown,
-    },
+      breakdown: ebraBreakdown},
     scanAcceptance: {
       pass: scanAccepted,
       reason: scanRejectionReason,
       issiScore,
-      issiClass,
-    },
+      issiClass},
     domainWeights,
     techniquesComputed,
     techniquesFailed,
     computedAt: new Date(),
-    totalComputeTimeMs,
-  };
+    totalComputeTimeMs};
 }
 
 /**
@@ -157,27 +151,23 @@ export function createEmptyModifiers(): AggregatedModifiers {
     confidenceAdjustment: 0,
     ebraAmplification: {
       total: 0,
-      breakdown: { ptv: 0, mra: 0, crpc: 0, rcpl: 0, obvv: 0, epd: 0, issi: 0, lsli: 0 },
-    },
+      breakdown: { ptv: 0, mra: 0, crpc: 0, rcpl: 0, obvv: 0, epd: 0, issi: 0, lsli: 0 }},
     scanAcceptance: {
       pass: true,
       reason: null,
       issiScore: 1.0,
-      issiClass: 'Stable',
-    },
+      issiClass: 'Stable'},
     domainWeights: {
       vitals: 1.0,
       metabolic: 1.0,
       renal: 1.0,
       electrolyte: 1.0,
       neuro: 1.0,
-      respiratory: 1.0,
-    },
+      respiratory: 1.0},
     techniquesComputed: [],
     techniquesFailed: [],
     computedAt: new Date(),
-    totalComputeTimeMs: 0,
-  };
+    totalComputeTimeMs: 0};
 }
 
 /**
@@ -217,5 +207,4 @@ export default {
   createEmptyModifiers,
   applyConfidenceModifiers,
   applyEBRAModifiers,
-  getDomainWeight,
-};
+  getDomainWeight};

@@ -10,15 +10,13 @@ import {
   ValidationOutput,
   ArbitrationOutput,
   ArbitrationDimensionResult,
-  AGENT_VERSION,
-} from './types';
+  AGENT_VERSION} from './types';
 import { statusFromScore } from './arbitrationAggregator';
 
 const STATUS_LABELS: Record<ValidationStatus, string> = {
   validated: 'Physiology Consistent',
   reduced_confidence: 'Review Recommended',
-  not_validated: 'Insufficient Confidence',
-};
+  not_validated: 'Insufficient Confidence'};
 
 function buildExplanation(items: ChecklistItem[], overall: ValidationStatus): string {
   const failedItems = items.filter(i => i.status !== 'validated');
@@ -64,8 +62,7 @@ export function assembleValidationOutput(items: ChecklistItem[], scanId?: string
     checklist: items,
     explanation,
     agentVersion: AGENT_VERSION,
-    timestamp: new Date().toISOString(),
-  };
+    timestamp: new Date().toISOString()};
 }
 
 /**
@@ -81,8 +78,7 @@ export function arbitrationResultsToChecklist(
     explanation: r.explanation,
     timestamp: r.timestamp,
     agentVersion: r.agentVersion,
-    score: r.score,
-  }));
+    score: r.score}));
 }
 
 export { STATUS_LABELS };

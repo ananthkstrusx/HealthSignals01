@@ -34,8 +34,7 @@ import {
   ArbitrationInput,
   ArbitrationOutput,
   ChecklistItem,
-  AGENT_VERSION,
-} from './types';
+  AGENT_VERSION} from './types';
 import { evaluatePatientProfileCoherence, evaluateTrendContinuity, evaluateCrossSystemCoherence, evaluateOverallPlausibility } from './coherenceRules';
 import { evaluateMedicationEffects } from './medicationLogic';
 import { evaluateCalibrationRelevance } from './calibrationEvaluator';
@@ -57,16 +56,14 @@ function evaluateSignalQuality(sqiScore: number): ChecklistItem {
       status: 'not_validated',
       explanation: `Signal quality index (${(sqiScore * 100).toFixed(0)}%) is below the minimum threshold (60%). Contributing factors may include motion during capture, ROI instability, or insufficient temporal convergence.`,
       timestamp: ts,
-      agentVersion: AGENT_VERSION,
-    };
+      agentVersion: AGENT_VERSION};
   }
   return {
     dimension: 'Signal Quality Sufficiency',
     status: 'validated',
     explanation: `Signal quality index (${(sqiScore * 100).toFixed(0)}%) meets the minimum threshold for reliable physiological estimation.`,
     timestamp: ts,
-    agentVersion: AGENT_VERSION,
-  };
+    agentVersion: AGENT_VERSION};
 }
 
 // ─── Precision Dimensions (P1–P4) ─────────────────────────────────────────────
@@ -86,8 +83,7 @@ function evaluateP1_PersonalBaseline(input: ValidationInput): ChecklistItem {
       : 'No personal baseline available; estimation compared against population-level reference values only.',
     timestamp: ts,
     agentVersion: AGENT_VERSION,
-    isPrecisionDimension: true,
-  };
+    isPrecisionDimension: true};
 }
 
 function evaluateP2_MedicationPersonalized(input: ValidationInput): ChecklistItem {
@@ -99,8 +95,7 @@ function evaluateP2_MedicationPersonalized(input: ValidationInput): ChecklistIte
       explanation: 'Medication data was not available; pharmacological personalization could not be applied.',
       timestamp: ts,
       agentVersion: AGENT_VERSION,
-      isPrecisionDimension: true,
-    };
+      isPrecisionDimension: true};
   }
 
   const classified = classifyMedications(
@@ -121,8 +116,7 @@ function evaluateP2_MedicationPersonalized(input: ValidationInput): ChecklistIte
         : 'No cardiovascular-relevant medications detected; no pharmacological adjustment required.',
     timestamp: ts,
     agentVersion: AGENT_VERSION,
-    isPrecisionDimension: true,
-  };
+    isPrecisionDimension: true};
 }
 
 function evaluateP3_TrajectoryInformed(input: ValidationInput): ChecklistItem {
@@ -140,8 +134,7 @@ function evaluateP3_TrajectoryInformed(input: ValidationInput): ChecklistItem {
         : `Only ${maxScans} historical reading(s) available; trajectory-informed interpretation is limited.`,
     timestamp: ts,
     agentVersion: AGENT_VERSION,
-    isPrecisionDimension: true,
-  };
+    isPrecisionDimension: true};
 }
 
 function evaluateP4_CalibrationPersonalized(input: ValidationInput): ChecklistItem {
@@ -154,8 +147,7 @@ function evaluateP4_CalibrationPersonalized(input: ValidationInput): ChecklistIt
       explanation: 'No calibration records on file; estimation uses population-level reference calibration.',
       timestamp: ts,
       agentVersion: AGENT_VERSION,
-      isPrecisionDimension: true,
-    };
+      isPrecisionDimension: true};
   }
 
   const sorted = [...input.calibrationHistory].sort(
@@ -174,8 +166,7 @@ function evaluateP4_CalibrationPersonalized(input: ValidationInput): ChecklistIt
         : `Calibration is ${ageInDays} days old; personalized reference points may be outdated.`,
     timestamp: ts,
     agentVersion: AGENT_VERSION,
-    isPrecisionDimension: true,
-  };
+    isPrecisionDimension: true};
 }
 
 /**
@@ -261,8 +252,7 @@ export function enforceFairness(
         `Failures: ${result.metricResults.filter(r => r.status === 'FAIL').map(r => `${r.metric}(${r.groupAxis}:${r.groupA}/${r.groupB})`).join(', ')}` +
         correctionNote,
       compositeScore: result.compositeScore,
-      compositeVerdict: result.compositeVerdict,
-    };
+      compositeVerdict: result.compositeVerdict};
   }
 
   // REGENERATED (correction applied, verdict improved to WARN)
@@ -277,8 +267,7 @@ export function enforceFairness(
         `Variance enforced: ${cr.varianceEnforced}. ` +
         `Score: ${cr.beforeSnapshot.errorDeltaScore.toFixed(3)} → ${cr.afterSnapshot.errorDeltaScore.toFixed(3)}`,
       compositeScore: result.compositeScore,
-      compositeVerdict: result.compositeVerdict,
-    };
+      compositeVerdict: result.compositeVerdict};
   }
 
   if (result.compositeVerdict === 'WARN') {
@@ -288,15 +277,13 @@ export function enforceFairness(
       flag: 'LOW_CONFIDENCE',
       message: `Fairness warnings detected. ${result.sampleSizeWarnings.concat(result.overNormalizationWarnings).join('; ')}`,
       compositeScore: result.compositeScore,
-      compositeVerdict: result.compositeVerdict,
-    };
+      compositeVerdict: result.compositeVerdict};
   }
 
   return {
     override: false,
     compositeScore: result.compositeScore,
-    compositeVerdict: result.compositeVerdict,
-  };
+    compositeVerdict: result.compositeVerdict};
 }
 
 export function runArbitrationValidation(input: ArbitrationInput): ArbitrationOutput {

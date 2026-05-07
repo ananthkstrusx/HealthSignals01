@@ -114,8 +114,7 @@ export const TWINSPHERE_PARAMETER_REGISTRY: Record<string, {
   
   // Contextual
   activity_baseline_hr: { category: 'contextual', description: 'Activity-Adjusted HR', requiresCalibration: false },
-  circadian_factor: { category: 'contextual', description: 'Circadian Factor', requiresCalibration: false },
-};
+  circadian_factor: { category: 'contextual', description: 'Circadian Factor', requiresCalibration: false }};
 
 // =====================================================
 // CONSENT MANAGEMENT (Prompt 3)
@@ -143,8 +142,7 @@ export async function getTwinsphereConsent(userId: string): Promise<TwinsphereCo
     aiInterpretationRole: data.ai_interpretation_role as 'patient' | 'physician',
     consentGrantedAt: data.consent_granted_at,
     consentExpiresAt: data.consent_expires_at,
-    revokedAt: data.revoked_at,
-  };
+    revokedAt: data.revoked_at};
 }
 
 export async function grantTwinsphereConsent(
@@ -172,8 +170,7 @@ export async function grantTwinsphereConsent(
         allow_ai_interpretation: options.allowAiInterpretation,
         revoked_at: null,
         revocation_reason: null,
-        updated_at: new Date().toISOString(),
-      }, { onConflict: 'user_id' });
+        updated_at: new Date().toISOString()}, { onConflict: 'user_id' });
     
     if (error) throw error;
     
@@ -181,8 +178,7 @@ export async function grantTwinsphereConsent(
     await logTwinsphereAudit(userId, 'consent_granted', {
       categories: options.categories,
       allowLongitudinalLearning: options.allowLongitudinalLearning,
-      allowModeledInsights: options.allowModeledInsights,
-    });
+      allowModeledInsights: options.allowModeledInsights});
     
     return { success: true };
   } catch (err: any) {
@@ -202,8 +198,7 @@ export async function revokeTwinsphereConsent(
         consent_type: 'revoked',
         revoked_at: new Date().toISOString(),
         revocation_reason: reason,
-        updated_at: new Date().toISOString(),
-      })
+        updated_at: new Date().toISOString()})
       .eq('user_id', userId);
     
     if (error) throw error;
@@ -252,8 +247,7 @@ export async function getCalibrationThresholds(): Promise<Map<string, Calibratio
         minConfidenceForSync: Number(row.min_confidence_for_sync),
         minCalibrationDepth: Number(row.min_calibration_depth),
         excludeIfUncalibrated: row.exclude_if_uncalibrated,
-        excludeIfLowConfidence: row.exclude_if_low_confidence,
-      });
+        excludeIfLowConfidence: row.exclude_if_low_confidence});
     }
   }
   
@@ -368,12 +362,10 @@ export async function syncToTwinsphere(
       confidenceBands[param.parameterType] = {
         min: param.value * (1 - (1 - param.confidence) * 0.1),
         max: param.value * (1 + (1 - param.confidence) * 0.1),
-        confidence: param.confidence,
-      };
+        confidence: param.confidence};
       calibrationState[param.parameterType] = {
         depth: param.calibrationDepth,
-        lastCalibrated: param.isCalibrated ? param.timestamp : null,
-      };
+        lastCalibrated: param.isCalibrated ? param.timestamp : null};
       categories.add(param.category);
     }
     
@@ -386,8 +378,7 @@ export async function syncToTwinsphere(
       parameterCategories: Array.from(categories),
       excludedParameters: excludedParameters.map(p => p.parameterType),
       validationPassed: validationErrors.length === 0,
-      validationErrors,
-    };
+      validationErrors};
     
     // Step 4: Save payload
     const { data, error } = await supabase
@@ -404,8 +395,7 @@ export async function syncToTwinsphere(
         validation_passed: payload.validationPassed,
         validation_errors: payload.validationErrors,
         sync_status: 'sent',
-        synced_at: new Date().toISOString(),
-      })
+        synced_at: new Date().toISOString()})
       .select('id')
       .single();
     
@@ -416,16 +406,14 @@ export async function syncToTwinsphere(
       .from('acuvital_twinsphere_consent')
       .update({
         last_sync_at: new Date().toISOString(),
-        sync_count: consent.isEnabled ? (consent as any).sync_count + 1 : 1,
-      })
+        sync_count: consent.isEnabled ? (consent as any).sync_count + 1 : 1})
       .eq('user_id', userId);
     
     // Step 6: Audit log
     await logTwinsphereAudit(userId, 'data_sent', {
       payloadId: data.id,
       parameterCount: validParameters.length,
-      excludedCount: excludedParameters.length,
-    });
+      excludedCount: excludedParameters.length});
     
     return { success: true, payloadId: data.id };
   } catch (err: any) {
@@ -477,8 +465,7 @@ export async function getLatestInsights(
     isNonDiagnostic: true,
     isModeled: true,
     patientVisible: row.patient_visible,
-    physicianVisible: row.physician_visible,
-  }));
+    physicianVisible: row.physician_visible}));
 }
 
 // =====================================================
@@ -523,8 +510,7 @@ export function validateInsightGuardrails(insight: Partial<TwinsphereInsight>): 
   
   return {
     valid: violations.length === 0,
-    violations,
-  };
+    violations};
 }
 
 // =====================================================
@@ -579,6 +565,5 @@ export async function getLongitudinalState(userId: string): Promise<Longitudinal
     deviationSensitivity: avgCalibrationDepth,
     falsePositiveRate: Math.max(0, 0.3 - avgConfidence * 0.3), // Lower with higher confidence
     crossParameterCoherence: avgConfidence,
-    lastUpdated: data[0].created_at,
-  };
+    lastUpdated: data[0].created_at};
 }

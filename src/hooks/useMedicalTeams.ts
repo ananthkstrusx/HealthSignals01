@@ -143,8 +143,7 @@ export const useMedicalTeams = () => {
       toast({
         title: 'Error',
         description: 'Failed to load medical teams',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }
@@ -214,8 +213,7 @@ export const useMedicalTeams = () => {
         .insert({
           ...memberData,
           organization_id: profile?.organization_id,
-          created_by: user.id,
-        })
+          created_by: user.id})
         .select()
         .single();
 
@@ -224,8 +222,7 @@ export const useMedicalTeams = () => {
       setTeams(prev => [...prev, data]);
       toast({
         title: 'Success',
-        description: 'Medical team member added successfully',
-      });
+        description: 'Medical team member added successfully'});
 
       return data;
     } catch (err) {
@@ -233,8 +230,7 @@ export const useMedicalTeams = () => {
       toast({
         title: 'Error',
         description: 'Failed to add team member',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       throw err;
     }
   }, [user, toast]);
@@ -253,8 +249,7 @@ export const useMedicalTeams = () => {
       setTeams(prev => prev.map(team => team.id === id ? data : team));
       toast({
         title: 'Success',
-        description: 'Team member updated successfully',
-      });
+        description: 'Team member updated successfully'});
 
       return data;
     } catch (err) {
@@ -262,8 +257,7 @@ export const useMedicalTeams = () => {
       toast({
         title: 'Error',
         description: 'Failed to update team member',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       throw err;
     }
   }, [toast]);
@@ -280,15 +274,13 @@ export const useMedicalTeams = () => {
       setTeams(prev => prev.filter(team => team.id !== id));
       toast({
         title: 'Success',
-        description: 'Team member removed successfully',
-      });
+        description: 'Team member removed successfully'});
     } catch (err) {
       console.error('Error deleting team member:', err);
       toast({
         title: 'Error',
         description: 'Failed to remove team member',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       throw err;
     }
   }, [toast]);
@@ -307,8 +299,7 @@ export const useMedicalTeams = () => {
       const membersWithOrgAndUser = membersData.map(member => ({
         ...member,
         organization_id: profile?.organization_id,
-        created_by: user.id,
-      }));
+        created_by: user.id}));
 
       const { data, error } = await supabase
         .from('medical_teams')
@@ -320,8 +311,7 @@ export const useMedicalTeams = () => {
       setTeams(prev => [...prev, ...data]);
       toast({
         title: 'Success',
-        description: `Successfully uploaded ${data.length} team members`,
-      });
+        description: `Successfully uploaded ${data.length} team members`});
 
       return data;
     } catch (err) {
@@ -329,8 +319,7 @@ export const useMedicalTeams = () => {
       toast({
         title: 'Error',
         description: 'Failed to upload team members',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       throw err;
     }
   }, [user, toast]);
@@ -360,8 +349,7 @@ export const useMedicalTeams = () => {
           organization_id: profile.organization_id,
           assigned_by: user.id,
           specialty_focus: specialtyFocus,
-          notes: notes,
-        })
+          notes: notes})
         .select()
         .single();
 
@@ -370,8 +358,7 @@ export const useMedicalTeams = () => {
       setPatientAssignments(prev => [...prev, data]);
       toast({
         title: 'Success',
-        description: 'Patient assigned to medical team member successfully',
-      });
+        description: 'Patient assigned to medical team member successfully'});
 
       return data;
     } catch (err) {
@@ -379,8 +366,7 @@ export const useMedicalTeams = () => {
       toast({
         title: 'Error',
         description: 'Failed to assign patient',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       throw err;
     }
   }, [user, toast]);
@@ -397,15 +383,13 @@ export const useMedicalTeams = () => {
       setPatientAssignments(prev => prev.filter(assignment => assignment.id !== assignmentId));
       toast({
         title: 'Success',
-        description: 'Patient assignment removed successfully',
-      });
+        description: 'Patient assignment removed successfully'});
     } catch (err) {
       console.error('Error removing patient assignment:', err);
       toast({
         title: 'Error',
         description: 'Failed to remove patient assignment',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       throw err;
     }
   }, [toast]);
@@ -428,6 +412,5 @@ export const useMedicalTeams = () => {
     bulkUploadTeams,
     assignPatientToTeamMember,
     removePatientAssignment,
-    refetch: fetchTeams,
-  };
+    refetch: fetchTeams};
 };

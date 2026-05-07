@@ -19,14 +19,12 @@ export const AnalyticsReports: React.FC = () => {
       type: 'info',
       title: 'Positive Health Trend',
       message: 'Overall health metrics showing 5% improvement this week',
-      priority: 'low',
-    },
+      priority: 'low'},
     {
       type: 'warning',
       title: 'Activity Pattern Change',
       message: 'Slight decrease in morning activity. Consider scheduling earlier exercises.',
-      priority: 'medium',
-    },
+      priority: 'medium'},
   ];
 
   const summaryData = {
@@ -39,8 +37,7 @@ export const AnalyticsReports: React.FC = () => {
     areasToWatch: [
       'Monitor blood pressure readings',
       'Encourage more afternoon activities',
-    ],
-  };
+    ]};
 
   return (
     <Card>

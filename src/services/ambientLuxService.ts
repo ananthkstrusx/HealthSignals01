@@ -154,8 +154,7 @@ class AmbientLuxService {
     const measurement: LuxMeasurement = {
       lux: Math.round(estimatedLux),
       timestamp: Date.now(),
-      confidence: this.isCalibrated ? 0.8 : 0.5,
-    };
+      confidence: this.isCalibrated ? 0.8 : 0.5};
 
     this.measurements.push(measurement);
     // Keep only last 100 measurements
@@ -207,8 +206,7 @@ class AmbientLuxService {
     return {
       factor: newFactor,
       quality,
-      sampleCount: this.measurements.length,
-    };
+      sampleCount: this.measurements.length};
   }
 
   /**

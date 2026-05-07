@@ -14,23 +14,18 @@ export const POPULATION_DEFAULTS = {
     diastolicBaseline: 80,
     respirationRateBaseline: 16,
     spo2Baseline: 98,
-    temperatureBaseline: 36.6,
-  },
+    temperatureBaseline: 36.6},
   metabolic: {
     hemoglobinBaseline: 14,
     hba1cBaseline: 5.4,
     glucoseBaseline: 90,
-    cholesterolBaseline: 180,
-  },
+    cholesterolBaseline: 180},
   electrolytes: {
     sodiumBaseline: 140,
-    potassiumBaseline: 4.2,
-  },
+    potassiumBaseline: 4.2},
   renal: {
     creatinineBaseline: 1.0,
-    egfrBaseline: 100,
-  },
-};
+    egfrBaseline: 100}};
 
 export interface UnifiedCalibration {
   userId: string;
@@ -97,8 +92,7 @@ export async function loadUnifiedCalibration(userId: string): Promise<UnifiedCal
       sourceType: a.source_type as CalibrationAnchor['sourceType'],
       sourceDate: a.source_date,
       riskBand: a.risk_band || undefined,
-      valueRange: a.value_range || undefined,
-    }));
+      valueRange: a.value_range || undefined}));
 
     // Categorize anchors
     const categories = {
@@ -113,8 +107,7 @@ export async function loadUnifiedCalibration(userId: string): Promise<UnifiedCal
       ),
       renal: mappedAnchors.filter(a => 
         ['creatinine', 'blood_urea_nitrogen', 'egfr'].includes(a.metricType)
-      ),
-    };
+      )};
 
     // Check for calibration sources
     const hasLabCalibration = mappedAnchors.some(a => a.sourceType === 'clinical');
@@ -133,8 +126,7 @@ export async function loadUnifiedCalibration(userId: string): Promise<UnifiedCal
       systolicBaseline: sysAnchor?.anchorValue || POPULATION_DEFAULTS.vitals.systolicBaseline,
       diastolicBaseline: diaAnchor?.anchorValue || POPULATION_DEFAULTS.vitals.diastolicBaseline,
       respirationRateBaseline: rrAnchor?.anchorValue || POPULATION_DEFAULTS.vitals.respirationRateBaseline,
-      spo2Baseline: spo2Anchor?.anchorValue || POPULATION_DEFAULTS.vitals.spo2Baseline,
-    };
+      spo2Baseline: spo2Anchor?.anchorValue || POPULATION_DEFAULTS.vitals.spo2Baseline};
 
     // Find metabolic anchors
     const hba1cAnchor = mappedAnchors.find(a => a.metricType === 'hba1c');
@@ -153,8 +145,7 @@ export async function loadUnifiedCalibration(userId: string): Promise<UnifiedCal
       hrBaseline: hrAnchor?.anchorValue,
       bpBaseline: sysAnchor && diaAnchor ? {
         systolic: sysAnchor.anchorValue,
-        diastolic: diaAnchor.anchorValue,
-      } : undefined,
+        diastolic: diaAnchor.anchorValue} : undefined,
       source: hasLabCalibration ? 'clinical' : hasPersonalCalibration ? 'user_input' : 'population',
       calibrationConfidence: hasLabCalibration ? 0.9 : hasPersonalCalibration ? 0.7 : 0.5,
       calibrationSource: hasLabCalibration ? 'lab' : hasPersonalCalibration ? 'personal' : 'population',
@@ -170,9 +161,7 @@ export async function loadUnifiedCalibration(userId: string): Promise<UnifiedCal
         sysBaseline: sysAnchor?.anchorValue,
         diaBaseline: diaAnchor?.anchorValue,
         spo2Baseline: spo2Anchor?.anchorValue,
-        rrBaseline: rrAnchor?.anchorValue,
-      },
-    };
+        rrBaseline: rrAnchor?.anchorValue}};
   } catch (error) {
     console.error('Failed to load unified calibration:', error);
     return {
@@ -194,9 +183,7 @@ export async function loadUnifiedCalibration(userId: string): Promise<UnifiedCal
         spo2: POPULATION_DEFAULTS.vitals.spo2Baseline,
         hba1c: POPULATION_DEFAULTS.metabolic.hba1cBaseline,
         cholesterol: POPULATION_DEFAULTS.metabolic.cholesterolBaseline,
-        glucose: POPULATION_DEFAULTS.metabolic.glucoseBaseline,
-      },
-    };
+        glucose: POPULATION_DEFAULTS.metabolic.glucoseBaseline}};
   }
 }
 
@@ -209,8 +196,7 @@ export function getCalibrationStateBaselines(calibration: UnifiedCalibration): R
     spo2: calibration.baselines?.spo2 || POPULATION_DEFAULTS.vitals.spo2Baseline,
     hba1c: calibration.baselines?.hba1c || POPULATION_DEFAULTS.metabolic.hba1cBaseline,
     glucose: calibration.baselines?.glucose || POPULATION_DEFAULTS.metabolic.glucoseBaseline,
-    cholesterol: calibration.baselines?.cholesterol || POPULATION_DEFAULTS.metabolic.cholesterolBaseline,
-  };
+    cholesterol: calibration.baselines?.cholesterol || POPULATION_DEFAULTS.metabolic.cholesterolBaseline};
 }
 
 export function getLabAnchorsFromCalibration(calibration: UnifiedCalibration): Record<string, number> | null {
@@ -249,8 +235,7 @@ export async function getCalibrationAnchor(
       sourceType: data.source_type as CalibrationAnchor['sourceType'],
       sourceDate: data.source_date,
       riskBand: data.risk_band || undefined,
-      valueRange: data.value_range || undefined,
-    };
+      valueRange: data.value_range || undefined};
   } catch {
     return null;
   }

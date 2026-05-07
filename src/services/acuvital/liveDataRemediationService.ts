@@ -110,8 +110,7 @@ export async function remediateLiveData(
     processedScans: 0,
     totalOutputs: 0,
     processedOutputs: 0,
-    errors: [],
-  };
+    errors: []};
   
   const result: LiveRemediationResult = {
     success: false,
@@ -119,8 +118,7 @@ export async function remediateLiveData(
     outputsUpdated: 0,
     hrValuesRecalculated: 0,
     sqiValuesRecalculated: 0,
-    errors: [],
-  };
+    errors: []};
 
   try {
     // Phase 1: Load all scans
@@ -191,8 +189,7 @@ export async function remediateLiveData(
           .from('acuvital_scans')
           .update({
             signal_quality_score: newSQI,
-            sqi_threshold_passed,
-          })
+            sqi_threshold_passed})
           .eq('id', scan.id);
 
         if (updateError) {
@@ -259,8 +256,7 @@ export async function remediateLiveData(
       outputsUpdated: result.outputsUpdated,
       hrRecalculated: result.hrValuesRecalculated,
       sqiRecalculated: result.sqiValuesRecalculated,
-      errors: result.errors.length,
-    });
+      errors: result.errors.length});
 
     return result;
     

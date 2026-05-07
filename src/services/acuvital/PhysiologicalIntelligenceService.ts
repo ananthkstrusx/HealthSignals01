@@ -35,8 +35,7 @@ import type {
   InstabilityDetection,
   ChangeExplanation,
   VascularAgeInsight,
-  PhysiologicalIntelligenceResult,
-} from '@/types/physiologicalIntelligenceTypes';
+  PhysiologicalIntelligenceResult} from '@/types/physiologicalIntelligenceTypes';
 import { PHYSIO_INTELLIGENCE_CONFIG } from '@/types/physiologicalIntelligenceTypes';
 import { hemodynamicsStateService } from './HemodynamicsStateService';
 import type { HemodynamicState } from '@/types/hemodynamicsTypes';
@@ -91,8 +90,7 @@ export class PhysiologicalIntelligenceService {
       dbp: currentDBP,
       hr: currentHR,
       sqi: sqiScore,
-      pulsePressure,
-    });
+      pulsePressure});
 
     // Get hemodynamic state from existing service
     const hemodynamicState = hemodynamicsStateService.classifyState(
@@ -163,8 +161,7 @@ export class PhysiologicalIntelligenceService {
       vascularAge,
       preservedPhysiologicalTruth: true, // ALWAYS true per governing principle
       suppressedVariability: false,       // MUST always be false
-      summary,
-    };
+      summary};
 
     this.lastAnalysis = result;
     console.log('🧠 Physiological Intelligence:', result);
@@ -185,8 +182,7 @@ export class PhysiologicalIntelligenceService {
       bpHrConsistency: this.calculateBPHRConsistency(sbp, hr),
       changePersistence: this.calculateChangePersistence(),
       patternAlignment: this.calculatePatternAlignment(hemodynamicState),
-      pulseMorphologyMatch: this.calculatePulseMorphologyMatch(sbp, dbp, hr),
-    };
+      pulseMorphologyMatch: this.calculatePulseMorphologyMatch(sbp, dbp, hr)};
 
     const score = (
       factors.bpHrConsistency * 0.3 +
@@ -222,8 +218,7 @@ export class PhysiologicalIntelligenceService {
       rationale: rationale.length > 0 ? rationale : ['Physiological patterns under evaluation'],
       factors,
       sqiScore: sqi,
-      confidenceVsSqiDelta,
-    };
+      confidenceVsSqiDelta};
   }
 
   private calculateBPHRConsistency(sbp: number, hr: number): number {
@@ -363,18 +358,15 @@ export class PhysiologicalIntelligenceService {
         bandMin: currentSBP - Math.floor(sbpBandWidth / 2),
         bandMax: currentSBP + Math.ceil(sbpBandWidth / 2),
         bandWidth: sbpBandWidth,
-        positionInBand: 0.5,
-      },
+        positionInBand: 0.5},
       diastolic: {
         pointEstimate: currentDBP,
         bandMin: currentDBP - Math.floor(dbpBandWidth / 2),
         bandMax: currentDBP + Math.ceil(dbpBandWidth / 2),
         bandWidth: dbpBandWidth,
-        positionInBand: 0.5,
-      },
+        positionInBand: 0.5},
       variabilityContext,
-      stateContext: this.getStateDescription(state),
-    };
+      stateContext: this.getStateDescription(state)};
   }
 
   // ============= 3️⃣ ADAPTATION WINDOW CONTROLLER =============
@@ -394,8 +386,7 @@ export class PhysiologicalIntelligenceService {
           anchorWeakeningFactor: PHYSIO_INTELLIGENCE_CONFIG.MEDICATION_ANCHOR_WEAKENING,
           volatilityToleranceMultiplier: 1.3,
           alertDelayScans: 3,
-          reasoning: 'Medication adjustment period - increased BP variability is expected',
-        };
+          reasoning: 'Medication adjustment period - increased BP variability is expected'};
       }
     }
 
@@ -408,8 +399,7 @@ export class PhysiologicalIntelligenceService {
         anchorWeakeningFactor: 0.3,
         volatilityToleranceMultiplier: PHYSIO_INTELLIGENCE_CONFIG.STRESS_VOLATILITY_MULTIPLIER,
         alertDelayScans: 2,
-        reasoning: 'Elevated stress markers detected - physiological adaptation in progress',
-      };
+        reasoning: 'Elevated stress markers detected - physiological adaptation in progress'};
     }
 
     return {
@@ -419,8 +409,7 @@ export class PhysiologicalIntelligenceService {
       anchorWeakeningFactor: 0,
       volatilityToleranceMultiplier: 1.0,
       alertDelayScans: 0,
-      reasoning: 'No active adaptation window',
-    };
+      reasoning: 'No active adaptation window'};
   }
 
   private detectStressPattern(): boolean {
@@ -486,8 +475,7 @@ export class PhysiologicalIntelligenceService {
       interpretation,
       isRelevantToSurface: trend !== 'stable' || Math.abs(ppChange) > 3,
       hrContext,
-      mechanism,
-    };
+      mechanism};
   }
 
   // ============= 5️⃣ BAROREFLEX PLAUSIBILITY =============
@@ -505,8 +493,7 @@ export class PhysiologicalIntelligenceService {
         bpChange: 0,
         hrChange: 0,
         expectedHrResponse: 'Awaiting more data',
-        correctionApplied: false,
-      };
+        correctionApplied: false};
     }
 
     const prev = this.scanHistory[this.scanHistory.length - 2];
@@ -600,8 +587,7 @@ export class PhysiologicalIntelligenceService {
 
     const expectedDip = {
       sbp: (avgDaytimeSBP || currentSBP) * PHYSIO_INTELLIGENCE_CONFIG.EXPECTED_NOCTURNAL_DIP_SBP / 100,
-      dbp: (avgDaytimeDBP || currentDBP) * PHYSIO_INTELLIGENCE_CONFIG.EXPECTED_NOCTURNAL_DIP_DBP / 100,
-    };
+      dbp: (avgDaytimeDBP || currentDBP) * PHYSIO_INTELLIGENCE_CONFIG.EXPECTED_NOCTURNAL_DIP_DBP / 100};
 
     let actualDip: { sbp: number; dbp: number } | null = null;
     let isDipping: boolean | null = null;
@@ -610,8 +596,7 @@ export class PhysiologicalIntelligenceService {
     if (isNighttime && avgDaytimeSBP && avgDaytimeDBP) {
       actualDip = {
         sbp: avgDaytimeSBP - currentSBP,
-        dbp: avgDaytimeDBP - currentDBP,
-      };
+        dbp: avgDaytimeDBP - currentDBP};
       isDipping = actualDip.sbp > expectedDip.sbp * 0.5;
       nonDipperFlag = !isDipping;
     }
@@ -628,8 +613,7 @@ export class PhysiologicalIntelligenceService {
         ? (nonDipperFlag 
           ? 'Nocturnal blood pressure is not showing expected dipping pattern.' 
           : 'Nighttime physiology - values evaluated against nocturnal baselines.')
-        : 'Daytime measurement - standard baselines applied.',
-    };
+        : 'Daytime measurement - standard baselines applied.'};
   }
 
   // ============= 7️⃣ EARLY INSTABILITY DETECTION =============
@@ -643,8 +627,7 @@ export class PhysiologicalIntelligenceService {
         bpVarianceMetric: 0,
         hrStabilityPreserved: true,
         message: 'Monitoring cardiovascular patterns.',
-        trendIndicator: 'stable',
-      };
+        trendIndicator: 'stable'};
     }
 
     const recent = this.scanHistory.slice(-5);
@@ -666,8 +649,7 @@ export class PhysiologicalIntelligenceService {
         bpVarianceMetric: bpVariance,
         hrStabilityPreserved: true,
         message: 'Blood pressure variability is increasing while heart rate remains stable. This may indicate vascular adaptation.',
-        trendIndicator: 'emerging',
-      };
+        trendIndicator: 'emerging'};
     }
 
     if (bpVarianceElevated && !hrStabilityPreserved) {
@@ -678,8 +660,7 @@ export class PhysiologicalIntelligenceService {
         bpVarianceMetric: bpVariance,
         hrStabilityPreserved: false,
         message: 'Both blood pressure and heart rate showing increased variability.',
-        trendIndicator: 'progressing',
-      };
+        trendIndicator: 'progressing'};
     }
 
     return {
@@ -689,8 +670,7 @@ export class PhysiologicalIntelligenceService {
       bpVarianceMetric: bpVariance,
       hrStabilityPreserved,
       message: 'Cardiovascular parameters within expected ranges.',
-      trendIndicator: 'stable',
-    };
+      trendIndicator: 'stable'};
   }
 
   // ============= 8️⃣ CHANGE EXPLANATION ENGINE =============
@@ -754,8 +734,7 @@ export class PhysiologicalIntelligenceService {
       stableFactors,
       changingFactors,
       isSignificant: isSignificantBP,
-      physiologicalRationale,
-    };
+      physiologicalRationale};
   }
 
   // ============= 9️⃣ VASCULAR AGE INSIGHT =============
@@ -798,8 +777,7 @@ export class PhysiologicalIntelligenceService {
         : direction === 'younger'
         ? 'Vascular markers suggest healthy arterial compliance for age.'
         : 'Vascular markers are age-appropriate.',
-      disclaimer: 'This is a directional wellness insight based on trends, not a clinical diagnosis. Consult a healthcare provider for cardiovascular assessment.',
-    };
+      disclaimer: 'This is a directional wellness insight based on trends, not a clinical diagnosis. Consult a healthcare provider for cardiovascular assessment.'};
   }
 
   // ============= SUMMARY GENERATION =============
@@ -856,8 +834,7 @@ export class PhysiologicalIntelligenceService {
       headline,
       confidence: confidence.level,
       keyInsights: keyInsights.length > 0 ? keyInsights : ['Monitoring cardiovascular patterns'],
-      warnings,
-    };
+      warnings};
   }
 
   // ============= UTILITY METHODS =============

@@ -114,8 +114,7 @@ export function CircadianPanelProvider({ children }: CircadianPanelProviderProps
         raiScore,
         chronotype,
         sessions,
-        nudges,
-      }}
+        nudges}}
     >
       {children}
     </CircadianPanelContext.Provider>

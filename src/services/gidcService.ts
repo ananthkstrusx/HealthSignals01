@@ -645,8 +645,7 @@ class GIDCService {
       found_in_environment: foundInEnv,
       status: 'open',
       reported_by: userId,
-      reported_by_email: userEmail,
-    } as any);
+      reported_by_email: userEmail} as any);
   }
 
   async markBugFixed(bugId: string, fixDescription: string, userId: string, userEmail: string): Promise<void> {
@@ -654,8 +653,7 @@ class GIDCService {
       fix_description: fixDescription,
       status: 'fixed',
       fixed_by: userId,
-      fixed_by_email: userEmail,
-    } as any).eq('id', bugId);
+      fixed_by_email: userEmail} as any).eq('id', bugId);
   }
 
   async markBugVerified(bugId: string, userId: string, userEmail: string): Promise<void> {
@@ -663,8 +661,7 @@ class GIDCService {
       status: 'verified',
       verified_by: userId,
       verified_by_email: userEmail,
-      verified_at: new Date().toISOString(),
-    } as any).eq('id', bugId);
+      verified_at: new Date().toISOString()} as any).eq('id', bugId);
   }
 
   async getBugFixes(): Promise<BugFixRecord[]> {
@@ -704,8 +701,7 @@ class GIDCService {
       verifiedAt: row.verified_at,
       deploymentId: row.deployment_id,
       createdAt: row.created_at,
-      updatedAt: row.updated_at,
-    };
+      updatedAt: row.updated_at};
   }
 
   // ==================== HISTORY ====================

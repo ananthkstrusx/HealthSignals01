@@ -28,8 +28,7 @@ const POPULATION_BASELINES: Record<string, { value: number; range: { min: number
   sodium: { value: 140, range: { min: 136, max: 145 } },
   potassium: { value: 4.2, range: { min: 3.5, max: 5.0 } },
   creatinine: { value: 1.0, range: { min: 0.7, max: 1.3 } },
-  egfr: { value: 100, range: { min: 90, max: 120 } },
-};
+  egfr: { value: 100, range: { min: 90, max: 120 } }};
 
 export async function getBaseline(
   userId: string,
@@ -53,8 +52,7 @@ export async function getBaseline(
         baselineValue: anchor.anchor_value,
         baselineSource: 'anchor',
         confidence: 0.9,
-        lastUpdated: anchor.source_date,
-      };
+        lastUpdated: anchor.source_date};
     }
 
     // Fall back to population baseline
@@ -65,8 +63,7 @@ export async function getBaseline(
         baselineValue: pop.value,
         baselineSource: 'population',
         confidence: 0.5,
-        lastUpdated: new Date().toISOString(),
-      };
+        lastUpdated: new Date().toISOString()};
     }
 
     // Default fallback
@@ -75,8 +72,7 @@ export async function getBaseline(
       baselineValue: 0,
       baselineSource: 'population',
       confidence: 0.3,
-      lastUpdated: new Date().toISOString(),
-    };
+      lastUpdated: new Date().toISOString()};
   } catch (error) {
     console.error('Failed to get baseline:', error);
     return {
@@ -84,8 +80,7 @@ export async function getBaseline(
       baselineValue: POPULATION_BASELINES[metricType]?.value || 0,
       baselineSource: 'population',
       confidence: 0.3,
-      lastUpdated: new Date().toISOString(),
-    };
+      lastUpdated: new Date().toISOString()};
   }
 }
 
@@ -124,10 +119,8 @@ export async function updateBaseline(
         source_table: source === 'scan' ? 'acuvital_scans' : 'calibration',
         source_date: new Date().toISOString().split('T')[0],
         is_active: true,
-        updated_at: new Date().toISOString(),
-      }, {
-        onConflict: 'user_id,metric_type',
-      });
+        updated_at: new Date().toISOString()}, {
+        onConflict: 'user_id,metric_type'});
 
     return true;
   } catch (error) {
@@ -166,8 +159,7 @@ function getUnitForMetric(metricType: string): string {
     sodium: 'mEq/L',
     potassium: 'mEq/L',
     creatinine: 'mg/dL',
-    egfr: 'mL/min',
-  };
+    egfr: 'mL/min'};
   return units[metricType] || '';
 }
 

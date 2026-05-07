@@ -77,12 +77,10 @@ export const useWoundSessions = (patientId?: string) => {
           area_cm2: aiResult?.area_cm2 || null,
           push_score: aiResult?.push_score || null,
           infection_risk: infectionRisk,
-          healing_trajectory: aiResult?.healing_trajectory || 'unknown',
-        };
+          healing_trajectory: aiResult?.healing_trajectory || 'unknown'};
       });
     },
-    enabled: !!user?.id,
-  });
+    enabled: !!user?.id});
 };
 
 export const useWoundSession = (sessionId: string) => {
@@ -130,9 +128,7 @@ export const useWoundSession = (sessionId: string) => {
       return {
         session,
         aiResult: aiResults?.[0] || null,
-        image: images?.[0] || null,
-      };
+        image: images?.[0] || null};
     },
-    enabled: !!sessionId && !!user?.id,
-  });
+    enabled: !!sessionId && !!user?.id});
 };

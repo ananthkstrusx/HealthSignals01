@@ -13,8 +13,7 @@ import {
   type Contradiction,
   type NCERecommendation,
   type ReasoningTrace,
-  type RiskLevel,
-} from './nceTypes';
+  type RiskLevel} from './nceTypes';
 
 import { encodeFace, encodeEye, encodePhysio, encodeEEG } from './featureEncoder';
 import { mapToBrainSpace } from './crossModalMapper';
@@ -29,8 +28,7 @@ const MODULE_WEIGHTS: Record<string, number> = {
   face: 0.20,
   eye: 0.15,
   cognitive: 0.20,
-  temporal: 0.15,
-};
+  temporal: 0.15};
 
 export class NeuroCognitiveEngine {
   private embeddingHistory: number[][] = [];
@@ -68,8 +66,7 @@ export class NeuroCognitiveEngine {
       faceAvailable: faceResult.available,
       eyeAvailable: eyeResult.available,
       physioAvailable: physioResult.available,
-      eegAvailable: eegResult.available,
-    });
+      eegAvailable: eegResult.available});
 
     const { zNeuro } = crossModalResult;
 
@@ -143,8 +140,7 @@ export class NeuroCognitiveEngine {
       unifiedRiskScore,
       moduleContributions: contributions,
       recommendations,
-      reasoning,
-    };
+      reasoning};
   }
 
   toHealthSignalOutput(insight: NCEInsight): NCEHealthSignalOutput {
@@ -159,16 +155,13 @@ export class NeuroCognitiveEngine {
         fatigue_signal: insight.cognitiveState.fatigue.value,
         attention_signal: insight.cognitiveState.attention.value,
         cognitive_load_signal: insight.cognitiveState.cognitive_load.value,
-        neuro_risk_signal: insight.cognitiveState.neuro_risk.value,
-      },
+        neuro_risk_signal: insight.cognitiveState.neuro_risk.value},
       derived_signals: {
         stability: insight.derivedMetrics.stability.value,
         deviation: insight.derivedMetrics.deviation.value,
-        recovery: insight.derivedMetrics.recovery_rate.value,
-      },
+        recovery: insight.derivedMetrics.recovery_rate.value},
       risk_flags: riskFlags,
-      confidence: insight.trustLayer.confidence.value,
-    };
+      confidence: insight.trustLayer.confidence.value};
   }
 
   private fuseRisk(
@@ -186,8 +179,7 @@ export class NeuroCognitiveEngine {
     const cogRisk = (cognitive.neuro_risk.value + cognitive.fatigue.value * 0.5 + (1 - cognitive.attention.value) * 0.3) / 1.8;
     contributions.push({
       module: 'cognitive', status: 'contributed', weight: MODULE_WEIGHTS.cognitive,
-      summary: `Cognitive risk: ${(cogRisk * 100).toFixed(0)}%`, riskScore: cogRisk,
-    });
+      summary: `Cognitive risk: ${(cogRisk * 100).toFixed(0)}%`, riskScore: cogRisk});
     weightedSum += cogRisk * MODULE_WEIGHTS.cognitive;
     totalWeight += MODULE_WEIGHTS.cognitive;
 
@@ -195,8 +187,7 @@ export class NeuroCognitiveEngine {
     const tempRisk = temporal.drift_score.value * 0.5 + temporal.instability_index.value * 0.5;
     contributions.push({
       module: 'temporal', status: 'contributed', weight: MODULE_WEIGHTS.temporal,
-      summary: `Temporal drift: ${temporal.trajectory_direction}`, riskScore: tempRisk,
-    });
+      summary: `Temporal drift: ${temporal.trajectory_direction}`, riskScore: tempRisk});
     weightedSum += tempRisk * MODULE_WEIGHTS.temporal;
     totalWeight += MODULE_WEIGHTS.temporal;
 
@@ -205,8 +196,7 @@ export class NeuroCognitiveEngine {
       module: 'physio', status: physioAvailable ? 'contributed' : 'unavailable',
       weight: physioAvailable ? MODULE_WEIGHTS.physio : 0,
       summary: physioAvailable ? 'Physiological signals active' : 'No physio data',
-      riskScore: physioAvailable ? cogRisk * 0.8 : undefined,
-    });
+      riskScore: physioAvailable ? cogRisk * 0.8 : undefined});
     if (physioAvailable) {
       weightedSum += cogRisk * 0.8 * MODULE_WEIGHTS.physio;
       totalWeight += MODULE_WEIGHTS.physio;
@@ -217,8 +207,7 @@ export class NeuroCognitiveEngine {
       module: 'face', status: faceAvailable ? 'contributed' : 'unavailable',
       weight: faceAvailable ? MODULE_WEIGHTS.face : 0,
       summary: faceAvailable ? 'Facial landmark analysis active' : 'No face data',
-      riskScore: faceAvailable ? cogRisk * 0.6 : undefined,
-    });
+      riskScore: faceAvailable ? cogRisk * 0.6 : undefined});
     if (faceAvailable) {
       weightedSum += cogRisk * 0.6 * MODULE_WEIGHTS.face;
       totalWeight += MODULE_WEIGHTS.face;
@@ -229,8 +218,7 @@ export class NeuroCognitiveEngine {
       module: 'eye', status: eyeAvailable ? 'contributed' : 'unavailable',
       weight: eyeAvailable ? MODULE_WEIGHTS.eye : 0,
       summary: eyeAvailable ? 'Eye tracking active' : 'No eye data',
-      riskScore: eyeAvailable ? (1 - cognitive.attention.value) * 0.7 : undefined,
-    });
+      riskScore: eyeAvailable ? (1 - cognitive.attention.value) * 0.7 : undefined});
     if (eyeAvailable) {
       weightedSum += (1 - cognitive.attention.value) * 0.7 * MODULE_WEIGHTS.eye;
       totalWeight += MODULE_WEIGHTS.eye;
@@ -239,18 +227,15 @@ export class NeuroCognitiveEngine {
     // EEG placeholder
     contributions.push({
       module: 'eeg', status: 'unavailable', weight: 0,
-      summary: 'EEG not connected — provision available',
-    });
+      summary: 'EEG not connected — provision available'});
 
     // Cross-modal & trust placeholders
     contributions.push({
       module: 'cross_modal', status: 'contributed', weight: 0,
-      summary: 'Cross-modal fusion active',
-    });
+      summary: 'Cross-modal fusion active'});
     contributions.push({
       module: 'trust', status: 'contributed', weight: 0,
-      summary: 'Trust layer computed',
-    });
+      summary: 'Trust layer computed'});
 
     const unifiedRiskScore = totalWeight > 0 ? weightedSum / totalWeight : 0;
     let unifiedRiskLevel: RiskLevel = 'low';
@@ -291,8 +276,7 @@ export class NeuroCognitiveEngine {
           moduleB: 'face',
           dimension: 'fatigue_attention_conflict',
           description: 'High fatigue detected alongside high attention — unusual pattern may indicate compensatory effort.',
-          severity: 'warning',
-        });
+          severity: 'warning'});
       }
     }
 
@@ -304,8 +288,7 @@ export class NeuroCognitiveEngine {
         moduleB: 'trust',
         dimension: 'load_stability_conflict',
         description: 'Cognitive overload reported with high emotional stability — cross-modal signals may be inconsistent.',
-        severity: 'info',
-      });
+        severity: 'info'});
     }
 
     return contradictions;

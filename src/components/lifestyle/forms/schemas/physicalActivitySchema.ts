@@ -9,7 +9,6 @@ export const physicalActivitySchema = z.object({
   heart_rate_avg: z.number().optional(),
   calories_burned: z.number().optional(),
   intensity_level: z.string().optional(),
-  notes: z.string().optional(),
-});
+  notes: z.string().optional()});
 
 export type PhysicalActivityFormData = z.infer<typeof physicalActivitySchema>;

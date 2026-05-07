@@ -17,20 +17,15 @@ import { useAuth } from '@/contexts/AuthContext';
 
 const encounterSchema = z.object({
   provider_name: z.string().min(2, {
-    message: 'Provider name must be at least 2 characters.',
-  }),
+    message: 'Provider name must be at least 2 characters.'}),
   encounter_type: z.string().min(1, {
-    message: 'Encounter type is required.',
-  }),
+    message: 'Encounter type is required.'}),
   encounter_date: z.date({
-    required_error: 'Please select a date.',
-  }),
+    required_error: 'Please select a date.'}),
   location: z.string().optional(),
   reason: z.string().min(3, {
-    message: 'Reason must be at least 3 characters.',
-  }),
-  summary: z.string().optional(),
-});
+    message: 'Reason must be at least 3 characters.'}),
+  summary: z.string().optional()});
 
 interface EncounterFormProps {
   onSuccess?: () => void;
@@ -47,9 +42,7 @@ const EncounterForm: React.FC<EncounterFormProps> = ({ onSuccess }) => {
       encounter_date: new Date(),
       location: '',
       reason: '',
-      summary: '',
-    },
-  });
+      summary: ''}});
 
   async function onSubmit(values: z.infer<typeof encounterSchema>) {
     if (!user) return;

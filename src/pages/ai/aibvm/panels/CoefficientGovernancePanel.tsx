@@ -21,8 +21,7 @@ const SYSTEM_LABELS: Record<string, string> = {
   metabolic: '🔥 Metabolic',
   renal: '🧪 Renal',
   electrolytes: '⚡ Electrolytes',
-  circadian: '🌙 Circadian',
-};
+  circadian: '🌙 Circadian'};
 
 export function CoefficientGovernancePanel() {
   const [config, setConfig] = useState<CalibratedCoefficientConfig | null>(null);

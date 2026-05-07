@@ -56,8 +56,7 @@ export default function NeuroPsychiatryDataFormPatient({ onSubmit }: { onSubmit?
     const payload = {
       user_id: user.id,
       scan_type: "neuropsych_manual",
-      biomarkers: form as any,
-    };
+      biomarkers: form as any};
 
     const { error } = await supabase.from("ai_biomarker_readings").insert([payload]);
     setSubmitting(false);

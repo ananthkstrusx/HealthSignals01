@@ -21,8 +21,7 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogTrigger,
-} from '@/components/ui/alert-dialog';
+  AlertDialogTrigger} from '@/components/ui/alert-dialog';
 
 interface Organization {
   id: string;
@@ -192,8 +191,7 @@ const MultiTenant: React.FC = () => {
 
       toast({
         title: 'Organization Deleted',
-        description: `Successfully deleted ${org.name}`,
-      });
+        description: `Successfully deleted ${org.name}`});
 
       // Refresh the organizations list
       await fetchAllOrganizations();

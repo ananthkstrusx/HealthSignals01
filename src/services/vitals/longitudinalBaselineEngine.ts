@@ -96,8 +96,7 @@ const METRIC_LABELS: Record<TrackedMetric, string> = {
   pulse_amplitude: 'Pulse Amplitude',
   stress_index: 'Stress Index',
   pnn50: 'Pulse Irregularity (pNN50)',
-  respiration_variability: 'Respiration Variability',
-};
+  respiration_variability: 'Respiration Variability'};
 
 const METRIC_TYPE_MAP: Record<TrackedMetric, string> = {
   heart_rate: 'heart_rate',
@@ -107,8 +106,7 @@ const METRIC_TYPE_MAP: Record<TrackedMetric, string> = {
   pulse_amplitude: 'pulse_amplitude',
   stress_index: 'stress_index',
   pnn50: 'pnn50',
-  respiration_variability: 'respiration_variability',
-};
+  respiration_variability: 'respiration_variability'};
 
 const EWMA_ALPHA = 0.15;
 const WINDOW_DAYS = 14;
@@ -165,8 +163,7 @@ export class LongitudinalBaselineEngine {
       baselines,
       scanCount,
       windowDays: WINDOW_DAYS,
-      metricTimeSeries,
-    };
+      metricTimeSeries};
   }
 
   // ─── Data Fetch ──────────────────────────────────────────────────────────
@@ -210,8 +207,7 @@ export class LongitudinalBaselineEngine {
         pulse_amplitude: m.get('pulse_amplitude') ?? null,
         stress_index: m.get('stress_index') ?? null,
         pnn50: m.get('pnn50') ?? null,
-        respiration_variability: m.get('respiration_variability') ?? null,
-      };
+        respiration_variability: m.get('respiration_variability') ?? null};
     });
   }
 
@@ -243,8 +239,7 @@ export class LongitudinalBaselineEngine {
         min: Math.min(...values),
         max: Math.max(...values),
         sampleCount: values.length,
-        ewmaMean: ewma,
-      };
+        ewmaMean: ewma};
     }
 
     return baselines;
@@ -313,8 +308,7 @@ export class LongitudinalBaselineEngine {
         baselineMean: bl.ewmaMean,
         baselineStd: bl.std,
         zScore: z,
-        severity,
-      });
+        severity});
     }
 
     return results;
@@ -337,8 +331,7 @@ export class LongitudinalBaselineEngine {
         label: 'Early Infection Signal',
         confidence: Math.min(1, (z('heart_rate') + Math.abs(z('hrv_rmssd')) + z('respiratory_rate')) / 6),
         contributingMetrics: ['heart_rate', 'hrv_rmssd', 'respiratory_rate'],
-        description: 'Elevated heart rate with suppressed HRV and increased respiratory rate may indicate early-stage illness.',
-      });
+        description: 'Elevated heart rate with suppressed HRV and increased respiratory rate may indicate early-stage illness.'});
     }
 
     // Fatigue: HRV suppressed + stress elevated
@@ -348,8 +341,7 @@ export class LongitudinalBaselineEngine {
         label: 'Fatigue Pattern',
         confidence: Math.min(1, (Math.abs(z('hrv_rmssd')) + z('stress_index')) / 4),
         contributingMetrics: ['hrv_rmssd', 'stress_index'],
-        description: 'Suppressed HRV combined with elevated stress index suggests accumulated fatigue.',
-      });
+        description: 'Suppressed HRV combined with elevated stress index suggests accumulated fatigue.'});
     }
 
     // Overtraining: resting HR rising + HRV falling (trend-based)
@@ -359,8 +351,7 @@ export class LongitudinalBaselineEngine {
         label: 'Overtraining Risk',
         confidence: 0.6,
         contributingMetrics: ['heart_rate', 'hrv_sdnn'],
-        description: 'Resting heart rate trending up while HRV trends down — possible overtraining.',
-      });
+        description: 'Resting heart rate trending up while HRV trends down — possible overtraining.'});
     }
 
     // Recovery: HR normalizing + HRV improving
@@ -370,8 +361,7 @@ export class LongitudinalBaselineEngine {
         label: 'Recovery Detected',
         confidence: 0.7,
         contributingMetrics: ['heart_rate', 'hrv_rmssd'],
-        description: 'Heart rate returning to baseline with improving HRV suggests healthy recovery.',
-      });
+        description: 'Heart rate returning to baseline with improving HRV suggests healthy recovery.'});
     }
 
     return patterns;
@@ -441,8 +431,7 @@ export class LongitudinalBaselineEngine {
         metric,
         current: val,
         baselineMean: bl.ewmaMean,
-        percentChange: Math.round(pctChange * 10) / 10,
-      });
+        percentChange: Math.round(pctChange * 10) / 10});
     }
     return comparisons;
   }
@@ -518,7 +507,6 @@ export class LongitudinalBaselineEngine {
       baselines: {},
       scanCount: 0,
       windowDays: WINDOW_DAYS,
-      metricTimeSeries: {},
-    };
+      metricTimeSeries: {}};
   }
 }

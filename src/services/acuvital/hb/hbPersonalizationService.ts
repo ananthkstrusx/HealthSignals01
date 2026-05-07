@@ -39,8 +39,7 @@ function iqr(sorted: number[]): { q1: number; q3: number } {
   const upper = sorted.length % 2 === 0 ? sorted.slice(mid) : sorted.slice(mid + 1);
   return {
     q1: lower.length > 0 ? median(lower) : sorted[0],
-    q3: upper.length > 0 ? median(upper) : sorted[sorted.length - 1],
-  };
+    q3: upper.length > 0 ? median(upper) : sorted[sorted.length - 1]};
 }
 
 // ============================================================================
@@ -67,13 +66,11 @@ export function updateHbBaseline(hbEstimate: number): HbBaseline {
     median: parseFloat(med.toFixed(1)),
     iqrRange: {
       min: parseFloat(q1.toFixed(1)),
-      max: parseFloat(q3.toFixed(1)),
-    },
+      max: parseFloat(q3.toFixed(1))},
     displayRange: `${q1.toFixed(1)}–${q3.toFixed(1)} g/dL`,
     scanCount: baselineHistory.length,
     established,
-    lastUpdated: new Date().toISOString(),
-  };
+    lastUpdated: new Date().toISOString()};
 }
 
 /**
@@ -88,8 +85,7 @@ export function detectHbDeviation(
       deviationDetected: false,
       deviationMagnitude: 0,
       direction: 'none',
-      baselineRange: baseline.iqrRange,
-    };
+      baselineRange: baseline.iqrRange};
   }
 
   const delta = currentHb - baseline.median;
@@ -100,8 +96,7 @@ export function detectHbDeviation(
     deviationDetected: detected,
     deviationMagnitude: parseFloat(magnitude.toFixed(1)),
     direction: delta > DEVIATION_THRESHOLD ? 'above' : delta < -DEVIATION_THRESHOLD ? 'below' : 'none',
-    baselineRange: baseline.iqrRange,
-  };
+    baselineRange: baseline.iqrRange};
 }
 
 /**

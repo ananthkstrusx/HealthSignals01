@@ -32,14 +32,12 @@ export type {
   OBVVResult,
   EPDResult,
   ISSIResult,
-  LSLIResult,
-} from './types';
+  LSLIResult} from './types';
 
 export { 
   DEFAULT_TECHNIQUES_CONFIG, 
   EMPTY_MODIFIERS,
-  createFailedResult,
-} from './types';
+  createFailedResult} from './types';
 
 // Technique computations (for direct access if needed)
 export { default as computePTV } from './ptv';
@@ -57,8 +55,7 @@ export {
   createEmptyModifiers,
   applyConfidenceModifiers,
   applyEBRAModifiers,
-  getDomainWeight,
-} from './modifiersRegistry';
+  getDomainWeight} from './modifiersRegistry';
 
 // Orchestrator
 export {
@@ -66,8 +63,7 @@ export {
   executeSelectedTechniques,
   executeSingleTechnique,
   getAvailableTechniques,
-  checkTechniqueInputs,
-} from './techniqueOrchestrator';
+  checkTechniqueInputs} from './techniqueOrchestrator';
 
 export type { OrchestratorResult } from './techniqueOrchestrator';
 
@@ -77,8 +73,7 @@ export {
   validateAggregatedModifiers,
   validateNoDirectEBRATrigger,
   validateSQIGating,
-  validateAll,
-} from './validators';
+  validateAll} from './validators';
 
 export type { ValidationResult } from './validators';
 
@@ -111,6 +106,5 @@ export async function runAdvancedTechniques(
 
   return {
     ...result,
-    validation,
-  };
+    validation};
 }

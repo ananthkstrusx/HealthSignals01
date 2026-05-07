@@ -23,16 +23,14 @@ const BAND_COLORS: Record<string, string> = {
   'Good': 'bg-blue-500/20 text-blue-700 border-blue-500/40',
   'Moderate': 'bg-yellow-500/20 text-yellow-700 border-yellow-500/40',
   'Low': 'bg-orange-500/20 text-orange-700 border-orange-500/40',
-  'Very Low': 'bg-red-500/20 text-red-700 border-red-500/40',
-};
+  'Very Low': 'bg-red-500/20 text-red-700 border-red-500/40'};
 
 const RECOVERY_COLORS: Record<string, string> = {
   'Above Baseline': 'text-green-600',
   'Normal': 'text-blue-600',
   'Mild Suppression': 'text-yellow-600',
   'Significant Stress': 'text-orange-600',
-  'Severe Suppression': 'text-red-600',
-};
+  'Severe Suppression': 'text-red-600'};
 
 function ScoreGauge({ score, label }: { score: number; label: string }) {
   const rotation = (score / 100) * 180 - 90;

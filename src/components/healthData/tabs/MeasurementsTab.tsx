@@ -27,24 +27,20 @@ const MeasurementsTab: React.FC<{ userId?: string }> = ({ userId: propUserId }) 
       cell: ({ row }: any) => {
         const date = new Date(row.getValue('date')).toLocaleDateString();
         return <div>{date}</div>;
-      },
-    },
+      }},
     {
       accessorKey: 'height',
-      header: 'Height (cm)',
-    },
+      header: 'Height (cm)'},
     {
       accessorKey: 'weight',
-      header: 'Weight (kg)',
-    },
+      header: 'Weight (kg)'},
     {
       accessorKey: 'weight_changed',
       header: 'Weight Changed',
       cell: ({ row }: any) => {
         const weightChanged = row.getValue('weight_changed');
         return <div>{weightChanged ? 'Yes' : 'No'}</div>;
-      },
-    },
+      }},
     {
       accessorKey: 'weight_change_amount',
       header: 'Weight Change',
@@ -60,16 +56,13 @@ const MeasurementsTab: React.FC<{ userId?: string }> = ({ userId: propUserId }) 
         
         const sign = amount > 0 ? '+' : '';
         return <div>{sign}{amount} {unit}</div>;
-      },
-    },
+      }},
     {
       accessorKey: 'waist_circumference',
-      header: 'Waist (cm)',
-    },
+      header: 'Waist (cm)'},
     {
       accessorKey: 'body_fat_percentage',
-      header: 'Body Fat (%)',
-    },
+      header: 'Body Fat (%)'},
     {
       accessorKey: 'bmi',
       header: 'BMI',
@@ -81,15 +74,13 @@ const MeasurementsTab: React.FC<{ userId?: string }> = ({ userId: propUserId }) 
             {bmi && <OutOfRangeIndicator value={bmi} minRange={18.5} maxRange={24.9} />}
           </div>
         );
-      },
-    },
+      }},
   ];
 
   const handleAddMeasurement = async (formData: any) => {
     const result = await addMeasurement({
       ...formData,
-      date: new Date().toISOString(),
-    });
+      date: new Date().toISOString()});
     setShowForm(false);
     return !!result; // Convert to boolean
   };

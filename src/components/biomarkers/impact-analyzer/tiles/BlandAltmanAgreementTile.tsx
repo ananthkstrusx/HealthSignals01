@@ -29,8 +29,7 @@ const categoryIcons: Record<BlandAltmanCategory, React.ElementType> = {
   renal: Droplets,
   circadian: Moon,
   neuro: Brain,
-  indices: BarChart3,
-};
+  indices: BarChart3};
 
 const categoryColors: Record<BlandAltmanCategory, string> = {
   vitals: 'text-red-600 bg-red-50 border-red-200 hover:bg-red-100',
@@ -39,14 +38,12 @@ const categoryColors: Record<BlandAltmanCategory, string> = {
   renal: 'text-blue-600 bg-blue-50 border-blue-200 hover:bg-blue-100',
   circadian: 'text-purple-600 bg-purple-50 border-purple-200 hover:bg-purple-100',
   neuro: 'text-pink-600 bg-pink-50 border-pink-200 hover:bg-pink-100',
-  indices: 'text-indigo-600 bg-indigo-50 border-indigo-200 hover:bg-indigo-100',
-};
+  indices: 'text-indigo-600 bg-indigo-50 border-indigo-200 hover:bg-indigo-100'};
 
 const verdictConfig = {
   pass: { icon: CheckCircle, color: 'text-green-600', bgColor: 'bg-green-100 border-green-300' },
   review: { icon: AlertTriangle, color: 'text-amber-600', bgColor: 'bg-amber-100 border-amber-300' },
-  fail: { icon: XCircle, color: 'text-red-600', bgColor: 'bg-red-100 border-red-300' },
-};
+  fail: { icon: XCircle, color: 'text-red-600', bgColor: 'bg-red-100 border-red-300' }};
 
 export const BlandAltmanAgreementTile: React.FC<BlandAltmanAgreementTileProps> = ({ data }) => {
   const [selectedCategory, setSelectedCategory] = useState<BlandAltmanCategory | null>(null);

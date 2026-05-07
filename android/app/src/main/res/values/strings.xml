@@ -2,6 +2,6 @@
 <resources>
     <string name="app_name">Forecura Health Connect</string>
     <string name="title_activity_main">Forecura Health Connect</string>
-    <string name="package_name">app.lovable.d25f92268e6c4d08825ce4cd25affa8a</string>
-    <string name="custom_url_scheme">app.lovable.d25f92268e6c4d08825ce4cd25affa8a</string>
+    <string name="package_name">com.forecurahealthsignals.myapp</string>
+    <string name="custom_url_scheme">com.forecurahealthsignals.myapp</string>
 </resources>

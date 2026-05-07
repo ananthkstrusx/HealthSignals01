@@ -22,8 +22,7 @@ const tileComponents: Record<string, React.LazyExoticComponent<React.FC>> = {
   'bias': BiasAnalysisPage,
   'ground-truth': GroundTruthPage,
   'stress': StressTestingPage,
-  'registry': ModelRegistryPage,
-};
+  'registry': ModelRegistryPage};
 
 const HealthAIGovernancePage: React.FC = () => {
   const { toast } = useToast();

@@ -27,8 +27,7 @@ const MAX_LOGS = 100;
 export const logDiagnostics = (data: Omit<DiagnosticLog, 'timestamp'>): void => {
   const log: DiagnosticLog = {
     ...data,
-    timestamp: new Date().toISOString(),
-  };
+    timestamp: new Date().toISOString()};
 
   diagnosticLogs.push(log);
 
@@ -47,14 +46,11 @@ export const logDiagnostics = (data: Omit<DiagnosticLog, 'timestamp'>): void => 
       calibrated: {
         rppg: log.calibrated.rppg_corrected.toFixed(2),
         facial: log.calibrated.facial_corrected.toFixed(2),
-        fused: log.calibrated.fused_value.toFixed(2),
-      },
+        fused: log.calibrated.fused_value.toFixed(2)},
       smoothed: {
-        fused: log.smoothed.fused.toFixed(2),
-      },
+        fused: log.smoothed.fused.toFixed(2)},
       final: log.guardrail.value.toFixed(2),
-      corrected: log.guardrail.corrected,
-    });
+      corrected: log.guardrail.corrected});
   }
 };
 

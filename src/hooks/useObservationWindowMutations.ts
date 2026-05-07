@@ -33,8 +33,7 @@ const logAuditEvent = async (
       p_action_type: actionType,
       p_entity_type: entityType,
       p_entity_id: entityId,
-      p_action_details: { ...actionDetails, performed_by_email: userEmail },
-    });
+      p_action_details: { ...actionDetails, performed_by_email: userEmail }});
   } catch (error) {
     console.error('Failed to log audit event:', error);
   }
@@ -71,8 +70,7 @@ export const useCreateObservationWindow = () => {
           window_end_date: data.window_end_date,
           window_duration_days: durationDays,
           is_locked: false,
-          data_points_count: 0,
-        })
+          data_points_count: 0})
         .select()
         .single();
 
@@ -88,8 +86,7 @@ export const useCreateObservationWindow = () => {
           protocol_id: data.protocol_id,
           start_date: data.window_start_date,
           end_date: data.window_end_date,
-          duration_days: durationDays,
-        },
+          duration_days: durationDays},
         user?.email || 'unknown'
       );
 
@@ -102,8 +99,7 @@ export const useCreateObservationWindow = () => {
     },
     onError: (error) => {
       toast.error(`Failed to create observation window: ${error.message}`);
-    },
-  });
+    }});
 };
 
 export const useUpdateObservationWindow = () => {
@@ -140,8 +136,7 @@ export const useUpdateObservationWindow = () => {
       }
       
       const updatePayload: Record<string, unknown> = {
-        ...updateData,
-      };
+        ...updateData};
       
       if (durationDays !== undefined) {
         updatePayload.window_duration_days = durationDays;
@@ -163,8 +158,7 @@ export const useUpdateObservationWindow = () => {
         id,
         {
           window_name: existing.window_name,
-          updated_fields: Object.keys(updateData),
-        },
+          updated_fields: Object.keys(updateData)},
         user?.email || 'unknown'
       );
 
@@ -177,8 +171,7 @@ export const useUpdateObservationWindow = () => {
     },
     onError: (error) => {
       toast.error(`Failed to update observation window: ${error.message}`);
-    },
-  });
+    }});
 };
 
 export const useLockObservationWindow = () => {
@@ -198,8 +191,7 @@ export const useLockObservationWindow = () => {
           is_locked: true,
           locked_at: new Date().toISOString(),
           locked_by: user.id,
-          lock_reason: reason,
-        })
+          lock_reason: reason})
         .eq('id', windowId)
         .select()
         .single();
@@ -214,8 +206,7 @@ export const useLockObservationWindow = () => {
         {
           window_name: window.window_name,
           lock_reason: reason,
-          locked_by: user.email,
-        },
+          locked_by: user.email},
         user.email
       );
 
@@ -228,8 +219,7 @@ export const useLockObservationWindow = () => {
     },
     onError: (error) => {
       toast.error(`Failed to lock observation window: ${error.message}`);
-    },
-  });
+    }});
 };
 
 export const useDeleteObservationWindow = () => {
@@ -274,8 +264,7 @@ export const useDeleteObservationWindow = () => {
         windowId,
         {
           window_name: existing.window_name,
-          deleted_by: user.email,
-        },
+          deleted_by: user.email},
         user.email
       );
 
@@ -288,6 +277,5 @@ export const useDeleteObservationWindow = () => {
     },
     onError: (error) => {
       toast.error(`Failed to delete observation window: ${error.message}`);
-    },
-  });
+    }});
 };

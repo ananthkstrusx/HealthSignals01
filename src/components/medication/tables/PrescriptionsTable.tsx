@@ -37,37 +37,30 @@ const PrescriptionsTable: React.FC<PrescriptionsTableProps> = ({
   const columns = [
     {
       accessorKey: 'medication_name',
-      header: 'Medication',
-    },
+      header: 'Medication'},
     {
       accessorKey: 'prescribed_by_name',
-      header: 'Prescribed By',
-    },
+      header: 'Prescribed By'},
     {
       accessorKey: 'dosage',
-      header: 'Dosage',
-    },
+      header: 'Dosage'},
     {
       accessorKey: 'frequency',
-      header: 'Frequency',
-    },
+      header: 'Frequency'},
     {
       accessorKey: 'status',
       header: 'Status',
-      cell: ({ row }: any) => getStatusBadge(row.getValue('status')),
-    },
+      cell: ({ row }: any) => getStatusBadge(row.getValue('status'))},
     {
       accessorKey: 'refills_remaining',
-      header: 'Refills',
-    },
+      header: 'Refills'},
     {
       accessorKey: 'prescription_date',
       header: 'Date',
       cell: ({ row }: any) => {
         const date = row.getValue('prescription_date');
         return date ? new Date(date).toLocaleDateString() : '-';
-      },
-    },
+      }},
     {
       accessorKey: 'actions',
       header: 'Actions',
@@ -100,8 +93,7 @@ const PrescriptionsTable: React.FC<PrescriptionsTableProps> = ({
             </Button>
           </div>
         );
-      },
-    },
+      }},
   ];
 
   return (

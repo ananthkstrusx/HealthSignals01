@@ -65,8 +65,7 @@ export function useNeuroRiskAIInterpretation() {
 
       toast({
         title: "AI Interpretation Generated",
-        description: "Clinical insights are now available",
-      });
+        description: "Clinical insights are now available"});
 
       return data as InterpretationResult;
 
@@ -78,8 +77,7 @@ export function useNeuroRiskAIInterpretation() {
       toast({
         title: "Interpretation Failed",
         description: errorMessage,
-        variant: "destructive",
-      });
+        variant: "destructive"});
 
       return null;
     } finally {
@@ -97,6 +95,5 @@ export function useNeuroRiskAIInterpretation() {
     clearInterpretation,
     interpretation,
     metadata,
-    isLoading,
-  };
+    isLoading};
 }

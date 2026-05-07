@@ -95,8 +95,7 @@ const DynamicWeightAdjuster: React.FC = () => {
       setHasUnsavedChanges(false);
       toast({
         title: "Weights Updated",
-        description: `RAI weights saved successfully. New RAI: ${calculatedRAI}`,
-      });
+        description: `RAI weights saved successfully. New RAI: ${calculatedRAI}`});
     } catch (error) {
       toast({
         title: "Save Failed",
@@ -118,8 +117,7 @@ const DynamicWeightAdjuster: React.FC = () => {
     setHasUnsavedChanges(false);
     toast({
       title: "Weights Reset",
-      description: "RAI weights restored to default values",
-    });
+      description: "RAI weights restored to default values"});
   };
 
   const weightSum = Object.values(weights).reduce((sum, val) => sum + val, 0);

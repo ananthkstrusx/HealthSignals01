@@ -23,8 +23,7 @@ import {
   TrendingUp,
   TrendingDown,
   Minus,
-  FileQuestion,
-} from "lucide-react";
+  FileQuestion} from "lucide-react";
 import { cn } from "@/lib/utils";
 import { usePLLM } from "../../hooks/usePLLM";
 import { PLLM_SIMULATION_DISCLAIMER } from "../../types/pllmTypes";
@@ -60,14 +59,12 @@ function ScenarioCard({
   const TrendIcon = {
     up: TrendingUp,
     down: TrendingDown,
-    stable: Minus,
-  };
+    stable: Minus};
 
   const trendColors = {
     up: 'text-emerald-500',
     down: 'text-red-500',
-    stable: 'text-muted-foreground',
-  };
+    stable: 'text-muted-foreground'};
 
   return (
     <Card 
@@ -143,8 +140,7 @@ export function SimulationLabPanel({ twinId, className }: SimulationLabPanelProp
           name: 'Heart Rate',
           value: Math.round(vitals.heartRate),
           unit: 'bpm',
-          trend: getTrend(vitals.heartRate, nextScan?.vitals?.heartRate),
-        });
+          trend: getTrend(vitals.heartRate, nextScan?.vitals?.heartRate)});
       }
       
       if (vitals?.spo2) {
@@ -152,8 +148,7 @@ export function SimulationLabPanel({ twinId, className }: SimulationLabPanelProp
           name: 'SpO₂',
           value: Math.round(vitals.spo2),
           unit: '%',
-          trend: getTrend(vitals.spo2, nextScan?.vitals?.spo2),
-        });
+          trend: getTrend(vitals.spo2, nextScan?.vitals?.spo2)});
       }
       
       if (metabolic?.hemoglobin) {
@@ -161,8 +156,7 @@ export function SimulationLabPanel({ twinId, className }: SimulationLabPanelProp
           name: 'Hemoglobin',
           value: Math.round(metabolic.hemoglobin * 10) / 10,
           unit: 'g/dL',
-          trend: getTrend(metabolic.hemoglobin, nextScan?.metabolic?.hemoglobin),
-        });
+          trend: getTrend(metabolic.hemoglobin, nextScan?.metabolic?.hemoglobin)});
       }
 
       const scanDate = new Date(scan.timestamp);
@@ -175,8 +169,7 @@ export function SimulationLabPanel({ twinId, className }: SimulationLabPanelProp
           ? 'Most recent VitalFusion reading' 
           : `Historical snapshot from ${scanDate.toLocaleDateString()}`,
         snapshotDate: scan.timestamp,
-        metrics,
-      };
+        metrics};
     }).filter(s => s.metrics.length > 0);
   }, [longitudinal.scans]);
 

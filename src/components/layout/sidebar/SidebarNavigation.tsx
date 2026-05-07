@@ -8,8 +8,7 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
-  useSidebar,
-} from '@/components/ui/sidebar';
+  useSidebar} from '@/components/ui/sidebar';
 import { Badge } from '@/components/ui/badge';
 import SidebarSubmenu from './SidebarSubmenu';
 import { getMenuBadgeConfig } from './utils/menuBadge';

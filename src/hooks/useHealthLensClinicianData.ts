@@ -119,33 +119,27 @@ export function useHealthLensClinicianData(_patientId: string | null): HealthLen
       hrv: cm('HRV', 'Low', '28–35', 'ms', 'Heart rate variability is below optimal range.', 'Assess stress load and recovery.', 32, 5, 'High', 'Moderate'),
       spO2: cm('SpO2', 'Normal', '96–98', '%', 'Blood oxygen within range.', 'No action required.', 97, 0.5),
       respiratoryRate: cm('Respiratory Rate', 'Normal', '14–16', 'breaths/min', 'Respiratory rate stable.', 'Continue monitoring.', 15, 1),
-      temperature: cm('Body Temperature', 'Normal', '36.1–37.2', '°C', 'Core temperature normal.', 'No action required.', 36.6, 0.3),
-    },
+      temperature: cm('Body Temperature', 'Normal', '36.1–37.2', '°C', 'Core temperature normal.', 'No action required.', 36.6, 0.3)},
     recovery: {
       recoveryScore: cm('Recovery Score', 'Low', '42–55', '%', 'Recovery is below optimal.', 'Recommend reduced activity load.', 48, 6, 'High', 'Moderate'),
       stressLevel: cm('Stress Level', 'Elevated', '68–75', 'units', 'Elevated sympathetic activity.', 'Assess psychosocial factors.', 72, 5, 'High', 'High'),
-      pattern: 'Fatigue-driven stress pattern with incomplete recovery cycles',
-    },
+      pattern: 'Fatigue-driven stress pattern with incomplete recovery cycles'},
     cognitive: {
       readiness: cm('Cognitive Readiness', 'Watch', '55–65', '%', 'Readiness impacted by circadian misalignment.', 'Review sleep schedule.', 60, 5, 'Moderate', 'Moderate'),
       fatigue: cm('Fatigue Level', 'Elevated', '62–70', '%', 'Elevated mental fatigue.', 'Consider workload adjustment.', 66, 4, 'Moderate', 'Moderate'),
-      circadianCorrelation: 'Cognitive decline correlated with RAI offset of -1.2h',
-    },
+      circadianCorrelation: 'Cognitive decline correlated with RAI offset of -1.2h'},
     circadian: {
       rhythmAlignment: cm('Rhythm Alignment Index', 'Watch', '0.58–0.65', 'RAI', 'Circadian rhythm misaligned.', 'Recommend consistent sleep/wake schedule.', 0.62, 0.05, 'High', 'Moderate'),
       offset: '-1.2 hours from optimal',
-      impact: 'Impacting cognitive readiness and recovery efficiency',
-    },
+      impact: 'Impacting cognitive readiness and recovery efficiency'},
     metabolic: {
       hemoglobin: cm('Hemoglobin', 'Normal', '13.5–15.0', 'g/dL', 'Hemoglobin within range.', 'No action required.', 14.2, 0.5),
       glucose: cm('Blood Glucose', 'Normal', '85–100', 'mg/dL', 'Fasting glucose normal.', 'Continue monitoring.', 92, 6),
       hba1c: cm('HbA1c', 'Normal', '5.0–5.6', '%', 'Glycated hemoglobin normal.', 'No action required.', 5.3, 0.2),
-      cholesterol: cm('Total Cholesterol', 'Watch', '200–220', 'mg/dL', 'Borderline high.', 'Consider lipid panel review.', 210, 10, 'High', 'Moderate'),
-    },
+      cholesterol: cm('Total Cholesterol', 'Watch', '200–220', 'mg/dL', 'Borderline high.', 'Consider lipid panel review.', 210, 10, 'High', 'Moderate')},
     predictive: {
       cardioRisk: cm('Cardiovascular Risk', 'Watch', '0.65–0.72', 'probability', 'Moderate cardiovascular risk based on composite indicators.', 'Schedule cardiology review.', 0.68, 0.04, 'High', 'Moderate'),
-      deteriorationRisk: cm('Deterioration Risk', 'Watch', '0.45–0.55', 'probability', 'Early signs of systemic decline.', 'Increase monitoring frequency.', 0.50, 0.05, 'Moderate', 'Moderate'),
-    },
+      deteriorationRisk: cm('Deterioration Risk', 'Watch', '0.45–0.55', 'probability', 'Early signs of systemic decline.', 'Increase monitoring frequency.', 0.50, 0.05, 'Moderate', 'Moderate')},
     clinicalInsights: [
       { id: '1', text: 'Autonomic imbalance detected — sympathetic dominance pattern', explainability: 'HRV ↓ + Stress ↑ → Sympathetic dominance' },
       { id: '2', text: 'Fatigue-driven stress pattern with incomplete recovery', explainability: 'Recovery ↓ + Fatigue ↑ → Chronic stress loop' },
@@ -156,8 +150,7 @@ export function useHealthLensClinicianData(_patientId: string | null): HealthLen
       drivers: ['HRV ↓', 'Stress ↑', 'Recovery ↓'],
       impacts: ['Cardiovascular strain increasing', 'Cognitive decline observed', 'Recovery capacity reduced'],
       severity: 'Watch',
-      trend: 'declining',
-    },
+      trend: 'declining'},
     carePathways: [
       { id: '1', name: 'Cardiovascular Risk Management', status: 'active' },
       { id: '2', name: 'Recovery & Fatigue Protocol', status: 'active' },
@@ -189,7 +182,5 @@ export function useHealthLensClinicianData(_patientId: string | null): HealthLen
       status: 'Active',
       accessList: ['Assigned Physician', 'Care Team'],
       scope: 'Latest + Historical Data',
-      updatedAt: new Date().toISOString().split('T')[0],
-    },
-  };
+      updatedAt: new Date().toISOString().split('T')[0]}};
 }

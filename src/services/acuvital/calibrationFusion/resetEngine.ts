@@ -53,15 +53,13 @@ export async function resetCalibration(
 
     return {
       success: true,
-      anchorsRemoved: data?.length || 0,
-    };
+      anchorsRemoved: data?.length || 0};
   } catch (error) {
     console.error('Failed to reset calibration:', error);
     return {
       success: false,
       anchorsRemoved: 0,
-      errors: [error instanceof Error ? error.message : 'Unknown error'],
-    };
+      errors: [error instanceof Error ? error.message : 'Unknown error']};
   }
 }
 
@@ -82,15 +80,13 @@ export async function softResetCalibration(
 
     return {
       success: true,
-      anchorsRemoved: data?.length || 0,
-    };
+      anchorsRemoved: data?.length || 0};
   } catch (error) {
     console.error('Failed to soft reset calibration:', error);
     return {
       success: false,
       anchorsRemoved: 0,
-      errors: [error instanceof Error ? error.message : 'Unknown error'],
-    };
+      errors: [error instanceof Error ? error.message : 'Unknown error']};
   }
 }
 
@@ -158,6 +154,5 @@ export function getResetStatus(userId: string): ResetStatus {
   return {
     needsReset: false,
     message: undefined,
-    lastResetDate: undefined,
-  };
+    lastResetDate: undefined};
 }

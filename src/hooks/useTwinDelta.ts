@@ -28,8 +28,7 @@ export const useTwinDelta = (
 ): TwinDeltaResult => {
   const {
     significanceThreshold = 2,
-    invertBetterIsLower = false,
-  } = options;
+    invertBetterIsLower = false} = options;
 
   const result = useMemo((): TwinDeltaResult => {
     // If either value is missing, return stable
@@ -39,8 +38,7 @@ export const useTwinDelta = (
         trendIcon: '→',
         trendLabel: 'Stable',
         deltaPercent: null,
-        hasSignificantChange: false,
-      };
+        hasSignificantChange: false};
     }
 
     const deltaPercent = ((currentValue - previousValue) / previousValue) * 100;
@@ -53,8 +51,7 @@ export const useTwinDelta = (
         trendIcon: '→',
         trendLabel: 'Stable',
         deltaPercent,
-        hasSignificantChange: false,
-      };
+        hasSignificantChange: false};
     }
 
     const isIncreasing = deltaPercent > 0;
@@ -68,16 +65,14 @@ export const useTwinDelta = (
         trendIcon: '↑',
         trendLabel: 'Improved',
         deltaPercent,
-        hasSignificantChange: true,
-      };
+        hasSignificantChange: true};
     } else {
       return {
         trend: 'declining',
         trendIcon: '↓',
         trendLabel: 'Softening',
         deltaPercent,
-        hasSignificantChange: true,
-      };
+        hasSignificantChange: true};
     }
   }, [currentValue, previousValue, significanceThreshold, invertBetterIsLower]);
 

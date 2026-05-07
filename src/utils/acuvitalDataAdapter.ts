@@ -112,8 +112,7 @@ function transformToLegacyFormat(
     blood_pressure_systolic: getMetric('systolic_bp'),
     blood_pressure_diastolic: getMetric('diastolic_bp'),
     hrv: getMetric('hrv'),
-    temperature: getMetric('temperature'),
-  };
+    temperature: getMetric('temperature')};
 
   const biomarkers: Record<string, number | null> = {
     hemoglobin: getMetric('hemoglobin'),
@@ -125,16 +124,14 @@ function transformToLegacyFormat(
     cholesterol: getMetric('cholesterol'),
     bilirubin: getMetric('bilirubin'),
     hematocrit: getMetric('hematocrit'),
-    stpi: getMetric('stpi'),
-  };
+    stpi: getMetric('stpi')};
 
   const riskScores: Record<string, number | null> = {
     cardiovascular_risk: getMetric('cardiovascular_risk'),
     cardiac_risk: getMetric('cardiac_risk'),
     diabetes_risk: getMetric('diabetes_risk'),
     metabolic_risk: getMetric('metabolic_risk'),
-    overall_health_risk: getMetric('overall_risk'),
-  };
+    overall_health_risk: getMetric('overall_risk')};
 
   return {
     id: scan.id,
@@ -147,8 +144,7 @@ function transformToLegacyFormat(
     risk_scores: riskScores,
     confidence_score: scan.signal_quality_score ? Math.round(scan.signal_quality_score * 100) : undefined,
     od_values: scan.context_profile?.od_values || {},
-    notes: `AcuVital Scan - SQI: ${scan.signal_quality_score?.toFixed(2) || 'N/A'}`,
-  };
+    notes: `AcuVital Scan - SQI: ${scan.signal_quality_score?.toFixed(2) || 'N/A'}`};
 }
 
 /**

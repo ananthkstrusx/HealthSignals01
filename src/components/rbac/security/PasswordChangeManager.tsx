@@ -81,8 +81,7 @@ export const PasswordChangeManager: React.FC = () => {
       toast({
         title: 'Error',
         description: 'Please fill in all fields',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -90,8 +89,7 @@ export const PasswordChangeManager: React.FC = () => {
       toast({
         title: 'Error',
         description: 'New passwords do not match',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -99,8 +97,7 @@ export const PasswordChangeManager: React.FC = () => {
       toast({
         title: 'Error',
         description: 'Password does not meet security requirements',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -109,15 +106,13 @@ export const PasswordChangeManager: React.FC = () => {
       // First verify current password
       const { error: signInError } = await supabase.auth.signInWithPassword({
         email: user.email!,
-        password: currentPassword,
-      });
+        password: currentPassword});
 
       if (signInError) {
         toast({
           title: 'Error',
           description: 'Current password is incorrect',
-          variant: 'destructive',
-        });
+          variant: 'destructive'});
         return;
       }
 
@@ -130,8 +125,7 @@ export const PasswordChangeManager: React.FC = () => {
         toast({
           title: 'Error',
           description: 'Failed to update password',
-          variant: 'destructive',
-        });
+          variant: 'destructive'});
         return;
       }
 
@@ -150,8 +144,7 @@ export const PasswordChangeManager: React.FC = () => {
 
       toast({
         title: 'Success',
-        description: 'Password changed successfully',
-      });
+        description: 'Password changed successfully'});
 
       // Clear form
       setCurrentPassword('');
@@ -163,8 +156,7 @@ export const PasswordChangeManager: React.FC = () => {
       toast({
         title: 'Error',
         description: 'Failed to change password',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setIsChanging(false);
     }

@@ -64,8 +64,7 @@ const UNITS: Record<AcuVitalParameter, string> = {
   'HEMOGLOBIN': 'g/dL',
   'HBA1C': '%',
   'GLUCOSE': 'mg/dL',
-  'CHOLESTEROL': 'mg/dL',
-};
+  'CHOLESTEROL': 'mg/dL'};
 
 // Map database metric types to parameters
 const METRIC_TYPE_MAP: Record<string, AcuVitalParameter> = {
@@ -79,13 +78,11 @@ const METRIC_TYPE_MAP: Record<string, AcuVitalParameter> = {
   'hemoglobin': 'HEMOGLOBIN',
   'hba1c': 'HBA1C',
   'glucose': 'GLUCOSE',
-  'cholesterol': 'CHOLESTEROL',
-};
+  'cholesterol': 'CHOLESTEROL'};
 
 const DOMAIN_MAP: Record<string, 'vitals' | 'metabolic'> = {
   'vitals': 'vitals',
-  'metabolic': 'metabolic',
-};
+  'metabolic': 'metabolic'};
 
 const DEFAULT_REQUIRED_SCANS = 10;
 
@@ -173,8 +170,7 @@ export function useAcuVitalScanResults(userId: string | undefined): AcuVitalScan
                 isCalibrated: output.confidence_score >= 0.5,
                 isSuppressed: output.is_suppressed || false,
                 displayEligibility: output.display_eligibility as 'hidden' | 'trend_only' | 'numeric_trend',
-                domain: DOMAIN_MAP[output.domain] || 'vitals',
-              });
+                domain: DOMAIN_MAP[output.domain] || 'vitals'});
             }
           }
         }
@@ -193,8 +189,7 @@ export function useAcuVitalScanResults(userId: string | undefined): AcuVitalScan
     },
     enabled: !!userId,
     staleTime: 30 * 1000,
-    gcTime: 5 * 60 * 1000,
-  });
+    gcTime: 5 * 60 * 1000});
 
   // Refetch when AcuVital scan completes
   useEffect(() => {
@@ -223,8 +218,7 @@ export function useAcuVitalScanResults(userId: string | undefined): AcuVitalScan
     requiredScans: data?.requiredScans || DEFAULT_REQUIRED_SCANS,
     isLoading,
     error: error as Error | null,
-    refetch,
-  };
+    refetch};
 }
 
 /**
@@ -304,7 +298,6 @@ export function getAcuVitalLabel(parameter: AcuVitalParameter): string {
     'HEMOGLOBIN': 'Hemoglobin',
     'HBA1C': 'HbA1c',
     'GLUCOSE': 'Glucose',
-    'CHOLESTEROL': 'Cholesterol',
-  };
+    'CHOLESTEROL': 'Cholesterol'};
   return labels[parameter];
 }

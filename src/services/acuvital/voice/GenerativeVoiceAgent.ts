@@ -65,20 +65,17 @@ export interface VoiceOutput {
 const CPHI_VOICE: Record<string, string> = {
   optimal: 'Your overall health indicators are looking strong.',
   moderate: 'Your overall health indicators look fairly stable.',
-  elevated: 'Some of your health indicators may need attention.',
-};
+  elevated: 'Some of your health indicators may need attention.'};
 
 const PHYSIOTRACE_VOICE: Record<string, string> = {
   stable: 'Your readings have been consistent over time.',
   declining: 'I do notice a gradual change in your trends over time.',
-  improving: 'Your trends appear to be improving.',
-};
+  improving: 'Your trends appear to be improving.'};
 
 const ACURHYTHM_VOICE: Record<string, string> = {
   low: 'Your heart rhythm appears regular.',
   medium: 'I noticed some irregular patterns in your rhythm.',
-  high: 'There are irregular rhythm patterns that may need attention.',
-};
+  high: 'There are irregular rhythm patterns that may need attention.'};
 
 function getSignalDrivers(av?: AcuVitalOutputs): string[] {
   if (!av) return [];
@@ -106,22 +103,19 @@ function getScanGuidance(sqi?: number): VoiceOutput | null {
     return {
       text: 'The signal quality is quite low. Please hold your device steady and ensure good lighting.',
       intent: 'warn',
-      interrupt: true,
-    };
+      interrupt: true};
   }
   if (sqi < 0.5) {
     return {
       text: 'Please try to hold steady, I am seeing some movement.',
       intent: 'guide',
-      interrupt: false,
-    };
+      interrupt: false};
   }
   if (sqi >= 0.7) {
     return {
       text: 'Good signal quality. Keep holding steady.',
       intent: 'guide',
-      interrupt: false,
-    };
+      interrupt: false};
   }
   return null;
 }
@@ -131,14 +125,12 @@ function getScanGuidance(sqi?: number): VoiceOutput | null {
 const SAFETY_FALLBACK: VoiceOutput = {
   text: "I'm not fully confident in this scan result. Let's try again for better accuracy.",
   intent: 'warn',
-  interrupt: true,
-};
+  interrupt: true};
 
 const ADJUSTED_CAVEAT: VoiceOutput = {
   text: 'Some readings had reduced confidence, so I have adjusted the interpretation accordingly. Please consider a follow-up scan for more certainty.',
   intent: 'warn',
-  interrupt: false,
-};
+  interrupt: false};
 
 // ── Main generation function ───────────────────────────────────────
 
@@ -185,8 +177,7 @@ export function generateNextUtterance(state: SessionState): VoiceOutput {
       return {
         text: parts.filter(Boolean).join(' ') + ' ' + ADJUSTED_CAVEAT.text,
         intent: 'warn',
-        interrupt: false,
-      };
+        interrupt: false};
     }
 
     const narrative = parts.filter(Boolean).join(' ');
@@ -197,8 +188,7 @@ export function generateNextUtterance(state: SessionState): VoiceOutput {
     return {
       text: 'Your scan is complete. The results are displayed on screen.',
       intent: 'explain',
-      interrupt: false,
-    };
+      interrupt: false};
   }
 
   // 3. All other steps: return empty (delegate to voiceScripts.ts)

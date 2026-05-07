@@ -66,8 +66,7 @@ const convertSupabaseSession = (row: SupabaseSession): NeuropsychLLMTuningSessio
     started_at: row.started_at || undefined,
     completed_at: row.completed_at || undefined,
     created_at: row.created_at,
-    updated_at: row.updated_at,
-  };
+    updated_at: row.updated_at};
 };
 
 export function useNeuropsychLLMTuning() {
@@ -95,8 +94,7 @@ export function useNeuropsychLLMTuning() {
       toast({
         title: 'Error',
         description: 'Failed to load LLM tuning sessions',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 
@@ -108,8 +106,7 @@ export function useNeuropsychLLMTuning() {
         .from('neuropsych_llm_tuning_sessions')
         .insert({
           ...session,
-          user_id: user.id,
-        })
+          user_id: user.id})
         .select()
         .single();
 
@@ -119,8 +116,7 @@ export function useNeuropsychLLMTuning() {
       setSessions(prev => [convertedSession, ...prev]);
       toast({
         title: 'Success',
-        description: 'LLM tuning session created successfully',
-      });
+        description: 'LLM tuning session created successfully'});
 
       return convertedSession;
     } catch (error) {
@@ -128,8 +124,7 @@ export function useNeuropsychLLMTuning() {
       toast({
         title: 'Error',
         description: 'Failed to create LLM tuning session',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return null;
     }
   };
@@ -159,8 +154,7 @@ export function useNeuropsychLLMTuning() {
   const startTraining = async (sessionId: string) => {
     return updateSession(sessionId, {
       training_status: 'training',
-      started_at: new Date().toISOString(),
-    });
+      started_at: new Date().toISOString()});
   };
 
   useEffect(() => {
@@ -177,6 +171,5 @@ export function useNeuropsychLLMTuning() {
     createSession,
     updateSession,
     startTraining,
-    refreshSessions: fetchSessions,
-  };
+    refreshSessions: fetchSessions};
 }

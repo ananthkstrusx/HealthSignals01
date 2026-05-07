@@ -19,8 +19,7 @@ export const TeamsIntegration: React.FC<TeamsIntegrationProps> = ({
   appointmentId,
   meetingUrl,
   autoRecord = true,
-  autoTranscribe = true,
-}) => {
+  autoTranscribe = true}) => {
   const {
     meetingStatus,
     recordingEnabled,
@@ -28,8 +27,7 @@ export const TeamsIntegration: React.FC<TeamsIntegrationProps> = ({
     meetingStartTime,
     generateTeamsMeeting,
     startMeeting,
-    endMeeting,
-  } = useMeetingState(appointmentId, autoRecord, autoTranscribe);
+    endMeeting} = useMeetingState(appointmentId, autoRecord, autoTranscribe);
 
   return (
     <Card>

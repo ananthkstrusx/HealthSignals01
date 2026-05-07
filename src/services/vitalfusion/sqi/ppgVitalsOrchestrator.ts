@@ -71,8 +71,7 @@ export function computeValidatedVitals(input: OrchestratorInput): PPGValidatedVi
     sqiResult,
     rrIntervalsMs: input.rrIntervalsMs || [],
     signalDurationSeconds: input.signalDurationSeconds,
-    motionState,
-  });
+    motionState});
   
   // =======================================
   // STEP 3: Compute HRV (requires SQI + duration + RR quality)
@@ -80,8 +79,7 @@ export function computeValidatedVitals(input: OrchestratorInput): PPGValidatedVi
   const hrvResult = computeValidatedHRV({
     sqiResult,
     rrIntervalsMs: input.rrIntervalsMs || [],
-    signalDurationSeconds: input.signalDurationSeconds,
-  });
+    signalDurationSeconds: input.signalDurationSeconds});
   
   // =======================================
   // STEP 4: Validate SpO2 (requires SQI)
@@ -106,8 +104,7 @@ export function computeValidatedVitals(input: OrchestratorInput): PPGValidatedVi
     hrAvailable: hrResult.status === 'available',
     hrvAvailable: hrvResult.status === 'available',
     spo2Available: spo2Result.status === 'available',
-    hydrationAvailable: hydrationResult.status === 'available',
-  });
+    hydrationAvailable: hydrationResult.status === 'available'});
   
   return {
     hr: hrResult.value,
@@ -119,8 +116,7 @@ export function computeValidatedVitals(input: OrchestratorInput): PPGValidatedVi
     hrResult,
     hrvResult,
     spo2Result,
-    hydrationResult,
-  };
+    hydrationResult};
 }
 
 /**
@@ -138,8 +134,7 @@ function validateSpO2WithSQI(
       value: null,
       status: 'unavailable',
       reason: 'SQI validation failed - SpO2 blocked',
-      confidence: 0,
-    };
+      confidence: 0};
   }
   
   // Gate 2: SpO2 must exist and be valid
@@ -148,8 +143,7 @@ function validateSpO2WithSQI(
       value: null,
       status: 'unavailable',
       reason: 'SpO2 value is missing',
-      confidence: 0,
-    };
+      confidence: 0};
   }
   
   // EMERGENCY STABILIZATION: SpO2 KILL SWITCH
@@ -165,8 +159,7 @@ function validateSpO2WithSQI(
       value: null,
       status: 'unavailable',
       reason: `SpO2 ${rawSpO2}% is a prohibited artifact value - flooring/normalization forbidden`,
-      confidence: 0,
-    };
+      confidence: 0};
   }
   
   // Gate 3: SpO2 must be >= 90 and <= 100
@@ -176,8 +169,7 @@ function validateSpO2WithSQI(
       value: null,
       status: 'unavailable',
       reason: `SpO2 ${rawSpO2}% outside valid range (${SPO2_MIN}-100%)`,
-      confidence: 0,
-    };
+      confidence: 0};
   }
   
   // Gate 5: Confidence must be ≥ 0.8
@@ -186,16 +178,14 @@ function validateSpO2WithSQI(
       value: null,
       status: 'unavailable',
       reason: `SpO2 confidence ${(confidence * 100).toFixed(0)}% below 80% threshold`,
-      confidence,
-    };
+      confidence};
   }
   
   // VALID
   return {
     value: Math.round(rawSpO2),
     status: 'available',
-    confidence,
-  };
+    confidence};
 }
 
 /**
@@ -224,16 +214,14 @@ function evaluateHydrationGateStrict(
     return {
       value: null,
       status: 'unavailable',
-      reason: `Hydration requires valid HR, HRV, and SpO2 - missing: ${missing.join(', ')}`,
-    };
+      reason: `Hydration requires valid HR, HRV, and SpO2 - missing: ${missing.join(', ')}`};
   }
   
   // All gates passed - hydration can be computed downstream
   // Return null value here - actual calculation happens in pipeline
   return {
     value: null, // Will be calculated downstream with valid inputs
-    status: 'available',
-  };
+    status: 'available'};
 }
 
 /**
@@ -253,28 +241,23 @@ function createNullResult(sqiResult: PPGSQIResult, reason: string): PPGValidated
       reason,
       computationMethod: 'none',
       rrCount: 0,
-      confidence: 0,
-    },
+      confidence: 0},
     hrvResult: {
       rmssd: null,
       status: 'unavailable',
       reason,
       intervalsUsed: 0,
       outliersRemoved: 0,
-      confidence: 0,
-    },
+      confidence: 0},
     spo2Result: {
       value: null,
       status: 'unavailable',
       reason,
-      confidence: 0,
-    },
+      confidence: 0},
     hydrationResult: {
       value: null,
       status: 'unavailable',
-      reason: 'SQI invalid - all vitals blocked',
-    },
-  };
+      reason: 'SQI invalid - all vitals blocked'}};
 }
 
 /**

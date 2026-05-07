@@ -9,8 +9,7 @@ import {
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
-  AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
+  AlertDialogTitle} from '@/components/ui/alert-dialog';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
@@ -49,21 +48,18 @@ export const EmergencyButton: React.FC = () => {
       .from('profiles')
       .update({
         emergency_number: emergencyNumber,
-        emergency_country_code: countryCode,
-      })
+        emergency_country_code: countryCode})
       .eq('id', user?.id);
 
     if (error) {
       toast({
         title: 'Error',
         description: 'Failed to save emergency settings.',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } else {
       toast({
         title: 'Settings Saved',
-        description: 'Emergency number updated successfully.',
-      });
+        description: 'Emergency number updated successfully.'});
       setShowSettings(false);
     }
   };
@@ -72,8 +68,7 @@ export const EmergencyButton: React.FC = () => {
     toast({
       title: 'Emergency Alert Sent',
       description: `Calling ${countryCode} ${emergencyNumber}. Your care team has been notified.`,
-      variant: 'destructive',
-    });
+      variant: 'destructive'});
     setShowConfirm(false);
     
     // In a real implementation, this would trigger the actual emergency call

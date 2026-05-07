@@ -16,8 +16,7 @@ import {
   type FCRCDirection,
   type FCRCResult,
   getContextBandLabel,
-  getContextBandConfig,
-} from '@/services/acuvital/framinghamContextService';
+  getContextBandConfig} from '@/services/acuvital/framinghamContextService';
 
 interface FraminghamContextPanelProps {
   className?: string;
@@ -30,8 +29,7 @@ const getSimulatedFCRC = (): FCRCResult => ({
   confidence: 0.68,
   ebraVigilanceModifier: 0,
   narrative: 'This pattern appears stable compared to population norms.',
-  gatingPassed: true,
-});
+  gatingPassed: true});
 
 export function FraminghamContextPanel({ className }: FraminghamContextPanelProps) {
   const data = getSimulatedFCRC();

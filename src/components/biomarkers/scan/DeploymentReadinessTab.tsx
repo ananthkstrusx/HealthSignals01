@@ -39,15 +39,13 @@ export const DeploymentReadinessTab: React.FC<DeploymentReadinessTabProps> = ({
       setDeploymentStatus('deployed');
       toast({
         title: "Cloud Deployment Successful",
-        description: "Your biomarker analysis has been deployed to the cloud successfully.",
-      });
+        description: "Your biomarker analysis has been deployed to the cloud successfully."});
     } catch (error) {
       setDeploymentStatus('failed');
       toast({
         title: "Deployment Failed",
         description: "Failed to deploy to cloud. Please try again.",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     }
   };
 
@@ -61,15 +59,13 @@ export const DeploymentReadinessTab: React.FC<DeploymentReadinessTabProps> = ({
       setDeploymentStatus('deployed');
       toast({
         title: "Edge Deployment Successful",
-        description: "Your biomarker analysis has been deployed to edge servers successfully.",
-      });
+        description: "Your biomarker analysis has been deployed to edge servers successfully."});
     } catch (error) {
       setDeploymentStatus('failed');
       toast({
         title: "Deployment Failed",
         description: "Failed to deploy to edge. Please try again.",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     }
   };
 
@@ -83,15 +79,13 @@ export const DeploymentReadinessTab: React.FC<DeploymentReadinessTabProps> = ({
       setDeploymentStatus('deployed');
       toast({
         title: "On-Premise Deployment Successful",
-        description: "Your biomarker analysis has been deployed to on-premise servers successfully.",
-      });
+        description: "Your biomarker analysis has been deployed to on-premise servers successfully."});
     } catch (error) {
       setDeploymentStatus('failed');
       toast({
         title: "Deployment Failed",
         description: "Failed to deploy on-premise. Please try again.",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     }
   };
 
@@ -119,8 +113,7 @@ export const DeploymentReadinessTab: React.FC<DeploymentReadinessTabProps> = ({
     
     toast({
       title: "Model Exported",
-      description: "Your biomarker model has been exported successfully.",
-    });
+      description: "Your biomarker model has been exported successfully."});
   };
 
   const getStatusBadge = () => {
@@ -345,8 +338,7 @@ export const DeploymentReadinessTab: React.FC<DeploymentReadinessTabProps> = ({
                       
                       toast({
                         title: "API Configuration Exported",
-                        description: "Your API configuration has been exported successfully.",
-                      });
+                        description: "Your API configuration has been exported successfully."});
                     }}
                     className="w-full justify-start"
                     variant="outline"

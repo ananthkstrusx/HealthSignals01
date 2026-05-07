@@ -94,8 +94,7 @@ export const useSeniorRecipientsWithFamily = () => {
         name: `${profile.first_name || ''} ${profile.last_name || ''}`.trim() || 'Unknown',
         email: profile.contact_email,
         phone: profile.contact_phone,
-        type: 'senior' as const,
-      }));
+        type: 'senior' as const}));
 
       // Fetch family members for these seniors
       const { data: familyData, error: familyError } = await supabase
@@ -114,8 +113,7 @@ export const useSeniorRecipientsWithFamily = () => {
         phone: member.contact_phone,
         type: 'family' as const,
         senior_id: member.senior_id,
-        relationship: member.relationship,
-      }));
+        relationship: member.relationship}));
 
       // Combine and sort: seniors first, then family members
       const allRecipients = [...seniorRecipients, ...familyRecipients];

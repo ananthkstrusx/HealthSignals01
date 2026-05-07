@@ -37980,7 +37980,4 @@ export const Constants = {
         "workload_management",
         "boundary_setting",
         "other",
-      ],
-    },
-  },
-} as const
+      ]}}} as const

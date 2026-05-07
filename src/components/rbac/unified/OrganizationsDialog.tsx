@@ -4,8 +4,7 @@ import {
   DialogContent,
   DialogDescription,
   DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
+  DialogTitle} from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -102,8 +101,7 @@ export const OrganizationsDialog: React.FC<OrganizationsDialogProps> = ({
       city: org.city,
       state: org.state,
       postal_code: org.postal_code,
-      country: org.country,
-    });
+      country: org.country});
   };
 
   const cancelEdit = () => {

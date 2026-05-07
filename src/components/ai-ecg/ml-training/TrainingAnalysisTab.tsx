@@ -30,8 +30,7 @@ export function TrainingAnalysisTab() {
       toast({
         title: 'Error',
         description: 'Please enter a configuration name',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -88,8 +87,7 @@ export function TrainingAnalysisTab() {
         clearInterval(interval);
         toast({
           title: 'Training Complete',
-          description: 'Model training has finished successfully',
-        });
+          description: 'Model training has finished successfully'});
       }
       setTrainingProgress(progress);
     }, 1000);

@@ -30,16 +30,14 @@ export const useOfflineBiomarkers = () => {
     enabled: true,
     maxOfflineScans: 50,
     autoSync: true,
-    subscriptionRequired: false,
-  });
+    subscriptionRequired: false});
   
   const [offlineStats, setOfflineStats] = useState<OfflineStats>({
     pendingScans: 0,
     totalOfflineScans: 0,
     storageUsed: 0,
     storageAvailable: 0,
-    syncInProgress: false,
-  });
+    syncInProgress: false});
 
   const [lastSyncAttempt, setLastSyncAttempt] = useState<Date | null>(null);
 
@@ -61,15 +59,13 @@ export const useOfflineBiomarkers = () => {
           }));
           
           await offlineStorage.setItem(`config_${user.id}`, {
-            maxOfflineScans: isPremium ? 100 : 25,
-          });
+            maxOfflineScans: isPremium ? 100 : 25});
         } else {
           // No cached subscription - limit offline functionality
           setOfflineConfig(prev => ({
             ...prev,
             maxOfflineScans: 10,
-            subscriptionRequired: true,
-          }));
+            subscriptionRequired: true}));
         }
       } catch (error) {
         console.error('Error updating offline config:', error);
@@ -112,8 +108,7 @@ export const useOfflineBiomarkers = () => {
       toast({
         title: 'Authentication Required',
         description: 'Please sign in to save offline scans',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return null;
     }
 
@@ -121,8 +116,7 @@ export const useOfflineBiomarkers = () => {
       toast({
         title: 'Offline Mode Disabled',
         description: 'Offline scanning is not enabled',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return null;
     }
 
@@ -132,8 +126,7 @@ export const useOfflineBiomarkers = () => {
         toast({
           title: 'Storage Limit Reached',
           description: `Maximum ${offlineConfig.maxOfflineScans} offline scans allowed. Please sync existing scans.`,
-          variant: 'destructive',
-        });
+          variant: 'destructive'});
         return null;
       }
 
@@ -149,8 +142,7 @@ export const useOfflineBiomarkers = () => {
       
       toast({
         title: 'Scan Saved Offline',
-        description: 'Your scan has been saved locally and will sync when online',
-      });
+        description: 'Your scan has been saved locally and will sync when online'});
 
       return scanId;
     } catch (error) {
@@ -158,8 +150,7 @@ export const useOfflineBiomarkers = () => {
       toast({
         title: 'Save Failed',
         description: 'Failed to save scan offline',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return null;
     }
   }, [user?.id, offlineConfig, offlineStats.totalOfflineScans, toast]);
@@ -170,8 +161,7 @@ export const useOfflineBiomarkers = () => {
       toast({
         title: 'No Internet Connection',
         description: 'Please check your internet connection and try again',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return false;
     }
 
@@ -180,24 +170,21 @@ export const useOfflineBiomarkers = () => {
     try {
       toast({
         title: 'Syncing Data',
-        description: 'Uploading offline scans...',
-      });
+        description: 'Uploading offline scans...'});
 
       const progress = await syncManager.syncAllOfflineData(user.id);
       
       if (progress.completed > 0) {
         toast({
           title: 'Sync Completed',
-          description: `Successfully synced ${progress.completed} item${progress.completed > 1 ? 's' : ''} (scans, vitals, insights)`,
-        });
+          description: `Successfully synced ${progress.completed} item${progress.completed > 1 ? 's' : ''} (scans, vitals, insights)`});
       }
 
       if (progress.failed > 0) {
         toast({
           title: 'Partial Sync',
           description: `${progress.failed} item${progress.failed > 1 ? 's' : ''} failed to sync and will be retried`,
-          variant: 'destructive',
-        });
+          variant: 'destructive'});
       }
 
       return progress.failed === 0;
@@ -206,8 +193,7 @@ export const useOfflineBiomarkers = () => {
       toast({
         title: 'Sync Failed',
         description: 'Failed to sync offline data',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return false;
     }
   }, [user?.id, connectionStatus.isOnline, toast]);
@@ -225,15 +211,13 @@ export const useOfflineBiomarkers = () => {
       });
       toast({
         title: 'Offline Data Cleared',
-        description: 'All offline data has been removed',
-      });
+        description: 'All offline data has been removed'});
     } catch (error) {
       console.error('Error clearing offline data:', error);
       toast({
         title: 'Clear Failed',
         description: 'Failed to clear offline data',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   }, [user?.id, toast]);
 
@@ -254,6 +238,5 @@ export const useOfflineBiomarkers = () => {
     
     // Sync status
     syncInProgress: offlineStats.syncInProgress,
-    lastSyncAttempt,
-  };
+    lastSyncAttempt};
 };

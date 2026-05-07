@@ -36,8 +36,7 @@ import {
   EXPLICIT_RED_LINES,
   EXECUTIVE_SUMMARY,
   type ModelArchitecture,
-  type SyntheticDataType,
-} from '@/services/acuvital/syntheticPipeline/SyntheticMLTrainingSpec';
+  type SyntheticDataType} from '@/services/acuvital/syntheticPipeline/SyntheticMLTrainingSpec';
 
 const SyntheticMLTrainingSpecPanel: React.FC = () => {
   const [selectedModel, setSelectedModel] = useState<ModelArchitecture>('cnn');

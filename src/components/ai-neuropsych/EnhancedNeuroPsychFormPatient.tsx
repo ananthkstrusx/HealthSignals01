@@ -32,8 +32,7 @@ const initialSpeechData: SpeechData = {
   totalWords: 0,
   speechRate: 0,
   sampleDuration: 0,
-  notes: '',
-};
+  notes: ''};
 
 const EnhancedNeuroPsychFormPatient: React.FC<EnhancedNeuroPsychFormPatientProps> = ({ onSubmit }) => {
   const { user } = useAuth();
@@ -61,8 +60,7 @@ const EnhancedNeuroPsychFormPatient: React.FC<EnhancedNeuroPsychFormPatientProps
     ecg_hf_power: 0,
     ecg_sdnn: 0,
     facial_delta_fau: [0, 0, 0],
-    facial_baseline_fau: [0, 0, 0],
-  });
+    facial_baseline_fau: [0, 0, 0]});
   const [speechData, setSpeechData] = useState<SpeechData>(initialSpeechData);
   const [speechAnalysisResults, setSpeechAnalysisResults] = useState<any>(null);
   const [showSyntheticData, setShowSyntheticData] = useState(false);
@@ -146,8 +144,7 @@ const EnhancedNeuroPsychFormPatient: React.FC<EnhancedNeuroPsychFormPatientProps
         speech_temporal_progression: speechAnalysisResults?.temporalProgression || null,
         speech_multimodal_fusion: speechAnalysisResults?.multimodalFusion || null,
         speech_clinical_interpretation: speechAnalysisResults?.clinicalInterpretation || null,
-        speech_model_versions: speechAnalysisResults?.modelVersions || null,
-      };
+        speech_model_versions: speechAnalysisResults?.modelVersions || null};
 
       const { error } = await supabase
         .from('neuropsychiatric_assessments')

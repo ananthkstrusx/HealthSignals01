@@ -14,8 +14,7 @@ import { cn } from '@/lib/utils';
 import {
   type PLCResult,
   getPLCStateLabel,
-  getPLCStateConfig,
-} from '@/services/acuvital/pulmonaryLoadService';
+  getPLCStateConfig} from '@/services/acuvital/pulmonaryLoadService';
 
 interface PulmonaryLoadPanelProps {
   className?: string;
@@ -27,8 +26,7 @@ const getSimulatedPLC = (): PLCResult => ({
   confidence: 0.55,
   ebraVigilanceModifier: 0,
   narrative: 'Pulmonary load patterns appear low and stable.',
-  gatingPassed: true,
-});
+  gatingPassed: true});
 
 export function PulmonaryLoadPanel({ className }: PulmonaryLoadPanelProps) {
   const data = getSimulatedPLC();

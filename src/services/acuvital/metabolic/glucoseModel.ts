@@ -16,8 +16,7 @@ import type {
   GlucoseIntelligenceResult,
   GlucoseTrend,
   GlucoseVariability,
-  GlucoseSpikeAlert,
-} from './metabolicTypes';
+  GlucoseSpikeAlert} from './metabolicTypes';
 
 // ============================================================================
 // TREND DETERMINATION
@@ -64,8 +63,7 @@ function detectGlucoseSpikes(features: MetabolicFeatureVector): GlucoseSpikeAler
         peripheralPerfusionChange > 0.1 ? 'perfusion_change' : '',
         respirationVariability > 0.05 ? 'respiration_shift' : '',
       ].filter(Boolean),
-      timestamp: features.timestamp,
-    });
+      timestamp: features.timestamp});
   }
 
   return spikes;
@@ -104,8 +102,7 @@ export function estimateGlucoseIntelligence(
       trend,
       variability,
       spikes,
-      confidence: Math.min(modeConfig.weights.confidenceCap, input.sqiScore * 0.65),
-    };
+      confidence: Math.min(modeConfig.weights.confidenceCap, input.sqiScore * 0.65)};
   }
 
   // ── Calibrated: compute value band ──
@@ -135,8 +132,6 @@ export function estimateGlucoseIntelligence(
       value: clamped,
       valueRange: { min: band.bandMin, max: band.bandMax },
       displayRange: `${band.display} mg/dL`,
-      confidence: Math.min(modeConfig.weights.confidenceCap, input.sqiScore * 0.75),
-    },
-    confidence: Math.min(modeConfig.weights.confidenceCap, input.sqiScore * 0.75),
-  };
+      confidence: Math.min(modeConfig.weights.confidenceCap, input.sqiScore * 0.75)},
+    confidence: Math.min(modeConfig.weights.confidenceCap, input.sqiScore * 0.75)};
 }

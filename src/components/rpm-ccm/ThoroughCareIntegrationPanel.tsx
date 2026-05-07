@@ -42,8 +42,7 @@ export const ThoroughCareIntegrationPanel: React.FC = () => {
       toast({
         title: 'Error',
         description: 'Please provide API endpoint and token',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -59,8 +58,7 @@ export const ThoroughCareIntegrationPanel: React.FC = () => {
         toast({
           title: 'Error',
           description: 'Invalid JSON in configuration',
-          variant: 'destructive',
-        });
+          variant: 'destructive'});
         setIsCreating(false);
         return;
       }
@@ -81,8 +79,7 @@ export const ThoroughCareIntegrationPanel: React.FC = () => {
 
       toast({
         title: 'Success',
-        description: 'ThoroughCare integration created successfully',
-      });
+        description: 'ThoroughCare integration created successfully'});
 
       setApiToken('');
       loadIntegrations();
@@ -91,8 +88,7 @@ export const ThoroughCareIntegrationPanel: React.FC = () => {
       toast({
         title: 'Error',
         description: 'Failed to create integration',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setIsCreating(false);
     }
@@ -119,8 +115,7 @@ export const ThoroughCareIntegrationPanel: React.FC = () => {
         description: success 
           ? 'Connection test successful' 
           : 'Connection test failed - please check credentials',
-        variant: success ? 'default' : 'destructive',
-      });
+        variant: success ? 'default' : 'destructive'});
 
       loadIntegrations();
     } catch (error) {
@@ -128,8 +123,7 @@ export const ThoroughCareIntegrationPanel: React.FC = () => {
       toast({
         title: 'Error',
         description: 'Connection test failed',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setIsTesting(false);
     }
@@ -157,8 +151,7 @@ export const ThoroughCareIntegrationPanel: React.FC = () => {
 
       toast({
         title: 'Success',
-        description: `Sync completed: ${mockSyncData.patients_synced} patients, ${mockSyncData.care_plans_updated} care plans updated`,
-      });
+        description: `Sync completed: ${mockSyncData.patients_synced} patients, ${mockSyncData.care_plans_updated} care plans updated`});
 
       loadIntegrations();
     } catch (error) {
@@ -166,8 +159,7 @@ export const ThoroughCareIntegrationPanel: React.FC = () => {
       toast({
         title: 'Error',
         description: 'Data sync failed',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 

@@ -27,8 +27,7 @@ export const PLC_TRAINING_AUTHORITY: SystemAuthority = {
         '⛔ It is NOT COPD diagnosis',
         '⛔ It is NOT lung function staging',
         '⛔ It is NOT spirometry inference',
-      ],
-    },
+      ]},
     {
       id: 'plc_training_data',
       title: 'Training Data',
@@ -40,8 +39,7 @@ export const PLC_TRAINING_AUTHORITY: SystemAuthority = {
         '• Vascular reactivity suppression',
         '• Activity-linked recovery failure',
         '• Longitudinal EBRA instability',
-      ],
-    },
+      ]},
     {
       id: 'plc_exclusions',
       title: 'Explicit Exclusions (Mandatory)',
@@ -53,8 +51,7 @@ export const PLC_TRAINING_AUTHORITY: SystemAuthority = {
         '⛔ Smoking attribution — FORBIDDEN',
         '⛔ Use disease labels — FORBIDDEN',
         'Missing inputs MUST reduce confidence rather than infer values',
-      ],
-    },
+      ]},
     {
       id: 'plc_learning_objective',
       title: 'Learning Objective',
@@ -64,8 +61,7 @@ export const PLC_TRAINING_AUTHORITY: SystemAuthority = {
         '• Reduced adaptability',
         '• Persistent load behavior',
         'Persistence across exertion & rest required',
-      ],
-    },
+      ]},
     {
       id: 'plc_internal_states',
       title: 'Allowed Internal States (Not Diagnostic)',
@@ -75,11 +71,9 @@ export const PLC_TRAINING_AUTHORITY: SystemAuthority = {
         'REDUCED_ADAPTABILITY',
         'PERSISTENT',
         '⚠️ These states are INTERNAL — never exposed as clinical diagnoses',
-      ],
-    },
+      ]},
   ],
-  finalRule: 'You are learning RESPIRATORY LOAD PATTERNS, not pulmonary disease.',
-};
+  finalRule: 'You are learning RESPIRATORY LOAD PATTERNS, not pulmonary disease.'};
 
 // ============= PLC CALIBRATION AUTHORITY =============
 
@@ -96,8 +90,7 @@ export const PLC_CALIBRATION_AUTHORITY: SystemAuthority = {
         '✓ Resting-only changes insufficient',
         '✓ Confidence decay when context is missing',
         '✓ Influence strength on EBRA prioritization',
-      ],
-    },
+      ]},
     {
       id: 'plc_calibration_prohibitions',
       title: 'You Must NOT',
@@ -107,8 +100,7 @@ export const PLC_CALIBRATION_AUTHORITY: SystemAuthority = {
         '⛔ Output probabilities or percentages',
         '⛔ Escalate EBRA states alone',
         '⛔ Introduce subgroup-specific thresholds',
-      ],
-    },
+      ]},
     {
       id: 'plc_fairness',
       title: 'Fairness Enforcement',
@@ -118,19 +110,16 @@ export const PLC_CALIBRATION_AUTHORITY: SystemAuthority = {
         'Rhythm-based features prioritized over amplitude',
         'Context cannot escalate EBRA alone',
         '⚠️ Fairness violations invalidate calibration gains',
-      ],
-    },
+      ]},
     {
       id: 'plc_language_guard',
       title: 'Language Guard',
       content: [
         'Use phrasing: "patterns consistent with increased pulmonary load"',
         'Avoid disease terminology',
-      ],
-    },
+      ]},
   ],
-  finalRule: 'PLC context may INFLUENCE interpretation, but NEVER decide outcomes.',
-};
+  finalRule: 'PLC context may INFLUENCE interpretation, but NEVER decide outcomes.'};
 
 // ============= PLC RUN AUTHORITY =============
 
@@ -147,8 +136,7 @@ export const PLC_RUN_AUTHORITY: SystemAuthority = {
         'Confidence level',
         'Explanation tied to exertion & recovery',
         'Longitudinal arrow',
-      ],
-    },
+      ]},
     {
       id: 'plc_run_rules',
       title: 'Runtime Rules',
@@ -158,8 +146,7 @@ export const PLC_RUN_AUTHORITY: SystemAuthority = {
         'No diagnosis language',
         'Supports EBRA explanation only',
         'Cannot escalate EBRA independently',
-      ],
-    },
+      ]},
     {
       id: 'plc_approved_language',
       title: 'Approved UI Language',
@@ -167,8 +154,7 @@ export const PLC_RUN_AUTHORITY: SystemAuthority = {
         '"Patterns consistent with increased pulmonary load. Recovery after exertion appears delayed."',
         '"Cardio-respiratory coupling patterns appear stable."',
         '"Recent trends suggest improving respiratory adaptability."',
-      ],
-    },
+      ]},
     {
       id: 'plc_disallowed_language',
       title: 'Disallowed Language',
@@ -179,11 +165,9 @@ export const PLC_RUN_AUTHORITY: SystemAuthority = {
         '⛔ "FEV1" or "spirometry"',
         '⛔ "Smoking-related"',
         '⛔ Any clinical pulmonary terminology',
-      ],
-    },
+      ]},
   ],
-  finalRule: 'PLC provides respiratory context, not respiratory conclusions.',
-};
+  finalRule: 'PLC provides respiratory context, not respiratory conclusions.'};
 
 // ============= COMBINED EXPORT =============
 

@@ -5,8 +5,7 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogFooter,
-} from '@/components/ui/dialog';
+  DialogFooter} from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -19,8 +18,7 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+  SelectValue} from '@/components/ui/select';
 import { 
   Search, Stethoscope, UserCheck, Heart, Users, 
   Shield, Calendar, CheckCircle 
@@ -53,8 +51,7 @@ export const ConsentGrantDialog: React.FC<ConsentGrantDialogProps> = ({
   aiServiceKey,
   aiServiceName,
   eligibleUsers,
-  loadingUsers,
-}) => {
+  loadingUsers}) => {
   const { grantConsent, aiServices } = useUniversalConsent();
   
   const [selectedUser, setSelectedUser] = useState<EligibleUser | null>(null);
@@ -109,8 +106,7 @@ export const ConsentGrantDialog: React.FC<ConsentGrantDialogProps> = ({
         ai_service_key: selectedServiceKey || undefined,
         data_categories: selectedCategories,
         notes: notes || undefined,
-        expires_at: expiresAt ? new Date(expiresAt).toISOString() : undefined,
-      };
+        expires_at: expiresAt ? new Date(expiresAt).toISOString() : undefined};
 
       await grantConsent(params);
       
@@ -145,8 +141,7 @@ export const ConsentGrantDialog: React.FC<ConsentGrantDialogProps> = ({
   const groupedUsers = {
     physicians: filteredUsers.filter(u => u.role === 'physician'),
     nurses: filteredUsers.filter(u => u.role === 'nurse'),
-    family: filteredUsers.filter(u => u.role === 'family_member'),
-  };
+    family: filteredUsers.filter(u => u.role === 'family_member')};
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>

@@ -23,8 +23,7 @@ const categoryLabels: Record<string, string> = {
   thermometer: 'Thermometers',
   bp_monitor: 'BP Monitors',
   glucose_meter: 'Glucose Meters',
-  cgm: 'CGM',
-};
+  cgm: 'CGM'};
 
 const DeviceCatalogPage: React.FC = () => {
   const navigate = useNavigate();

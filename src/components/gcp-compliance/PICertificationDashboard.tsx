@@ -45,8 +45,7 @@ const PICertificationDashboard: React.FC = () => {
       toast({
         title: 'Error loading certification',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }
@@ -64,8 +63,7 @@ const PICertificationDashboard: React.FC = () => {
         toast({
           title: 'Cannot certify',
           description: 'All checklist items must be completed before certification',
-          variant: 'destructive',
-        });
+          variant: 'destructive'});
         return;
       }
 
@@ -75,32 +73,28 @@ const PICertificationDashboard: React.FC = () => {
           digital_signature: `PI-SIGNATURE-${user.id}-${Date.now()}`,
           signature_timestamp: new Date().toISOString(),
           status: 'certified',
-          certification_date: new Date().toISOString(),
-        })
+          certification_date: new Date().toISOString()})
         .eq('id', certification.id);
 
       if (error) throw error;
 
       toast({
         title: 'Certificate signed',
-        description: 'GCP Compliance Certificate has been digitally signed',
-      });
+        description: 'GCP Compliance Certificate has been digitally signed'});
 
       await loadCertification();
     } catch (error: any) {
       toast({
         title: 'Error signing certificate',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 
   const downloadCertificate = () => {
     toast({
       title: 'Download initiated',
-      description: 'Generating certificate PDF with QR code...',
-    });
+      description: 'Generating certificate PDF with QR code...'});
     // PDF generation logic would be implemented here
   };
 

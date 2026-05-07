@@ -26,8 +26,7 @@ export const CONFIDENCE_THRESHOLDS = {
   BOUNDED_THRESHOLD: 80,
   
   /** Above this → normal operation */
-  NORMAL_THRESHOLD: 80,
-};
+  NORMAL_THRESHOLD: 80};
 
 // ═══════════════════════════════════════════════════════════════════════════
 // TYPES
@@ -85,8 +84,7 @@ const CONFIDENCE_WEIGHTS = {
   baselineMatch: 0.25,
   temporalConsistency: 0.20,
   perfusionIndex: 0.15,
-  restingStateConfidence: 0.10,
-};
+  restingStateConfidence: 0.10};
 
 // ═══════════════════════════════════════════════════════════════════════════
 // BASELINE CONFIDENCE CONTROLLER
@@ -138,17 +136,14 @@ export class BaselineConfidenceController {
       level,
       factors: {
         signalQuality: factors.signalQuality.toFixed(2),
-        baselineMatch: factors.baselineMatch.toFixed(2),
-      },
-    });
+        baselineMatch: factors.baselineMatch.toFixed(2)}});
     
     return {
       score,
       level,
       showOutput,
       boundOutput,
-      internalReason,
-    };
+      internalReason};
   }
   
   /**
@@ -166,8 +161,7 @@ export class BaselineConfidenceController {
         value,
         originalValue: value,
         wasBounded: false,
-        boundReason: null,
-      };
+        boundReason: null};
     }
     
     // Bound to ±10% of baseline
@@ -193,16 +187,14 @@ export class BaselineConfidenceController {
       secureLog.log('📏 Output bounded', {
         original: value,
         bounded: boundedValue,
-        baseline,
-      });
+        baseline});
     }
     
     return {
       value: boundedValue,
       originalValue: value,
       wasBounded,
-      boundReason,
-    };
+      boundReason};
   }
   
   /**
@@ -243,8 +235,7 @@ export class BaselineConfidenceController {
     return {
       allowed: result.showOutput,
       level: result.level,
-      requiresBounding: result.boundOutput,
-    };
+      requiresBounding: result.boundOutput};
   }
 }
 

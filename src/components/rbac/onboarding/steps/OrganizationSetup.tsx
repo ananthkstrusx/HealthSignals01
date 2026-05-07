@@ -84,8 +84,7 @@ export const OrganizationSetup: React.FC<OrganizationSetupProps> = ({ onComplete
 
       toast({
         title: 'Organization Created',
-        description: `Successfully created ${orgName} with access code ${accessCode}`,
-      });
+        description: `Successfully created ${orgName} with access code ${accessCode}`});
 
     } catch (error: any) {
       console.error('Error creating organization:', error);
@@ -103,8 +102,7 @@ export const OrganizationSetup: React.FC<OrganizationSetupProps> = ({ onComplete
     navigator.clipboard.writeText(accessCode);
     toast({
       title: 'Access Code Copied',
-      description: 'Access code has been copied to clipboard',
-    });
+      description: 'Access code has been copied to clipboard'});
   };
 
   if (isCompleted && createdOrg) {

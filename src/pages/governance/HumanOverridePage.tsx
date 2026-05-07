@@ -47,8 +47,7 @@ const HumanOverridePage: React.FC = () => {
         human_decision: decision,
         justification: justifications[output.id] || null,
         overridden_by: user?.id || '',
-        role: 'super_user',
-      } as any);
+        role: 'super_user'} as any);
 
       if (error) throw error;
 

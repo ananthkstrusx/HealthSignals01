@@ -23,8 +23,7 @@ import {
   DimensionKey,
   DEFAULT_DIMENSION_WEIGHTS,
   ValidationStatus,
-  AGENT_VERSION,
-} from './types';
+  AGENT_VERSION} from './types';
 
 // ─── Score → Legacy Status Mapping ───
 
@@ -56,8 +55,7 @@ const DIMENSION_KEY_MAP: Record<string, DimensionKey> = {
   'Demographic Alignment': 'demographic_alignment',
   'Calibration Integrity': 'calibration_integrity',
   'Context Consistency': 'context_consistency',
-  'Graph Coherence': 'graph_coherence',
-};
+  'Graph Coherence': 'graph_coherence'};
 
 // ─── Aggregation ───
 
@@ -116,8 +114,7 @@ export function aggregateDimensions(
     explanation: r.explanation,
     timestamp: r.timestamp,
     agentVersion: r.agentVersion,
-    score: r.score,
-  }));
+    score: r.score}));
 
   return {
     status,
@@ -125,6 +122,5 @@ export function aggregateDimensions(
     dimensionScores,
     adjustments,
     confidence,
-    checklist,
-  };
+    checklist};
 }

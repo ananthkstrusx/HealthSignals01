@@ -48,8 +48,7 @@ export const useTwinFreshness = (
         relativeTime: 'Waiting for new data',
         isFresh: false,
         isStale: true,
-        freshnessStatus: 'waiting',
-      };
+        freshnessStatus: 'waiting'};
     }
 
     const lastUpdated = new Date(lastUpdatedTimestamp);
@@ -69,8 +68,7 @@ export const useTwinFreshness = (
       relativeTime: formatDistanceToNow(lastUpdated, { addSuffix: true }),
       isFresh: freshnessStatus === 'fresh',
       isStale: freshnessStatus === 'stale',
-      freshnessStatus,
-    };
+      freshnessStatus};
   }, [lastUpdatedTimestamp, now, freshThresholdMs, staleThresholdMs]);
 
   return freshnessState;

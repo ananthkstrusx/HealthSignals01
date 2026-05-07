@@ -15,8 +15,7 @@ export function RespiratoryCard({ twinState }: { twinState: TwinState }) {
       low: 'bg-green-100 text-green-700 dark:bg-green-950/50 dark:text-green-300',
       medium: 'bg-yellow-100 text-yellow-700 dark:bg-yellow-950/50 dark:text-yellow-300',
       high: 'bg-orange-100 text-orange-700 dark:bg-orange-950/50 dark:text-orange-300',
-      critical: 'bg-red-100 text-red-700 dark:bg-red-950/50 dark:text-red-300',
-    };
+      critical: 'bg-red-100 text-red-700 dark:bg-red-950/50 dark:text-red-300'};
     return (
       <Badge className={colors[respiratory.riskLevel] || colors.low}>
         {respiratory.riskLevel}

@@ -32,8 +32,7 @@ export const CommunicationHub: React.FC<CommunicationHubProps> = ({ patientId, s
       toast({
         title: 'No Patient Selected',
         description: 'Please select a patient first',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -71,20 +70,17 @@ export const CommunicationHub: React.FC<CommunicationHubProps> = ({ patientId, s
       toast({
         title: 'No Patient Selected',
         description: 'Please select a patient first',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
     startCommunication({
       communication_type: 'message',
-      participant_ids: [patientId],
-    });
+      participant_ids: [patientId]});
 
     toast({
       title: 'Chat Started',
-      description: 'Opening chat with patient and family members',
-    });
+      description: 'Opening chat with patient and family members'});
   };
 
   return (

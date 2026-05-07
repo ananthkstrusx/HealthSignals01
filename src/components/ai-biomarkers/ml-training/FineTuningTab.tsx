@@ -25,8 +25,7 @@ export const FineTuningTab: React.FC = () => {
       
       toast({
         title: "Fine-tuning Started",
-        description: "Real-time model fine-tuning has begun.",
-      });
+        description: "Real-time model fine-tuning has begun."});
       
       // Simulate fine-tuning progress
       const interval = setInterval(() => {
@@ -37,8 +36,7 @@ export const FineTuningTab: React.FC = () => {
             setIsFineTuning(false);
             toast({
               title: "Fine-tuning Complete",
-              description: "Model has been successfully fine-tuned on new data.",
-            });
+              description: "Model has been successfully fine-tuned on new data."});
             return 100;
           }
           return newProgress;
@@ -51,8 +49,7 @@ export const FineTuningTab: React.FC = () => {
       toast({
         variant: "destructive",
         title: "Fine-tuning Failed",
-        description: "Failed to start fine-tuning. Please try again.",
-      });
+        description: "Failed to start fine-tuning. Please try again."});
     }
   };
 
@@ -61,16 +58,14 @@ export const FineTuningTab: React.FC = () => {
     setProgress(0);
     toast({
       title: "Fine-tuning Stopped",
-      description: "Fine-tuning process has been stopped.",
-    });
+      description: "Fine-tuning process has been stopped."});
   };
 
   const handleResetModel = () => {
     setProgress(0);
     toast({
       title: "Model Reset",
-      description: "Model has been reset to baseline state.",
-    });
+      description: "Model has been reset to baseline state."});
   };
 
   return (

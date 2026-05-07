@@ -91,10 +91,8 @@ export class RespiratoryCardiacCouplingService {
         phenotypeModifiers: {
           ageCouplingReduction: Math.round(ageCouplingReduction * 100) / 100,
           bmiAmplitudeEffect: Math.round(bmiAmplitudeEffect * 100) / 100,
-          fitzpatrick: individual.fitzpatrick,
-        },
-        generatedAt: new Date().toISOString(),
-      });
+          fitzpatrick: individual.fitzpatrick},
+        generatedAt: new Date().toISOString()});
     }
     
     return outputs;

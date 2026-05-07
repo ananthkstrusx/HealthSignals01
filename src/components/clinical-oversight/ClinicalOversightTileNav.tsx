@@ -21,14 +21,12 @@ const TILES: TileConfig[] = [
     id: 'validation',
     label: 'Validation',
     icon: ClipboardCheck,
-    description: 'Estimation review',
-  },
+    description: 'Estimation review'},
   {
     id: 'audit',
     label: 'Audit Review',
     icon: BarChart3,
-    description: 'Governance metrics',
-  },
+    description: 'Governance metrics'},
 ];
 
 // UA brand constants
@@ -42,8 +40,7 @@ interface ClinicalOversightTileNavProps {
 
 export function ClinicalOversightTileNav({
   selectedTile,
-  onTileSelect,
-}: ClinicalOversightTileNavProps) {
+  onTileSelect}: ClinicalOversightTileNavProps) {
   return (
     <div className="grid grid-cols-2 gap-3">
       {TILES.map((tile) => {

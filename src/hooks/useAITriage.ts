@@ -45,8 +45,7 @@ export const useAITriage = () => {
     setClassifying(true);
     try {
       const { data, error } = await supabase.functions.invoke('support-ai-triage', {
-        body: { action: 'classify', ticket },
-      });
+        body: { action: 'classify', ticket }});
 
       if (error) throw error;
       if (!data?.success) throw new Error(data?.error || 'Classification failed');
@@ -78,8 +77,7 @@ export const useAITriage = () => {
     setTriaging(true);
     try {
       const { data, error } = await supabase.functions.invoke('support-ai-triage', {
-        body: { action: 'triage', ticket },
-      });
+        body: { action: 'triage', ticket }});
 
       if (error) throw error;
       if (!data?.success) throw new Error(data?.error || 'Triage failed');
@@ -102,8 +100,7 @@ export const useAITriage = () => {
     setSuggesting(true);
     try {
       const { data, error } = await supabase.functions.invoke('support-ai-triage', {
-        body: { action: 'suggest_resolution', ticket },
-      });
+        body: { action: 'suggest_resolution', ticket }});
 
       if (error) throw error;
       if (!data?.success) throw new Error(data?.error || 'Suggestion failed');
@@ -124,6 +121,5 @@ export const useAITriage = () => {
     suggestResolution,
     classifying,
     triaging,
-    suggesting,
-  };
+    suggesting};
 };

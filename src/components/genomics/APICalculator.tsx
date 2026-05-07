@@ -156,8 +156,7 @@ export const APICalculator: React.FC = () => {
       
       toast({
         title: "API Calculation Complete",
-        description: `Autism proneness: ${riskCategory}`,
-      });
+        description: `Autism proneness: ${riskCategory}`});
     }, 1500);
   };
 

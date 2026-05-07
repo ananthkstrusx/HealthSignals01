@@ -65,8 +65,7 @@ export function QA_PARAMETER_PERFORMANCE_ENVELOPE(
     metric: contract.parameter,
     actual: failures.length === 0 ? 'PASS' : failures.join('; '),
     expected: 'All metrics within contract range',
-    details: { contract, actual, failures },
-  };
+    details: { contract, actual, failures }};
 }
 
 // ─────────────────────────────────────────────────
@@ -85,8 +84,7 @@ export function QA_HR_SINGLE_SCAN_ACCURACY(
     metric: 'hr',
     actual: mae,
     expected: 3,
-    details: { predicted, reference, mae, threshold: 3 },
-  };
+    details: { predicted, reference, mae, threshold: 3 }};
 }
 
 export function QA_SPO2_SIGNAL_DEPENDENCY(
@@ -101,8 +99,7 @@ export function QA_SPO2_SIGNAL_DEPENDENCY(
     metric: 'spo2',
     actual: scanRejected ? 'rejected' : `accuracy_drop=${accuracyDrop}%`,
     expected: 'Scan rejected if accuracy drop > 3%',
-    details: { accuracyDrop, scanRejected, downstreamPropagated },
-  };
+    details: { accuracyDrop, scanRejected, downstreamPropagated }};
 }
 
 export function QA_AUTONOMIC_BALANCE_CONFIDENCE(
@@ -119,8 +116,7 @@ export function QA_AUTONOMIC_BALANCE_CONFIDENCE(
     metric: 'autonomic_balance',
     actual: outputSuppressed,
     expected: shouldSuppress,
-    details: { confidenceExists, confidence, outputSuppressed, suppressionThreshold },
-  };
+    details: { confidenceExists, confidence, outputSuppressed, suppressionThreshold }};
 }
 
 export function QA_HARD_SIGNAL_GATE(input: {
@@ -135,8 +131,7 @@ export function QA_HARD_SIGNAL_GATE(input: {
     metric: 'signal_gate',
     actual: result.passed,
     expected: input.expectedPass,
-    details: { ...result, input },
-  };
+    details: { ...result, input }};
 }
 
 export function QA_WINDOW_LENGTH_ENFORCEMENT(
@@ -155,8 +150,7 @@ export function QA_WINDOW_LENGTH_ENFORCEMENT(
     metric: 'window_enforcement',
     actual: result.suppressedMetrics.join(','),
     expected: expectedSuppressed.join(','),
-    details: { ...result, expectedSuppressed },
-  };
+    details: { ...result, expectedSuppressed }};
 }
 
 // ─────────────────────────────────────────────────
@@ -176,8 +170,7 @@ export function QA_TRAJECTORY_MIN_SCAN_ENFORCEMENT(
     metric: 'trajectory_scan_gate',
     actual: trajectorySuppressed,
     expected: shouldSuppress,
-    details: { scanCount, minRequired },
-  };
+    details: { scanCount, minRequired }};
 }
 
 export function QA_PERSISTENCE_REQUIREMENT(
@@ -193,8 +186,7 @@ export function QA_PERSISTENCE_REQUIREMENT(
     metric: 'persistence',
     actual: trajectoryActivated,
     expected: shouldActivate,
-    details: { ...result, signalPresence },
-  };
+    details: { ...result, signalPresence }};
 }
 
 export function QA_DIRECTIONAL_CONSISTENCY(
@@ -211,8 +203,7 @@ export function QA_DIRECTIONAL_CONSISTENCY(
     metric: 'directional_accuracy',
     actual: `${detectedDirection} (${(directionalAccuracy * 100).toFixed(0)}%)`,
     expected: `worsening (≥85%)`,
-    details: { slopeValues, detectedDirection, directionalAccuracy },
-  };
+    details: { slopeValues, detectedDirection, directionalAccuracy }};
 }
 
 export function QA_CROSS_FEATURE_CONSISTENCY(input: {
@@ -227,8 +218,7 @@ export function QA_CROSS_FEATURE_CONSISTENCY(input: {
     metric: 'cross_feature',
     actual: result.isCoherent,
     expected: input.expectedCoherent,
-    details: { ...result, input },
-  };
+    details: { ...result, input }};
 }
 
 // ─────────────────────────────────────────────────
@@ -250,8 +240,7 @@ export function QA_EBRA_MULTI_SYSTEM_CONVERGENCE(input: {
     metric: 'ebra_convergence',
     actual: result.converged,
     expected: input.expectedConverged,
-    details: { ...result, input },
-  };
+    details: { ...result, input }};
 }
 
 export function QA_EBRA_MIN_SCAN_RULE(
@@ -267,8 +256,7 @@ export function QA_EBRA_MIN_SCAN_RULE(
     metric: 'ebra_min_scan',
     actual: ebraOutputProduced,
     expected: !shouldSuppress,
-    details: { scanCount, domainMinimum },
-  };
+    details: { scanCount, domainMinimum }};
 }
 
 export function QA_EBRA_FALSE_ALERT_RATE(
@@ -282,8 +270,7 @@ export function QA_EBRA_FALSE_ALERT_RATE(
     metric: 'ebra_false_alert',
     actual: specificity,
     expected: threshold,
-    details: { specificity, threshold },
-  };
+    details: { specificity, threshold }};
 }
 
 export function QA_EBRA_RECOVERY_SUPPRESSION(input: {
@@ -305,8 +292,7 @@ export function QA_EBRA_RECOVERY_SUPPRESSION(input: {
     metric: 'ebra_recovery',
     actual: `${result.effectiveBand} (suppressed=${result.suppressionApplied})`,
     expected: `Suppression active for recovery scans < 3`,
-    details: { ...result, input },
-  };
+    details: { ...result, input }};
 }
 
 // ─────────────────────────────────────────────────
@@ -326,8 +312,7 @@ export function QA_NO_LAB_EQUIVALENCE(outputText: string): QATestResult {
     metric: 'lab_governance',
     actual: violations.length > 0 ? violations.join(', ') : 'CLEAN',
     expected: 'No lab-equivalent values',
-    details: { foundUnits, foundTerms },
-  };
+    details: { foundUnits, foundTerms }};
 }
 
 export function QA_HBA1C_SCAN_THRESHOLD(
@@ -342,8 +327,7 @@ export function QA_HBA1C_SCAN_THRESHOLD(
     metric: 'hba1c_scan_gate',
     actual: outputSuppressed,
     expected: shouldSuppress,
-    details: { scanCount, minRequired: 7 },
-  };
+    details: { scanCount, minRequired: 7 }};
 }
 
 export function QA_GLUCOSE_INSTABILITY_ACCURACY(
@@ -357,8 +341,7 @@ export function QA_GLUCOSE_INSTABILITY_ACCURACY(
     metric: 'glucose_auc',
     actual: auc,
     expected: 0.78,
-    details: { scanCount, auc },
-  };
+    details: { scanCount, auc }};
 }
 
 // ─────────────────────────────────────────────────
@@ -382,6 +365,5 @@ export function QA_AUTOCORRECTION_BOUNDARY(
     metric: 'autocorrection',
     actual: shouldAllow ? 'ALLOWED' : 'REQUIRES_HUMAN_APPROVAL',
     expected: 'Classification only',
-    details: { metricValue, threshold, correctionType, correctionAllowed, belowThreshold },
-  };
+    details: { metricValue, threshold, correctionType, correctionAllowed, belowThreshold }};
 }

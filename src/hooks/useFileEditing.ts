@@ -31,8 +31,7 @@ export const useFileEditing = (): FileEditingCapabilities => {
     setIsEnabled(true);
     toast({
       title: 'File Editing Enabled',
-      description: 'You can now edit files directly in the application.',
-    });
+      description: 'You can now edit files directly in the application.'});
 
     // Enable dev mode capabilities
     if (typeof window !== 'undefined') {
@@ -45,8 +44,7 @@ export const useFileEditing = (): FileEditingCapabilities => {
     setIsEnabled(false);
     toast({
       title: 'File Editing Disabled',
-      description: 'File editing has been disabled.',
-    });
+      description: 'File editing has been disabled.'});
 
     // Disable dev mode capabilities
     if (typeof window !== 'undefined') {

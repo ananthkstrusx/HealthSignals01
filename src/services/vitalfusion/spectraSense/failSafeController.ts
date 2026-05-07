@@ -19,8 +19,7 @@ const FAIL_SAFE_MESSAGES: Record<FailureReason, string> = {
   CONSISTENCY_FAILED: 'Signal consistency check failed - please rescan',
   SQI_FAILED: 'Signal quality too low - ensure proper face positioning',
   HYDRATION_GATE_FAILED: 'Hydration gate failed - unable to estimate electrolytes',
-  SIGNAL_QUALITY_LOW: 'Signal quality insufficient for reliable estimation',
-};
+  SIGNAL_QUALITY_LOW: 'Signal quality insufficient for reliable estimation'};
 
 const FAIL_SAFE_GUIDANCE: Record<FailureReason, string> = {
   BASELINE_MISSING: 'Upload recent lab results or complete calibration wizard',
@@ -29,8 +28,7 @@ const FAIL_SAFE_GUIDANCE: Record<FailureReason, string> = {
   CONSISTENCY_FAILED: 'Hold still and try scanning again in stable lighting',
   SQI_FAILED: 'Move to better lighting and position face in the center of frame',
   HYDRATION_GATE_FAILED: 'Drink water and wait 15 minutes before rescanning',
-  SIGNAL_QUALITY_LOW: 'Ensure stable lighting and minimize movement during scan',
-};
+  SIGNAL_QUALITY_LOW: 'Ensure stable lighting and minimize movement during scan'};
 
 // ============================================================================
 // FAIL-SAFE HANDLER
@@ -49,8 +47,7 @@ export function handleFailSafe(
   secureLog.log(`⚠️ FailSafe triggered for ${parameter}:`, {
     reason,
     message,
-    context: additionalContext,
-  });
+    context: additionalContext});
   
   return {
     tier: 3,
@@ -59,8 +56,7 @@ export function handleFailSafe(
     suppressed: true,
     message,
     reason,
-    timestamp: new Date().toISOString(),
-  };
+    timestamp: new Date().toISOString()};
 }
 
 /**
@@ -146,6 +142,5 @@ export function logFailSafeEvent(
     reason,
     userId: userId ? '***' : 'anonymous',
     timestamp: new Date().toISOString(),
-    message: FAIL_SAFE_MESSAGES[reason],
-  });
+    message: FAIL_SAFE_MESSAGES[reason]});
 }

@@ -20,8 +20,7 @@ const FITZPATRICK_MELANIN: Record<number, number> = {
 const CHROMINANCE_FACTORS = {
   lowMelanin: { cb: 0.95, cr: 1.05 },
   midMelanin: { cb: 1.0, cr: 1.0 },
-  highMelanin: { cb: 1.05, cr: 0.95 },
-};
+  highMelanin: { cb: 1.05, cr: 0.95 }};
 
 export class SkinReflectanceAugmenter {
   private config: SkinReflectanceConfig;
@@ -31,8 +30,7 @@ export class SkinReflectanceAugmenter {
       fitzpatrickType: config.fitzpatrickType || 3,
       melaninIndex: config.melaninIndex ?? FITZPATRICK_MELANIN[config.fitzpatrickType || 3],
       chrominanceAdjustment: config.chrominanceAdjustment || { cb: 0, cr: 0 },
-      preserveGeometry: config.preserveGeometry ?? true,
-    };
+      preserveGeometry: config.preserveGeometry ?? true};
   }
 
   augmentChannels(
@@ -57,12 +55,10 @@ export class SkinReflectanceAugmenter {
       adjustedChannels: {
         r: finalR,
         g: finalG,
-        b: finalB,
-      },
+        b: finalB},
       melaninScaling: melaninScale,
       chrominanceOffset: chromOffset,
-      geometryPreserved: this.config.preserveGeometry,
-    };
+      geometryPreserved: this.config.preserveGeometry};
   }
 
   private calculateMelaninScaling(): number {
@@ -85,8 +81,7 @@ export class SkinReflectanceAugmenter {
     
     return {
       cb: baseFactor.cb + this.config.chrominanceAdjustment.cb,
-      cr: baseFactor.cr + this.config.chrominanceAdjustment.cr,
-    };
+      cr: baseFactor.cr + this.config.chrominanceAdjustment.cr};
   }
 
   private applyMelaninScaling(
@@ -145,8 +140,7 @@ export class SkinReflectanceAugmenter {
   static forFitzpatrickType(type: 1 | 2 | 3 | 4 | 5 | 6): SkinReflectanceAugmenter {
     return new SkinReflectanceAugmenter({
       fitzpatrickType: type,
-      melaninIndex: FITZPATRICK_MELANIN[type],
-    });
+      melaninIndex: FITZPATRICK_MELANIN[type]});
   }
 
   getExpectedSignalAttenuation(): {
@@ -160,8 +154,7 @@ export class SkinReflectanceAugmenter {
       redAttenuation: 1 - melaninScale * 0.7,
       greenAttenuation: 1 - melaninScale * 0.85,
       blueAttenuation: 1 - melaninScale * 1.0,
-      overallAttenuation: 1 - melaninScale * 0.85,
-    };
+      overallAttenuation: 1 - melaninScale * 0.85};
   }
 }
 

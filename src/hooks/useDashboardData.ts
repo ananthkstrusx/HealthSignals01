@@ -55,8 +55,7 @@ export const useDashboardData = (userId?: string) => {
               toast({
                 variant: "destructive",
                 title: "Data Generation Error",
-                description: "There was an issue generating sample data. Please try again later.",
-              });
+                description: "There was an issue generating sample data. Please try again later."});
             }
           } finally {
             setIsGeneratingSample(false);

@@ -51,8 +51,7 @@ const EMRConnectionDialog: React.FC<EMRConnectionDialogProps> = ({
       if (success) {
         toast({
           title: 'Connection Successful',
-          description: `Successfully configured ${emrInfo.name} integration.`,
-        });
+          description: `Successfully configured ${emrInfo.name} integration.`});
         onClose();
       }
     } catch (error: any) {

@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { memo,  useState, useEffect  } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -58,8 +58,7 @@ const PhysicianScheduleManager = () => {
       toast({
         title: 'Error',
         description: 'Failed to load schedules',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }
@@ -88,16 +87,14 @@ const PhysicianScheduleManager = () => {
             break_start_time: scheduleData.break_start_time || null,
             break_end_time: scheduleData.break_end_time || null,
             max_appointments_per_slot: scheduleData.max_appointments_per_slot || 1,
-            slot_duration_minutes: scheduleData.slot_duration_minutes || 30,
-          });
+            slot_duration_minutes: scheduleData.slot_duration_minutes || 30});
         
         if (error) throw error;
       }
 
       toast({
         title: 'Success',
-        description: 'Schedule updated successfully',
-      });
+        description: 'Schedule updated successfully'});
       
       loadSchedules();
     } catch (error) {
@@ -105,8 +102,7 @@ const PhysicianScheduleManager = () => {
       toast({
         title: 'Error',
         description: 'Failed to save schedule',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 
@@ -135,8 +131,7 @@ const PhysicianScheduleManager = () => {
         consultation_type: consultationType,
         consultation_fee: consultationFee,
         location: location || null,
-        teams_calendar_synced: false,
-      });
+        teams_calendar_synced: false});
     };
 
     return (

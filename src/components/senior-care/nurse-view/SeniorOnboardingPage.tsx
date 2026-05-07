@@ -28,8 +28,7 @@ export const SeniorOnboardingPage: React.FC = () => {
     chronic_conditions: '',
     mobility_status: '',
     diet_restrictions: '',
-    special_care_needs: '',
-  });
+    special_care_needs: ''});
 
   // Medication form state
   const [medicationForm, setMedicationForm] = useState({
@@ -41,8 +40,7 @@ export const SeniorOnboardingPage: React.FC = () => {
     start_date: '',
     end_date: '',
     instructions: '',
-    side_effects: '',
-  });
+    side_effects: ''});
 
   // Document upload state
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -67,8 +65,7 @@ export const SeniorOnboardingPage: React.FC = () => {
       mobility_status: profileForm.mobility_status || undefined,
       diet_restrictions: profileForm.diet_restrictions ? profileForm.diet_restrictions.split(',').map(d => d.trim()) : [],
       special_care_needs: profileForm.special_care_needs || undefined,
-      onboarding_completed: true,
-    });
+      onboarding_completed: true});
   };
 
   const handleMedicationSubmit = async (e: React.FormEvent) => {
@@ -88,8 +85,7 @@ export const SeniorOnboardingPage: React.FC = () => {
       end_date: medicationForm.end_date || undefined,
       instructions: medicationForm.instructions || undefined,
       side_effects: medicationForm.side_effects || undefined,
-      is_active: true,
-    });
+      is_active: true});
   };
 
   const handleDocumentUpload = async () => {

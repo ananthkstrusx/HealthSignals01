@@ -125,8 +125,7 @@ export const useCircadianRhythm = () => {
                   console.log('✅ Circadian rhythm processing completed successfully');
                   toast({
                     title: "Circadian Analysis Complete",
-                    description: "Your circadian signature has been updated. Check the Circadian tab for details.",
-                  });
+                    description: "Your circadian signature has been updated. Check the Circadian tab for details."});
                 }
               }
             }
@@ -179,8 +178,7 @@ export const useCircadianRhythm = () => {
         
         toast({
           title: "Chronotype Updated",
-          description: `Your chronotype has been set to ${chronotypeClass}`,
-        });
+          description: `Your chronotype has been set to ${chronotypeClass}`});
       } else {
         throw new Error('Failed to update chronotype - no result returned');
       }

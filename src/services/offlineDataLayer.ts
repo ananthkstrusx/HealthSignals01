@@ -11,8 +11,7 @@ const STORES = {
   FUSION_RESULTS: 'offline_fusion_results',
   STABILITY: 'offline_stability',
   INSIGHTS: 'offline_insights',
-  SYNC_QUEUE: 'offline_sync_queue',
-};
+  SYNC_QUEUE: 'offline_sync_queue'};
 
 export interface OfflineScanResult {
   id: string;
@@ -48,8 +47,7 @@ class OfflineDataLayerClass {
       data,
       createdAt: new Date().toISOString(),
       retryCount: 0,
-      synced: false,
-    });
+      synced: false});
     // Keep max 500 queue items
     await offlineStorage.setItem(key, existing.slice(-500));
   }
@@ -106,8 +104,7 @@ class OfflineDataLayerClass {
       ...enriched.vitals,
       ...enriched.biomarkers,
       confidence_score: enriched.confidence,
-      scan_date: enriched.scanDate,
-    });
+      scan_date: enriched.scanDate});
   }
 
   async saveFusionResult(userId: string, fusedState: FusedState): Promise<void> {
@@ -121,8 +118,7 @@ class OfflineDataLayerClass {
     await this.addToSyncQueue(userId, 'offline_fusion_log', {
       user_id: userId,
       fused_state: fusedState as unknown as Record<string, unknown>,
-      created_at: record.createdAt,
-    });
+      created_at: record.createdAt});
   }
 
   async saveStabilityIndex(userId: string, stability: StabilityData): Promise<void> {
@@ -135,8 +131,7 @@ class OfflineDataLayerClass {
     await this.addToSyncQueue(userId, 'offline_stability_log', {
       user_id: userId,
       ...(stability as unknown as Record<string, unknown>),
-      created_at: record.createdAt,
-    });
+      created_at: record.createdAt});
   }
 
   async saveInsights(userId: string, insights: InsightMoment[]): Promise<void> {
@@ -149,8 +144,7 @@ class OfflineDataLayerClass {
       await this.addToSyncQueue(userId, 'offline_insights_log', {
         user_id: userId,
         ...(insight as unknown as Record<string, unknown>),
-        created_at: record.createdAt,
-      });
+        created_at: record.createdAt});
     }
     await offlineStorage.setItem(key, existing.slice(-200));
   }

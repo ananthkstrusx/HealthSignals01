@@ -22,8 +22,7 @@ function getTrainedWeights(): { face: number[][] | null; eye: number[][] | null;
   return {
     face: nce.nce_face_projection_weights || null,
     eye: nce.nce_eye_projection_weights || null,
-    physio: nce.nce_physio_projection_weights || null,
-  };
+    physio: nce.nce_physio_projection_weights || null};
 }
 
 /** Project features to Z-space using trained weights or fallback heuristic */

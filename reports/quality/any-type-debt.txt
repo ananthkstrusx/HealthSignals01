@@ -1,0 +1,1737 @@
+src/types/payment.ts:  features: any; // Json type from Supabase
+src/types/payment.ts:  credentials: any; // Json type from Supabase
+src/types/payment.ts:  api_settings: any; // Json type from Supabase
+src/types/wound-management.ts:  infection_indicators: any[];
+src/types/multiScan.ts:  data_snapshot?: any;
+src/types/mediapipe-tasks-vision.d.ts:    static createFromOptions(resolver: any, options: any): Promise<ImageSegmenter>;
+src/types/mediapipe-tasks-vision.d.ts:    segmentForVideo(video: HTMLVideoElement, timestamp: number, callback: (result: any) => void): void;
+src/types/profile.ts:  clinical?: any;
+src/types/emr.ts:  data?: any;
+src/types/user.ts:  [key: string]: any;
+src/types/user.ts:  app_metadata?: { [key: string]: any };
+src/types/user.ts:export const adaptSupabaseUser = (supabaseUser: any): User => {
+src/contexts/auth/useUserPermissions.ts:  const hasPermission = (user: any, allowedRoles: UserRole[]): boolean => {
+src/contexts/auth/authService.ts:  let lastError: any;
+src/contexts/auth/authService.ts:    } catch (error: any) {
+src/contexts/auth/authService.ts:function isTransportError(error: any): boolean {
+src/contexts/auth/authService.ts:function isTransportErrorResponse(response: any): boolean {
+src/contexts/auth/authService.ts:      .catch((err: any) => {
+src/contexts/auth/authService.ts:      .catch((err: any) => {
+src/contexts/auth/authService.ts:    } catch (error: any) {
+src/contexts/auth/authService.ts:  updateUserProfileImage: async (user: any, imageUrl: string): Promise<boolean> => {
+src/contexts/auth/AuthProvider.tsx:  hasRole: (role: any) => boolean;
+src/contexts/auth/AuthProvider.tsx:  roles: any[];
+src/contexts/auth/AuthProvider.tsx:    let authSubscription: any = null;
+src/contexts/ProfileContext.tsx:  clinical?: any;
+src/contexts/ProfileContext.tsx:  insurance?: any;
+src/contexts/ProfileContext.tsx:  consent?: any;
+src/contexts/ProfileContext.tsx:  integrations?: any;
+src/contexts/ProfileContext.tsx:  [key: string]: any; // Allow for additional fields
+src/contexts/ProfileContext.tsx:  updateProfileData: (sectionKey: string, newData: any) => Promise<void>;
+src/contexts/ProfileContext.tsx:  const updateProfileData = async (sectionKey: string, newData: any) => {
+src/tests/social-history/SocialHistoryFormRefactored.test.tsx:  Select: ({ children, onValueChange, value, disabled }: any) => (
+src/tests/social-history/SocialHistoryFormRefactored.test.tsx:  default: ({ label, onChange, value, disabled }: any) => (
+src/tests/social-history/SocialHistoryFormRefactored.test.tsx:  default: ({ label, onChange, value, disabled }: any) => (
+src/tests/social-history/SocialHistoryFormRefactored.test.tsx:  default: ({ label, onChange, value, disabled }: any) => (
+src/tests/social-history/SocialHistoryForm.test.tsx:  FormField: ({ render }: { render: any }) => render({ field: { onChange: jest.fn(), value: '' } }),
+src/tests/social-history/SocialHistoryForm.test.tsx:  Select: ({ children, onValueChange, value }: any) => (
+src/tests/social-history/SocialHistoryForm.test.tsx:  default: ({ label, onChange }: any) => (
+src/tests/social-history/SocialHistoryForm.test.tsx:  default: ({ label, onChange }: any) => (
+src/tests/social-history/SocialHistoryForm.test.tsx:  default: ({ label, onChange }: any) => (
+src/stores/acuVitalDataStore.ts:const dateReviver = (key: string, value: any) => {
+src/utils/validation.ts:export const getSafeUserId = (user: any): string | undefined => {
+src/utils/acuvitalDataAdapter.ts:  scan: any,
+src/utils/researchBiomarkerCalculations.ts:  vitals: any,
+src/utils/researchBiomarkerCalculations.ts:  biomarkers: any,
+src/utils/securityHeaders.ts:export const withSecurityHeaders = <T extends (...args: any[]) => Promise<Response>>(
+src/utils/securityHeaders.ts:  return (async (...args: any[]) => {
+src/utils/calibration/adaptivePhysiophotometricCorrection.ts:  const result: any = {
+src/utils/calibration/adaptivePhysiophotometricCorrection.ts:  const report: any = {
+src/utils/calibration/validationUtils.ts:  const result: any = {};
+src/utils/calibration/calibrationEngine.ts:  metadata?: any;
+src/utils/vitalfusion/temporalSmoothing.ts:  private static extractBiomarkerValue(entry: any, biomarkerKey: string): number | null {
+src/utils/vitalfusion/temporalSmoothing.ts:  static smoothAllBiomarkers(biomarkers: any): any {
+src/utils/vitalfusion/temporalSmoothing.ts:    const smoothedBiomarkers: any = {};
+src/utils/vitalfusion/proprietaryFormulas.ts:}): any {
+src/utils/vitalfusion/proprietaryFormulas.ts:export function computeGlucoseProxy(sample: any): number {
+src/utils/vitalfusion/proprietaryFormulas.ts:export function computeHbA1cProxy(sample: any): number {
+src/utils/vitalfusion/proprietaryFormulas.ts:export function computeHemoglobinProxy(sample: any): number {
+src/utils/vitalfusion/proprietaryFormulas.ts:export function computeCholesterolProxy(sample: any): number {
+src/utils/vitalfusion/proprietaryFormulas.ts:export function computeSodiumProxy(sample: any, labBaseline?: number): number {
+src/utils/vitalfusion/proprietaryFormulas.ts:export function computePotassiumProxy(sample: any, labBaseline?: number): number {
+src/utils/vitalfusion/proprietaryFormulas.ts:export function computeCreatinineProxy(sample: any, labBaseline?: number): number {
+src/utils/vitalfusion/proprietaryFormulas.ts:export function computeUreaProxy(sample: any, labBaseline?: number): number {
+src/utils/vitalfusion/proprietaryFormulas.ts:export function computeCRPProxy(sample: any): number {
+src/utils/vitalfusion/proprietaryFormulas.ts:export function computeHRVProxy(sample: any): number {
+src/utils/vitalfusion/proprietaryFormulas.ts:export function computeRespiratoryRateProxy(sample: any): number {
+src/utils/vitalfusion/proprietaryFormulas.ts:export function computeBilirubinProxy(sample: any): number {
+src/utils/vitalfusion/proprietaryFormulas.ts:export function computeHeartRateProxy(sample: any): number {
+src/utils/vitalfusion/proprietaryFormulas.ts:export function computeSystolicBPProxy(sample: any): number {
+src/utils/vitalfusion/proprietaryFormulas.ts:export function computeDiastolicBPProxy(sample: any): number {
+src/utils/vitalfusion/proprietaryFormulas.ts:export function computeSpO2Proxy(sample: any): number {
+src/utils/vitalfusion/proprietaryFormulas.ts:export function computeTotalCholesterolProxy(sample: any): number {
+src/utils/vitalfusion/proprietaryFormulas.ts:export function computeLDLProxy(sample: any): number {
+src/utils/vitalfusion/proprietaryFormulas.ts:export function computeHDLProxy(sample: any): number {
+src/utils/vitalfusion/proprietaryFormulas.ts:export function computeTriglyceridesProxy(sample: any): number {
+src/utils/multiScanValidation.ts:export const validateParticipantData = (data: any) => {
+src/utils/multiScanValidation.ts:export const validateAnthropometryData = (data: any) => {
+src/utils/inputValidation.ts:  static validateMedicalData(data: any): { isValid: boolean; errors: string[] } {
+src/utils/inputValidation.ts:export const validateRequest = (requestData: any, requiredFields: string[] = []): { isValid: boolean; errors: string[] } => {
+src/utils/secureLogging.ts:export const logSafely = (message: string, data: any, context?: Partial<LogContext>) => {
+src/utils/secureLogging.ts:  payload: any, 
+src/utils/securityPreventionFramework.ts:        violations.forEach((violation: any) => {
+src/utils/securityPreventionFramework.ts:        functions.forEach((func: any) => {
+src/utils/lightweightBiomarkers.ts:export const generateLightweightResearchBiomarkers = (baseVitals: any = {}) => {
+src/utils/lightweightBiomarkers.ts:export const updateBiomarkerWithResearch = async (userId: string, baseVitals: any): Promise<boolean> => {
+src/utils/multiScanPdfExport.ts:  vitals: any;
+src/utils/multiScanPdfExport.ts:  biomarkers: any;
+src/utils/multiScanPdfExport.ts:  risk_scores: any;
+src/utils/aadhar/ocrProcessor.ts:const extractAddressHeuristic = (lines: string[], extractedData: any): { address: string; confidence: number } => {
+src/utils/secureDataLogger.ts:  private static sanitizeValue(value: any, options: SecureLogOptions = {}, depth = 0): any {
+src/utils/secureDataLogger.ts:      const sanitized: any = {};
+src/utils/secureDataLogger.ts:    data?: any,
+src/utils/secureDataLogger.ts:  static error(message: string, data?: any, metadata?: Partial<LogMetadata>): void {
+src/utils/secureDataLogger.ts:  static warn(message: string, data?: any, metadata?: Partial<LogMetadata>): void {
+src/utils/secureDataLogger.ts:  static info(message: string, data?: any, metadata?: Partial<LogMetadata>): void {
+src/utils/secureDataLogger.ts:  static debug(message: string, data?: any, metadata?: Partial<LogMetadata>): void {
+src/utils/capacitor-biometric-init.ts:  } catch (error: any) {
+src/utils/capacitor-biometric-init.ts:  } catch (error: any) {
+src/utils/batchUserCreation.ts:      .filter((result: any) => result.success && result.resetLink)
+src/utils/batchUserCreation.ts:      .map((result: any) => {
+src/utils/secureAuth.ts:  session: any;
+src/utils/secureAuth.ts:  user: any;
+src/utils/secureAuth.ts:    let data: any;
+src/utils/secureAuth.ts:    let error: any;
+src/utils/secureAuth.ts:    } catch (invokeErr: any) {
+src/utils/secureAuth.ts:    let data: any;
+src/utils/secureAuth.ts:    let error: any;
+src/utils/secureAuth.ts:    } catch (invokeErr: any) {
+src/utils/forecuraIntegrityFramework.ts:  qualityMetrics?: any,
+src/utils/forecuraIntegrityFramework.ts:  physiologicalValidation?: any
+src/utils/secureLogger.ts:const sanitizeValue = (value: any): any => {
+src/utils/secureLogger.ts:    const sanitized: any = {};
+src/utils/secureLogger.ts:  log: (...args: any[]) => {
+src/utils/secureLogger.ts:  error: (...args: any[]) => {
+src/utils/secureLogger.ts:  warn: (...args: any[]) => {
+src/utils/secureLogger.ts:  info: (...args: any[]) => {
+src/utils/secureLogger.ts:    console.error = (...args: any[]) => {
+src/components/provider-dashboard/CohortDrillDown.tsx:      const ageGroups: { [key: string]: any[] } = {
+src/components/ui/data-table.tsx:            data.map((row: any, rowIndex) => (
+src/components/ui/chart.tsx:      payload?: any[]
+src/components/ui/chart.tsx:      label?: any
+src/components/ui/chart.tsx:      labelFormatter?: any
+src/components/ui/chart.tsx:      formatter?: any
+src/components/ui/chart.tsx:      payload?: any[]
+src/components/settings/security/ProfilePasswordChange.tsx:    } catch (err: any) {
+src/components/settings/security/MFAManagement.tsx:    } catch (error: any) {
+src/components/settings/DataExport.tsx:          <RadioGroup value={exportFormat} onValueChange={(value: any) => setExportFormat(value)}>
+src/components/gcp-compliance/DeviationManagement.tsx:    } catch (error: any) {
+src/components/gcp-compliance/DeviationManagement.tsx:  const createDeviation = async (formData: any) => {
+src/components/gcp-compliance/DeviationManagement.tsx:    } catch (error: any) {
+src/components/gcp-compliance/DeviationManagement.tsx:  onSubmit: (data: any) => void;
+src/components/gcp-compliance/SOPManagement.tsx:    } catch (error: any) {
+src/components/gcp-compliance/SOPManagement.tsx:  const createSOP = async (formData: any) => {
+src/components/gcp-compliance/SOPManagement.tsx:    } catch (error: any) {
+src/components/gcp-compliance/SOPManagement.tsx:  onSubmit: (data: any) => void;
+src/components/gcp-compliance/TrainingRecords.tsx:    } catch (error: any) {
+src/components/gcp-compliance/TrainingRecords.tsx:  const addTrainingRecord = async (formData: any) => {
+src/components/gcp-compliance/TrainingRecords.tsx:    } catch (error: any) {
+src/components/gcp-compliance/TrainingRecords.tsx:  onSubmit: (data: any) => void;
+src/components/gcp-compliance/PICertificationDashboard.tsx:    } catch (error: any) {
+src/components/gcp-compliance/PICertificationDashboard.tsx:    } catch (error: any) {
+src/components/gcp-compliance/ComplianceReportsPanel.tsx:    } catch (error: any) {
+src/components/gcp-compliance/ComplianceReportsPanel.tsx:    } catch (error: any) {
+src/components/gcp-compliance/ALCOAValidator.tsx:    } catch (error: any) {
+src/components/gcp-compliance/GCPChecklistWorkflow.tsx:    } catch (error: any) {
+src/components/gcp-compliance/GCPChecklistWorkflow.tsx:    } catch (error: any) {
+src/components/gcp-compliance/GCPChecklistWorkflow.tsx:    } catch (error: any) {
+src/components/rbac/page-consent/types.ts:  teamMember: any;
+src/components/rbac/page-consent/types.ts:  page: any;
+src/components/rbac/page-consent/types.ts:  teams: any[];
+src/components/rbac/security/MFAManager.tsx:    } catch (error: any) {
+src/components/rbac/security/MFAManager.tsx:    } catch (error: any) {
+src/components/rbac/security/MFAManager.tsx:    } catch (error: any) {
+src/components/rbac/security/MFAManager.tsx:    } catch (error: any) {
+src/components/rbac/QuickOrganizationSetup.tsx:    } catch (error: any) {
+src/components/rbac/organization-management/OrganizationList.tsx:    } catch (error: any) {
+src/components/rbac/organization-management/OrganizationList.tsx:    } catch (error: any) {
+src/components/rbac/organization-management/CreateOrganizationForm.tsx:    } catch (error: any) {
+src/components/rbac/unified/OrganizationsDialog.tsx:  [key: string]: any; // Allow additional properties
+src/components/rbac/unified/OrganizationsDialog.tsx:    } catch (error: any) {
+src/components/rbac/unified/OrganizationsDialog.tsx:    } catch (error: any) {
+src/components/rbac/unified/UnifiedRBACDashboard.tsx:    } catch (error: any) {
+src/components/rbac/unified/TrialUsersDialog.tsx:      const userIds = (trialData || []).map((t: any) => t.user_id);
+src/components/rbac/unified/TrialUsersDialog.tsx:        (rolesData || []).map((r: any) => [r.user_id, r.role])
+src/components/rbac/unified/TrialUsersDialog.tsx:        .map((t: any) => ({
+src/components/rbac/unified/TrialUsersDialog.tsx:    } catch (error: any) {
+src/components/rbac/unified/TrialUsersDialog.tsx:    } catch (error: any) {
+src/components/rbac/unified/UserDetailsDialog.tsx:    } catch (error: any) {
+src/components/rbac/unified/UserDetailsDialog.tsx:    } catch (error: any) {
+src/components/rbac/user-manager/form/CreateOrganizationDialog.tsx:    } catch (error: any) {
+src/components/rbac/user-manager/form/useUserForm.ts:    } catch (error: any) {
+src/components/rbac/user-manager/form/EdgeFunctionFallback.tsx:  error: any;
+src/components/rbac/user-manager/CsvImport.tsx:          const validRows = results.data.filter((row: any) => row.email && row.email.trim() !== '');
+src/components/rbac/user-manager/CsvImport.tsx:    } catch (error: any) {
+src/components/rbac/user-manager/SetPasswordDialog.tsx:    } catch (error: any) {
+src/components/rbac/user-manager/components/EditUserDialog.tsx:    } catch (error: any) {
+src/components/rbac/user-manager/hooks/useUserOperations.ts:    } catch (error: any) {
+src/components/rbac/user-manager/hooks/useUserOperations.ts:    } catch (error: any) {
+src/components/rbac/consent/hooks/useConsentOperations.ts:    } catch (error: any) {
+src/components/rbac/consent/hooks/useConsentOperations.ts:    } catch (error: any) {
+src/components/rbac/consent/hooks/useConsentData.ts:    } catch (error: any) {
+src/components/rbac/audit/RoleChangeAuditLog.tsx:    } catch (error: any) {
+src/components/rbac/role-based-consent/PatientConsentView.tsx:  teams: any[];
+src/components/rbac/role-based-consent/ConsentInitializer.tsx:  teams: any[];
+src/components/rbac/OrganizationManager.tsx:    } catch (error: any) {
+src/components/rbac/trial-users/TrialUserDashboard.tsx:    } catch (error: any) {
+src/components/rbac/trial-users/TrialUserDashboard.tsx:    } catch (error: any) {
+src/components/rbac/trial-users/TrialUserDashboard.tsx:    } catch (error: any) {
+src/components/rbac/user-management/UserList.tsx:    } catch (error: any) {
+src/components/rbac/user-management/UserList.tsx:    } catch (error: any) {
+src/components/rbac/onboarding/steps/OrganizationSetup.tsx:    } catch (error: any) {
+src/components/rbac/approval/RoleApprovalRequests.tsx:  const openActionDialog = (request: any, type: 'approve' | 'reject') => {
+src/components/rbac/approval/RoleApprovalRequests.tsx:  const RequestsTable = ({ requests }: { requests: any[] }) => (
+src/components/ai-ecg/biomarker-integration/DemographicAnalyticsPanel.tsx:      count: items.reduce((sum: number, item: any) => sum + (item.total_predictions || 0), 0),
+src/components/ai-ecg/biomarker-integration/DemographicAnalyticsPanel.tsx:      avgHb: items.reduce((sum: number, item: any) => sum + (item.avg_hemoglobin || 0), 0) / items.length,
+src/components/ai-ecg/biomarker-integration/DemographicAnalyticsPanel.tsx:      avgHbA1c: items.reduce((sum: number, item: any) => sum + (item.avg_hba1c || 0), 0) / items.length,
+src/components/ai-ecg/biomarker-integration/DemographicAnalyticsPanel.tsx:      avgChol: items.reduce((sum: number, item: any) => sum + (item.avg_cholesterol || 0), 0) / items.length,
+src/components/ai-ecg/biomarker-integration/DemographicAnalyticsPanel.tsx:      accuracy: items.reduce((sum: number, item: any) => sum + (item.demographic_accuracy || 0), 0) / items.length,
+src/components/ai-ecg/biomarker-integration/DemographicAnalyticsPanel.tsx:      biasScore: items.reduce((sum: number, item: any) => sum + (item.demographic_bias_score || 0), 0) / items.length
+src/components/ai-ecg/ECGComponents.tsx:  const startStreaming = async (device: any) => {
+src/components/cognitive/ClinicianValidation.tsx:  domain_scores: any;
+src/components/cognitive/ConsentModal.tsx:  onConsent: (consentData: any) => void;
+src/components/cognitive/PatientAssessment.tsx:  correct_answer?: any;
+src/components/cognitive/PatientAssessment.tsx:  distractors?: any[];
+src/components/cognitive/PatientAssessment.tsx:                    .map((option: any, idx: number) => (
+src/components/emr/EMRConnectionDialog.tsx:    } catch (error: any) {
+src/components/ai-biomarkers/HealthGoalsTrackerTab.tsx:                <Select value={newGoal.category} onValueChange={(value: any) => setNewGoal({ ...newGoal, category: value })}>
+src/components/ai-biomarkers/agentic/AgenticResultsDisplay.tsx:  spectral_analysis: any;
+src/components/ai-biomarkers/agentic/AgenticResultsDisplay.tsx:  biomarker_interpretation: any;
+src/components/ai-biomarkers/agentic/AgenticResultsDisplay.tsx:  disease_progression_model: any;
+src/components/ai-biomarkers/agentic/AgenticResultsDisplay.tsx:  fairness_audit: any;
+src/components/ai-biomarkers/agentic/AgenticResultsDisplay.tsx:  clinical_recommendations: any;
+src/components/ai-biomarkers/agentic/AgenticOrchestrator.tsx:  output_data: any;
+src/components/ai-biomarkers/agentic/AgenticOrchestrator.tsx:  inputData?: any;
+src/components/ai-biomarkers/agentic/AgenticOrchestrator.tsx:    previousOutput: any = {}
+src/components/ai-biomarkers/AIInterpretationTab.tsx:  metadata?: any;
+src/components/ai-biomarkers/AIInterpretationTab.tsx:              <Select value={timeRange} onValueChange={(value: any) => setTimeRange(value)}>
+src/components/ai-biomarkers/AIInterpretationTab.tsx:              <Select value={focusArea} onValueChange={(value: any) => setFocusArea(value)}>
+src/components/ai-biomarkers/hrv/HRVMetricsDisplay.tsx:  analyses: any[];
+src/components/ai-biomarkers/hrv/HRVLiveAnalysis.tsx:      const analysis: any = {
+src/components/ai-biomarkers/hrv/HRVTrendAnalysis.tsx:  analyses: any[];
+src/components/ai-biomarkers/hrv/HRVMLTrainingPanel.tsx:    const ageGroups = trainingData.reduce((acc: any, item) => {
+src/components/ai-biomarkers/hrv/HRVMLTrainingPanel.tsx:    const ethnicities = trainingData.reduce((acc: any, item) => {
+src/components/ai-biomarkers/hrv/HRVMLTrainingPanel.tsx:    const regions = trainingData.reduce((acc: any, item) => {
+src/components/ai-biomarkers/hrv/HRVInsights.tsx:  analyses: any[];
+src/components/ai-biomarkers/CircadianAdjustmentPanel.tsx:  onAdjusted?: (adjustedBiomarkers: any) => void;
+src/components/ai-biomarkers/rai-finetuning/HistoricalRAIReview.tsx:  const CustomTooltip = ({ active, payload, label }: any) => {
+src/components/ai-biomarkers/rai-finetuning/SimulationSandbox.tsx:  const CustomTooltip = ({ active, payload, label }: any) => {
+src/components/ai-biomarkers/rai-finetuning/SimulationSandbox.tsx:          {payload.map((entry: any, index: number) => (
+src/components/ai-biomarkers/RealTimeMLFineTuning.tsx:              <Select value={modelType} onValueChange={(value: any) => setModelType(value)}>
+src/components/genomics/ComprehensiveGCOBIInput.tsx:    laboratory_results?: any[];
+src/components/genomics/ComprehensiveGCOBIInput.tsx:    radiology_reports?: any[];
+src/components/genomics/ComprehensiveGCOBIInput.tsx:    pathology_reports?: any[];
+src/components/genomics/ComprehensiveGCOBIInput.tsx:    vital_signs?: any;
+src/components/genomics/ComprehensiveGCOBIInput.tsx:  ai_biomarkers: any;
+src/components/genomics/ComprehensiveGCOBIInput.tsx:  ai_disease_progression: any;
+src/components/genomics/ComprehensiveGCOBIInput.tsx:  ai_ecg: any;
+src/components/genomics/ComprehensiveGCOBIInput.tsx:  ai_cognitive: any;
+src/components/genomics/ComprehensiveGCOBIInput.tsx:  ai_dermatology: any;
+src/components/genomics/ComprehensiveGCOBIInput.tsx:  ai_symptoms: any;
+src/components/genomics/ComprehensiveGCOBIInput.tsx:  ai_imaging: any;
+src/components/genomics/ComprehensiveGCOBIInput.tsx:  ai_document_intelligence: any;
+src/components/genomics/ComprehensiveGenomicsAnalysis.tsx:  riskPredictions?: any[];
+src/components/genomics/ComprehensiveGenomicsAnalysis.tsx:  pronenessPredictions?: any[];
+src/components/genomics/ComprehensiveGenomicsAnalysis.tsx:  variants?: any[];
+src/components/genomics/GenomicsLLMFineTuning.tsx:  performance_metrics: any;
+src/components/genomics/GenomicsLLMFineTuning.tsx:  fairness_metrics: any;
+src/components/genomics/WcorrCalculator.tsx:    const messages: any = {};
+src/components/genomics/WcorrCalculator.tsx:      const riskInputs: any = {};
+src/components/ai-dermatology/DermatologyResults.tsx:                        {analysis.ai_diagnoses.differentialDiagnoses.map((diff: any, i: number) => (
+src/components/ai-dermatology/advanced/AdvancedDermatologyTabs.tsx:  onAnalysisComplete?: (analysis: any) => void;
+src/components/ai-dermatology/advanced/MultispectralAnalysisPanel.tsx:  spectral_bands: any;
+src/components/ai-dermatology/advanced/MultispectralAnalysisPanel.tsx:  analysis_results: any;
+src/components/ai-dermatology/advanced/MultispectralAnalysisPanel.tsx:  onAnalysisComplete?: (analysis: any) => void;
+src/components/ai-dermatology/advanced/EdgeClassificationPanel.tsx:  classification_results: any;
+src/components/ai-dermatology/advanced/EdgeClassificationPanel.tsx:  performance_metrics: any;
+src/components/ai-dermatology/advanced/EdgeClassificationPanel.tsx:  onAnalysisComplete?: (analysis: any) => void;
+src/components/ai-dermatology/advanced/EdgeClassificationPanel.tsx:                        {classification.classification_results.top_predictions?.slice(0, 2).map((pred: any, idx: number) => (
+src/components/ai-dermatology/advanced/TemporalMonitoringPanel.tsx:  baseline_data: any;
+src/components/ai-dermatology/advanced/TemporalMonitoringPanel.tsx:  current_data: any;
+src/components/ai-dermatology/advanced/TemporalMonitoringPanel.tsx:  change_metrics: any;
+src/components/ai-dermatology/advanced/TemporalMonitoringPanel.tsx:  onAnalysisComplete?: (analysis: any) => void;
+src/components/ai-dermatology/advanced/BiasAwareRiskPanel.tsx:  onAnalysisComplete?: (analysis: any) => void;
+src/components/ai-dermatology/DermatologyUploadForm.tsx:  onAnalysisComplete?: (analysis: any) => void;
+src/components/ai-dermatology/allergy/AllergyLabIntegration.tsx:  onDataComplete?: (data: any) => void;
+src/components/ai-dermatology/allergy/AllergyDashboard.tsx:  analysisData?: any;
+src/components/ai-dermatology/allergy/AllergyImageAnalysis.tsx:  onAnalysisComplete?: (analysis: any) => void;
+src/components/ai-dermatology/allergy/AllergyImageAnalysis.tsx:                  {analysis.differentials.map((diff: any, index: number) => (
+src/components/ai-dermatology/allergy/AllergyMultimodalFusion.tsx:  analysisData?: any;
+src/components/ai-dermatology/allergy/AllergyMultimodalFusion.tsx:  onAnalysisComplete?: (analysis: any) => void;
+src/components/ai-dermatology/allergy/AllergySymptomQuestionnaire.tsx:  onDataComplete?: (data: any) => void;
+src/components/ai-dermatology/allergy/AllergyLLMInterpretationTab.tsx:  analysisData?: any;
+src/components/ai-dermatology/allergy/AllergyLLMInterpretationTab.tsx:  onInterpretationComplete?: (interpretation: any) => void;
+src/components/ai-dermatology/allergy/AllergyDrugDatabase.tsx:  onDataComplete?: (data: any) => void;
+src/components/ai-dermatology/allergy/AllergyDrugDatabase.tsx:  const generateRecommendations = (riskLevel: string, interactions: any[]) => {
+src/components/ai-dermatology/allergy/AllergySyntheticDataTab.tsx:  symptoms: any;
+src/components/ai-dermatology/allergy/AllergySyntheticDataTab.tsx:  synthetic_image_metadata: any;
+src/components/ai-dermatology/allergy/AllergySyntheticDataTab.tsx:  clinical_correlation: any;
+src/components/ai-dermatology/allergy/SkinAllergyDetectionModule.tsx:  onAnalysisComplete?: (analysis: any) => void;
+src/components/ai-dermatology/allergy/SkinAllergyDetectionModule.tsx:  const handleSubAnalysisComplete = (data: any) => {
+src/components/ai-dermatology/allergy/SkinAllergyDetectionModule.tsx:    setAnalysisData((prev: any) => ({ ...prev, ...data }));
+src/components/ai-dermatology/DermatologyUploadFormWithBodyArea.tsx:  onAnalysisComplete?: (analysis: any) => void;
+src/components/ai-dermatology/DermatologyUploadFormWithBodyArea.tsx:  const handleAnalysisComplete = async (analysis: any) => {
+src/components/ai-dermatology/skingpt/SkinGPTInferencePanel.tsx:  onInferenceComplete?: (result: any) => void;
+src/components/ai-dermatology/skingpt/SkinGPTInferencePanel.tsx:                {results.skingpt_inference.differential_diagnoses.map((diagnosis: any, index: number) => (
+src/components/ai-dermatology/RealDataDermatologyPanel.tsx:  onAnalysisComplete?: (analysis: any) => void;
+src/components/ai-dermatology/ForecuraSkinAIResults.tsx:  analysis: any;
+src/components/ai-dermatology/ForecuraSkinAIResults.tsx:                  {differentialDx.map((dx: any, index: number) => (
+src/components/ai-dermatology/ForecuraSkinAIResults.tsx:                  {recommendations.map((rec: any, index: number) => (
+src/components/biomarkers/advanced/rppgHRVCalculation.ts:function applyHRVFineTuning(metrics: any, params: HRVFineTuningParams): any {
+src/components/biomarkers/TrainingDataStats.tsx:  stats?: any;
+src/components/biomarkers/BiomarkerVisualization.tsx:    data: any[];
+src/components/biomarkers/BiomarkerVisualization.tsx:                  formatter={(value: any) => [`${value} ${unit}`, title]}
+src/components/biomarkers/SubscriptionStatus.tsx:  subscription: any;
+src/components/biomarkers/SubscriptionStatus.tsx:  trialInfo: any;
+src/components/biomarkers/EnhancedBiomarkerFineTuningPanel.tsx:                  {trainingStats.fdaCompliance?.map((item: any, index: number) => (
+src/components/biomarkers/IntegratedFDATrainingPanel.tsx:                {trainingStats.datasetBreakdown.map((item: any) => (
+src/components/biomarkers/IntegratedFDATrainingPanel.tsx:              {trainingStats.fdaCompliance.map((item: any) => (
+src/components/biomarkers/HistoricalScanResultsPanel.tsx:  const getBiomarkerValue = (data: any, path: string, defaultValue: any = 'N/A') => {
+src/components/biomarkers/HistoricalScanResultsPanel.tsx:  const formatBiomarkerValue = (value: any, unit: string = '') => {
+src/components/biomarkers/HistoricalScanResultsPanel.tsx:  const getBiomarkerStatus = (value: any, normalRange: { min: number, max: number }) => {
+src/components/biomarkers/forecura/RefinedBiomarkerInfoPanel.tsx:  refined: any;
+src/components/biomarkers/forecura/RefinedBiomarkerInfoPanel.tsx:  calibrationProfile: any;
+src/components/biomarkers/forecura/ScanControls.tsx:  scanData: any;
+src/components/biomarkers/forecura/LabCalibrationPanel.tsx:function adaptiveGain(mi: number, preset: any): number {
+src/components/biomarkers/forecura/utils/precisionBiomarkerCore.ts:export function calculatePulseFromOD(greenOD: number[], signalQuality: any): number | null {
+src/components/biomarkers/forecura/utils/precisionBiomarkerCore.ts:export function calculateBPFromOD(ods: any, pulse: number, calibration: any): { systolic: number; diastolic: number } {
+src/components/biomarkers/forecura/utils/precisionBiomarkerCore.ts:export function calculateGlucoseFromOD(ods: any, age: number, bmi: number): number {
+src/components/biomarkers/forecura/utils/precisionBiomarkerCore.ts:export function calculateHbA1cFromOD(ods: any, glucose: number, age: number): number {
+src/components/biomarkers/forecura/utils/precisionBiomarkerCore.ts:export function calculateCholesterolFromOD(ods: any, age: number, bmi: number): number {
+src/components/biomarkers/forecura/utils/precisionBiomarkerCore.ts:export function calculateSpO2FromOD(redOD: number[], greenOD: number[], signalQuality: any): number {
+src/components/biomarkers/forecura/utils/precisionBiomarkerCore.ts:export function calculateHemoglobinFromOD(ods: any, gender: string, ethnicity: string, age: number): number {
+src/components/biomarkers/forecura/utils/supabaseBiomarkerPersistence.ts:    vitals: any;
+src/components/biomarkers/forecura/utils/supabaseBiomarkerPersistence.ts:    biomarkers: any;
+src/components/biomarkers/forecura/utils/supabaseBiomarkerPersistence.ts:    researchBiomarkers?: any;
+src/components/biomarkers/forecura/utils/supabaseBiomarkerPersistence.ts:    riskScores: any;
+src/components/biomarkers/forecura/utils/supabaseBiomarkerPersistence.ts:    odValues: any;
+src/components/biomarkers/forecura/utils/supabaseBiomarkerPersistence.ts:): Promise<{ data: any; error: any; consistencyResult?: ConsistencyGateResult }> {
+src/components/biomarkers/forecura/utils/wellnessCalculator.ts:export function calculateWellnessScore(biomarkerData: any): number {
+src/components/biomarkers/forecura/utils/circadianAccuracyEngine.ts:  signalQuality: any
+src/components/biomarkers/forecura/utils/circadianAccuracyEngine.ts:function determineChronotype(raiData: any, timeOfDay: number, sessionType: string, userAge: number) {
+src/components/biomarkers/forecura/utils/supabasePersistence.ts:  values: any,
+src/components/biomarkers/forecura/utils/supabasePersistence.ts:  options: { formulaVersion?: string; calibrationProfile?: any; fitzType?: string } = {}
+src/components/biomarkers/forecura/utils/supabasePersistence.ts:): Promise<{ data: any; error: any }> {
+src/components/biomarkers/forecura/utils/enhancedAdaptiveCore.ts:    qualityMetrics: any;
+src/components/biomarkers/forecura/utils/enhancedAdaptiveCore.ts:    vitals: any
+src/components/biomarkers/forecura/utils/enhancedAdaptiveCore.ts:  private adaptiveBloodPressure(channels: any, heartRate: number): {
+src/components/biomarkers/forecura/utils/enhancedAdaptiveCore.ts:  private multiWavelengthGlucose(channels: any, vitals: any): {
+src/components/biomarkers/forecura/utils/enhancedAdaptiveCore.ts:  private estimateHbA1c(channels: any, glucose: any, vitals: any): {
+src/components/biomarkers/forecura/utils/enhancedAdaptiveCore.ts:  private opticalCholesterol(channels: any): {
+src/components/biomarkers/forecura/utils/enhancedAdaptiveCore.ts:  private crossChannelHR(channels: any): { rate: number; confidence: number } {
+src/components/biomarkers/forecura/utils/enhancedAdaptiveCore.ts:  private validateRanges(vitals: any): boolean {
+src/components/biomarkers/forecura/utils/enhancedAdaptiveCore.ts:  private assessExtremeBPLikelihood(heartRate: number, signalVariability: number, pwa: any): number {
+src/components/biomarkers/forecura/utils/enhancedAdaptiveCore.ts:  private estimateMelaninIndex(channels: any): number {
+src/components/biomarkers/forecura/components/ScannerCamera.tsx:  onLuxChange?: (luxQuality: any) => void;
+src/components/biomarkers/forecura/components/OptimizedScannerCamera.tsx:    browserOptimizations: any;
+src/components/biomarkers/forecura/hooks/useOptimizedSpectralProcessing.ts:  const processFrameParallel = useCallback(async (frameData: any) => {
+src/components/biomarkers/forecura/hooks/useOptimizedSpectralProcessing.ts:  const extractChannels = (frameData: any) => {
+src/components/biomarkers/forecura/hooks/useOptimizedSpectralProcessing.ts:  const applyNoiseReduction = (frameData: any) => {
+src/components/biomarkers/forecura/hooks/useOptimizedSpectralProcessing.ts:  const extractFeatures = (frameData: any) => {
+src/components/biomarkers/forecura/hooks/useOptimizedSpectralProcessing.ts:  const updatePerformanceMetricsAdvanced = useCallback((scanData: any) => {
+src/components/biomarkers/forecura/hooks/useOptimizedSpectralProcessing.ts:  const persistOptimizationDataAdvanced = useCallback(async (userId: string, scanId: string, scanData: any) => {
+src/components/biomarkers/forecura/hooks/useLabCalibration.ts:  function extractFitzType(data: any): string | undefined {
+src/components/biomarkers/forecura/hooks/useLabCalibration.ts:  function extractNumber(data: any, key: string): number | undefined {
+src/components/biomarkers/forecura/hooks/useLabCalibration.ts:      let newValues: any = {
+src/components/biomarkers/forecura/hooks/useLabCalibration.ts:      } catch (err: any) {
+src/components/biomarkers/forecura/hooks/useRefinedBiomarkers.ts:  user: any,
+src/components/biomarkers/forecura/hooks/useRefinedBiomarkers.ts:  user: { id: string; profile?: any } | null,
+src/components/biomarkers/forecura/hooks/types.ts:  onScanComplete: (results: any) => void;
+src/components/biomarkers/forecura/hooks/types.ts:  onRealtimeUpdate?: (biomarkers: any) => void;
+src/components/biomarkers/forecura/FaceDetectionScanner.tsx:  onScanComplete: (scanData: any) => Promise<void>;
+src/components/biomarkers/forecura/FaceDetectionScanner.tsx:  onRealtimeUpdate?: (data: any) => void;
+src/components/biomarkers/forecura/FaceDetectionScanner.tsx:    } catch (error: any) {
+src/components/biomarkers/FDAModelFineTuningPanel.tsx:  const updateConfig = (field: string, value: any) => {
+src/components/biomarkers/ScanInterface.tsx:  onScanComplete?: (results: any) => void;
+src/components/biomarkers/charts/ResearchBiomarkerTrendsChart.tsx:  data: any[];
+src/components/biomarkers/charts/ResearchBiomarkerTrendsChart.tsx:            formatter={(v: any) => v === null ? "--" : v}
+src/components/biomarkers/charts/IndividualBiomarkerChart.tsx:  data: any[];
+src/components/biomarkers/charts/IndividualBiomarkerChart.tsx:                formatter={(value: any) => [`${parseFloat(value).toFixed(2)} ${unit}`, title]}
+src/components/biomarkers/charts/HistoricalBiomarkerTrendsChart.tsx:  data: any[];
+src/components/biomarkers/charts/HistoricalBiomarkerTrendsChart.tsx:            formatter={(v: any) => v === null ? "--" : v}
+src/components/biomarkers/charts/BiomarkerChart.tsx:  chartOptions: any;
+src/components/biomarkers/impact-analyzer/charts/BlandAltmanParameterChart.tsx:  const CustomTooltip = ({ active, payload }: any) => {
+src/components/biomarkers/qa/BlandAltmanAnalysisTab.tsx:      let referenceData: any[] = [];
+src/components/biomarkers/qa/BlandAltmanAnalysisTab.tsx:    } catch (err: any) {
+src/components/biomarkers/scan/DeploymentReadinessTab.tsx:  scanResults: any;
+src/components/biomarkers/scan/ScanResults.tsx:  scanResults: any;
+src/components/biomarkers/scan/ScanResults.tsx:  historicalReadings: any[];
+src/components/biomarkers/scan/ScanResults.tsx:      const interval: any = setInterval(() => {
+src/components/biomarkers/scan/ScanResults.tsx:    const toCalibrated = (sr: any) => {
+src/components/biomarkers/scan/SimpleScanInterface.tsx:  onScanComplete?: (results: any) => void;
+src/components/biomarkers/scan/ScanResultsActions.tsx:  scanResults?: any;
+src/components/biomarkers/scan/ForecuraComplianceIndicator.tsx:  scanResults: any;
+src/components/biomarkers/scan/ClinicalInterpretationsPanel.tsx:  scanResults: any;
+src/components/biomarkers/scan/StreamPersistentScanInterface.tsx:  onScanComplete?: (results: any) => void;
+src/components/biomarkers/scan/StreamPersistentScanInterface.tsx:  const historicalReadings: any[] = [];
+src/components/biomarkers/scan/ScanResultsVisualization.tsx:  scanResults: any;
+src/components/biomarkers/scan/CleanScanInterface.tsx:  onScanComplete?: (results: any) => void;
+src/components/biomarkers/scan/CleanScanInterface.tsx:  const historicalReadings: any[] = [];
+src/components/biomarkers/scan/ComprehensivePDFExport.tsx:  scanResults?: any;
+src/components/biomarkers/scan/ScanResultsHeader.tsx:  scanResults: any;
+src/components/biomarkers/scan/ScanInterpretations.tsx:  scanResults: any;
+src/components/biomarkers/spectral/panels/SpectralScanPanel.tsx:  const handleScanComplete = useCallback((results: any) => {
+src/components/biomarkers/spectral/SpectralCameraInterface.tsx:export const SpectralCameraInterface: React.FC<{ onScanComplete?: (data: any) => void }> = ({ 
+src/components/biomarkers/BiomarkerEstimationPanel.tsx:  input: any;
+src/components/biomarkers/VisualizationPanel.tsx:  vitals: any;
+src/components/biomarkers/VisualizationPanel.tsx:  biomarkers: any;
+src/components/biomarkers/VisualizationPanel.tsx:  risk_scores: any;
+src/components/biomarkers/VisualizationPanel.tsx:  const getValueFromPath = (obj: any, path: string): number | null => {
+src/components/biomarkers/VisualizationPanel.tsx:                      formatter={(value: any) => [
+src/components/biomarkers/ForecuraScanResults.tsx:  biomarkers?: any;
+src/components/biomarkers/rppg/enhancedRppgPipeline.ts:      let preprocessedData: any;
+src/components/biomarkers/rppg/enhancedRppgPipeline.ts:  private calculateSignalQualityMetrics(preprocessedData: any): SignalQualityMetrics {
+src/components/biomarkers/rppg/enhancedRppgPipeline.ts:  private assessOverallSignalQuality(data: any): 'good' | 'medium' | 'poor' {
+src/components/biomarkers/rppg/integrationAdapter.ts:  process(input: any): any;
+src/components/biomarkers/rppg/integrationAdapter.ts:  extractRPPGFeatures(signals: any, config?: any): any;
+src/components/biomarkers/rppg/integrationAdapter.ts:  extractFacialFeatures(signals: any, config?: any): any;
+src/components/biomarkers/rppg/integrationAdapter.ts:  fuseBiomarkers(rppg: any, facial: any, config?: any): any;
+src/components/biomarkers/rppg/integrationAdapter.ts:  process(_input: any) { return {}; }
+src/components/biomarkers/rppg/integrationAdapter.ts:  extractRPPGFeatures(_signals: any, _config?: any) { return {}; }
+src/components/biomarkers/rppg/integrationAdapter.ts:  extractFacialFeatures(_signals: any, _config?: any) { return {}; }
+src/components/biomarkers/rppg/integrationAdapter.ts:  fuseBiomarkers(_rppg: any, _facial: any, _config?: any) { return {}; }
+src/components/biomarkers/rppg/integrationAdapter.ts:    metadata?: any
+src/components/biomarkers/rppg/integrationAdapter.ts:    metadata?: any
+src/components/biomarkers/rppg/integrationAdapter.ts:    metadata?: any
+src/components/biomarkers/rppg/integrationAdapter.ts:    legacy: any;
+src/components/biomarkers/rppg/integrationAdapter.ts:    biasCorrection: { applied: boolean; factors: any };
+src/components/biomarkers/rppg/integrationAdapter.ts:  convertToLegacyFormat(rppgResults: EnhancedRPPGOutput): any {
+src/components/biomarkers/rppg/bloodPressureAnalysis.ts:  private findTangentIntersection(pre: any, post: any, candidate: number): number {
+src/components/biomarkers/hrv/HRVEnhancedAnalysisPanel.tsx:      const formattedData: any[] = [];
+src/components/biomarkers/hrv/hrvMLService.ts:function determineGroundTruthStatus(metrics: any, age: number): string {
+src/components/biomarkers/hrv/enhancedHRVPipeline.ts:  private calculatePercentile(metrics: HRVMetrics, thresholds: any): number {
+src/components/biomarkers/BiomarkerTrends.tsx:  readings: any[];
+src/components/biomarkers/ai/EnhancedFitzpatrickBiomarkerGenerator.tsx:    const biomarkers: any = {};
+src/components/biomarkers/ai/EnhancedFitzpatrickBiomarkerGenerator.tsx:    const odValues: any = { R: [], G: [], B: [], Y: [] };
+src/components/biomarkers/ai/AIHealthScoresPanel.tsx:  hrv_patterns: any;
+src/components/biomarkers/ai/AIHealthScoresPanel.tsx:  sns_pns_balance: any;
+src/components/biomarkers/ai/AIHealthScoresPanel.tsx:  hrv_metrics: any;
+src/components/biomarkers/ai/AIHealthScoresPanel.tsx:  arrhythmia_detection: any;
+src/components/biomarkers/ai/AIHealthScoresPanel.tsx:  pulse_wave_variability: any;
+src/components/biomarkers/ai/AIHealthScoresPanel.tsx:  microvascular_patterns: any;
+src/components/biomarkers/ai/AIHealthScoresPanel.tsx:  model_explainability: any;
+src/components/biomarkers/ai/AIHealthScoresPanel.tsx:  federated_learning_metadata: any;
+src/components/biomarkers/ai/AIHealthScoresPanel.tsx:  onHealthScoreCalculated?: (score: any) => void;
+src/components/biomarkers/ai/PyTorchBiomarkerEngine.tsx:  onDataGenerated?: (data: any) => void;
+src/components/biomarkers/ai/PyTorchBiomarkerEngine.tsx:  onBiomarkersEstimated?: (biomarkers: any) => void;
+src/components/biomarkers/ai/SyntheticBiomarkerDataGenerator.tsx:  [key: string]: any;
+src/components/biomarkers/ai/ODSignalEnhancer.tsx:  onEnhancedSignals?: (signals: any) => void;
+src/components/biomarkers/SummaryDashboard.tsx:  readings: any;
+src/components/biomarkers/SpectralSignalExtractor.tsx:    } catch (error: any) {
+src/components/biomarkers/HistoricalBiomarkerVisualizer.tsx:  biomarkers: any;
+src/components/biomarkers/HistoricalBiomarkerVisualizer.tsx:  vitals: any;
+src/components/biomarkers/HistoricalBiomarkerVisualizer.tsx:                                formatter={(value: any) => [`${value} ${config.unit}`, config.label]}
+src/components/biomarkers/PastDataPanel.tsx:        (hrvAnalyses || []).forEach((r: any) => {
+src/components/biomarkers/PastDataPanel.tsx:        (bioData || []).forEach((r: any) => {
+src/components/biomarkers/MLCalibrationPanel.tsx:  scanResults?: any;
+src/components/biomarkers/enhanced/BiomarkerVisualization.tsx:    let data: any[] = [];
+src/components/biomarkers/ResearchBiomarkersHistoryTab.tsx:  readings: any[];
+src/components/biomarkers/validation/BlandAltmanValidationTab.tsx:                {validationResults.allResults.map((result: any, index: number) => (
+src/components/nce/NCEEEGInput.tsx:    } catch (err: any) {
+src/components/appointments/AppointmentPaymentProcessor.tsx:            <Select value={paymentProvider} onValueChange={(value: any) => setPaymentProvider(value)}>
+src/components/appointments/AppointmentNotificationManager.tsx:  const updatePreference = (key: keyof typeof preferences, value: any) => {
+src/components/appointments/PatientDashboard.tsx:  test_recommendations: any[];
+src/components/appointments/PatientDashboard.tsx:  prescription_details: any;
+src/components/appointments/EnhancedAppointmentBooking.tsx:  onBookingComplete?: (appointment: any) => void;
+src/components/appointments/AppointmentBookingForm.tsx:                onValueChange={(value: any) => setFormData({ ...formData, appointment_type: value })}
+src/components/appointments/AppointmentBookingForm.tsx:              onValueChange={(value: any) => setFormData({ ...formData, meeting_platform: value })}
+src/components/appointments/AppointmentConsentManager.tsx:  consent_details?: any;
+src/components/appointments/AppointmentConsentManager.tsx:  const updateConsentField = (field: string, value: any) => {
+src/components/appointments/PatientAvailabilityBrowser.tsx:  const handleBookSlot = async (slot: any) => {
+src/components/security/RecentSecurityEvents.tsx:  details: any;
+src/components/security/RecentSecurityEvents.tsx:  const getSeverityVariant = (details: any) => {
+src/components/security/SuspiciousActivityTimeline.tsx:  details: any;
+src/components/security/SuspiciousActivityTimeline.tsx:  const getSeverityBadge = (details: any) => {
+src/components/security/BiometricEnrollment.tsx:    } catch (error: any) {
+src/components/security/BiometricEnrollment.tsx:    } catch (error: any) {
+src/components/security/BiometricEnrollment.tsx:    } catch (error: any) {
+src/components/security/SecurityDashboard.tsx:    details: any;
+src/components/security/SecurityDashboard.tsx:    summary: any;
+src/components/security/AccountSecurityDashboard.tsx:  const parseAuditLogs = (logs: any[]): ParsedAuthEvent[] => {
+src/components/auth/LoginForm.tsx:      } catch (loginError: any) {
+src/components/auth/LoginForm.tsx:    } catch (error: any) {
+src/components/auth/LoginForm.tsx:    } catch (error: any) {
+src/components/auth/LoginForm.tsx:    } catch (error: any) {
+src/components/auth/BiometricEnrollmentDialog.tsx:    } catch (error: any) {
+src/components/auth/MFASetup.tsx:    } catch (err: any) {
+src/components/auth/MFASetup.tsx:    } catch (err: any) {
+src/components/auth/MFAVerification.tsx:    } catch (err: any) {
+src/components/auth/ForcedPasswordChangeModal.tsx:    } catch (err: any) {
+src/components/auth/MFAEnforcementModal.tsx:    } catch (error: any) {
+src/components/auth/MFAEnforcementModal.tsx:    } catch (error: any) {
+src/components/clinical-data/tabs/DiagnosesTab.tsx:    } catch (error: any) {
+src/components/clinical-data/tabs/ClinicalNotesTab.tsx:  clinicalNotes: any[];
+src/components/clinical-data/tabs/EncountersTab.tsx:  encounters: any[];
+src/components/clinical-data/ClinicalTabs.tsx:  diagnoses: any[];
+src/components/clinical-data/ClinicalTabs.tsx:  allergies: any[];
+src/components/clinical-data/ClinicalTabs.tsx:  procedures: any[];
+src/components/clinical-data/ClinicalTabs.tsx:  immunizations: any[];
+src/components/clinical-data/ClinicalTabs.tsx:  filterBySource: (items: any[]) => any[];
+src/components/clinical-data/allergies/AllergyForm.tsx:    } catch (error: any) {
+src/components/clinical-data/DiagnosisPicker.tsx:    } catch (error: any) {
+src/components/org/FlightBiomarkerSummary.tsx:): { value: any; keyUsed: string } {
+src/components/org/FlightBiomarkerSummary.tsx:      } catch (e: any) {
+src/components/org/FlightBiomarkerSummary.tsx:  const renderKeyValue = (label: string, value: any, unit?: string, status?: 'normal' | 'low' | 'high' | 'unknown') => (
+src/components/payment/ConsultationServicesCard.tsx:    } catch (error: any) {
+src/components/payment/ConsultationServicesCard.tsx:    } catch (error: any) {
+src/components/payment/ConsultationServicesCard.tsx:    } catch (error: any) {
+src/components/payment/ServicesGrid.tsx:  settings?: any;
+src/components/layout/sidebar/SidebarSubmenu.tsx:        const org = organizations.find((o: any) => o.id === orgId) as any;
+src/components/layout/OfflineIndicator.tsx:            count += items.filter((i: any) => !i.synced).length;
+src/components/ai-document-intelligence/PyTorchDocumentEngine.tsx:  const simulatePyTorchProcessing = async (ocrResult: any, config: PyTorchConfig): Promise<void> => {
+src/components/ai-document-intelligence/PyTorchDocumentEngine.tsx:  const generatePyTorchResults = async (ocrResult: any, config: PyTorchConfig): Promise<any> => {
+src/components/ai-document-intelligence/PyTorchDocumentEngine.tsx:                    onValueChange={(value: any) => setConfig({...config, modelType: value})}
+src/components/ai-document-intelligence/ExtractedDataViewer.tsx:  data: any;
+src/components/ai-document-intelligence/ExtractedDataViewer.tsx:                  {data.extractedEntities.names.map((nameObj: any, index: number) => (
+src/components/ai-document-intelligence/ExtractedDataViewer.tsx:                  {data.extractedEntities.dates.map((dateObj: any, index: number) => (
+src/components/ai-document-intelligence/ExtractedDataViewer.tsx:                  {data.extractedEntities.measurements.map((measurement: any, index: number) => (
+src/components/ai-document-intelligence/ExtractedDataViewer.tsx:                  {data.structuredData.labResults.map((result: any, index: number) => (
+src/components/ai-document-intelligence/ExtractedDataViewer.tsx:                  {data.structuredData.vaccines.map((vaccine: any, index: number) => (
+src/components/ai-document-intelligence/ExtractedDataViewer.tsx:                  {data.structuredData.medicationsPrescribed.map((medication: any, index: number) => (
+src/components/ai-document-intelligence/ExtractedDataViewer.tsx:              {data.clinicalTerms.map((term: any, index: number) => (
+src/components/ai-document-intelligence/DocumentUploadForm.tsx:  onUpload: (file: File, metadata: any) => Promise<void>;
+src/components/ai-document-intelligence/DataMappingInterface.tsx:  extractedData: any;
+src/components/ai-document-intelligence/DataMappingInterface.tsx:      extractedData.extractedEntities.names.forEach((nameObj: any, index: number) => {
+src/components/ai-document-intelligence/DataMappingInterface.tsx:      extractedData.extractedEntities.dates.forEach((dateObj: any, index: number) => {
+src/components/ai-document-intelligence/DataMappingInterface.tsx:      extractedData.extractedEntities.measurements.forEach((measurement: any, index: number) => {
+src/components/ai-document-intelligence/DataMappingInterface.tsx:      extractedData.structuredData.labResults.forEach((result: any, index: number) => {
+src/components/ai-document-intelligence/DataMappingInterface.tsx:      extractedData.structuredData.vaccines.forEach((vaccine: any, index: number) => {
+src/components/ai-document-intelligence/DataMappingInterface.tsx:      extractedData.structuredData.medicationsPrescribed.forEach((medication: any, index: number) => {
+src/components/ai-document-intelligence/ProcessingResults.tsx:  extractedData: any;
+src/components/ai-document-intelligence/ProcessingResults.tsx:                {extractedData.clinicalTerms.slice(0, 10).map((term: any, index: number) => (
+src/components/ai-document-intelligence/ProcessingResults.tsx:                    {extractedData.structuredData.labResults.map((result: any, index: number) => (
+src/components/ai-document-intelligence/ProcessingResults.tsx:                    {extractedData.structuredData.vaccines.map((vaccine: any, index: number) => (
+src/components/ai-document-intelligence/ProcessingResults.tsx:                  {extractedData.extractedEntities.dates.map((date: any, index: number) => (
+src/components/ai-document-intelligence/ProcessingResults.tsx:                  {extractedData.extractedEntities.names.map((name: any, index: number) => (
+src/components/ai-document-intelligence/ProcessingResults.tsx:                  {extractedData.extractedEntities.measurements.map((measurement: any, index: number) => (
+src/components/multi-scan/AcuVitalMultiScan.tsx:  const handleScanComplete = async (results: any) => {
+src/components/multi-scan/CloudSyncManager.tsx:  const selectedScan = scans.find((s: any) => s.id === selectedScanId);
+src/components/multi-scan/CloudSyncManager.tsx:                  {scans.map((scan: any) => (
+src/components/multi-scan/ScanResults.tsx:                  {scans.map((scan: any) => {
+src/components/diagnostic/forms/MedicationForm.tsx:  onSubmit: (data: any) => void;
+src/components/diagnostic/forms/MedicationForm.tsx:  initialData?: any;
+src/components/diagnostic/forms/MedicationForm.tsx:  const handleFormSubmit = (data: any) => {
+src/components/diagnostic/forms/OccupationEnvironmentForm.tsx:  const handleFormSubmit = async (data: any) => {
+src/components/diagnostic/LaboratoryTestTable.tsx:  results: any[];
+src/components/diagnostic/LaboratoryTestTable.tsx:  tests: any[];
+src/components/diagnostic/LaboratoryTestTable.tsx:  groups: any[];
+src/components/diagnostic/LaboratoryTestTable.tsx:  categories: any[];
+src/components/diagnostic/MedicationsTab.tsx:  const handleAddMedication = async (data: any) => {
+src/components/diagnostic/LaboratoryTab.tsx:  const handleAddResult = async (data: any) => {
+src/components/diagnostic/LaboratoryTab.tsx:                  {categoryData.groups.map((group: any) => {
+src/components/diagnostic/LaboratoryTab.tsx:                    const groupTestCount = categoryData.tests.filter((t: any) => t.group_id === group.id).length;
+src/components/diagnostic/LaboratoryTab.tsx:            {categoryData.groups.map((group: any) => {
+src/components/diagnostic/LaboratoryTab.tsx:              const groupTestCount = categoryData.tests.filter((t: any) => t.group_id === group.id).length;
+src/components/ai-wellbeing/ServiceContributions.tsx:  const getWeight = (weightConfigs: any[], serviceId: string, defaultWeight: number): number => {
+src/components/ai-wellbeing/ServiceContributions.tsx:  const getServiceScore = (serviceScores: any, serviceId: string): number => {
+src/components/ai-wellbeing/ServiceContributions.tsx:  const getServiceContribution = (serviceScores: any, serviceId: string): number => {
+src/components/threshold-management/components/PatientSelector.tsx:  patients: any[];
+src/components/threshold-management/components/PatientSelector.tsx:  selectedPatient: any;
+src/components/threshold-management/components/CreateThresholdForm.tsx:  selectedPatient: any;
+src/components/threshold-management/components/CreateThresholdForm.tsx:  patients: any[];
+src/components/threshold-management/hooks/useCreateThreshold.ts:    } catch (error: any) {
+src/components/threshold-management/hooks/useCreateThreshold.ts:    } catch (error: any) {
+src/components/lifestyle/data-models.ts:  food_items: any[];
+src/components/lifestyle/forms/SubstanceUseForm.tsx:  const handleFormSubmit = async (data: any) => {
+src/components/lifestyle/forms/components/PhysicalActivityFormActions.tsx:  initialData?: any;
+src/components/ai-eye/GazeTrackingPanel.tsx:                      Avg Duration: {Math.round(gazeData.fixations.reduce((sum: number, f: any) => sum + f.duration, 0) / gazeData.fixations.length)}ms
+src/components/ai-eye/GazeTrackingPanel.tsx:                      Avg Velocity: {Math.round(gazeData.saccades.reduce((sum: number, s: any) => sum + s.velocity, 0) / gazeData.saccades.length)}°/s
+src/components/ai-eye/FitzpatrickAwareNormalizer.tsx:  onNormalizationComplete?: (result: any) => void;
+src/components/ai-eye/MultimodalResultsDisplay.tsx:  results: any;
+src/components/ai-eye/MultimodalResultsDisplay.tsx:                {displayResults.attention_map.regions.map((region: any, index: number) => (
+src/components/admin/AccountLockoutManagement.tsx:    } catch (error: any) {
+src/components/admin/DeleteUser.tsx:    } catch (error: any) {
+src/components/admin/PasswordResetQueue.tsx:    } catch (error: any) {
+src/components/admin/PasswordResetQueue.tsx:    } catch (error: any) {
+src/components/admin/PasswordResetQueue.tsx:    } catch (error: any) {
+src/components/admin/CreateSuperUser.tsx:    } catch (error: any) {
+src/components/admin/CreateSuperUser.tsx:    } catch (error: any) {
+src/components/medical-team/BulkUploadTeams.tsx:  const processCsvData = (data: any[]): { validData: CreateMedicalTeamMember[], errors: string[] } => {
+src/components/medical-team/ConvertToUsersDialog.tsx:    } catch (error: any) {
+src/components/medical-team/ConsentDetailsDialog.tsx:  onSubmit: (consentData: any) => Promise<void>;
+src/components/medical-team/ConsentDetailsDialog.tsx:            <RadioGroup value={consentType} onValueChange={(value: any) => setConsentType(value)}>
+src/components/medical-team/PatientConsentManager.tsx:  const handleConsentSubmit = async (consentData: any) => {
+src/components/medical-team/user-management/useUserManagement.ts:    } catch (error: any) {
+src/components/medical-team/PhysicianRating.tsx:    } catch (error: any) {
+src/components/medical-team/PatientAssignmentManager.tsx:  teamMembers: any[];
+src/components/ai-training/AITrainingMonitor.tsx:  metrics?: any;
+src/components/ai-training/AITrainingMonitor.tsx:  metadata?: any;
+src/components/ai-neuropsych/EEGDataVisualization.tsx:  const handleDataUploaded = (data: any) => {
+src/components/ai-neuropsych/EEGDataVisualization.tsx:  const handleSaveNotes = (notes: any) => {
+src/components/ai-neuropsych/forms/NeuroPsychFormFields.tsx:  formData: any;
+src/components/ai-neuropsych/forms/NeuroPsychFormFields.tsx:  speechData: any;
+src/components/ai-neuropsych/forms/NeuroPsychFormFields.tsx:  onFormChange: (field: string, value: any) => void;
+src/components/ai-neuropsych/forms/NeuroPsychFormFields.tsx:  onSpeechDataChange: (field: string, value: any) => void;
+src/components/ai-neuropsych/NeuroPsychSummaryResultsTable.tsx:  error: any;
+src/components/ai-neuropsych/EnhancedNeuroPsychFormPatient.tsx:  prosodic_features?: any;
+src/components/ai-neuropsych/EnhancedNeuroPsychFormPatient.tsx:  emotional_tone?: any;
+src/components/ai-neuropsych/EnhancedNeuroPsychFormPatient.tsx:  const handleFormChange = (field: string, value: any) => {
+src/components/ai-neuropsych/EnhancedNeuroPsychFormPatient.tsx:  const handleSpeechDataChange = (field: string, value: any) => {
+src/components/ai-neuropsych/EnhancedNeuroPsychFormPatient.tsx:  const handleSpeechAnalysisComplete = (analysis: any) => {
+src/components/ai-neuropsych/FacialExpressionRecorder.tsx:    } catch (error: any) {
+src/components/ai-neuropsych/speech/PyTorchSpeechAnalysisEngine.tsx:  onAnalysisComplete: (analysis: any) => void;
+src/components/ai-neuropsych/speech/PyTorchSpeechAnalysisEngine.tsx:  const extractProsodicFeatures = async (data: any): Promise<ProsodicFeatures> => {
+src/components/ai-neuropsych/speech/PyTorchSpeechAnalysisEngine.tsx:  const analyzeEmotionalTone = async (data: any, prosodic: ProsodicFeatures): Promise<EmotionalToneAnalysis> => {
+src/components/ai-neuropsych/speech/PyTorchSpeechAnalysisEngine.tsx:  const analyzeDialectRobustness = async (data: any, prosodic: ProsodicFeatures) => {
+src/components/ai-neuropsych/speech/PyTorchSpeechAnalysisEngine.tsx:  const analyzeTemporalProgression = async (data: any, prosodic: ProsodicFeatures, emotional: EmotionalToneAnalysis) => {
+src/components/ai-neuropsych/MoodJournaling.tsx:  passive_signals: any;
+src/components/ai-neuropsych/MoodJournaling.tsx:  ai_insights: any;
+src/components/ai-neuropsych/BrainImagingEEGAnalyzer.tsx:  raw_data: any;
+src/components/ai-neuropsych/BrainImagingEEGAnalyzer.tsx:  processed_data: any;
+src/components/ai-neuropsych/BrainImagingEEGAnalyzer.tsx:  acquisition_parameters: any;
+src/components/ai-neuropsych/BrainImagingEEGAnalyzer.tsx:  quality_metrics: any;
+src/components/ai-neuropsych/BrainImagingEEGAnalyzer.tsx:  brain_regions: any;
+src/components/ai-neuropsych/BrainImagingEEGAnalyzer.tsx:  frequency_bands: any;
+src/components/ai-neuropsych/BrainImagingEEGAnalyzer.tsx:  connectivity_matrices: any;
+src/components/ai-neuropsych/BrainImagingEEGAnalyzer.tsx:  artifact_rejection: any;
+src/components/ai-neuropsych/BrainImagingEEGAnalyzer.tsx:  key_brain_regions: any;
+src/components/ai-neuropsych/BrainImagingEEGAnalyzer.tsx:  neural_correlates: any;
+src/components/ai-neuropsych/BrainImagingEEGAnalyzer.tsx:  feature_importance: any;
+src/components/ai-neuropsych/NeuroBiomarkerMappingPanel.tsx:  brain_signature_validation: any;
+src/components/ai-neuropsych/NeuroBiomarkerMappingPanel.tsx:  pytorch_model_output: any;
+src/components/ai-neuropsych/NeuroPsychAssessmentHistory.tsx:  const handleExport = (assessment: any) => {
+src/components/ai-neuropsych/NeuroPsychAssessmentHistory.tsx:              <Select value={filterType} onValueChange={(v: any) => setFilterType(v)}>
+src/components/ai-neuropsych/NeuroPsychAssessmentHistory.tsx:            <Select value={filterStatus} onValueChange={(v: any) => setFilterStatus(v)}>
+src/components/ai-neuropsych/NeuroPsychAIInterpretation.tsx:  assessmentData: any;
+src/components/ai-neuropsych/NeuroPsychiatryDataFormTeam.tsx:            data.map((u: any) => ({
+src/components/ai-neuropsych/FacialAnalysisResults.tsx:  micro_expression_scores: any;
+src/components/ai-neuropsych/FacialAnalysisResults.tsx:  raw_video: any;
+src/components/ai-neuropsych/NeuroPsychDashboard.tsx:  const handleExport = (assessment: any) => {
+src/components/ai-neuropsych/PsychiatristValidationPanel.tsx:  assessment_data: any;
+src/components/ai-neuropsych/PsychiatristValidationPanel.tsx:  psychiatrist_review?: any;
+src/components/ai-neuropsych/PsychiatristValidationPanel.tsx:  flagged_corrections?: any;
+src/components/ai-neuropsych/PsychiatristValidationPanel.tsx:  model_improvements: any;
+src/components/ai-neuropsych/AITransparencyPanel.tsx:  key_input_signals: any;
+src/components/ai-neuropsych/AITransparencyPanel.tsx:  signal_contributions: any;
+src/components/ai-neuropsych/AITransparencyPanel.tsx:  decision_pathway: any;
+src/components/ai-neuropsych/AITransparencyPanel.tsx:  confidence_breakdown: any;
+src/components/ai-neuropsych/AITransparencyPanel.tsx:  alternative_scenarios: any;
+src/components/ai-neuropsych/AITransparencyPanel.tsx:  technical_details: any;
+src/components/ai-neuropsych/AITransparencyPanel.tsx:  const renderSignalContributions = (contributions: any) => {
+src/components/ai-neuropsych/AITransparencyPanel.tsx:  const renderDecisionPathway = (pathway: any) => {
+src/components/ai-neuropsych/AITransparencyPanel.tsx:        {steps.map((step: any, index: number) => (
+src/components/ai-neuropsych/NeuroPsychReferenceRangesEditor.tsx:  const parseOrNull = (val: any) => {
+src/components/ai-neuropsych/NeuroPsychReferenceRangesEditor.tsx:  const handleFieldChange = (idx: number, key: string, value: any) => {
+src/components/ai-neuropsych/eeg/EEGUploadSection.tsx:  onDataUploaded: (data: any) => void;
+src/components/ai-neuropsych/eeg/EEGClinicianNotes.tsx:            onValueChange={(value: any) => setNotes({ ...notes, classification: value })}
+src/components/wound-management/WoundCameraCapture.tsx:    metadata: any
+src/components/social-history/form/FormSubmissionHandler.tsx:  addedMenuItems: any[];
+src/components/social-history/form/FormSubmissionHandler.tsx:  const structuredData: any = {};
+src/components/social-history/form/TextField.tsx:  control?: any;
+src/components/social-history/form/SocialHistoryFormContent.tsx:  onAddToMeal: (menuItem: any, quantity: string) => void;
+src/components/social-history/form/SocialHistoryFormContent.tsx:  addedMenuItems: any[];
+src/components/social-history/form/DropdownField.tsx:  control?: any;
+src/components/social-history/form/DateField.tsx:  control?: any;
+src/components/social-history/data-models.ts:    menu_items?: any[];
+src/components/social-history/SocialHistoryTab.tsx:  const handleAddEntry = async (entry: any): Promise<boolean> => {
+src/components/social-history/SocialHistoryTab.tsx:    } catch (error: any) {
+src/components/social-history/SocialHistoryTab.tsx:  const handleEditEntry = async (data: any): Promise<boolean> => {
+src/components/social-history/SocialHistoryTab.tsx:    } catch (error: any) {
+src/components/social-history/SocialHistoryTab.tsx:    } catch (error: any) {
+src/components/social-history/AddEntryDialog.tsx:  onSubmit: (entry: any) => Promise<boolean>;
+src/components/social-history/AddEntryDialog.tsx:  const handleSubmit = async (entry: any): Promise<boolean> => {
+src/components/social-history/SocialHistoryForm.tsx:  onSubmit: (data: any) => Promise<boolean>;
+src/components/social-history/SocialHistoryForm.tsx:  const handleAddToMeal = (menuItem: any, quantity: string) => {
+src/components/social-history/SocialHistoryForm.tsx:  const handleSubmit = async (data: any) => {
+src/components/social-history/EditEntryDialog.tsx:  entry: any;
+src/components/social-history/EditEntryDialog.tsx:  onSubmit: (data: any) => Promise<boolean | void>;
+src/components/social-history/EditEntryDialog.tsx:  const handleSubmit = async (data: any): Promise<boolean> => {
+src/components/senior-care/calls/CallInitiator.tsx:  onCallStarted?: (callData: any) => void;
+src/components/senior-care/senior-view/FamilyMemberApprovalBanner.tsx:      const formattedData = (data || []).map((item: any) => ({
+src/components/senior-care/senior-view/FamilyMemberApprovalBanner.tsx:    } catch (error: any) {
+src/components/senior-care/senior-view/ConsentRequestBanner.tsx:      const formattedData = (data || []).map((item: any) => ({
+src/components/senior-care/senior-view/ConsentRequestBanner.tsx:    } catch (error: any) {
+src/components/senior-care/senior-view/MyConsentsTab.tsx:      const updateData: any = {
+src/components/senior-care/senior-view/CareTeamWidget.tsx:  const handleVideoCall = async (member: any) => {
+src/components/senior-care/senior-view/CareTeamWidget.tsx:  const handleChat = (member: any) => {
+src/components/senior-care/senior-view/CareTeamWidget.tsx:  const handleCall = (member: any) => {
+src/components/senior-care/senior-view/CareTeamWidget.tsx:                    availableProviders.map((provider: any) => (
+src/components/senior-care/senior-view/CareTeamWidget.tsx:              <Select value={relationshipType} onValueChange={(v: any) => setRelationshipType(v)}>
+src/components/senior-care/nurse-view/AddVitalsDialog.tsx:    const reading: any = {
+src/components/senior-care/nurse-view/IncidentReporting.tsx:                    onValueChange={(value: any) => setNewIncident({ ...newIncident, incident_type: value })}
+src/components/senior-care/nurse-view/IncidentReporting.tsx:                    onValueChange={(value: any) => setNewIncident({ ...newIncident, severity: value })}
+src/components/senior-care/nurse-view/ShiftHandoverNotes.tsx:              <Select value={shiftType} onValueChange={(value: any) => setShiftType(value)}>
+src/components/senior-care/nurse-view/MedicationsManagementTab.tsx:      return medsData.map((med: any) => {
+src/components/senior-care/CameraManagement.tsx:    } catch (error: any) {
+src/components/senior-care/DailyWellnessDashboard.tsx:  icon: any;
+src/components/senior-care/care-team-member-view/CareTeamMemberDashboard.tsx:  const handleRequestAccess = (senior: any) => {
+src/components/senior-care/care-team-member-view/CareTeamMemberDashboard.tsx:              mySeniors.map((senior: any) => (
+src/components/senior-care/admin/ConsentAuditLog.tsx:      const formattedLogs = logsData.map((log: any) => ({
+src/components/senior-care/admin/ConsentAuditLog.tsx:    } catch (error: any) {
+src/components/senior-care/admin/AddCareTeamMember.tsx:  const physicians = availableProviders.filter((p: any) => p.role === 'physician');
+src/components/senior-care/admin/AddCareTeamMember.tsx:  const nurses = availableProviders.filter((p: any) => p.role === 'nurse');
+src/components/senior-care/admin/AddCareTeamMember.tsx:  const pas = availableProviders.filter((p: any) => p.role === 'pa_admin');
+src/components/senior-care/admin/AddCareTeamMember.tsx:              {relationshipType === 'physician' && physicians.map((provider: any) => (
+src/components/senior-care/admin/AddCareTeamMember.tsx:              {relationshipType === 'nurse' && nurses.map((provider: any) => (
+src/components/senior-care/admin/AddCareTeamMember.tsx:              {relationshipType === 'caregiver' && pas.map((provider: any) => (
+src/components/senior-care/admin/CareMessaging.tsx:      const formattedMessages = messagesData.map((msg: any) => {
+src/components/senior-care/admin/CareMessaging.tsx:    } catch (error: any) {
+src/components/senior-care/admin/CareMessaging.tsx:    } catch (error: any) {
+src/components/senior-care/admin/CareMessaging.tsx:            <Select value={priority} onValueChange={(v: any) => setPriority(v)}>
+src/components/senior-care/admin/PendingConsentsList.tsx:      const formattedData = (data || []).map((item: any) => ({
+src/components/senior-care/admin/ActiveSeniorsList.tsx:      const formattedData = (data || []).map((item: any) => ({
+src/components/senior-care/admin/ActiveSeniorsList.tsx:                  } catch (error: any) {
+src/components/senior-care/admin/SeniorConsentApproval.tsx:      let caregiverProfiles: any[] = [];
+src/components/senior-care/admin/SeniorConsentApproval.tsx:      const formattedRequests = consentsData.map((consent: any) => {
+src/components/senior-care/admin/SeniorConsentApproval.tsx:    } catch (error: any) {
+src/components/senior-care/admin/SeniorConsentApproval.tsx:      const updateData: any = {
+src/components/senior-care/admin/SeniorConsentApproval.tsx:    } catch (error: any) {
+src/components/senior-care/admin/SeniorConsentCenter.tsx:    } catch (error: any) {
+src/components/senior-care/admin/SeniorConsentCenter.tsx:    } catch (error: any) {
+src/components/senior-care/admin/SeniorConsentCenter.tsx:      const formattedRequests = consentsData.map((consent: any) => ({
+src/components/senior-care/admin/SeniorConsentCenter.tsx:    } catch (error: any) {
+src/components/senior-care/admin/SeniorConsentCenter.tsx:    } catch (error: any) {
+src/components/senior-care/admin/SeniorConsentCenter.tsx:    } catch (error: any) {
+src/components/senior-care/admin/SeniorConsentCenter.tsx:    } catch (error: any) {
+src/components/senior-care/admin/SeniorConsentCenter.tsx:    } catch (error: any) {
+src/components/senior-care/admin/SeniorConsentCenter.tsx:    } catch (error: any) {
+src/components/senior-care/admin/EnhancedSeniorEnrollment.tsx:    } catch (error: any) {
+src/components/senior-care/admin/CareTeamManagement.tsx:                          authorizedUsers.map((user: any) => (
+src/components/senior-care/admin/CareTeamManagement.tsx:              {careTeamMembers.map((member: any) => (
+src/components/senior-care/dialogs/AddFamilyMemberDialog.tsx:    } catch (error: any) {
+src/components/senior-care/NeurodegenerativeRiskIndex.tsx:    let vitalfusionData: any = null;
+src/components/senior-care/NeurodegenerativeRiskIndex.tsx:  const calculateAlzheimerRisk = (facial: any, speech: any, vitalfusion: any): RiskScore => {
+src/components/senior-care/NeurodegenerativeRiskIndex.tsx:  const calculateParkinsonRisk = (facial: any, eeg: any, vitalfusion: any): RiskScore => {
+src/components/senior-care/NeurodegenerativeRiskIndex.tsx:  const calculateDementiaRisk = (speech: any, eeg: any, vitalfusion: any): RiskScore => {
+src/components/senior-care/caregiver-view/SeniorManagementDialog.tsx:    } catch (err: any) {
+src/components/senior-care/caregiver-view/SeniorManagementDialog.tsx:    } catch (err: any) {
+src/components/senior-care/caregiver-view/BulkSeniorUpload.tsx:              .map((row: any) => ({
+src/components/senior-care/caregiver-view/BulkSeniorUpload.tsx:          } catch (err: any) {
+src/components/senior-care/caregiver-view/FamilyMemberApprovalManager.tsx:          (data || []).map((item: any) => ({
+src/components/senior-care/caregiver-view/CareManagementHealthTabs.tsx:  const history: any[] = []; // Legacy VitalFusion history removed
+src/components/senior-care/caregiver-view/CareManagementHealthTabs.tsx:  const renderDataGrid = (data: any[]) => (
+src/components/senior-care/caregiver-view/AIBiomarkersPanel.tsx:  const history: any[] = [];
+src/components/dashboard/HealthMetrics.tsx:  latestReading: any;
+src/components/dashboard/HealthMetrics.tsx:  const formatValue = (value: any) => {
+src/components/dashboard/twinsphere/drilldowns/EMRPanel.tsx:function EmptyState({ icon: Icon, message }: { icon: any; message: string }) {
+src/components/dashboard/ProfileStats.tsx:  vitals: any;
+src/components/dashboard/ProfileStats.tsx:  biomarkers: any;
+src/components/ai-symptoms/AssessmentDetailsDialog.tsx:  assessment: any;
+src/components/ai-symptoms/AgenticSymptomAnalysisPanel.tsx:  onAnalysisComplete?: (analysis: any) => void;
+src/components/ai-symptoms/FoggModelRewards.tsx:  metadata: any;
+src/components/ai-symptoms/symptomHistoryUtils.ts:export function arrayify(val: any): string[] {
+src/components/ai-symptoms/symptomHistoryUtils.ts:export function toEnhancedSymptomAssessment(item: any) {
+src/components/ai-symptoms/symptomHistoryUtils.ts:        processedSymptoms.list = item.symptoms.list.map((s: any) => String(s));
+src/components/ai-symptoms/symptomHistoryUtils.ts:          processedSymptoms.list = symptomList.map((s: any) => String(s));
+src/components/ai-symptoms/symptomHistoryUtils.ts:      processedSymptoms.list = item.symptoms.map((s: any) => String(s));
+src/components/ai-symptoms/symptomHistoryUtils.ts:export function formatForResults(assessment: any): PyTorchMedalpacaAnalysisResult {
+src/components/ai-symptoms/symptomHistoryUtils.ts:      condition_likelihood_breakdown: assessment.differential_diagnoses?.map((d: any) => 
+src/components/ai-symptoms/SymptomTrendsChart.tsx:              {insights.map((insight: any, index: number) => (
+src/components/ai-symptoms/SymptomHistory.tsx:  differential_diagnoses?: any[];
+src/components/ai-symptoms/SymptomsOrchestratorPanel.tsx:    } catch (err: any) {
+src/components/ai-symptoms/SymptomsOrchestratorPanel.tsx:                  {result.summary.top_conditions.map((c: any, idx: number) => (
+src/components/consent/ConsentCenter.tsx:  const handleSendRequest = (senior: any) => {
+src/components/consent/ConsentCenter.tsx:                pendingRequests.map((request: any) => (
+src/components/consent/ConsentCenter.tsx:                grantedConsents.map((consent: any) => (
+src/components/consent/ConsentCenter.tsx:                seniors.map((senior: any) => (
+src/components/consent/ConsentCenter.tsx:                    {sentRequests.map((request: any) => (
+src/components/consent/ClinicianConsentView.tsx:              {sentRequests.map((request: any) => (
+src/components/consent/PatientConsentManagement.tsx:  const getConsentStatusBadge = (consent: any) => {
+src/components/consent/ConsentGrantDialog.tsx:                <Select value={consentType} onValueChange={(v: any) => setConsentType(v)}>
+src/components/consent/PendingConsentRequests.tsx:        {pendingRequests.map((request: any) => (
+src/components/profile/personal/ProfilePersonalForm.tsx:  profileData: any;
+src/components/profile/personal/ProfilePersonalForm.tsx:  updateProfile: (data: any) => Promise<void>;
+src/components/profile/personal/ProfilePersonalForm.tsx:      const updateData: any = {
+src/components/profile/ProfileSystemMetadata.tsx:  profileData: any;
+src/components/profile/ProfileInsurance.tsx:  profileData: any;
+src/components/profile/ProfileInsurance.tsx:  updateProfile: (data: any) => Promise<void>;
+src/components/profile/ProfilePersonalInfo.tsx:  profileData: any;
+src/components/profile/ProfilePersonalInfo.tsx:  updateProfile: (data: any) => Promise<void>;
+src/components/profile/ProfileHealthPreferences.tsx:  profileData: any;
+src/components/profile/ProfileHealthPreferences.tsx:  updateProfile: (data: any) => Promise<void>;
+src/components/profile/ProfileIntegrations.tsx:  profileData: any;
+src/components/profile/ProfileIntegrations.tsx:  updateProfile: (data: any) => Promise<void>;
+src/components/profile/ProfileClinicalSnapshot.tsx:  profileData: any;
+src/components/profile/ProfileClinicalSnapshot.tsx:  updateProfile: (data: any) => Promise<void>;
+src/components/profile/clinical/ClinicalSection.tsx:  formData?: any;
+src/components/profile/ProfileContactInfo.tsx:  profileData: any;
+src/components/profile/ProfileContactInfo.tsx:  updateProfile: (data: any) => Promise<void>;
+src/components/profile/ProfileAccessConsent.tsx:  profileData: any;
+src/components/profile/ProfileAccessConsent.tsx:  updateProfile: (data: any) => Promise<void>;
+src/components/profile/ProfileAccessConsent.tsx:      } catch (error: any) {
+src/components/ai-cancer/CancerImagingAnalysis.tsx:  const getCancerRiskLevel = (analysis: any) => {
+src/components/ai-cancer/CancerLLMMLTuning.tsx:  const estimateSpend = (s: any) => {
+src/components/ai-cancer/CancerLLMMLTuning.tsx:    } catch (e: any) {
+src/components/multi-tenant/useTenantUsers.ts:    } catch (error: any) {
+src/components/multi-tenant/TenantModuleManager.tsx:    } catch (err: any) {
+src/components/multi-tenant/TenantModuleManager.tsx:    } catch (err: any) {
+src/components/twinsphere-ctm/TrialProtocolPanel.tsx:  const handleSaveProtocol = async (data: any, isEdit: boolean) => {
+src/components/ai-cardio-bio-age/CardioBioAgeHistory.tsx:  composite_features?: any;
+src/components/ai-cardio-bio-age/CardioBioAgeTraining.tsx:    } catch (error: any) {
+src/components/ai-cardio-bio-age/CardioBioAgeAssessmentPanel.tsx:    } catch (error: any) {
+src/components/healthData/tabs/NeuroRiskTab.tsx:          const neuro: any = {};
+src/components/healthData/tabs/NeuroRiskTab.tsx:          outputs.forEach((o: any) => { neuro[o.metric_type] = o.value; });
+src/components/healthData/tabs/ComprehensiveHistoryTab.tsx:  const renderVitals = (data: any) => (
+src/components/healthData/tabs/ComprehensiveHistoryTab.tsx:  const renderMeasurements = (data: any) => (
+src/components/healthData/tabs/ComprehensiveHistoryTab.tsx:  const renderBloodWork = (data: any) => (
+src/components/healthData/tabs/ComprehensiveHistoryTab.tsx:  const renderSymptoms = (data: any) => (
+src/components/healthData/tabs/ComprehensiveHistoryTab.tsx:  const renderAlert = (data: any) => (
+src/components/healthData/tabs/ComprehensiveHistoryTab.tsx:  const renderEntryContent = (entry: any) => {
+src/components/healthData/tabs/MeasurementsTab.tsx:      cell: ({ row }: any) => {
+src/components/healthData/tabs/MeasurementsTab.tsx:      cell: ({ row }: any) => {
+src/components/healthData/tabs/MeasurementsTab.tsx:      cell: ({ row }: any) => {
+src/components/healthData/tabs/MeasurementsTab.tsx:      cell: ({ row }: any) => {
+src/components/healthData/tabs/MeasurementsTab.tsx:  const handleAddMeasurement = async (formData: any) => {
+src/components/healthData/tabs/BloodWorkTab.tsx:  const handleSubmit = async (formData: any) => {
+src/components/healthData/tabs/SymptomAssessmentTab.tsx:    } catch (error: any) {
+src/components/healthData/tabs/ProviderInformationTab.tsx:    } catch (error: any) {
+src/components/healthData/tabs/ProviderInformationTab.tsx:  const handleEdit = (provider: any) => {
+src/components/healthData/HealthDataHistory.tsx:  data: any[];
+src/components/healthData/HealthDataHistory.tsx:  renderDetail: (item: any) => React.ReactNode;
+src/components/healthData/components/HealthDataForm.tsx:  onSubmit: (data: any) => Promise<boolean>;
+src/components/healthData/components/HealthDataForm.tsx:  const handleChange = (name: string, value: any) => {
+src/components/healthData/VitalSignsHistoryAccordion.tsx:  data: any[];
+src/components/disease-progression/settings/APIConfigurationSection.tsx:  const isDiseaseTypeSettings = (value: any): value is { 
+src/components/disease-progression/settings/APISettingsSection.tsx:  const isDiseaseTypeSettings = (value: any): value is { 
+src/components/disease-progression/COPDRiskHistory.tsx:  api_response: any;
+src/components/disease-progression/COPDDataInputsTable.tsx:  value?: any;
+src/components/disease-progression/COPDDataInputsTable.tsx:const getStructuredDataValue = (structuredData: any, key: string): any => {
+src/components/disease-progression/DashboardView.tsx:  cvdData: any;
+src/components/disease-progression/DashboardView.tsx:  liverData: any;
+src/components/disease-progression/DashboardView.tsx:  prediabetesData: any;
+src/components/disease-progression/DashboardView.tsx:  copdData: any;
+src/components/disease-progression/DashboardView.tsx:  ckdData: any;
+src/components/disease-progression/COPDRiskScorePanel.tsx:  api_response: any;
+src/components/disease-progression/COPDRiskScorePanel.tsx:  [key: string]: any;
+src/components/disease-progression/APIKeyInput.tsx:    } catch (error: any) {
+src/components/disease-progression/DiseaseAvailabilityChecker.tsx:  persistData?: (data?: any) => Promise<{success: boolean, message?: string}>;
+src/components/disease-progression/DiseaseAvailabilityChecker.tsx:      const data: any = {};
+src/components/disease-progression/DataAvailabilityView.tsx:  copdData: any;
+src/components/ai-nudging/CreateRewardDialog.tsx:    } catch (error: any) {
+src/components/ai-nudging/FoggModelConfigurator.tsx:    strategy: any;
+src/components/ai-nudging/fwpr/SyntheticDataManager.tsx:      let allData: any[] = [];
+src/components/ai-nudging/specialized/SeniorSelector.tsx:      const seniorIds = consentRows.map((row: any) => row.senior_id);
+src/components/ai-nudging/specialized/SeniorSelector.tsx:      (profileRows || []).forEach((p: any) => {
+src/components/ai-nudging/specialized/SeniorSelector.tsx:        .map((row: any) => {
+src/components/ai-nudging/specialized/SeniorSelector.tsx:    } catch (error: any) {
+src/components/ai-nudging/specialized/AgenticSenderDialog.tsx:    } catch (error: any) {
+src/components/ai-nudging/CreateGoalDialog.tsx:    } catch (error: any) {
+src/components/ai-nudging/components/useCreateNudgeLogic.ts:    } catch (error: any) {
+src/components/ai-nudging/components/NudgeFormFields.tsx:            onValueChange={(value: any) => setFormData(prev => ({ ...prev, nudge_type: value }))}
+src/components/ai-nudging/components/NudgeFormFields.tsx:            onValueChange={(value: any) => setFormData(prev => ({ ...prev, action_complexity: value }))}
+src/components/ai-nudging/HistoryDashboard.tsx:  behavioral_model?: any;
+src/components/ai-nudging/HistoryDashboard.tsx:  behavioral_context?: any;
+src/components/ai-nudging/BehavioralNudgeCreator.tsx:    } catch (error: any) {
+src/components/ai-nudging/BehavioralRewardCreator.tsx:    } catch (error: any) {
+src/components/healthlens-clinician/ClinicianPatientList.tsx:            .filter((row: any) => row.profiles)
+src/components/healthlens-clinician/ClinicianPatientList.tsx:            .map((row: any) => ({
+src/components/medication/tabs/RemindersTab.tsx:  const handleAddReminder = async (data: any) => {
+src/components/medication/tabs/PrescriptionsTab.tsx:  const handleAddPrescription = async (data: any) => {
+src/components/medication/tabs/PrescriptionsTab.tsx:  const handleEditPrescription = async (data: any) => {
+src/components/medication/tables/PrescriptionsTable.tsx:      cell: ({ row }: any) => getStatusBadge(row.getValue('status'))},
+src/components/medication/tables/PrescriptionsTable.tsx:      cell: ({ row }: any) => {
+src/components/medication/tables/PrescriptionsTable.tsx:      cell: ({ row }: any) => {
+src/components/medication/forms/ReminderForm.tsx:  onSubmit: (data: any) => Promise<void>;
+src/components/medication/forms/PrescriptionForm.tsx:  onSubmit: (data: any) => Promise<void>;
+src/components/aibvm/RegionLabPartnerManager.tsx:                    {regions.map((region: any) => (
+src/components/aibvm/RegionLabPartnerManager.tsx:                        {regions.map((region: any) => (
+src/components/aibvm/RegionLabPartnerManager.tsx:            Lab Partners {selectedRegion && `(${regions.find((r: any) => r.region_code === selectedRegion)?.region_name})`}
+src/components/aibvm/RegionLabPartnerManager.tsx:            {labPartners.map((partner: any) => (
+src/components/aibvm/EnvironmentalDataCard.tsx:  onDataUpdate?: (data: any) => void;
+src/components/aibvm/CloudSyncNode.tsx:    synced: syncStatus.filter((item: any) => item.sync_status === 'synced').length,
+src/components/aibvm/CloudSyncNode.tsx:    pending: syncStatus.filter((item: any) => item.sync_status === 'pending').length,
+src/components/aibvm/CloudSyncNode.tsx:    failed: syncStatus.filter((item: any) => item.sync_status === 'failed').length,
+src/components/aibvm/CloudSyncNode.tsx:    encrypted: syncStatus.filter((item: any) => item.encryption_status === 'encrypted').length
+src/components/aibvm/CloudSyncNode.tsx:              {syncStatus.map((item: any) => (
+src/components/aibvm/MeasurementNode.tsx:  const handleScanComplete = async (results: any) => {
+src/components/aibvm/MeasurementNode.tsx:  const handleSaveScanResults = async (results: any, quality: string) => {
+src/components/aibvm/MeasurementNode.tsx:                  {participants.map((participant: any) => (
+src/components/aibvm/MeasurementNode.tsx:              {measurements.slice(0, 10).map((measurement: any) => (
+src/components/aibvm/DataLoggingNode.tsx:      ...auditLogs.map((log: any) => 
+src/components/aibvm/DataLoggingNode.tsx:              {auditLogs.map((log: any) => (
+src/components/aibvm/DataLoggingNode.tsx:                {auditLogs.filter((log: any) => log.is_synced).length}
+src/components/aibvm/DataLoggingNode.tsx:                {auditLogs.filter((log: any) => log.action_type === 'measurement_created').length}
+src/components/aibvm/DataLoggingNode.tsx:                {auditLogs.filter((log: any) => log.action_type === 'lab_data_linked').length}
+src/components/aibvm/BloodPressureValidationNode.tsx:        const transformedEntries: ValidationEntry[] = dbEntries.map((entry: any) => {
+src/components/aibvm/ValidationDashboardNode.tsx:  const biomarkerTypes = [...new Set(measurements.map((m: any) => m.biomarker_type))];
+src/components/aibvm/ValidationDashboardNode.tsx:      ? validationMetrics.filter((m: any) => m.biomarker_type === biomarkerType)
+src/components/aibvm/ValidationDashboardNode.tsx:    const absoluteErrors = filteredMetrics.map((m: any) => m.absolute_error).filter(e => e !== null);
+src/components/aibvm/ValidationDashboardNode.tsx:    const relativeErrors = filteredMetrics.map((m: any) => m.relative_error).filter(e => e !== null);
+src/components/aibvm/ValidationDashboardNode.tsx:    const biases = filteredMetrics.map((m: any) => m.bias).filter(b => b !== null);
+src/components/aibvm/ValidationDashboardNode.tsx:      outlierCount: filteredMetrics.filter((m: any) => m.is_outlier).length,
+src/components/aibvm/ValidationDashboardNode.tsx:      driftFlags: filteredMetrics.filter((m: any) => m.model_drift_flag).length
+src/components/aibvm/ValidationDashboardNode.tsx:    const reportData = validationMetrics.map((metric: any) => ({
+src/components/aibvm/ValidationDashboardNode.tsx:                      .filter((m: any) => m.biomarker_type === selectedBiomarker)
+src/components/aibvm/ValidationDashboardNode.tsx:                      .map((m: any) => m.study_id)
+src/components/aibvm/ValidationDashboardNode.tsx:                    const allStudyIds = [...new Set(measurements.map((m: any) => m.study_id))];
+src/components/aibvm/ValidationDashboardNode.tsx:            {validationMetrics.slice(0, 20).map((metric: any) => (
+src/components/aibvm/BiomarkerValidationNode.tsx:        const transformedEntries: ValidationEntry[] = dbEntries.map((entry: any) => ({
+src/components/aibvm/AdminNotificationNode.tsx:    setNotifications(notifications.map((n: any) => 
+src/components/aibvm/AdminNotificationNode.tsx:  const unreadCount = notifications.filter((n: any) => !n.is_read).length;
+src/components/aibvm/AdminNotificationNode.tsx:  const criticalCount = notifications.filter((n: any) => n.severity === 'critical').length;
+src/components/aibvm/AdminNotificationNode.tsx:              {notifications.map((notification: any) => (
+src/components/aibvm/ParticipantOnboardingNode.tsx:                        {labPartners.map((partner: any) => (
+src/components/aibvm/ParticipantOnboardingNode.tsx:              {participants.map((participant: any) => (
+src/components/aibvm/ParticipantOnboardingEnhanced.tsx:  const updateField = (field: keyof ParticipantData, value: any) => {
+src/components/aibvm/LabLinkageNode.tsx:      const mappedData = jsonData.map((row: any) => {
+src/components/aibvm/LabLinkageNode.tsx:                        {participants.map((participant: any) => (
+src/components/aibvm/LabLinkageNode.tsx:                  {labData.map((lab: any) => (
+src/components/aibvm/LabLinkageNode.tsx:                          {participants.map((participant: any) => (
+src/components/monitoring/ConfigureAdapterDialog.tsx:    } catch (err: any) {
+src/components/monitoring/ConfigureAdapterDialog.tsx:    } catch (err: any) {
+src/components/monitoring/ConfigureAdapterDialog.tsx:    } catch (err: any) {
+src/components/monitoring/ConfigureAdapterDialog.tsx:    } catch (err: any) {
+src/components/rpm-ccm/DeviceProvisioningPanel.tsx:      const updateData: any = { provision_status: status };
+src/components/rpm-ccm/ReferralIntakePanel.tsx:                  {parsedData.conditions.map((condition: any, index: number) => (
+src/components/rpm-ccm/WorkflowOrchestrationPanel.tsx:  const getNodeStatus = (workflow: any, nodeId: string) => {
+src/components/ai-lifestyle/EnhancedLifestyleRecommendations.tsx:      } catch (err: any) {
+src/components/ai-lifestyle/PyTorchLifestylePanel.tsx:      } catch (err: any) {
+src/components/ai-lifestyle/PyTorchLifestylePanel.tsx:    } catch (err: any) {
+src/components/ai-lifestyle/PyTorchLifestylePanel.tsx:  const handleFeedback = async (recommendationId: string, feedback: any) => {
+src/components/itsm/TicketManager.tsx:  const handleCreateTicket = async (ticketData: any) => {
+src/components/itsm/TicketDetailsDialog.tsx:  onUpdate: (ticketId: string, updates: any) => Promise<void>;
+src/components/itsm/CreateTicketDialog.tsx:  onSubmit: (ticketData: any) => Promise<void>;
+src/components/clinical-oversight/AuditDashboard.tsx:                      label={({ name, percent }: any) => `${name} ${((percent ?? 0) * 100).toFixed(0)}%`}
+src/components/healthlens/steps/ScanStep.tsx:  const handleScanComplete = (results: any) => {
+src/components/gracelink/GraceLinkAIFinetuning.tsx:              <Select value={specialization} onValueChange={(value: any) => setSpecialization(value)}>
+src/components/acuvital/cognitive/CognitiveTestBattery.tsx:    recognition.onresult = (event: any) => {
+src/components/acuvital/cognitive/CognitiveTestBattery.tsx:        .map((result: any) => result[0].transcript)
+src/components/acuvital/cognitive/CognitiveTestBattery.tsx:    recognition.onerror = (event: any) => {
+src/components/acuvital/panels/TwinsphereIntegrationPanel.tsx:  consent: any;
+src/components/acuvital/panels/AcuVitalsPanel.tsx:  bpData: any;
+src/components/acuvital/sqi/HRDiagnosticsPanel.tsx:  const handleConfigChange = (key: keyof HRPipelineConfig, value: any) => {
+src/components/acuvital/accuracy/AccuracyDashboard.tsx:  pipelineOutput?: any; // AccuracyPipelineOutput
+src/components/acuvital/synthetic/panels/CircadianTimeSeriesPanel.tsx:  loadECGBatch: (batchIndex: number) => Promise<{ ecgData: any[]; labels: ECGDerivedLabels[] }>;
+src/components/acuvital/synthetic/panels/PipelineValidationPanel.tsx:  loadECGBatch: (batchIndex: number) => Promise<{ ecgData: any[]; labels: ECGDerivedLabels[] }>;
+src/components/acuvital/synthetic/panels/FairnessAuditPanel.tsx:  loadECGBatch: (batchIndex: number) => Promise<{ ecgData: any[]; labels: ECGDerivedLabels[] }>;
+src/components/acuvital/synthetic/panels/NCESyntheticTrainingPanel.tsx:  saveNCEBatch?: (batchIndex: number, data: any[]) => Promise<boolean>;
+src/components/acuvital/orchestrator/SpectraSenseScanStep.tsx:  const handleScanComplete = (results: any) => {
+src/components/acuvital/circadian/panels/NudgingPanel.tsx:          {displayNudges.map((nudge: any) => {
+src/components/notifications/NotificationList.tsx:      const sb: any = supabase;
+src/components/notifications/NotificationList.tsx:          {notifications.map((n: any) => (
+src/components/notifications/NotificationSender.tsx:      const sb: any = supabase;
+src/components/notifications/NotificationSender.tsx:      const tpl = templates.find((t: any) => t.id === templateId);
+src/components/notifications/NotificationSender.tsx:      const sb: any = supabase;
+src/components/notifications/NotificationSender.tsx:              .filter((t: any) => t.id && String(t.id)?.trim() !== "")
+src/components/notifications/NotificationSender.tsx:              .map((t: any) => (
+src/components/notifications/NotificationDashboard.tsx:      const sb: any = supabase;
+src/components/notifications/NotificationTemplateManager.tsx:    mutationFn: async (tpl: any) => {
+src/components/notifications/NotificationTemplateManager.tsx:    mutationFn: async (tpl: any) => {
+src/components/notifications/NotificationTemplateManager.tsx:          {templates.map((tpl: any) =>
+src/components/onboarding/ProfileCompletionScreen.tsx:    } catch (error: any) {
+src/components/reports/AgenticWorkflowVisualization.tsx:  progress: any;
+src/components/reports/AgenticWorkflowVisualization.tsx:    const log = executionLog.find((l: any) => l.agent === agentId);
+src/components/reports/AgenticWorkflowVisualization.tsx:  const completedSteps = executionLog.filter((l: any) => l.success).length;
+src/components/reports/AgenticWorkflowVisualization.tsx:            const log = executionLog.find((l: any) => l.agent === step.id);
+src/components/reports/ReportViewer.tsx:  report: any;
+src/components/circadian/panels/context/CircadianPanelContext.tsx:  csvData: any;
+src/components/circadian/panels/context/CircadianPanelContext.tsx:  raiScore: any;
+src/components/circadian/panels/context/CircadianPanelContext.tsx:  chronotype: any;
+src/components/circadian/panels/context/CircadianPanelContext.tsx:  sessions: any[];
+src/components/circadian/panels/context/CircadianPanelContext.tsx:  nudges: any[];
+src/hooks/useWoundSessions.ts:      return (data || []).map((session: any) => {
+src/hooks/useDocumentIntelligence.ts:  structuredData?: any;
+src/hooks/useDocumentIntelligence.ts:  extractedEntities?: any;
+src/hooks/useIPadMacCamera.ts:    } catch (err: any) {
+src/hooks/usePersistentCamera.ts:    } catch (error: any) {
+src/hooks/useIOSCamera.ts:    } catch (err: any) {
+src/hooks/useSeniorAppointments.ts:      return data.map((apt: any) => {
+src/hooks/useDataFetching.ts:        } catch (fetchError: any) {
+src/hooks/useDataFetching.ts:    } catch (err: any) {
+src/hooks/usePaymentOperations.ts:export const usePaymentOperations = (setPricing: any, setServices: any) => {
+src/hooks/usePaymentOperations.ts:        setPricing(updatedPricingData.map((dbPricing: any) => ({
+src/hooks/usePaymentOperations.ts:    } catch (error: any) {
+src/hooks/usePaymentOperations.ts:        const convertedServices = updatedServicesData.map((dbService: any) => ({
+src/hooks/usePaymentOperations.ts:    } catch (error: any) {
+src/hooks/usePaymentOperations.ts:    } catch (error: any) {
+src/hooks/useSeniorCareMessages.ts:      return data.map((msg: any) => ({
+src/hooks/rbac/useRolePermissions.ts:    } catch (error: any) {
+src/hooks/rbac/useMenuPermissions.ts:    } catch (err: any) {
+src/hooks/rbac/useRolePermissionsPersistence.ts:    } catch (error: any) {
+src/hooks/usePendingThresholds.ts:    } catch (error: any) {
+src/hooks/usePendingThresholds.ts:    } catch (error: any) {
+src/hooks/usePendingThresholds.ts:    } catch (error: any) {
+src/hooks/useSupportAudit.ts:  metadata: any;
+src/hooks/useElderlyAgentOrchestration.ts:  elderlyProfile: any;
+src/hooks/useElderlyAgentOrchestration.ts:  const processForecuraAgent = async (agentConfig: any, elderlyProfile: any) => {
+src/hooks/useElderlyAgentOrchestration.ts:  const processBehaviorAgent = async (agentConfig: any, elderlyProfile: any) => {
+src/hooks/health-data/types.ts:  onSubmit: (formData: any) => Promise<boolean>;
+src/hooks/health-data/useMeasurements.ts:    } catch (error: any) {
+src/hooks/health-data/useMeasurements.ts:    } catch (error: any) {
+src/hooks/health-data/useLatestVitalFusionScan.ts:      } catch (err: any) {
+src/hooks/health-data/useBloodWork.ts:    } catch (error: any) {
+src/hooks/health-data/useBloodWork.ts:    } catch (error: any) {
+src/hooks/health-data/useComprehensiveHealthHistory.ts:  data: any;
+src/hooks/health-data/useVitalSigns.ts:    } catch (error: any) {
+src/hooks/health-data/useVitalSigns.ts:    } catch (error: any) {
+src/hooks/health-data/useVitalSigns.ts:    } catch (error: any) {
+src/hooks/health-data/useHealthDataHistory.ts:    } catch (error: any) {
+src/hooks/useStreamPersistentScanLogic.ts:  onComplete?: (results: any) => void;
+src/hooks/useStreamPersistentScanLogic.ts:  const processEnhancedBloodPressure = useCallback(async (signalData: number[], sampleRate: number, hr?: number, hrv?: any, spo2?: number) => {
+src/hooks/useStreamPersistentScanLogic.ts:  const processBioResilience = useCallback(async (rppgSignal: number[], heartRate: number, hrv: any, respirationRate: number) => {
+src/hooks/emr/useEMRSync.ts:    } catch (error: any) {
+src/hooks/emr/useEMRSettings.ts:      const updateData: any = {
+src/hooks/emr/useEMRSettings.ts:    } catch (error: any) {
+src/hooks/emr/useEMRConnection.ts:    } catch (error: any) {
+src/hooks/emr/useEMRConnection.ts:    } catch (error: any) {
+src/hooks/emr/useEMRConnection.ts:    } catch (error: any) {
+src/hooks/useDashboardSectionConfig.ts:      const mappedSections: DashboardSection[] = data.map((row: any) => ({
+src/hooks/useBiometricAuth.ts:        } catch (nativeError: any) {
+src/hooks/useBiometricAuth.ts:            } catch (timeoutError: any) {
+src/hooks/useBiometricAuth.ts:        } catch (nativeAuthError: any) {
+src/hooks/useBiometricAuth.ts:      const policy: any = (document as any).permissionsPolicy || (document as any).featurePolicy;
+src/hooks/useBiometricAuth.ts:    } catch (error: any) {
+src/hooks/useBiometricAuth.ts:        const policy: any = (document as any).permissionsPolicy || (document as any).featurePolicy;
+src/hooks/useBiometricAuth.ts:          const err: any = new Error('Biometric enrollment is blocked in embedded preview. Please open the app in a new tab and try again.');
+src/hooks/useBiometricAuth.ts:    } catch (error: any) {
+src/hooks/useBiometricAuth.ts:    } catch (error: any) {
+src/hooks/useBiometricAuth.ts:    } catch (error: any) {
+src/hooks/useSyntheticDocumentTraining.ts:  synthetic_content: any;
+src/hooks/useSyntheticDocumentTraining.ts:  extracted_entities: any;
+src/hooks/useSyntheticDocumentTraining.ts:  training_metadata: any;
+src/hooks/useThresholds.ts:    } catch (error: any) {
+src/hooks/useThresholds.ts:    } catch (error: any) {
+src/hooks/useFamilyHistory.ts:    } catch (err: any) {
+src/hooks/useFamilyHistory.ts:    } catch (err: any) {
+src/hooks/useFamilyHistory.ts:    } catch (err: any) {
+src/hooks/useFamilyHistory.ts:    } catch (err: any) {
+src/hooks/useProviderInformation.ts:  contact_details?: any;
+src/hooks/useProviderInformation.ts:    } catch (error: any) {
+src/hooks/useProviderInformation.ts:    } catch (error: any) {
+src/hooks/useProviderInformation.ts:    } catch (error: any) {
+src/hooks/useProviderInformation.ts:    } catch (error: any) {
+src/hooks/useDocumentIntelligence/types.ts:  extractedData?: any;
+src/hooks/useDocumentIntelligence/aiAnalysisService.ts:export const performAIAnalysis = async (ocrResult: any, metadata: DocumentMetadata): Promise<any> => {
+src/hooks/useDocumentIntelligence/aiAnalysisService.ts:export const extractStructuredData = async (analysisResult: any): Promise<any> => {
+src/hooks/useDocumentIntelligence/aiAnalysisService.ts:      fullText: analysisResult.entities.measurements?.map((m: any) => m.value).join('\n') || ''
+src/hooks/useBiomarkerData.ts:  const addReading = useCallback(async (readingData: any) => {
+src/hooks/useBiomarkerData.ts:      let result: { data: any; error: any };
+src/hooks/useAITriage.ts:    } catch (error: any) {
+src/hooks/useSyntheticImagingTraining.ts:  ground_truth_mask: any;
+src/hooks/useSyntheticImagingTraining.ts:  annotations: any;
+src/hooks/useSyntheticImagingTraining.ts:  training_metadata: any;
+src/hooks/biomarkers/utils.ts:export function convertSupabaseDataToBiomarkerReading(data: any): any {
+src/hooks/biomarkers/types.ts:    [key: string]: any;
+src/hooks/biomarkers/types.ts:    anomalies?: any[];
+src/hooks/biomarkers/useBioResilienceReadings.ts:  derived_features?: any;
+src/hooks/biomarkers/useBiomarkerReadings.ts:  const addReading = useCallback(async (readingData: any) => {
+src/hooks/biomarkers/useRiskAssessments.ts:const generateAIRecommendations = async (riskFactors: Record<string, any>, scores: any): Promise<string[]> => {
+src/hooks/biomarkers/useRiskAssessments.ts:const generateFallbackRecommendations = (riskFactors: Record<string, any>, scores: any): string[] => {
+src/hooks/useStablePersistentCamera.ts:        } catch (playError: any) {
+src/hooks/useStablePersistentCamera.ts:            const advancedConstraints: any[] = [];
+src/hooks/useStablePersistentCamera.ts:    } catch (err: any) {
+src/hooks/useStablePersistentCamera.ts:    } catch (err: any) {
+src/hooks/useRolePermissions.ts:    } catch (error: any) {
+src/hooks/useSocialHistory.ts:    } catch (err: any) {
+src/hooks/useSocialHistory.ts:    } catch (err: any) {
+src/hooks/useSocialHistory.ts:    } catch (err: any) {
+src/hooks/useSocialHistory.ts:    } catch (err: any) {
+src/hooks/useSocialHistory.ts:    } catch (err: any) {
+src/hooks/useCTMDataSeeder.ts:    } catch (error: any) {
+src/hooks/useCTMDataSeeder.ts:    } catch (error: any) {
+src/hooks/useSeniorManagement.ts:  requested_permissions: any;
+src/hooks/useSeniorManagement.ts:  approved_permissions?: any;
+src/hooks/useSeniorManagement.ts:  consent_scope: any;
+src/hooks/useSeniorManagement.ts:  approved_scope?: any;
+src/hooks/useSeniorManagement.ts:      const formattedSeniors = caregiverSeniorsData.map((item: any) => {
+src/hooks/useSeniorManagement.ts:    } catch (error: any) {
+src/hooks/useSeniorManagement.ts:    } catch (error: any) {
+src/hooks/useSeniorManagement.ts:    consentScope: any,
+src/hooks/useSeniorManagement.ts:    } catch (error: any) {
+src/hooks/useSeniorManagement.ts:    permissions: any
+src/hooks/useSeniorManagement.ts:    } catch (error: any) {
+src/hooks/useSeniorManagement.ts:    } catch (error: any) {
+src/hooks/useSeniorManagement.ts:    } catch (error: any) {
+src/hooks/useProfileUpdate.ts:export const useProfileUpdate = (profileData: any, setProfileData: (data: any) => void) => {
+src/hooks/useProfileUpdate.ts:  const updateProfileData = async (sectionKey: string, newData: any) => {
+src/hooks/useProfileUpdate.ts:        setProfileData((prev: any) => ({
+src/hooks/useProfileUpdate.ts:      let updateData: any;
+src/hooks/useProfileUpdate.ts:      setProfileData((prev: any) => {
+src/hooks/useProfileUpdate.ts:    } catch (error: any) {
+src/hooks/useSeniorRecipientsWithFamily.ts:        seniorIds = relationships.map((r: any) => r.senior_id);
+src/hooks/useSeniorRecipientsWithFamily.ts:          seniorIds = allProfiles.map((p: any) => p.id);
+src/hooks/usePaymentProviders.ts:  const convertDbProviderToPaymentProvider = (dbProvider: any): PaymentProvider => {
+src/hooks/usePaymentProviders.ts:    } catch (error: any) {
+src/hooks/usePaymentProviders.ts:    } catch (error: any) {
+src/hooks/usePaymentProviders.ts:    } catch (error: any) {
+src/hooks/usePaymentProviders.ts:    } catch (error: any) {
+src/hooks/usePaymentProviders.ts:    } catch (error: any) {
+src/hooks/useSubscriptions.ts:const convertDatabaseSubscription = (dbSub: any): Subscription => {
+src/hooks/useSubscriptions.ts:    } catch (error: any) {
+src/hooks/useSubscriptions.ts:    } catch (error: any) {
+src/hooks/useSubscriptions.ts:    } catch (error: any) {
+src/hooks/useNurseShiftHandovers.ts:  patient_summaries?: any;
+src/hooks/useNurseShiftHandovers.ts:    } catch (error: any) {
+src/hooks/useNurseShiftHandovers.ts:    } catch (error: any) {
+src/hooks/useNurseShiftHandovers.ts:    } catch (error: any) {
+src/hooks/multi-scan/useParticipantScans.ts:const mapAcuVitalOutputsToReading = (outputs: any[], scanTimestamp?: string) => {
+src/hooks/multi-scan/useCloudSync.ts:    scanData: any,
+src/hooks/useCleanCamera.ts:    } catch (err: any) {
+src/hooks/useSecureProfileFetch.ts:    } catch (error: any) {
+src/hooks/useAiServicePermissions.ts:        (perm: any) => perm.service_module === serviceModule && perm.enabled
+src/hooks/useAiServicePermissions.ts:          ? modulePermissions.tab_permissions.filter((tab: any): tab is string => typeof tab === 'string')
+src/hooks/useAIDiseaseData.ts:      } catch (err: any) {
+src/hooks/ai-neuropsych/useNeuropsychAssessments.ts:  facial_data?: any;
+src/hooks/ai-neuropsych/useNeuropsychAssessments.ts:  rppg_data?: any;
+src/hooks/ai-neuropsych/useNeuropsychAssessments.ts:  emotion_map?: any;
+src/hooks/ai-neuropsych/useNeuropsychAssessments.ts:  speech_analysis?: any;
+src/hooks/ai-neuropsych/useNeuropsychAssessments.ts:  eeg_analysis?: any;
+src/hooks/ai-neuropsych/useNeuropsychAssessments.ts:  metadata?: any;
+src/hooks/ai-neuropsych/useNeuroPsychReferenceRanges.ts:function isNeuroPsychIndexReferenceRange(obj: any): obj is NeuroPsychIndexReferenceRange {
+src/hooks/ai-neuropsych/useAuditLogger.ts:    details?: any
+src/hooks/ai-neuropsych/useNeuropsychLLMConfig.ts:  config_metadata?: any;
+src/hooks/useAgenticECG.ts:  ecgData: any;
+src/hooks/useSyntheticPipelinePersistence.ts:  saveNCEBatch: (batchIndex: number, nceData: any[]) => Promise<boolean>;
+src/hooks/useSyntheticPipelinePersistence.ts:    nceData: any[]
+src/hooks/impact-analyzer/useSyntheticImpactAnalysis.ts:  pipelineRun: any,
+src/hooks/impact-analyzer/useSyntheticImpactAnalysis.ts:  remediationJob: any,
+src/hooks/impact-analyzer/useSyntheticImpactAnalysis.ts:  coefficient: any,
+src/hooks/impact-analyzer/useSyntheticImpactAnalysis.ts:  allJobs: any[]
+src/hooks/impact-analyzer/useSyntheticImpactAnalysis.ts:function computeParameterStability(coefficient: any, fairnessReport: any): ParameterStabilityResult {
+src/hooks/impact-analyzer/useSyntheticImpactAnalysis.ts:function computeRepresentationConsistency(fairnessReport: any): RepresentationConsistencyResult {
+src/hooks/impact-analyzer/useSyntheticImpactAnalysis.ts:function computeInferenceOutput(validationResult: any, fairnessReport: any): InferenceOutputResult {
+src/hooks/impact-analyzer/useSyntheticImpactAnalysis.ts:function computeConfidenceUncertainty(fairnessReport: any, remediationJob: any): ConfidenceUncertaintyResult {
+src/hooks/impact-analyzer/useSyntheticImpactAnalysis.ts:function computeFairnessReverification(fairnessReport: any): FairnessReverificationResult {
+src/hooks/impact-analyzer/useSyntheticImpactAnalysis.ts:function computeSyntheticSensitivity(jobs: any[], pipelineRun: any): SyntheticSensitivityResult {
+src/hooks/impact-analyzer/useSyntheticImpactAnalysis.ts:function computeAblationProof(validationResult: any, fairnessReport: any): AblationProofResult {
+src/hooks/impact-analyzer/useSyntheticImpactAnalysis.ts:  pipelineRun: any
+src/hooks/impact-analyzer/useSyntheticImpactAnalysis.ts:  pipelineRun: any,
+src/hooks/impact-analyzer/useSyntheticImpactAnalysis.ts:  coefficient: any,
+src/hooks/impact-analyzer/useSyntheticImpactAnalysis.ts:  fairnessReport: any
+src/hooks/useOptimizedCamera.ts:    optimalSettings: any;
+src/hooks/useOptimizedCamera.ts:    } catch (err: any) {
+src/hooks/vitalfusion/useVFSE.ts:  baseline: any | null;
+src/hooks/usePatientNotifications.ts:    } catch (e: any) {
+src/hooks/useSymptomAssessments.ts:  ai_analysis?: any;
+src/hooks/useSymptomAssessments.ts:    } catch (error: any) {
+src/hooks/useSkinGPTLLMFinetuning.ts:  metrics_history: any[];
+src/hooks/useSkinGPTLLMFinetuning.ts:  differential_diagnoses: any[];
+src/hooks/useSkinGPTLLMFinetuning.ts:  compliance_tags: any[];
+src/hooks/useSkinGPTLLMFinetuning.ts:  differential_diagnosis: any[];
+src/hooks/useSkinGPTLLMFinetuning.ts:const convertJsonToRecord = (jsonValue: any): Record<string, any> => {
+src/hooks/useSkinGPTLLMFinetuning.ts:const convertJsonToArray = (jsonValue: any): any[] => {
+src/hooks/useThresholdAlerts.ts:    } catch (error: any) {
+src/hooks/useThresholdAlerts.ts:    } catch (error: any) {
+src/hooks/useStreamPersistentCamera.ts:    } catch (err: any) {
+src/hooks/useAppleHealthKit.ts:    } catch (error: any) {
+src/hooks/useAppleHealthKit.ts:    } catch (error: any) {
+src/hooks/useAppleHealthKit.ts:    } catch (error: any) {
+src/hooks/useAppleHealthKit.ts:    } catch (error: any) {
+src/hooks/useAppleHealthKit.ts:    } catch (error: any) {
+src/hooks/useAppleHealthKit.ts:  const data: any[] = [];
+src/hooks/useWoundPatients.ts:      return (patients || []).map((patient: any) => {
+src/hooks/useWoundPatients.ts:        const latestSession = sessions.sort((a: any, b: any) => 
+src/hooks/useITSMData.ts:  diagnostic_data: any;
+src/hooks/useITSMData.ts:  ai_classification: any;
+src/hooks/useClinicalOversightInput.ts:          const rawMeds: MedicationRecord[] = (medsData ?? []).map((m: any) => ({
+src/hooks/useContinuousLearning.ts:  const applyCalibrationToMeasurement = (rawMeasurement: any) => {
+src/hooks/useEcgLlmFinetuning.ts:  metrics_history: any[];
+src/hooks/useBiomarkerTrendsData.ts:export const useBiomarkerTrendsData = (readings?: any[]) => {
+src/hooks/useGraceLinkPhi4.ts:const typeSessions = (data: any[]): GraceLinkPhi4FineTuningSession[] => {
+src/hooks/useGraceLinkPhi4.ts:const typeTrainingData = (data: any[]): GraceLinkPhi4TrainingData[] => {
+src/hooks/useGraceLinkPhi4.ts:const typeInferenceResults = (data: any[]): GraceLinkPhi4InferenceResult[] => {
+src/hooks/useGraceLinkPhi4.ts:const typeAgentConfigs = (data: any[]): GraceLinkPhi4AgentConfig[] => {
+src/hooks/useGraceLinkPhi4.ts:const castSession = (session: any): GraceLinkPhi4FineTuningSession => ({
+src/hooks/useGraceLinkPhi4.ts:const castAgentConfig = (config: any): GraceLinkPhi4AgentConfig => ({
+src/hooks/useGraceLinkPhi4.ts:  const generateAnticipatedNudge = async (scenario: any) => {
+src/hooks/useRiskScoreHistory.ts:  const jsonToStringArray = (jsonData: any): string[] => {
+src/hooks/useLiveWellBeingScore.ts:      function calculateDiagnosticScore(labResults: any[], radiologyData: any[], cancerMarkers: any[]) {
+src/hooks/useLiveWellBeingScore.ts:      function calculateClinicalScore(encounters: any[], clinicalNotes: any[]) {
+src/hooks/profile/useSectionDataUpdate.ts:  const preparePersonalData = (profileData: any, newData: any, avatarUrl?: string | null) => {
+src/hooks/profile/useSectionDataUpdate.ts:  const prepareClinicalData = (profileData: any, newData: any) => {
+src/hooks/profile/useSectionDataUpdate.ts:  const prepareContactData = (newData: any) => {
+src/hooks/profile/useSectionDataUpdate.ts:  const prepareInsuranceData = (profileData: any, newData: any) => {
+src/hooks/profile/useSectionDataUpdate.ts:  const preparePreferencesData = (profileData: any, newData: any) => {
+src/hooks/profile/useSectionDataUpdate.ts:  const prepareAccessData = (profileData: any, newData: any) => {
+src/hooks/profile/useSectionDataUpdate.ts:  const prepareIntegrationsData = (profileData: any, newData: any) => {
+src/hooks/profile/useSectionDataUpdate.ts:  const submitProfileUpdate = async (userId: string, updateData: any) => {
+src/hooks/profile/useProfileAvatarUpdate.ts:  const updateProfileAvatar = async (user: any, avatarFile: File | null) => {
+src/hooks/profile/useProfileAvatarUpdate.ts:    } catch (error: any) {
+src/hooks/useWoundStats.ts:      const highRiskCount = patients.filter((p: any) => {
+src/hooks/useWoundStats.ts:        (r: any) => r.healing_trajectory === 'good' || r.healing_trajectory === 'moderate'
+src/hooks/ai-cancer/useCancerIntelligence.ts:  organ_specific_risks: any;
+src/hooks/ai-cancer/useCancerIntelligence.ts:  carelink_routing: any;
+src/hooks/ai-cancer/useCancerLLMTuning.ts:  performance_metrics: any;
+src/hooks/ai-cancer/useCancerLLMTuning.ts:  model_artifacts: any;
+src/hooks/ai-cancer/useCancerLLMTuning.ts:  cultural_adaptation_params: any;
+src/hooks/ai-cancer/useCancerLLMTuning.ts:  dignity_calibration: any;
+src/hooks/ai-cancer/useCancerRiskTrends.ts:  intervention_impact: any;
+src/hooks/ai-cancer/useCancerRiskTrends.ts:  lifestyle_changes: any;
+src/hooks/ai-cancer/useCancerRiskTrends.ts:  seasonal_adjustments: any;
+src/hooks/useAvatarUpload.ts:    } catch (error: any) {
+src/hooks/useAndroidCamera.ts:    } catch (error: any) {
+src/hooks/useAndroidCamera.ts:        } catch (playError: any) {
+src/hooks/anthropometry/useAnthropometry.ts:    } catch (err: any) {
+src/hooks/anthropometry/useAnthropometry.ts:    const measurements: any[] = [];
+src/hooks/anthropometry/useAnthropometry.ts:    } catch (err: any) {
+src/hooks/useClinicalData.tsx:  const filterBySource = (data: any[]) => {
+src/hooks/useUniversalConsent.ts:        const familyUserIds = familyApprovals.map((f: any) => f.family_member_id).filter(Boolean);
+src/hooks/useUniversalConsent.ts:            const member = familyApprovals.find((f: any) => f.family_member_id === p.id);
+src/hooks/pti/usePTIData.ts:          const bandValues = Object.values(bands).filter((b: any) => typeof b?.confidence === 'number');
+src/hooks/pti/usePTIData.ts:          const avgConfidence = bandValues.reduce((sum: number, b: any) => sum + (b.confidence || 0), 0);
+src/hooks/useCartLogic.ts:export const useCartLogic = (services: any[]) => {
+src/hooks/useCartLogic.ts:  const handleAddToCart = (serviceId: string, isTrialMode = false, getPricingForService: any, settings: any) => {
+src/hooks/useWearableData.ts:    } catch (error: any) {
+src/hooks/useWearableData.ts:    } catch (error: any) {
+src/hooks/useWearableData.ts:    } catch (error: any) {
+src/hooks/useWearables.ts:    } catch (error: any) {
+src/hooks/useWearables.ts:    } catch (error: any) {
+src/hooks/useWearables.ts:    } catch (error: any) {
+src/hooks/useWearables.ts:    } catch (error: any) {
+src/hooks/useWearables.ts:    } catch (error: any) {
+src/hooks/useWearables.ts:    } catch (error: any) {
+src/hooks/useWearables.ts:    } catch (error: any) {
+src/hooks/useWearables.ts:    } catch (error: any) {
+src/hooks/useReportGeneration.ts:    } catch (err: any) {
+src/hooks/useEcgMlTraining.ts:const safeJsonToRecord = (json: any): Record<string, any> => {
+src/hooks/useEcgMlTraining.ts:const transformConfig = (data: any): MLTrainingConfig => ({
+src/hooks/useEcgMlTraining.ts:const transformSession = (data: any): MLTrainingSession => ({
+src/hooks/useNurseIncidentReports.ts:  metadata?: any;
+src/hooks/useNurseIncidentReports.ts:    } catch (error: any) {
+src/hooks/useNurseIncidentReports.ts:    } catch (error: any) {
+src/hooks/useNurseIncidentReports.ts:    } catch (error: any) {
+src/hooks/disease-progression/useEnableAllDiseases.ts:    } catch (err: any) {
+src/hooks/disease-progression/useCVDDataAvailability.ts:  [key: string]: any;
+src/hooks/disease-progression/types.ts:  data: any[];
+src/hooks/disease-progression/types.ts:  data: any[];
+src/hooks/disease-progression/useCOPDData.ts:  data: any;
+src/hooks/disease-progression/copd/vitalSignsAnalyzer.ts:export const analyzeVitalSigns = (healthPrescreeningData: any[], vitalSignsData: any[]) => {
+src/hooks/disease-progression/copd/aqiAnalyzer.ts:export const analyzeAQI = (occupationEnvironmentData: any[]) => {
+src/hooks/disease-progression/copd/symptomsAnalyzer.ts:  encountersData: any[], 
+src/hooks/disease-progression/copd/symptomsAnalyzer.ts:  clinicalNotesData: any[], 
+src/hooks/disease-progression/copd/symptomsAnalyzer.ts:  diagnosesData: any[], 
+src/hooks/disease-progression/copd/symptomsAnalyzer.ts:  allergiesData: any[]
+src/hooks/disease-progression/copd/medicationAnalyzer.ts:export const analyzeMedications = (medicationsData: any[], immunizationsData: any[]) => {
+src/hooks/disease-progression/copd/smokingAnalyzer.ts:export const analyzeSmoking = (socialHistoryData: any[]) => {
+src/hooks/disease-progression/copd/types.ts:  value?: any;
+src/hooks/disease-progression/copd/fieldBuilder.ts:  allergiesData: any[],
+src/hooks/disease-progression/copd/fieldBuilder.ts:  encountersData: any[],
+src/hooks/disease-progression/copd/fieldBuilder.ts:  tobaccoChewingData: any,
+src/hooks/disease-progression/copd/fieldBuilder.ts:  lungDiseases: any[],
+src/hooks/disease-progression/copd/fieldBuilder.ts:  respiratoryMeds: any[],
+src/hooks/disease-progression/copd/fieldBuilder.ts:  covidVaccines: any[]
+src/hooks/disease-progression/usePrediabetesDataAvailability.ts:  [key: string]: any;
+src/hooks/disease-progression/useUpdateApiConfig.ts:    } catch (error: any) {
+src/hooks/disease-progression/useLiverDataAvailability.ts:  [key: string]: any;
+src/hooks/useSeniorOnboarding.ts:    } catch (error: any) {
+src/hooks/useSeniorOnboarding.ts:    } catch (error: any) {
+src/hooks/useSeniorOnboarding.ts:    } catch (error: any) {
+src/hooks/useSeniorOnboarding.ts:    } catch (error: any) {
+src/hooks/cvd-assessment/parseCVDResponse.ts:export function parseCVDResponse(responseData: any): CVDAssessmentResult | null {
+src/hooks/useAIInterpretation.ts:  const generate = useCallback(async (data: any) => {
+src/hooks/useFacialRecordingCamera.ts:    } catch (err: any) {
+src/hooks/useFacialRecordingCamera.ts:    } catch (err: any) {
+src/hooks/aibvm/useAIBVM.ts:  medical_history?: any;
+src/hooks/aibvm/useAIBVM.ts:  medications?: any[];
+src/hooks/aibvm/useAIBVM.ts:  regulatory_approval_info?: any;
+src/hooks/aibvm/useAIBVM.ts:  sensor_data?: any;
+src/hooks/aibvm/useAIBVM.ts:  environmental_data?: any;
+src/hooks/aibvm/useAIBVM.ts:  qc_checks?: any;
+src/hooks/aibvm/useAIBVM.ts:  lab_reference_values: any;
+src/hooks/aibvm/useAIBVM.ts:  lab_methods: any;
+src/hooks/aibvm/useAIBVM.ts:  processing_metadata: any;
+src/hooks/aibvm/useAIBVM.ts:    } catch (error: any) {
+src/hooks/aibvm/useAIBVM.ts:    } catch (error: any) {
+src/hooks/aibvm/useAIBVM.ts:    } catch (error: any) {
+src/hooks/aibvm/useAIBVM.ts:    } catch (error: any) {
+src/hooks/aibvm/useAIBVM.ts:    } catch (error: any) {
+src/hooks/aibvm/useAIBVM.ts:    } catch (error: any) {
+src/hooks/aibvm/useAIBVM.ts:    } catch (error: any) {
+src/hooks/aibvm/useAIBVM.ts:    } catch (error: any) {
+src/hooks/aibvm/useAIBVM.ts:    } catch (error: any) {
+src/hooks/aibvm/useAIBVM.ts:    } catch (error: any) {
+src/hooks/aibvm/useAIBVM.ts:    } catch (error: any) {
+src/hooks/aibvm/useAIBVM.ts:    } catch (error: any) {
+src/hooks/aibvm/useAIBVM.ts:  const createLabPartner = useCallback(async (partnerData: any) => {
+src/hooks/aibvm/useAIBVM.ts:    } catch (error: any) {
+src/hooks/aibvm/useAIBVM.ts:  const createAuditLog = useCallback(async (auditData: any) => {
+src/hooks/aibvm/useAIBVM.ts:    } catch (error: any) {
+src/hooks/aibvm/useAIBVM.ts:    } catch (error: any) {
+src/hooks/aibvm/useAIBVM.ts:  const createSyncStatus = useCallback(async (syncData: any) => {
+src/hooks/aibvm/useAIBVM.ts:    } catch (error: any) {
+src/hooks/aibvm/useAIBVM.ts:    } catch (error: any) {
+src/hooks/aibvm/useAIBVM.ts:    } catch (error: any) {
+src/hooks/aibvm/useAIBVM.ts:    } catch (error: any) {
+src/hooks/aibvm/useAIBVM.ts:    } catch (error: any) {
+src/hooks/aibvm/useAIBVM.ts:    } catch (error: any) {
+src/hooks/aibvm/useAIBVM.ts:    } catch (error: any) {
+src/hooks/aibvm/useAIBVM.ts:    } catch (error: any) {
+src/hooks/aibvm/useAIBVM.ts:    } catch (error: any) {
+src/hooks/regional-settings/useSettingsData.ts:    } catch (error: any) {
+src/hooks/regional-settings/useSettingsData.ts:      const profileUpdateData: any = {};
+src/hooks/regional-settings/useSettingsData.ts:    } catch (error: any) {
+src/hooks/useEnhancedScanInterface.ts:  onScanComplete?: (results: any) => void;
+src/hooks/useEnhancedScanInterface.ts:  const enhancedScanComplete = useCallback(async (results: any) => {
+src/hooks/useOfflineBiomarkers.ts:  const saveOfflineScan = useCallback(async (scanData: any): Promise<string | null> => {
+src/hooks/usePaymentHandlers.ts:  updateServicePricing: any,
+src/hooks/usePaymentHandlers.ts:  startTrial: any
+src/hooks/ml-training/useMLTrainingImpact.ts:    } catch (err: any) {
+src/hooks/usePaymentData.ts:    } catch (error: any) {
+src/hooks/usePaymentData.ts:    } catch (error: any) {
+src/hooks/usePaymentData.ts:    } catch (error: any) {
+src/hooks/usePaymentData.ts:    } catch (error: any) {
+src/hooks/useThresholdChecker.ts:    } catch (error: any) {
+src/hooks/useRBAC.ts:    } catch (error: any) {
+src/hooks/useRBAC.ts:  const logDataAccess = async (patientId: string, dataType: string, details: any = {}) => {
+src/hooks/useNurseVitalReadings.ts:    } catch (error: any) {
+src/hooks/useNurseVitalReadings.ts:    } catch (error: any) {
+src/hooks/acuvital/useRealtimeVoice.ts:  const handleRealtimeEvent = useCallback((msg: any) => {
+src/hooks/acuvital/useTwinsphereIntegration.ts:    onError: (error: any) => {
+src/hooks/acuvital/useTwinsphereIntegration.ts:    onError: (error: any) => {
+src/hooks/acuvital/useTwinsphereIntegration.ts:    onError: (error: any) => {
+src/hooks/acuvital/useTwinsphereIntegration.ts:    onError: (error: any) => {
+src/hooks/acuvital/useAcuVitalPipeline.ts:    const outputs: any[] = [];
+src/hooks/acuvital/useAcuVitalPipeline.ts:  const outputs: any[] = [];
+src/hooks/acuvital/useCalibrationState.ts:export function useCalibrationState(profileData?: any, comorbidities?: any[]): UseCalibrationStateReturn {
+src/hooks/acuvital/useEBRAComputation.ts:function calculateBaseline(outputs: any[] | null): VitalBaseline | null {
+src/hooks/acuvital/useEBRAComputation.ts:function extractCurrentVitals(outputs: any[] | null): CurrentVitals | null {
+src/hooks/acuvital/useEBRAComputation.ts:function extractElectrolytes(anchors: any[] | null): ElectrolyteValues {
+src/hooks/acuvital/useEBRAComputation.ts:function countConsecutiveScans(scans: any[] | null): number {
+src/hooks/acuvital/useEBRAComputation.ts:function determineConfidenceLevel(scans: any[] | null, outputs: any[] | null): 'High' | 'Medium' | 'Low' | 'Insufficient' {
+src/hooks/acuvital/useEBRAComputation.ts:function checkMotionArtifacts(scans: any[] | null): boolean {
+src/hooks/useAgenticWorkflows.ts:  input_data: any;
+src/hooks/useAgenticWorkflows.ts:  workflow_config: any;
+src/hooks/useAgenticWorkflows.ts:  spectral_analysis: any;
+src/hooks/useAgenticWorkflows.ts:  biomarker_interpretation: any;
+src/hooks/useAgenticWorkflows.ts:  disease_progression_model: any;
+src/hooks/useAgenticWorkflows.ts:  fairness_audit: any;
+src/hooks/useAgenticWorkflows.ts:  clinical_recommendations: any;
+src/hooks/useAgenticWorkflows.ts:  const createWorkflow = useCallback(async (sessionName: string, inputData: any = {}) => {
+src/hooks/useRAIHistory.ts:        const formattedData: RAIHistoryData[] = data.map((score: any) => ({
+src/hooks/useEnhancedRPPGProcessing.ts:  lastLegacyResults: any;
+src/hooks/useEnhancedRPPGProcessing.ts:  biasCorrection: { applied: boolean; factors: any };
+src/hooks/useEnhancedRPPGProcessing.ts:    metadata?: any
+src/hooks/useEnhancedRPPGProcessing.ts:    metadata?: any
+src/hooks/useEnhancedRPPGProcessing.ts:    metadata?: any
+src/hooks/useRoleApprovals.ts:    } catch (error: any) {
+src/hooks/useRoleApprovals.ts:    } catch (error: any) {
+src/hooks/useRoleApprovals.ts:    } catch (error: any) {
+src/hooks/useRoleApprovals.ts:    } catch (error: any) {
+src/hooks/useReportTemplates.ts:    } catch (error: any) {
+src/hooks/useReportTemplates.ts:    } catch (error: any) {
+src/hooks/useReportTemplates.ts:    } catch (error: any) {
+src/hooks/useReportTemplates.ts:    } catch (error: any) {
+src/hooks/useProfileFetch.ts:      let lastError: any = null;
+src/hooks/useProfileFetch.ts:    } catch (error: any) {
+src/hooks/useConsentRequests.ts:    onError: (error: any) => {
+src/hooks/useConsentRequests.ts:    onError: (error: any) => {
+src/hooks/useSeniorMedications.ts:      const prescriberIds = [...new Set(medsData.map((m: any) => m.prescribed_by))];
+src/hooks/useSeniorMedications.ts:      return medsData.map((med: any) => {
+src/hooks/useSymptomAssessmentPrescreening.ts:    } catch (error: any) {
+src/hooks/useSymptomAssessmentPrescreening.ts:    } catch (error: any) {
+src/lib/ml/BiomarkerMLTrainer.ts:  metadata: any[];
+src/lib/ml/BiomarkerMLTrainer.ts:  async trainModel(config: any = {}): Promise<any> {
+src/lib/ml/BiomarkerMLTrainer.ts:  getTrainingDataInfo(): any {
+src/lib/ml/IndianPopulationBiomarkerTrainer.ts:    vitals: any,
+src/lib/ml/IndianPopulationBiomarkerTrainer.ts:    biomarkers: any
+src/modules/neuro/AdaptiveTherapyEngine.ts:  lastDiagnostics: any; // Attach outputs from NeuroDiagnosisEngine
+src/modules/neuro/AdaptiveTherapyEngine.ts:    [key: string]: any;
+src/modules/neuro/NeuroDiagnosisEngine.ts:    [key: string]: any;
+src/modules/neuro/NeuroDiagnosisEngine.ts:  patientMeta: any;
+src/modules/neuro/NeuroDiagnosisEngine.ts:    xaiFactors: Array<{ feature: string; value: any; weight: number; }>;
+src/modules/neuro/NeuroDiagnosisEngine.ts:      mainFactors: Array<{ feature: string; value: any; weight: number }>;
+src/pages/ForecuraSeniorCareHub.tsx:      testResults.forEach((result: any) => {
+src/pages/vital-signals/AcuVitalOnePage.tsx:  const handleScanComplete = (results: any) => {
+src/pages/auth/ResetPassword.tsx:    } catch (error: any) {
+src/pages/auth/MicrosoftCallback.tsx:      } catch (error: any) {
+src/pages/auth/ForgotPassword.tsx:    } catch (error: any) {
+src/pages/org/AICrewHealth.tsx:        const org = organizations.find((o: any) => o.id === orgId) as any;
+src/pages/org/AICrewHealth.tsx:      } catch (e: any) {
+src/pages/org/AICrewHealth.tsx:    const map = new Map<string, { readings: any[]; encounters: any[] }>();
+src/pages/org/AICrewHealth.tsx:    } catch (e: any) {
+src/pages/org/AICrewHealth.tsx:                          {group.readings.map((r: any) => (
+src/pages/org/AICrewHealth.tsx:                          {group.encounters.map((e: any) => (
+src/pages/org/MultiTenant.tsx:    } catch (error: any) {
+src/pages/org/MultiTenant.tsx:    } catch (error: any) {
+src/pages/org/AuditLogs.tsx:  details: any;
+src/pages/org/AuditLogs.tsx:    } catch (error: any) {
+src/pages/interop/emrIntegrations.tsx:  const handleUpdateSettings = (integration: any, emrInfo: EMRIntegrationInfo) => {
+src/pages/admin/CreateUsersUtil.tsx:        description: `Successfully created ${result.results.filter((r: any) => r.success).length} users and sent welcome emails.`});
+src/pages/admin/CreateUsersUtil.tsx:    } catch (error: any) {
+src/pages/admin/AIDeploymentsPage.tsx:    } catch (error: any) {
+src/pages/admin/AIDeploymentsPage.tsx:    } catch (error: any) {
+src/pages/admin/AIDeploymentsPage.tsx:    } catch (error: any) {
+src/pages/admin/QATwinPage.tsx:                    {gidcAuditLogs.map((log: any) => (
+src/pages/admin/TenantDeploymentOrchestratorPage.tsx:          {validationResults.results.map((result: any) => {
+src/pages/admin/TenantDeploymentOrchestratorPage.tsx:              {verificationResult.checks.map((check: any, i: number) => (
+src/pages/WoundCapturePage.tsx:  const handleCapture = async (imageData: string, metadata: any) => {
+src/pages/MFARequired.tsx:    } catch (error: any) {
+src/pages/MFARequired.tsx:    } catch (error: any) {
+src/pages/ai/biomarkers/context/BiomarkerContext.tsx:  addReading: (data: any) => Promise<boolean>;
+src/pages/ai/DiseaseProgression.tsx:  const handleUpdateSettings = async (newSettings: any) => {
+src/pages/ai/AICognitive.tsx:      testResults.forEach((result: any) => {
+src/pages/ai/biomarkers-multi/context/MultiScanContext.tsx:  participants: any[];
+src/pages/ai/asd-360/components/FusionResults.tsx:                {fusionResults.topRiskDrivers?.map((driver: any, index: number) => (
+src/pages/ai/asd-360/components/ReportsView.tsx:  const viewReport = (report: any) => {
+src/pages/ai/asd-360/components/ReportsView.tsx:  const downloadReport = (report: any) => {
+src/pages/ai/asd-360/components/ReportsView.tsx:              <Select value={reportType} onValueChange={(value: any) => setReportType(value)}>
+src/pages/ai/asd-360/components/MLFineTuning.tsx:  const injectSyntheticNoise = (data: any, noiseLevel: number) => {
+src/pages/ai/asd-360/components/MLFineTuning.tsx:      noisyData[key] = data[key].map((item: any) => {
+src/pages/ai/twinsphere/components/SimulationRunner.tsx:    onError: (error: any) => {
+src/pages/ai/twinsphere/components/SimulationRunner.tsx:  const updateParameters = (key: string, value: any) => {
+src/pages/ai/twinsphere/components/SimulationRunner.tsx:                {simulations.map((sim: any) => (
+src/pages/ai/twinsphere/components/PredictionsPanel.tsx:    onError: (error: any) => {
+src/pages/ai/twinsphere/components/LLMReportsPanel.tsx:    onError: (error: any) => {
+src/pages/ai/twinsphere/components/LLMReportsPanel.tsx:                {reports.map((report: any) => (
+src/pages/ai/twinsphere/hooks/useLongitudinalData.ts:function parseVitals(vitals: any): HistoricalScan['vitals'] {
+src/pages/ai/twinsphere/hooks/useLongitudinalData.ts:function parseMetabolic(metabolic: any): HistoricalScan['metabolic'] {
+src/pages/ai/twinsphere/hooks/useLongitudinalData.ts:        let scanOutputs: any[] = [];
+src/pages/ai/twinsphere/hooks/useLongitudinalData.ts:    data.scanOutputs.forEach((output: any) => {
+src/pages/ai/twinsphere/hooks/useLongitudinalData.ts:    const scans: HistoricalScan[] = data.scans.map((row: any) => {
+src/pages/ai/twinsphere/hooks/useLongitudinalData.ts:      outputs.forEach((o: any) => {
+src/pages/ai/twinsphere/hooks/useLongitudinalData.ts:    const clinicalVitals: ClinicalVitals[] = data.vitals.map((row: any) => ({
+src/pages/ai/twinsphere/hooks/useLongitudinalData.ts:    const labResults: LabResult[] = data.labResults.map((row: any) => ({
+src/pages/ai/twinsphere/hooks/useLongitudinalData.ts:    data.labBaselines.forEach((row: any) => {
+src/pages/ai/twinsphere/hooks/useTwinSphereModel.ts:    onError: (error: any) => {
+src/pages/ai/twinsphere/hooks/useTwinSphereModel.ts:    onError: (error: any) => {
+src/pages/ai/AIDermatology.tsx:  const handleAnalysisComplete = (analysis: any) => {
+src/pages/monitoring/ValidationDashboard.tsx:      const filters: any = { compute_stats: true, limit: 200 };
+src/pages/monitoring/IntegrationHubPage.tsx:    } catch (err: any) {
+src/pages/monitoring/BedsideLiveView.tsx:            .reduce((acc: any[], obs) => {
+src/pages/monitoring/BedsideLiveView.tsx:  const handleConfirmAction = async (eventType: 'confirm' | 'override' | 'flag' | 'reject', data: any) => {
+src/pages/monitoring/components/BlandAltmanChart.tsx:  const CustomTooltip = ({ active, payload }: any) => {
+src/pages/monitoring/components/BlandAltmanChart.tsx:            shape={(props: any) => {
+src/pages/monitoring/components/InsightMomentsPanel.tsx:  supportingSignals: Array<{ parameter: string; value: any; trend: string }>;
+src/pages/monitoring/components/InsightMomentsPanel.tsx:        setInsights((data || []).map((d: any) => ({
+src/pages/monitoring/components/DigitalTwinVisualization.tsx:            setPatients(data.map((d: any) => ({
+src/pages/monitoring/components/ClinicianConfirmDialog.tsx:  onConfirm: (eventType: 'confirm' | 'override' | 'flag' | 'reject', data: any) => void;
+src/pages/monitoring/components/ClinicianConfirmDialog.tsx:    const data: any = { notes };
+src/pages/monitoring/components/NewAdmissionDialog.tsx:      const admissionData: any = {
+src/pages/monitoring/components/NewAdmissionDialog.tsx:    } catch (error: any) {
+src/services/aiDermatologyService.ts:  ai_diagnoses?: any;
+src/services/aiDermatologyService.ts:  aiDiagnoses: any;
+src/services/syntheticSymptomDataService.ts:  symptom_profile: any;
+src/services/syntheticSymptomDataService.ts:  disease_mappings: any;
+src/services/syntheticSymptomDataService.ts:  severity_levels: any;
+src/services/syntheticSymptomDataService.ts:  diagnostic_uncertainty: any;
+src/services/syntheticSymptomDataService.ts:  qa_pairs: any[];
+src/services/syntheticSymptomDataService.ts:  medalpaca_features: any;
+src/services/syntheticSymptomDataService.ts:  pytorch_embeddings: any;
+src/services/syntheticSymptomDataService.ts:  fairness_metadata: any;
+src/services/syntheticSymptomDataService.ts:  generation_metadata: any;
+src/services/qaTwin/labGovernanceGuard.ts:    return data.map((row: any) => ({
+src/services/nudging/FWPRPersistenceService.ts:  static async saveSyntheticTrainingData(trainingData: any[]) {
+src/services/nudging/FWPRPersistenceService.ts:  static async getModelPerformanceByDemographic(demographicSegment: any) {
+src/services/nudging/FWPRPersistenceService.ts:    demographicSegment: any,
+src/services/nudging/FWPRPersistenceService.ts:    performanceMetrics: any,
+src/services/nudging/FWPRPersistenceService.ts:  private static calculateDemographicStats(data: any[]) {
+src/services/nudging/FWPRPersistenceService.ts:    const stats: any = {
+src/services/nudging/FoggWeightedPredictiveReinforcement.ts:  private calculateOptimalTiming(input: MultimodalInput, pytorchResult: any): number {
+src/services/nudging/FoggWeightedPredictiveReinforcement.ts:  private calculateConfidence(pytorchResult: any, input: MultimodalInput): number {
+src/services/nudging/FoggWeightedPredictiveReinforcement.ts:  private mapToPyTorchInput(userId: string, nudgeType: any, input: MultimodalInput, timeOfDay: number): any {
+src/services/nudging/FoggWeightedPredictiveReinforcement.ts:  async getDemographicInsights(demographic: any) {
+src/services/syntheticDataGenerator.ts:export function generateSyntheticBiomarkerData(options: SyntheticDataGeneratorOptions = {}): any {
+src/services/syntheticDataGenerator.ts:  const syntheticData: any = {
+src/services/syntheticDataGenerator.ts:    const biomarkerData: any = {
+src/services/enhancedSyntheticBiomarkerTrainingService.ts:    const syntheticData: any[] = [];
+src/services/enhancedSyntheticBiomarkerTrainingService.ts:  private static async saveSyntheticDataInBatches(syntheticData: any[]): Promise<void> {
+src/services/enhancedSyntheticBiomarkerTrainingService.ts:  private static getDistribution(data: any[], field: string): Record<string, number> {
+src/services/enhancedSyntheticBiomarkerTrainingService.ts:  private static getBiomarkerStats(data: any[], field: string): Record<string, number> {
+src/services/enhancedSyntheticBiomarkerTrainingService.ts:  private static getExtremeCaseSeverity(data: any[]): Record<string, number> {
+src/services/ecgBiomarkerService.ts:  anomalies_detected?: any[];
+src/services/socialHistoryService.ts:  const dbUpdates: any = {};
+src/services/comprehensiveMLOrchestrator.ts:    sessions: any[];
+src/services/comprehensiveMLOrchestrator.ts:    syntheticData: any[];
+src/services/comprehensiveMLOrchestrator.ts:    validationReports: any[];
+src/services/comprehensiveMLOrchestrator.ts:    calibrationPoints: any[];
+src/services/comprehensiveMLOrchestrator.ts:    trainingProgress: any[];
+src/services/comprehensiveMLOrchestrator.ts:    fineTuningSessions: any[];
+src/services/comprehensiveMLOrchestrator.ts:    interpretationModels: any[];
+src/services/comprehensiveMLOrchestrator.ts:  originalResults: any;
+src/services/comprehensiveMLOrchestrator.ts:  enhancedResults: any;
+src/services/comprehensiveMLOrchestrator.ts:    originalResults: any,
+src/services/comprehensiveMLOrchestrator.ts:  private static calculateHRVPerformance(sessions: any[]): Record<string, number> {
+src/services/comprehensiveMLOrchestrator.ts:  private static calculateFDACompliance(metrics: any[]): Record<string, number> {
+src/services/comprehensiveMLOrchestrator.ts:  private static calculateMLAccuracy(metrics: any[]): Record<string, number> {
+src/services/comprehensiveMLOrchestrator.ts:  private static calculateRAICompliance(sessions: any[]): Record<string, any> {
+src/services/comprehensiveMLOrchestrator.ts:  private static applyHRVEnhancement(originalHRV: number, performance: Record<string, number>): any {
+src/services/comprehensiveMLOrchestrator.ts:  private static applyFDAValidation(results: any, compliance: Record<string, number>): any {
+src/services/comprehensiveMLOrchestrator.ts:  private static applyCalibration(results: any, factors: Record<string, number>): any {
+src/services/comprehensiveMLOrchestrator.ts:  private static applyMLOptimizations(results: any, accuracy: Record<string, number>): any {
+src/services/comprehensiveMLOrchestrator.ts:  private static applyRAIFineTuning(results: any, compliance: Record<string, any>): any {
+src/services/extremeBiomarkerDetectionService.ts:    const syntheticData: any[] = [];
+src/services/mlFineTuningService.ts:  static subscribeToTrainingUpdates(sessionId: string, callback: (payload: any) => void) {
+src/services/mlFineTuningService.ts:  static subscribeToSessionUpdates(userId: string, callback: (payload: any) => void) {
+src/services/biomarkers/abseService.ts:    (outputs || []).forEach((o: any) => {
+src/services/biomarkers/abseService.ts:      scanOutputs.forEach((o: any) => {
+src/services/diseaseProgression/baseService.ts:      const updatePayload: any = {
+src/services/diseaseProgression/secureBaseService.ts:      const updatePayload: any = {
+src/services/diseaseProgression/copdService.ts:          riskFactors.respiratory_symptoms.map((s: any) => String(s)) : [],
+src/services/diseaseProgression/cvdService.ts:function mapAssessmentsToAICVDRiskModel(assessments: any[]): AICVDRiskModel[] {
+src/services/biomarkerFineTuningService.ts:    session: any
+src/services/biomarkerFineTuningService.ts:    currentValues: any,
+src/services/biomarkerFineTuningService.ts:    baselineValues: any,
+src/services/lifestyleApiService.ts:    return data.foods?.slice(0, 5).map((food: any) => ({
+src/services/lifestyleApiService.ts:      nf_calories: food.foodNutrients?.find((n: any) => n.nutrientName === 'Energy')?.value || 0,
+src/services/lifestyleApiService.ts:      nf_total_fat: food.foodNutrients?.find((n: any) => n.nutrientName === 'Total lipid (fat)')?.value || 0,
+src/services/lifestyleApiService.ts:      nf_saturated_fat: food.foodNutrients?.find((n: any) => n.nutrientName === 'Fatty acids, total saturated')?.value || 0,
+src/services/lifestyleApiService.ts:      nf_cholesterol: food.foodNutrients?.find((n: any) => n.nutrientName === 'Cholesterol')?.value || 0,
+src/services/lifestyleApiService.ts:      nf_sodium: food.foodNutrients?.find((n: any) => n.nutrientName === 'Sodium, Na')?.value || 0,
+src/services/lifestyleApiService.ts:      nf_total_carbohydrate: food.foodNutrients?.find((n: any) => n.nutrientName === 'Carbohydrate, by difference')?.value || 0,
+src/services/lifestyleApiService.ts:      nf_dietary_fiber: food.foodNutrients?.find((n: any) => n.nutrientName === 'Fiber, total dietary')?.value || 0,
+src/services/lifestyleApiService.ts:      nf_sugars: food.foodNutrients?.find((n: any) => n.nutrientName === 'Sugars, total including NLEA')?.value || 0,
+src/services/lifestyleApiService.ts:      nf_protein: food.foodNutrients?.find((n: any) => n.nutrientName === 'Protein')?.value || 0,
+src/services/lifestyleApiService.ts:      nf_potassium: food.foodNutrients?.find((n: any) => n.nutrientName === 'Potassium, K')?.value || 0})) || [];
+src/services/syntheticLifestyleDataService.ts:  lifestyle_profile?: any;
+src/services/syntheticLifestyleDataService.ts:  dietary_habits?: any;
+src/services/syntheticLifestyleDataService.ts:  physical_activity?: any;
+src/services/syntheticLifestyleDataService.ts:  sleep_cycles?: any;
+src/services/syntheticLifestyleDataService.ts:  mental_wellbeing?: any;
+src/services/syntheticLifestyleDataService.ts:  stress_levels?: any;
+src/services/syntheticLifestyleDataService.ts:  disease_risks?: any;
+src/services/syntheticLifestyleDataService.ts:  preventive_behaviors?: any;
+src/services/syntheticLifestyleDataService.ts:  food_preferences?: any;
+src/services/syntheticLifestyleDataService.ts:  religious_preferences?: any;
+src/services/syntheticLifestyleDataService.ts:  temporal_drift_data?: any;
+src/services/syntheticLifestyleDataService.ts:  seasonal_variations?: any;
+src/services/syntheticLifestyleDataService.ts:  age_transitions?: any;
+src/services/syntheticLifestyleDataService.ts:  cultural_behaviors?: any;
+src/services/syntheticLifestyleDataService.ts:  fairness_metadata?: any;
+src/services/syntheticLifestyleDataService.ts:  generation_metadata?: any;
+src/services/syntheticBiomarkerTrainingService.ts:  static async saveSyntheticDataset(dataset: any[]) {
+src/services/continuousLearningService.ts:    rawMeasurement: any,
+src/services/continuousLearningService.ts:    calibration: any
+src/services/continuousLearningService.ts:  ): any {
+src/services/forecura/pclIntegration.ts:  vitalData: any,
+src/services/forecura/pclIntegration.ts:): any {
+src/services/medicalTeamNotificationService.ts:  metadata?: any;
+src/services/offlineStorageService.ts:  async setItem(key: string, value: any): Promise<void> {
+src/services/ecgDeviceIntegrations.ts:    rawData: any
+src/services/ecgDeviceIntegrations.ts:  private static convertGEFormat(rawData: any): ECGDeviceData {
+src/services/ecgDeviceIntegrations.ts:  private static convertPhilipsFormat(rawData: any): ECGDeviceData {
+src/services/ecgDeviceIntegrations.ts:  private static convertAliveCorFormat(rawData: any): ECGDeviceData {
+src/services/aiHealthScoringService.ts:  private static calculateSnsPnsBalance(hrvPatterns: any) {
+src/services/vitalfusion/layeredCorrection/deltaMapping.ts:  const sum = recentHistory.reduce((acc: number, entry: any) => acc + entry.delta, 0);
+src/services/vitalfusion/hrCorrection/postProcessing/index.ts:    healthData?: any;
+src/services/vitalfusion/hrCorrection/hrCorrectionEngine.ts:  userHealthData?: any;
+src/services/vitalfusion/mlTrainingService.ts:    const calibrationMaps: any = {};
+src/services/vitalfusion/mlTrainingService.ts:    const computeFuncs: any = {
+src/services/vitalfusion/mlTrainingService.ts:  private static generateValidationReportData(validationData: SyntheticBiomarkerSample[], metrics: BiomarkerMetrics): any {
+src/services/vitalfusion/mlTrainingService.ts:    const computeFuncs: any = {
+src/services/vitalfusion/mlTrainingService.ts:    const thresholds: any = this.THRESHOLDS;
+src/services/vitalfusion/nodes/PipelineOrchestrator.ts:      const safeFeature = (obj: any, defaultConf = 0) => obj ?? { value: 0, confidence: defaultConf };
+src/services/vitalfusion/nodes/PipelineOrchestrator.ts:      const safeFeature = (obj: any) => obj ?? { value: 0, confidence: 0 };
+src/services/vitalfusion/nodes/PipelineOrchestrator.ts:      const safeElectrolyte = (obj: any) => obj ?? { value: 0, riskBand: 'normal' as const, confidence: 0 };
+src/services/vitalfusion/nodes/PipelineOrchestrator.ts:    const safeVal = (obj: any, prop: string = 'value', def: number = 0): number => 
+src/services/vitalfusion/pipelineAuditLogger.ts:    return (data || []).map((row: any) => ({
+src/services/vitalfusion/sqi/determinismLogger.ts:function computeHash(data: any): string {
+src/services/vitalfusion/sqi/determinismLogger.ts:  inputs: any,
+src/services/vitalfusion/sqi/emergencyPpgStabilization.ts:export function computeDeterministicHash(input: any): string {
+src/services/vitalfusion/sqi/cqiGating.ts:    passed: anyPassed,
+src/services/vitalfusion/sqi/faceFeatureSimple.ts:  faceROI: any,
+src/services/vitalfusion/sqi/faceFeatureSimple.ts:  frameData: any[]
+src/services/vitalfusion/boosters/orchestrator.ts:    rppgFeatures?: any
+src/services/vitalfusion/boosters/orchestrator.ts:  private async runBooster2(biomarkers: Record<string, { value: number; confidence: number }>, odSignals: any, rppgFeatures: any) {
+src/services/vitalfusion/boosters/orchestrator.ts:  private async runBooster4(biomarkers: Record<string, { value: number; confidence: number }>, odSignals: any) {
+src/services/vitalfusion/boosters/orchestrator.ts:  private async runBooster12(odSignals: any) {
+src/services/vitalfusion/boosters/types.ts:  rppgFeatures?: any;
+src/services/vitalfusion/boosters/types.ts:  facialFeatures?: any;
+src/services/vitalfusion/boosters/signalFingerprinting.ts:    rppgFeatures: any
+src/services/vitalfusion/boosters/signalFingerprinting.ts:    rppgFeatures: any,
+src/services/vitalfusion/boosters/signalFingerprinting.ts:    currentFeatures: any
+src/services/vitalfusion/boosters/signalFingerprinting.ts:    rppgFeatures: any
+src/services/vitalfusion/modelMonitoring.ts:  details: any;
+src/services/vitalfusion/modelMonitoring.ts:  private static getAllBaselines(): any {
+src/services/vitalfusion/modelMonitoring.ts:    details: any,
+src/services/vitalfusion/modelMonitoring.ts:  private static getSiteTrends(siteId: string): any {
+src/services/vitalfusion/vfseService.ts:  temporalFilterApplied: boolean; coherenceCorrectionsApplied: any[];
+src/services/vitalfusion/vfseService.ts:  stabilizeSignals(_s: any, _e?: any, _c?: any, _d?: any): VFSEResult {
+src/services/vitalfusion/vfseService.ts:export function stabilizeVFSignals(_s: any, _e?: any, _c?: any, _d?: any): VFSEResult {
+src/services/vitalfusion/governance/governanceOrchestrator.ts:  value?: any;
+src/services/vitalfusion/governance/repeatabilityValidator.ts:  previousOutput: any | null;
+src/services/vitalfusion/governance/repeatabilityValidator.ts:  currentOutput: any;
+src/services/vitalfusion/governance/repeatabilityValidator.ts:function calculateHash(value: any): string {
+src/services/vitalfusion/governance/repeatabilityValidator.ts:function calculateDeviation(prev: any, curr: any): number {
+src/services/vitalfusion/governance/repeatabilityValidator.ts:  inputs: any,
+src/services/vitalfusion/governance/repeatabilityValidator.ts:  currentOutput: any
+src/services/vitalfusion/governance/repeatabilityValidator.ts:  inputs: any,
+src/services/vitalfusion/governance/repeatabilityValidator.ts:  currentOutput: any
+src/services/vitalfusion/governance/repeatabilityValidator.ts:  output: any;
+src/services/vitalfusion/governance/repeatabilityValidator.ts:export function normalizeInputs(inputs: any): any {
+src/services/vitalfusion/governance/repeatabilityValidator.ts:  fn: (inputs: any) => T,
+src/services/vitalfusion/governance/repeatabilityValidator.ts:  inputs: any,
+src/services/vitalfusion/governance/domainIsolation.ts:  consumedValue: any | null;
+src/services/vitalfusion/governance/domainSqiRegistry.ts:  [key: string]: any;
+src/services/vitalfusion/vitalfusionEngine.ts:  [key: string]: any;
+src/services/vitalfusion/vitalfusionEngine.ts:  vitals?: any;
+src/services/vitalfusion/vitalfusionEngine.ts:  metabolic?: any;
+src/services/vitalfusion/vitalfusionEngine.ts:  electrolytes?: any;
+src/services/vitalfusion/vitalfusionEngine.ts:  renal?: any;
+src/services/vitalfusion/vitalfusionEngine.ts:  composite_scores?: any;
+src/services/vitalfusion/vitalfusionEngine.ts:  cognitive?: any;
+src/services/vitalfusion/vitalfusionEngine.ts:  biomarkers?: any;
+src/services/vitalfusion/vitalfusionEngine.ts:  signalQuality?: any;
+src/services/vitalfusion/vitalfusionEngine.ts:  compositeIndices?: any;
+src/services/vitalfusion/vitalfusionEngine.ts:  async process(_signals: any): Promise<VitalFusionEngineResult> {
+src/services/vitalfusion/vitalfusionEngine.ts:  async processMultiModal(_videoElement: any, _progressCallback?: any, _config?: any): Promise<VitalFusionOutput> {
+src/services/vitalfusion/spectraSense/labGovernance/types.ts:  calibrationState: any; // From NodeContext
+src/services/vitalfusion/mlCalibrationPersistence.ts:  dataset: any[],
+src/services/vitalfusion/mlCalibrationPersistence.ts:  valueExtractor: (item: any) => number | null
+src/services/cvdDataService.ts:  [key: string]: any;
+src/services/enhancedEcgService.ts:  escalation_rules: any[];
+src/services/enhancedEcgService.ts:  r_peaks_detected: any[];
+src/services/enhancedEcgService.ts:  detected_rhythms: any[];
+src/services/enhancedEcgService.ts:  abnormalities: any[];
+src/services/enhancedEcgService.ts:const safeJsonParse = (value: any, fallback: any = {}): any => {
+src/services/enhancedEcgService.ts:  private static parsePreprocessingConfig(data: any): EcgPreprocessingConfig {
+src/services/enhancedEcgService.ts:  private static parseRepresentationModel(data: any): EcgRepresentationModel {
+src/services/enhancedEcgService.ts:  private static parseClassificationConfig(data: any): EcgClassificationConfig {
+src/services/enhancedEcgService.ts:  private static parsePostprocessingConfig(data: any): EcgPostprocessingConfig {
+src/services/enhancedEcgService.ts:  private static parseEnhancedAnalysis(data: any): EnhancedEcgAnalysis {
+src/services/enhancedEcgService.ts:  private static parseImageAnalysis(data: any): EcgImageAnalysis {
+src/services/enhancedEcgService.ts:  private static parseLiveFeedSession(data: any): EcgLiveFeedSession {
+src/services/behavioral-economics/foggBehaviorModel.ts:  static getOptimalNudgeTiming(userBehaviorPattern: any): string {
+src/services/behavioral-economics/nudgeGenerator.ts:  static generateMotivationScore(userProfile: any, nudgeType: string): number {
+src/services/fdaModelFineTuner.ts:  exportModel(sessionId: string): { success: boolean; modelData?: any; error?: string } {
+src/services/aiApiProxyService.ts:  data?: any;
+src/services/monitoringService.ts:  connectivity?: any[];
+src/services/riskAssessmentService.ts:  risk_factors: any;
+src/services/riskAssessmentService.ts:  biomarkers: any;
+src/services/riskAssessmentService.ts:  recommendations: any;
+src/services/riskAssessmentService.ts:  riskFactors: any = {},
+src/services/riskAssessmentService.ts:  biomarkers: any = {},
+src/services/riskAssessmentService.ts:  recommendations: any = {}
+src/services/advancedDermatologyService.ts:  static async createMultispectralAnalysis(userId: string, dermatologyAnalysisId: string, analysisData: any) {
+src/services/advancedDermatologyService.ts:  static async createEdgeClassification(userId: string, dermatologyAnalysisId: string, analysisData: any) {
+src/services/advancedDermatologyService.ts:  static async createTemporalMonitoring(userId: string, analysisData: any) {
+src/services/advancedDermatologyService.ts:  static async createBiasAwareRisk(userId: string, analysisData: any) {
+src/services/ai-symptoms/enhancedPytorchMedalpacaService.ts:    ai_response: any;
+src/services/ai-symptoms/enhancedPytorchMedalpacaService.ts:    neural_correlates: any;
+src/services/ai-symptoms/enhancedPytorchMedalpacaService.ts:    proprietary_features: any;
+src/services/ai-symptoms/medalpacaService.ts:    ai_response: any;
+src/services/ai-symptoms/medalpacaService.ts:  static async getSelfCareGuidance(symptoms: string[], userProfile?: any): Promise<string[]> {
+src/services/ai-symptoms/assessmentService.ts:    symptoms: any;
+src/services/ai-symptoms/assessmentService.ts:    ai_analysis: any; // Enhanced to support PyTorch Medalpaca fields
+src/services/ai-symptoms/pytorchMedalpacaService.ts:    ai_response: any;
+src/services/ai-symptoms/pytorchMedalpacaService.ts:    neural_correlates: any;
+src/services/ai-symptoms/pytorchMedalpacaService.ts:  static async getPyTorchEnhancedGuidance(symptoms: string[], userProfile?: any): Promise<{
+src/services/ai-symptoms/pytorchMedalpacaService.ts:    neural_insights: any;
+src/services/ai-symptoms/types.ts:  temporal_patterns?: any;
+src/services/ai-symptoms/types.ts:  multimodal_validation?: any;
+src/services/ai-symptoms/types.ts:  agentic_questions?: any;
+src/services/ai-symptoms/types.ts:  causal_reasoning?: any;
+src/services/ai-symptoms/types.ts:  sdoh_factors?: any;
+src/services/ai-symptoms/proprietaryAnalysisService.ts:  private static calculateTemporalCorrelation(trends: any[]): number {
+src/services/ai-symptoms/proprietaryAnalysisService.ts:  private static generateTemporalInsights(trends: any[]): string[] {
+src/services/ai-symptoms/proprietaryAnalysisService.ts:  private static calculateValidationScore(analysis: any, biomarkers: any): number {
+src/services/ai-symptoms/proprietaryAnalysisService.ts:  private static correlateBiomarkers(analysis: any, biomarkers: any): any {
+src/services/ai-symptoms/proprietaryAnalysisService.ts:  private static generateSmartQuestions(analysis: any, symptoms: string[]): string[] {
+src/services/ai-symptoms/proprietaryAnalysisService.ts:  private static analyzeSDOHFactors(profile: any): any {
+src/services/ai-symptoms/proprietaryAnalysisService.ts:  private static calculateSocialRiskAdjustment(sdohFactors: any): number {
+src/services/ai-symptoms/proprietaryAnalysisService.ts:  private static buildCausalGraph(symptoms: string[]): any {
+src/services/ai-symptoms/proprietaryAnalysisService.ts:  private static generateNudges(analysis: any): any[] {
+src/services/ai-symptoms/proprietaryAnalysisService.ts:  private static generateRewards(analysis: any): any[] {
+src/services/ai-symptoms/analysisService.ts:    ai_response: any;
+src/services/hrv/forecuraHRVService.ts:  static convertBiomarkerReadingsToHRV(readings: any[]): HRVAnalysisResult[] {
+src/services/hrv/forecuraHRVService.ts:      .filter((r: any) => r?.vitals?.hrv || r?.biomarkers?.hrv)
+src/services/hrv/forecuraHRVService.ts:      .map((r: any) => {
+src/services/genericAiApiService.ts:  [key: string]: any;
+src/services/genericAiApiService.ts:  [key: string]: any;
+src/services/genericAiApiService.ts:): Promise<{ success: boolean; data?: any; error?: string }> {
+src/services/comprehensiveSyntheticTrainingService.ts:    const syntheticDatasets: any[] = [];
+src/services/comprehensiveSyntheticTrainingService.ts:    const dataset: any[] = [];
+src/services/comprehensiveSyntheticTrainingService.ts:  private static applyDemographicAdjustments(baseData: any, context: any): any {
+src/services/comprehensiveSyntheticTrainingService.ts:  static async saveComprehensiveDataset(dataset: any[]): Promise<void> {
+src/services/comprehensiveSyntheticTrainingService.ts:  private static getDistribution(data: any[], field: string): Record<string, number> {
+src/services/biomarkerMLFineTuning.ts:  static async saveCalibrationModel(userId: string, adjustments: any, dataPoints: number): Promise<void> {
+src/services/biomarkerMLFineTuning.ts:  static async applyCalibratedValues(userId: string, rawValues: any): Promise<any> {
+src/services/anthropometry/privacyManager.ts:export const validateNoImageData = (result: any): boolean => {
+src/services/qaTwinService.ts:  async generateFixWithContext(issueId: string, userContext: string): Promise<{ fix: any; diffPreview: string } | null> {
+src/services/qaTwinService.ts:    let fix: any;
+src/services/qaTwinService.ts:const validateWithContext = (input: any) => {
+src/services/qaTwinService.ts:const handleOperation = async (input: any) => {
+src/services/researchBiomarkerService.ts:  processing_metadata: any;
+src/services/researchBiomarkerService.ts:  static async generateResearchBiomarkers(userId: string, baseVitals: any = {}): Promise<ResearchBiomarkerData> {
+src/services/researchBiomarkerService.ts:  static async generateAndSaveEnhancedBiomarkers(userId: string, baseVitals: any = {}): Promise<boolean> {
+src/services/aiGenomicsService.ts:  static async generateReport(userId: string, reportType: string, reportConfig: any): Promise<AIGenomicsReport | null> {
+src/services/enhancedBiomarkerFineTuningService.ts:  stats?: any;
+src/services/enhancedBiomarkerFineTuningService.ts:    } catch (error: any) {
+src/services/enhancedBiomarkerFineTuningService.ts:    const dataset: any[] = [];
+src/services/enhancedBiomarkerFineTuningService.ts:  private async augmentWithProprietaryData(dataset: any[]) {
+src/services/enhancedBiomarkerFineTuningService.ts:  private validateFDACompliance(dataset: any[]) {
+src/services/enhancedBiomarkerFineTuningService.ts:  private calculateBias(dataset: any[], biomarker: string): number {
+src/services/enhancedBiomarkerFineTuningService.ts:  private calculateCV(dataset: any[], biomarker: string): number {
+src/services/enhancedBiomarkerFineTuningService.ts:  private calculateSD(dataset: any[], biomarker: string): number {
+src/services/enhancedBiomarkerFineTuningService.ts:  private async saveDataset(dataset: any[], userId: string) {
+src/services/enhancedBiomarkerFineTuningService.ts:  private calculateStats(dataset: any[], fdaCompliance: any[], config: FineTuningConfig) {
+src/services/licensing/licenseService.ts:      logs.map((log: any) => ({
+src/services/licensing/licenseService.ts:    clearSyncedAuditEntries(logs.map((l: any) => l.id));
+src/services/licensing/offlineLicenseValidator.ts:    const remaining = log.filter((entry: any) => !syncedIds.includes(entry.id));
+src/services/perParameterMetricsService.ts:  static extractParameterMetrics(trainingResults: any): ParameterMetrics[] {
+src/services/perParameterMetricsService.ts:  private static generateSyntheticParameterMetrics(overallMetrics: any, sessionId: string): ParameterMetrics[] {
+src/services/perParameterMetricsService.ts:  private static calculateImprovement(parameter: string, metrics: any) {
+src/services/tenantDeploymentService.ts:    details: any
+src/services/reportGenerationService.ts:  template_config: any;
+src/services/reportGenerationService.ts:  report_content: any;
+src/services/reportGenerationService.ts:  report_metadata: any;
+src/services/pytorch/behavioralPatternRecognition.ts:  private calculateTrend(data: UserBehavioralData[]): any {
+src/services/pytorch/behavioralPatternRecognition.ts:  private getSeasonalFactors(date: Date): any {
+src/services/pytorch/behavioralPatternRecognition.ts:    trend: any, 
+src/services/pytorch/behavioralPatternRecognition.ts:  private identifyRiskFactors(trend: any): string[] {
+src/services/pytorch/healthAttributionService.ts:  private static convertSupabaseData(data: any): HealthAttributionResult {
+src/services/pytorch/hrvAnalysisService.ts:  private static convertSupabaseData(data: any): HRVAnalysisResult {
+src/services/pytorch/lifestyleRecommendationEngine.ts:    feedback: any
+src/services/monitoring/patientActionsService.ts:  attachments?: any[];
+src/services/monitoring/patientActionsService.ts:  const updates: any = {
+src/services/monitoring/deviceAdapters/index.ts:  rawData?: any;
+src/services/monitoring/deviceAdapters/index.ts:  listen(callback: (data: any) => void): Promise<void>;
+src/services/monitoring/deviceAdapters/index.ts:  parse(rawData: any): ParsedObservation[];
+src/services/monitoring/deviceAdapters/index.ts:  protected callbacks: Array<(data: any) => void> = [];
+src/services/monitoring/deviceAdapters/index.ts:  async listen(callback: (data: any) => void): Promise<void> {
+src/services/monitoring/deviceAdapters/index.ts:  protected emit(data: any) {
+src/services/monitoring/deviceAdapters/index.ts:  abstract parse(rawData: any): ParsedObservation[];
+src/services/monitoring/deviceAdapters/index.ts:  parse(rawData: any): ParsedObservation[] {
+src/services/monitoring/deviceAdapters/index.ts:  parse(rawData: any): ParsedObservation[] {
+src/services/monitoring/deviceAdapters/index.ts:  parse(rawData: any): ParsedObservation[] {
+src/services/monitoring/deviceAdapters/index.ts:  parse(rawData: any): ParsedObservation[] {
+src/services/monitoring/deviceAdapters/index.ts:  parse(rawData: any): ParsedObservation[] {
+src/services/realTimePrediabetesService.ts:): Promise<{ success: boolean; data?: any; error?: string }> {
+src/services/realTimePrediabetesService.ts:export async function generatePrediabetesAssessment(userId: string): Promise<{ success: boolean; data?: any; error?: string }> {
+src/services/ecgDataHierarchyService.ts:  metadata?: any;
+src/services/ecgDataHierarchyService.ts:  pathology_vectors?: any;
+src/services/ecgDataHierarchyService.ts:  noise_parameters?: any;
+src/services/ecgDataHierarchyService.ts:  training_progress?: any;
+src/services/circadianRhythmService.ts:  static async saveCircadianSession(sessionData: any): Promise<CircadianRhythmSession | null> {
+src/services/circadianRhythmService.ts:  static async saveCSV(csvData: any): Promise<CircadianSignatureVector | null> {
+src/services/circadianRhythmService.ts:  static async saveRAIScore(raiData: any): Promise<RhythmAlignmentScore | null> {
+src/services/circadianRhythmService.ts:  static calculateTimeOfDayEntropy(sessions: any[]): number {
+src/services/circadianRhythmService.ts:  static calculateCosineSimilarity(userCSV: any, templateCSV: any): number {
+src/services/circadianRhythmService.ts:  static getChronotypeTemplate(chronotype: 'morning' | 'intermediate' | 'evening'): any {
+src/services/circadianRhythmService.ts:  static calculateTimeSparsity(sessions: any[]): number {
+src/services/acuvital/hrCorrection/postProcessing/index.ts:    healthData?: any;
+src/services/acuvital/hrCorrection/hrCorrectionEngine.ts:  userHealthData?: any;
+src/services/acuvital/cglLite/cglLiteEngine.ts:      mode: anyAdjustmentApplied ? 'uncalibrated_enhanced' : 'uncalibrated_raw',
+src/services/acuvital/cglLite/cglLiteEngine.ts:      adjustmentApplied: anyAdjustmentApplied};
+src/services/acuvital/cglLite/calibratedCoefficientEngine.ts:      mode: anyGated ? 'calibrated_gated' : (anyApplied ? 'calibrated_passive' : 'uncalibrated_raw'),
+src/services/acuvital/cglLite/calibratedCoefficientEngine.ts:      adjustmentApplied: anyApplied};
+src/services/acuvital/demographicBaselineResolver.ts:  comorbidities?: any[]; // Raw comorbidity records from DB
+src/services/acuvital/syntheticPipeline/CompositeFairnessAuditService.ts:    // ── 8. Verdict: any FAIL → FAIL, score ≥ 0.85 → PASS, else WARN ──
+src/services/acuvital/syntheticPipeline/SyntheticToCoefficientsService.ts:  noise_profiles?: any;
+src/services/acuvital/syntheticPipeline/SyntheticToCoefficientsService.ts:  nce_coefficients?: any; // NCECoefficientBundle from NCECoefficientDerivationService
+src/services/acuvital/syntheticPipeline/SyntheticToCoefficientsService.ts:function getDefaultConfig(domain: string): any {
+src/services/acuvital/syntheticPipeline/ContextAnchoringService.ts:    ctx: ContextType, params: any, ageFactor: number
+src/services/acuvital/syntheticPipeline/SyntheticFairnessValidationService.ts:  private resolvePhenotypeValue(individual: any, canonicalField: string): any {
+src/services/acuvital/syntheticPipeline/SyntheticPipelinePersistenceService.ts:    nceData: any[]
+src/services/acuvital/syntheticPipeline/SyntheticPipelinePersistenceService.ts:    const individuals: any[] = [];
+src/services/acuvital/twinsphereIntegration.ts:  } catch (err: any) {
+src/services/acuvital/twinsphereIntegration.ts:  } catch (err: any) {
+src/services/acuvital/twinsphereIntegration.ts:  } catch (err: any) {
+src/services/acuvital/twinsphereIntegration.ts:  } catch (err: any) {
+src/services/acuvital/demographicMapping.ts:export function mapComorbiditesToConditions(comorbidities: any[]): ClinicalCondition[] {
+src/services/acuvital/CoefficientLoaderService.ts:  private getDefault(domain: string): any {
+src/services/acuvital/screening/screeningPipeline.ts:  confidence: any,
+src/services/acuvital/screening/screeningPipeline.ts:  risk: any,
+src/services/acuvital/screening/screeningPipeline.ts:  anomaly: any,
+src/services/acuvital/screening/screeningPipeline.ts:  decision: any,
+src/services/cameraManagementService.ts:    [key: string]: any;
+src/services/dermatology/onDeviceSkinAnalysis.ts:let classificationPipeline: any = null;
+src/services/dermatology/onDeviceSkinAnalysis.ts:        progress_callback: (progress: any) => {
+src/services/dermatology/onDeviceSkinAnalysis.ts:          progress_callback: (progress: any) => {
+src/services/dermatology/onDeviceSkinAnalysis.ts:  const classifications: SkinClassificationResult[] = results.map((r: any) => ({
+src/services/ecgMLTrainingService.ts:const safeJsonToRecord = (json: any): Record<string, any> => {
+src/services/ecgMLTrainingService.ts:const safeJsonToStringArray = (json: any): string[] => {
+src/services/gidcService.ts:  private mapBugFix(row: any): BugFixRecord {
+src/services/gidcService.ts:    return (data || []).map((row: any) => ({
+src/services/gidcService.ts:  private mapManifest(row: any): ModuleManifest {
+src/services/gidcService.ts:  private mapDeployment(row: any): DeploymentRecord {
+src/store/useDashboardStore.ts:    } catch (error: any) {

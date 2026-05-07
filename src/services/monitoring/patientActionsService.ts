@@ -58,8 +58,7 @@ export async function logAction(
     .from('monitoring_patient_actions')
     .insert([{
       ...action,
-      completed_time: action.status === 'completed' ? new Date().toISOString() : action.completed_time,
-    }])
+      completed_time: action.status === 'completed' ? new Date().toISOString() : action.completed_time}])
     .select()
     .single();
 
@@ -141,8 +140,7 @@ export async function fetchPatientActions(
       return {
         ...action,
         performer_profile: performer_profile || undefined,
-        medication_info: medication_info || undefined,
-      } as PatientAction;
+        medication_info: medication_info || undefined} as PatientAction;
     })
   );
 
@@ -157,8 +155,7 @@ export async function updateActionStatus(
 ): Promise<boolean> {
   const updates: any = {
     status,
-    updated_at: new Date().toISOString(),
-  };
+    updated_at: new Date().toISOString()};
 
   if (status === 'completed') {
     updates.completed_time = new Date().toISOString();
@@ -187,8 +184,7 @@ export async function getRecentActions(admissionId: string): Promise<PatientActi
   yesterday.setDate(yesterday.getDate() - 1);
 
   return fetchPatientActions(admissionId, {
-    date_from: yesterday.toISOString(),
-  });
+    date_from: yesterday.toISOString()});
 }
 
 // Get action type icon
@@ -270,6 +266,5 @@ export async function exportActionLog(
 ): Promise<PatientAction[]> {
   return fetchPatientActions(admissionId, {
     date_from: dateRange.start,
-    date_to: dateRange.end,
-  });
+    date_to: dateRange.end});
 }

@@ -62,14 +62,12 @@ This report is for informational purposes only and should not replace profession
       setClinicalReport(report);
       toast({
         title: "Clinical Report Generated",
-        description: "Your clinical interpretation report has been generated successfully.",
-      });
+        description: "Your clinical interpretation report has been generated successfully."});
     } catch (error) {
       toast({
         variant: "destructive",
         title: "Error",
-        description: "Failed to generate clinical report. Please try again.",
-      });
+        description: "Failed to generate clinical report. Please try again."});
     } finally {
       setIsGenerating(false);
     }
@@ -90,8 +88,7 @@ This report is for informational purposes only and should not replace profession
     
     toast({
       title: "Report Downloaded",
-      description: "Clinical report has been downloaded successfully.",
-    });
+      description: "Clinical report has been downloaded successfully."});
   };
 
   const getInterpretationForBiomarker = (name: string, value: number) => {

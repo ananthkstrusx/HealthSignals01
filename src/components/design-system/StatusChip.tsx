@@ -13,19 +13,14 @@ const statusChipVariants = cva(
         critical: 'bg-destructive/10 text-destructive border border-destructive/20',
         info: 'bg-info/10 text-info border border-info/20',
         pending: 'bg-muted text-muted-foreground border border-border',
-        ai: 'bg-ai-muted text-ai border border-ai/20',
-      },
+        ai: 'bg-ai-muted text-ai border border-ai/20'},
       size: {
         sm: 'px-2 py-0.5 text-[10px]',
         md: 'px-2.5 py-1 text-xs',
-        lg: 'px-3 py-1.5 text-sm',
-      },
-    },
+        lg: 'px-3 py-1.5 text-sm'}},
     defaultVariants: {
       status: 'normal',
-      size: 'md',
-    },
-  }
+      size: 'md'}}
 );
 
 export type StatusType = 'normal' | 'attention' | 'critical' | 'info' | 'pending' | 'ai';
@@ -36,8 +31,7 @@ const statusIcons: Record<StatusType, React.ElementType> = {
   critical: AlertCircle,
   info: Info,
   pending: Clock,
-  ai: Loader2,
-};
+  ai: Loader2};
 
 const statusLabels: Record<StatusType, string> = {
   normal: 'Normal',
@@ -45,8 +39,7 @@ const statusLabels: Record<StatusType, string> = {
   critical: 'Critical',
   info: 'Info',
   pending: 'Pending',
-  ai: 'AI Processing',
-};
+  ai: 'AI Processing'};
 
 export interface StatusChipProps
   extends Omit<React.HTMLAttributes<HTMLSpanElement>, 'children'>,
@@ -128,8 +121,7 @@ export function normalizeStatus(status: string): StatusType {
     
     artificial: 'ai',
     derived: 'ai',
-    predicted: 'ai',
-  };
+    predicted: 'ai'};
 
   const normalized = status.toLowerCase().trim();
   return statusMap[normalized] || 'info';

@@ -24,8 +24,7 @@ export const useWoundStats = () => {
           sessionsToday: 0,
           healingRate: 0,
           highRiskCount: 0,
-          newPatientsThisWeek: 0,
-        };
+          newPatientsThisWeek: 0};
       }
 
       const today = new Date().toISOString().split('T')[0];
@@ -90,8 +89,7 @@ export const useWoundStats = () => {
         sessionsToday: sessionsTodayResult.count || 0,
         healingRate,
         highRiskCount,
-        newPatientsThisWeek: newPatientsResult.count || 0,
-      };
+        newPatientsThisWeek: newPatientsResult.count || 0};
     },
     enabled: !!user?.id,
     staleTime: 30000, // 30 seconds

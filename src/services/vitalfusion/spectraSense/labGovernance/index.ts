@@ -21,16 +21,14 @@ export {
   resolveLabBaseline,
   resolveAllLabBaselines,
   hasBaselineData,
-  getBaselineSourceLabel,
-} from './baselineResolver';
+  getBaselineSourceLabel} from './baselineResolver';
 
 // Export Governor 2: Risk Activation
 export {
   activateRiskEngine,
   getRiskLevelColor,
   getRiskLevelLabel,
-  type RiskActivationResult,
-} from './riskActivation';
+  type RiskActivationResult} from './riskActivation';
 
 // Export Governors 3 & 4: Display Governance
 export {
@@ -39,8 +37,7 @@ export {
   getParameterDisplayName,
   getParameterUnit,
   getParameterNormalRange,
-  type DisplayGovernanceResult,
-} from './displayGovernor';
+  type DisplayGovernanceResult} from './displayGovernor';
 
 // Export Governor 5: Fail-Safe
 export {
@@ -49,8 +46,7 @@ export {
   hasAnyFailSafe,
   getFailSafeSummary,
   type FailSafeResult,
-  type FailSafeReason,
-} from './failSafe';
+  type FailSafeReason} from './failSafe';
 
 // Import for orchestration
 import { 
@@ -156,16 +152,14 @@ export function applyLabGovernance(
     advisory: displayResult.advisory,
     warning: displayResult.warning,
     signalIndicators: riskResult.signalIndicators,
-    riskConfidence: riskResult.confidence,
-  };
+    riskConfidence: riskResult.confidence};
   
   secureLog.log(`⚖️ Lab Governance Result for ${parameter}:`, {
     resolved: baselineState.resolved,
     tier,
     riskLevel: result.riskLevel,
     numericAllowed: result.numericDisplayAllowed,
-    failSafe: failSafeResult.triggered ? failSafeResult.reason : 'NONE',
-  });
+    failSafe: failSafeResult.triggered ? failSafeResult.reason : 'NONE'});
   
   return result;
 }
@@ -235,6 +229,5 @@ export function getGovernanceSummary(
     tier1_5,
     tier2,
     tier3,
-    failSafeTriggered,
-  };
+    failSafeTriggered};
 }

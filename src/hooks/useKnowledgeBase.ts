@@ -58,8 +58,7 @@ export const useKnowledgeBase = (searchQuery?: string) => {
       tags: article.tags || [],
       author_id: user.id,
       is_published: article.is_published ?? false,
-      source_ticket_id: article.source_ticket_id,
-    } as any).select().single();
+      source_ticket_id: article.source_ticket_id} as any).select().single();
 
     if (error) {
       toast({ title: 'Error', description: 'Failed to create article', variant: 'destructive' });

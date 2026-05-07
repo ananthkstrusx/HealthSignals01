@@ -18,8 +18,7 @@ import {
   LineElement,
   Title,
   Tooltip,
-  Legend,
-} from 'chart.js';
+  Legend} from 'chart.js';
 
 ChartJS.register(
   CategoryScale,
@@ -104,29 +103,21 @@ const BiomarkerVisualization: React.FC = () => {
           borderColor,
           backgroundColor: borderColor + '20',
           tension: 0.4,
-          fill: true,
-        },
-      ],
-    };
+          fill: true},
+      ]};
   };
 
   const chartOptions = {
     responsive: true,
     plugins: {
       legend: {
-        position: 'top' as const,
-      },
+        position: 'top' as const},
       title: {
         display: true,
-        text: `${selectedMetric.replace('_', ' ').toUpperCase()} - Last ${timePeriod} Days`,
-      },
-    },
+        text: `${selectedMetric.replace('_', ' ').toUpperCase()} - Last ${timePeriod} Days`}},
     scales: {
       y: {
-        beginAtZero: false,
-      },
-    },
-  };
+        beginAtZero: false}}};
 
   const metrics = [
     { value: 'heart_rate', label: 'Heart Rate', category: 'Vitals' },

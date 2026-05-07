@@ -41,8 +41,7 @@ const ComplianceReportsPanel: React.FC = () => {
       toast({
         title: 'Error loading reports',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }
@@ -65,25 +64,21 @@ const ComplianceReportsPanel: React.FC = () => {
           checklist_completion: 0,
           deviations_count: 0,
           sdv_rate: 0,
-          pending_items: 0,
-        },
-        status: 'generated',
-      });
+          pending_items: 0},
+        status: 'generated'});
 
       if (error) throw error;
 
       toast({
         title: 'Report generated',
-        description: 'Compliance report has been created successfully',
-      });
+        description: 'Compliance report has been created successfully'});
 
       await loadReports();
     } catch (error: any) {
       toast({
         title: 'Error generating report',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 
@@ -91,8 +86,7 @@ const ComplianceReportsPanel: React.FC = () => {
     const colors: Record<string, string> = {
       weekly_summary: 'bg-blue-100 text-blue-800',
       closeout_certificate: 'bg-green-100 text-green-800',
-      deviation_report: 'bg-red-100 text-red-800',
-    };
+      deviation_report: 'bg-red-100 text-red-800'};
     return colors[type] || 'bg-gray-100 text-gray-800';
   };
 

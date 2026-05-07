@@ -36,8 +36,7 @@ export function ClinicalNoteDialog({
   admissionId,
   userId,
   userRole,
-  onSuccess,
-}: ClinicalNoteDialogProps) {
+  onSuccess}: ClinicalNoteDialogProps) {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
@@ -47,16 +46,14 @@ export function ClinicalNoteDialog({
     priority: 'normal' as 'low' | 'normal' | 'high' | 'urgent',
     is_pinned: false,
     is_confidential: false,
-    requires_cosign: false,
-  });
+    requires_cosign: false});
 
   const handleSubmit = async () => {
     if (!formData.note_type || !formData.content) {
       toast({
         title: 'Validation Error',
         description: 'Please select a note type and enter content.',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -72,13 +69,11 @@ export function ClinicalNoteDialog({
         author_role: userRole,
         is_pinned: formData.is_pinned,
         is_confidential: formData.is_confidential,
-        requires_cosign: formData.requires_cosign,
-      });
+        requires_cosign: formData.requires_cosign});
 
       toast({
         title: 'Note Saved',
-        description: 'Clinical note has been recorded successfully.',
-      });
+        description: 'Clinical note has been recorded successfully.'});
 
       onOpenChange(false);
       onSuccess?.();
@@ -91,15 +86,13 @@ export function ClinicalNoteDialog({
         priority: 'normal',
         is_pinned: false,
         is_confidential: false,
-        requires_cosign: false,
-      });
+        requires_cosign: false});
     } catch (error) {
       console.error('Error saving note:', error);
       toast({
         title: 'Error',
         description: 'Failed to save note. Please try again.',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setIsSubmitting(false);
     }

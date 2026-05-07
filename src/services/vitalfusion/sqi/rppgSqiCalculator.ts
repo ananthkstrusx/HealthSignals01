@@ -40,8 +40,7 @@ export const calculateRPPGSQI = (metrics: RPPGMetrics): RPPGSQIResult => {
     overall,
     snr: snrScore,
     pulse_strength: pulseStrength,
-    motion: motionScore,
-  };
+    motion: motionScore};
 };
 
 /**

@@ -14,8 +14,7 @@ const Z_DIM = 128;
 const DEFAULT_WEIGHTS = {
   face: 0.30,
   eye: 0.25,
-  physio: 0.45,
-};
+  physio: 0.45};
 
 interface CrossModalInput {
   zFace: ZVector;
@@ -41,8 +40,7 @@ function getFusionWeights(): { face: number; eye: number; physio: number } {
     return {
       face: nce.nce_crossmodal_fusion_weights.face,
       eye: nce.nce_crossmodal_fusion_weights.eye,
-      physio: nce.nce_crossmodal_fusion_weights.physio,
-    };
+      physio: nce.nce_crossmodal_fusion_weights.physio};
   }
   return DEFAULT_WEIGHTS;
 }
@@ -76,8 +74,7 @@ export function mapToBrainSpace(input: CrossModalInput): CrossModalOutput {
   if (totalWeight === 0) {
     return {
       zNeuro: new Array(Z_DIM).fill(0),
-      activeModalities: [],
-    };
+      activeModalities: []};
   }
 
   const normalizedWeights = weights.map(w => w / totalWeight);
@@ -103,8 +100,7 @@ export function mapToBrainSpace(input: CrossModalInput): CrossModalOutput {
   return {
     zNeuro: zProxy,
     alignmentLoss,
-    activeModalities,
-  };
+    activeModalities};
 }
 
 /** Cosine similarity between two Z-vectors */

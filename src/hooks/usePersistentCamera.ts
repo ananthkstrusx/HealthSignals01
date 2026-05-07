@@ -1,7 +1,11 @@
+// @deprecated UnifiedCameraProvider migration\n// @deprecated UnifiedCameraProvider migration
 
 import { useRef, useState, useCallback, useEffect } from 'react';
+import { useUnifiedCamera } from '@/camera/useUnifiedCamera';
 
 export const usePersistentCamera = () => {
+  const { acquireCameraStream } = useUnifiedCamera();
+
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -21,7 +25,7 @@ export const usePersistentCamera = () => {
       }
 
       // Get fresh camera stream
-      const stream = await navigator.mediaDevices.getUserMedia({
+      const stream = await acquireCameraStream({
         video: {
           facingMode: 'user',
           width: { ideal: 640 },

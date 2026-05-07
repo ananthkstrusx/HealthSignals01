@@ -1,5 +1,5 @@
 
-import React, { useState } from "react";
+import React, { memo }, { useState } from "react";
 import { useNeuroPsychReferenceRanges } from "@/hooks/ai-neuropsych/useNeuroPsychReferenceRanges";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
@@ -51,8 +51,7 @@ export const NeuroPsychReferenceRangesEditor = () => {
             abnormal_threshold: parseOrNull(v.abnormal_threshold),
             evaluation_direction: v.evaluation_direction,
             reference_model: v.reference_model,
-            unit: v.unit,
-          })
+            unit: v.unit})
           .eq("id", v.id);
         if (upErr) error = upErr;
       }

@@ -133,24 +133,21 @@ export function checkExpiration(license: OfflineLicense): {
       valid: true,
       daysRemaining: daysUntilExpiry,
       inGracePeriod: false,
-      gracePeriodDaysRemaining: daysUntilExpiry + (license.gracePeriodDays || 14),
-    };
+      gracePeriodDaysRemaining: daysUntilExpiry + (license.gracePeriodDays || 14)};
   } else if (daysUntilGraceEnd > 0) {
     // In grace period
     return {
       valid: true,
       daysRemaining: 0,
       inGracePeriod: true,
-      gracePeriodDaysRemaining: daysUntilGraceEnd,
-    };
+      gracePeriodDaysRemaining: daysUntilGraceEnd};
   } else {
     // Expired beyond grace period
     return {
       valid: false,
       daysRemaining: daysUntilExpiry,
       inGracePeriod: false,
-      gracePeriodDaysRemaining: 0,
-    };
+      gracePeriodDaysRemaining: 0};
   }
 }
 
@@ -183,8 +180,7 @@ export function detectClockDrift(): { valid: boolean; drift: number; lastCheck: 
     // Store current time for next check
     localStorage.setItem(CLOCK_CHECK_KEY, JSON.stringify({
       timestamp: now,
-      systemTime: now,
-    }));
+      systemTime: now}));
     
     return { valid: true, drift: 0, lastCheck: new Date(now).toISOString() };
   } catch {
@@ -207,10 +203,8 @@ export async function storeLicenseLocally(license: OfflineLicense): Promise<void
       licenseId: license.licenseId,
       details: {
         modules: license.enabledModules,
-        validUntil: license.validUntil,
-      },
-      severity: 'info',
-    });
+        validUntil: license.validUntil},
+      severity: 'info'});
   } catch (error) {
     console.error('Failed to store license locally:', error);
     throw error;
@@ -250,8 +244,7 @@ export async function recordLocalAudit(event: LicenseAuditEvent): Promise<void> 
       ...event,
       deviceFingerprint: fingerprint,
       timestamp: new Date().toISOString(),
-      id: crypto.randomUUID(),
-    };
+      id: crypto.randomUUID()};
     
     // Get existing log
     const existingLog = localStorage.getItem(AUDIT_LOG_KEY);
@@ -324,8 +317,7 @@ export async function validateOfflineLicense(
         daysRemaining: 0,
         inGracePeriod: false,
         errors: ['Invalid license key format'],
-        warnings: [],
-      };
+        warnings: []};
     }
   } else {
     license = getStoredLicense();
@@ -342,8 +334,7 @@ export async function validateOfflineLicense(
         daysRemaining: 0,
         inGracePeriod: false,
         errors: ['No license found. Please activate your offline license.'],
-        warnings: [],
-      };
+        warnings: []};
     }
   }
   
@@ -356,8 +347,7 @@ export async function validateOfflineLicense(
       organizationId: license.organizationId,
       licenseId: license.licenseId,
       details: { reason: 'signature_invalid' },
-      severity: 'critical',
-    });
+      severity: 'critical'});
   }
   
   // Check hardware binding
@@ -370,10 +360,8 @@ export async function validateOfflineLicense(
       licenseId: license.licenseId,
       details: {
         currentFingerprint: hardwareCheck.currentFingerprint,
-        boundFingerprints: hardwareCheck.boundFingerprints,
-      },
-      severity: 'error',
-    });
+        boundFingerprints: hardwareCheck.boundFingerprints},
+      severity: 'error'});
   }
   
   // Check expiration
@@ -385,8 +373,7 @@ export async function validateOfflineLicense(
       organizationId: license.organizationId,
       licenseId: license.licenseId,
       details: { daysExpired: Math.abs(expirationCheck.daysRemaining) },
-      severity: 'error',
-    });
+      severity: 'error'});
   } else if (expirationCheck.inGracePeriod) {
     warnings.push(`License expired. Grace period ends in ${expirationCheck.gracePeriodDaysRemaining} days.`);
     await recordLocalAudit({
@@ -394,8 +381,7 @@ export async function validateOfflineLicense(
       organizationId: license.organizationId,
       licenseId: license.licenseId,
       details: { gracePeriodDaysRemaining: expirationCheck.gracePeriodDaysRemaining },
-      severity: 'warning',
-    });
+      severity: 'warning'});
   } else if (expirationCheck.daysRemaining <= 30) {
     warnings.push(`License expires in ${expirationCheck.daysRemaining} days`);
   }
@@ -409,8 +395,7 @@ export async function validateOfflineLicense(
       organizationId: license.organizationId,
       licenseId: license.licenseId,
       details: { driftMs: clockCheck.drift },
-      severity: 'warning',
-    });
+      severity: 'warning'});
   }
   
   // Store valid license locally
@@ -426,10 +411,8 @@ export async function validateOfflineLicense(
       licenseId: license.licenseId,
       details: {
         daysRemaining: expirationCheck.daysRemaining,
-        inGracePeriod: expirationCheck.inGracePeriod,
-      },
-      severity: 'info',
-    });
+        inGracePeriod: expirationCheck.inGracePeriod},
+      severity: 'info'});
   }
   
   return {
@@ -441,14 +424,12 @@ export async function validateOfflineLicense(
     enabledModules: license.enabledModules,
     restrictions: {
       maxUsers: license.maxUsers,
-      maxConcurrentScans: license.maxConcurrentScans,
-    },
+      maxConcurrentScans: license.maxConcurrentScans},
     securityProfile: license.securityProfile,
     expiresAt: license.validUntil,
     daysRemaining: Math.max(0, expirationCheck.daysRemaining),
     inGracePeriod: expirationCheck.inGracePeriod,
     gracePeriodDaysRemaining: expirationCheck.gracePeriodDaysRemaining,
     errors,
-    warnings,
-  };
+    warnings};
 }

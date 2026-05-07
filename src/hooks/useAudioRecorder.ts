@@ -1,4 +1,6 @@
+// @deprecated UnifiedCameraProvider migration
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useUnifiedCamera } from '@/camera/useUnifiedCamera';
 
 interface UseAudioRecorder {
   isRecording: boolean;
@@ -34,7 +36,7 @@ export const useAudioRecorder = (): UseAudioRecorder => {
       setAudioUrl(null);
       setDurationMs(0);
 
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const stream = await acquireCameraStream({ audio: true });
       const mediaRecorder = new MediaRecorder(stream, { mimeType: "audio/webm" });
       mediaRecorderRef.current = mediaRecorder;
       chunksRef.current = [];

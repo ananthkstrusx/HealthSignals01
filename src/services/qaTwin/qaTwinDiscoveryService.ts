@@ -17,7 +17,7 @@ const KNOWN_EDGE_FUNCTIONS = [
 
 // Known AI modules
 const KNOWN_AI_MODULES = [
-  { name: 'VitalFusion AI', path: 'src/services/vitalfusion', requiresAuth: true, hasSensitiveData: true },
+  { name: 'VitalFusion AI',  requiresAuth: true, hasSensitiveData: true },
   { name: 'ECG Analysis', path: 'src/services/ecg', requiresAuth: true, hasSensitiveData: true },
   { name: 'Dermatology AI', path: 'src/services/dermatology', requiresAuth: true, hasSensitiveData: true },
   { name: 'Cancer Intelligence', path: 'src/services/cancer', requiresAuth: true, hasSensitiveData: true },

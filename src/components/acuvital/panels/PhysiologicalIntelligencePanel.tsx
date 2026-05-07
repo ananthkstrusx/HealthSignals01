@@ -24,8 +24,7 @@ import {
   Moon,
   Pill,
   Zap,
-  BarChart3,
-} from 'lucide-react';
+  BarChart3} from 'lucide-react';
 import type { PhysiologicalIntelligenceResult } from '@/types/physiologicalIntelligenceTypes';
 
 interface PhysiologicalIntelligencePanelProps {
@@ -35,8 +34,7 @@ interface PhysiologicalIntelligencePanelProps {
 
 export function PhysiologicalIntelligencePanel({ 
   intelligence,
-  showDetailedView = false,
-}: PhysiologicalIntelligencePanelProps) {
+  showDetailedView = false}: PhysiologicalIntelligencePanelProps) {
   if (!intelligence) {
     return (
       <Card className="border-border/50">
@@ -61,8 +59,7 @@ export function PhysiologicalIntelligencePanel({
     instabilityDetection,
     changeExplanation,
     vascularAge,
-    summary,
-  } = intelligence;
+    summary} = intelligence;
 
   const confidenceColor = 
     physiologicalConfidence.level === 'High' ? 'text-green-600' :

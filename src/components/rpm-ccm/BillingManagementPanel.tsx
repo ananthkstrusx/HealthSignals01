@@ -71,8 +71,7 @@ export const BillingManagementPanel: React.FC = () => {
       toast({
         title: 'Error',
         description: 'Please select CPT codes and billing month',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -89,8 +88,7 @@ export const BillingManagementPanel: React.FC = () => {
         toast({
           title: 'Error',
           description: 'No active care plans found. Create a care plan first.',
-          variant: 'destructive',
-        });
+          variant: 'destructive'});
         return;
       }
 
@@ -126,8 +124,7 @@ export const BillingManagementPanel: React.FC = () => {
 
       toast({
         title: 'Success',
-        description: 'Billing record created successfully',
-      });
+        description: 'Billing record created successfully'});
 
       setSelectedCodes([]);
       setBillingMonth('');
@@ -137,8 +134,7 @@ export const BillingManagementPanel: React.FC = () => {
       toast({
         title: 'Error',
         description: 'Failed to create billing record',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setIsCreating(false);
     }

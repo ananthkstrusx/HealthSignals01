@@ -74,10 +74,8 @@ export function computeCPHIScore(input: CPHIInput): CPHIResult {
       metabolic: Math.round(metabolicScore * 100),
       autonomic: Math.round(autonomicScore * 100),
       risk: Math.round(riskScore * 100),
-      baseline: Math.round(baselineScore * 100),
-    },
-    interpretation: getCPHIInterpretation(category, score),
-  };
+      baseline: Math.round(baselineScore * 100)},
+    interpretation: getCPHIInterpretation(category, score)};
 }
 
 function getCPHICategory(score: number): CPHICategory {

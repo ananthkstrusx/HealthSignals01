@@ -62,8 +62,7 @@ export function useFamilyHistory() {
       toast({
         title: "Success",
         description: "Family history entry added successfully.",
-        variant: "default",
-      });
+        variant: "default"});
       
       // Refresh entries
       await fetchEntries();
@@ -95,8 +94,7 @@ export function useFamilyHistory() {
       toast({
         title: "Success",
         description: "Family history entry updated successfully.",
-        variant: "default",
-      });
+        variant: "default"});
       
       // Refresh entries
       await fetchEntries();
@@ -128,8 +126,7 @@ export function useFamilyHistory() {
       toast({
         title: "Success",
         description: "Family history entry deleted successfully.",
-        variant: "default",
-      });
+        variant: "default"});
       
       // Refresh entries
       await fetchEntries();

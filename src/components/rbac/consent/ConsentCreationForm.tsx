@@ -16,8 +16,7 @@ const CONSENT_WORDING: Partial<Record<ConsentScope, string>> = {
   research:
     'I consent to the use of my health data in anonymized and aggregated form, including physiological, circadian, and cognitive patterns, for research and improvement of healthcare services.',
   request:
-    'Your physician has accepted your request and would like to access your health data for clinical monitoring and decision-making. Grant access to proceed.',
-};
+    'Your physician has accepted your request and would like to access your health data for clinical monitoring and decision-making. Grant access to proceed.'};
 
 interface ConsentCreationFormProps {
   onConsentCreated: () => void;

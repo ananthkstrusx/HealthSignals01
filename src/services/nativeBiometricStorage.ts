@@ -14,8 +14,7 @@ const STORAGE_KEYS = {
   DEVICE_ID: 'biometric_device_id',
   ENABLED: 'biometric_enabled',
   ENROLLED_AT: 'biometric_enrolled_at',
-  SALT: 'biometric_device_salt',
-};
+  SALT: 'biometric_device_salt'};
 
 // Legacy keys for migration
 const LEGACY_STORAGE_KEYS = {
@@ -23,8 +22,7 @@ const LEGACY_STORAGE_KEYS = {
   DEVICE_ID: 'native_biometric_device_id',
   ENABLED: 'native_biometric_enabled',
   ENROLLED_AT: 'native_biometric_enrolled_at',
-  SALT: 'native_biometric_salt',
-};
+  SALT: 'native_biometric_salt'};
 
 interface StoredCredentials {
   email: string;
@@ -57,8 +55,7 @@ export class NativeBiometricStorage {
     const salt = crypto.getRandomValues(new Uint8Array(32));
     await Preferences.set({
       key: STORAGE_KEYS.SALT,
-      value: JSON.stringify(Array.from(salt)),
-    });
+      value: JSON.stringify(Array.from(salt))});
     
     return salt;
   }
@@ -80,8 +77,7 @@ export class NativeBiometricStorage {
       if (deviceInfo.identifier) {
         await Preferences.set({
           key: STORAGE_KEYS.DEVICE_ID,
-          value: deviceInfo.identifier,
-        });
+          value: deviceInfo.identifier});
         return deviceInfo.identifier;
       }
     } catch (error) {
@@ -92,8 +88,7 @@ export class NativeBiometricStorage {
     const deviceId = crypto.randomUUID();
     await Preferences.set({
       key: STORAGE_KEYS.DEVICE_ID,
-      value: deviceId,
-    });
+      value: deviceId});
     
     return deviceId;
   }
@@ -123,8 +118,7 @@ export class NativeBiometricStorage {
         name: 'PBKDF2',
         salt: salt.buffer as ArrayBuffer,
         iterations: 100000,
-        hash: 'SHA-256',
-      },
+        hash: 'SHA-256'},
       keyMaterial,
       { name: 'AES-GCM', length: 256 },
       false,
@@ -173,8 +167,7 @@ export class NativeBiometricStorage {
         name: 'PBKDF2',
         salt: salt.buffer as ArrayBuffer,
         iterations: 100000,
-        hash: 'SHA-256',
-      },
+        hash: 'SHA-256'},
       keyMaterial,
       { name: 'AES-GCM', length: 256 },
       false,
@@ -214,23 +207,19 @@ export class NativeBiometricStorage {
         email,
         encryptedPassword,
         enrolledAt: new Date().toISOString(),
-        deviceId,
-      };
+        deviceId};
       
       await Preferences.set({
         key: STORAGE_KEYS.CREDENTIALS,
-        value: JSON.stringify(credentials),
-      });
+        value: JSON.stringify(credentials)});
       
       await Preferences.set({
         key: STORAGE_KEYS.ENABLED,
-        value: 'true',
-      });
+        value: 'true'});
       
       await Preferences.set({
         key: STORAGE_KEYS.ENROLLED_AT,
-        value: credentials.enrolledAt,
-      });
+        value: credentials.enrolledAt});
       
       console.log('[NativeBiometricStorage] Credentials saved successfully');
       return true;
@@ -265,8 +254,7 @@ export class NativeBiometricStorage {
       
       return {
         email: credentials.email,
-        password,
-      };
+        password};
     } catch (error) {
       console.error('[NativeBiometricStorage] Error retrieving credentials:', error);
       return null;
@@ -332,8 +320,7 @@ export class NativeBiometricStorage {
       return {
         isEnrolled,
         enrolledAt: enrolledAt.value,
-        deviceId: deviceId.value,
-      };
+        deviceId: deviceId.value};
     } catch (error) {
       console.error('[NativeBiometricStorage] Error getting enrollment info:', error);
       return { isEnrolled: false, enrolledAt: null, deviceId: null };

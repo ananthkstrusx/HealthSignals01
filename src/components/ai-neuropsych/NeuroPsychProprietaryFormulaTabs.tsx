@@ -1,5 +1,5 @@
 
-import React from "react";
+import React, { memo } from "react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import NeuroPsychFormulaTabContent from "./NeuroPsychFormulaTabContent";
@@ -41,8 +41,7 @@ const proprietaryFormulaeTabs = [
           </CardContent>
         </Card>
       </div>
-    ),
-  },
+    )},
   {
     value: "cli",
     label: "Cognitive Load Index",
@@ -58,8 +57,7 @@ const proprietaryFormulaeTabs = [
           "Higher CLI → Cognitive overload (linked to anxiety, ADHD)"
         ]}
       />
-    ),
-  },
+    )},
   {
     value: "esi",
     label: "Emotional State Index",
@@ -74,8 +72,7 @@ const proprietaryFormulaeTabs = [
           "Higher ESI → Elevated stress or anxiety"
         ]}
       />
-    ),
-  },
+    )},
   {
     value: "ssi",
     label: "Speech Sentiment Index",
@@ -90,8 +87,7 @@ const proprietaryFormulaeTabs = [
           "Higher SSI → Negative mood or depressive symptoms"
         ]}
       />
-    ),
-  },
+    )},
   {
     value: "fmi",
     label: "Facial Micro-Expression Index",
@@ -106,8 +102,7 @@ const proprietaryFormulaeTabs = [
           "Higher FMI → Emotional suppression or distress"
         ]}
       />
-    ),
-  },
+    )},
   {
     value: "nprs",
     label: "Neuropsychiatric Risk Score",
@@ -121,8 +116,7 @@ const proprietaryFormulaeTabs = [
           "Higher NPRS → Higher likelihood of psychiatric distress"
         ]}
       />
-    ),
-  }
+    )}
 ];
 
 const NeuroPsychProprietaryFormulaTabs = () => (

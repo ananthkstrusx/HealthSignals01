@@ -59,8 +59,7 @@ const LoginForm: React.FC = () => {
     authenticate,
     getBiometricTypeName,
     loginWithBiometrics,
-    saveCredentials,
-  } = useBiometricAuth();
+    saveCredentials} = useBiometricAuth();
   
   // Log platform info on mount for debugging
   useEffect(() => {
@@ -73,8 +72,7 @@ const LoginForm: React.FC = () => {
       isIOS,
       isAndroid,
       biometricAvailable: capabilities.isAvailable,
-      biometryType: capabilities.biometryType,
-    });
+      biometryType: capabilities.biometryType});
   }, [isNative, isNativePlatform, nativePlatform, capabilities]);
 
   // Load saved email on mount
@@ -146,8 +144,7 @@ const LoginForm: React.FC = () => {
     console.log('[LoginForm] Starting checkForEnrolledDevice:', {
       isNativePlatform,
       nativePlatform,
-      capabilitiesAvailable: capabilities.isAvailable,
-    });
+      capabilitiesAvailable: capabilities.isAvailable});
     
     try {
       // For native apps, check Capacitor Preferences first
@@ -160,8 +157,7 @@ const LoginForm: React.FC = () => {
           
           console.log('[LoginForm] Native storage check:', {
             hasDeviceId: !!storedId.value,
-            biometricEnabled: storedEnabled.value,
-          });
+            biometricEnabled: storedEnabled.value});
           
           if (storedId.value && storedEnabled.value === 'true') {
             console.log('[LoginForm] Native device recognized via Preferences');
@@ -224,8 +220,7 @@ const LoginForm: React.FC = () => {
       
       console.log('[LoginForm] Checking via edge function:', {
         hasFingerprint: !!fingerprint,
-        platform: nativePlatform,
-      });
+        platform: nativePlatform});
       
       try {
         const response = await supabase.functions.invoke('check-biometric-enrollment', {
@@ -247,8 +242,7 @@ const LoginForm: React.FC = () => {
         console.log('[LoginForm] Edge function response:', {
           hasEnrollment,
           hasDeviceId: !!foundDeviceId,
-          diagnostics,
-        });
+          diagnostics});
         
         if (hasEnrollment && foundDeviceId) {
           console.log('[LoginForm] Device found via edge function!');
@@ -299,8 +293,7 @@ const LoginForm: React.FC = () => {
       biometricDeviceId,
       isNativePlatform,
       nativePlatform,
-      capabilitiesAvailable: capabilities.isAvailable,
-    });
+      capabilitiesAvailable: capabilities.isAvailable});
     
     // If not enrolled, show enrollment dialog
     if (!canUseBiometric) {
@@ -308,8 +301,7 @@ const LoginForm: React.FC = () => {
       if (!email.trim()) {
         toast({
           title: "Email Required",
-          description: "Please enter your email address first, then click the biometric button to enroll",
-        });
+          description: "Please enter your email address first, then click the biometric button to enroll"});
         const emailInput = document.getElementById('email');
         if (emailInput) emailInput.focus();
         return;
@@ -346,8 +338,7 @@ const LoginForm: React.FC = () => {
       if (!email.trim()) {
         toast({
           title: "Email Required",
-          description: "Please enter your email address first, then click the biometric button to re-enroll",
-        });
+          description: "Please enter your email address first, then click the biometric button to re-enroll"});
         const emailInput = document.getElementById('email');
         if (emailInput) emailInput.focus();
         return;
@@ -355,8 +346,7 @@ const LoginForm: React.FC = () => {
       
       toast({
         title: "Re-enrollment Required",
-        description: "Your biometric credential needs to be set up again on this device",
-      });
+        description: "Your biometric credential needs to be set up again on this device"});
       setIsReEnrollment(true);
       setShowEnrollmentDialog(true);
       return;
@@ -420,8 +410,7 @@ const LoginForm: React.FC = () => {
       // Show loading feedback to user
       toast({
         title: "Authenticating...",
-        description: "Please complete biometric verification",
-      });
+        description: "Please complete biometric verification"});
 
       // Use loginWithBiometrics which handles authentication AND credential retrieval
       // This now includes pre-flight validation to prevent Windows Hello failures
@@ -444,8 +433,7 @@ const LoginForm: React.FC = () => {
       // Show logging in feedback
       toast({
         title: "Logging in...",
-        description: "Verifying your credentials",
-      });
+        description: "Verifying your credentials"});
 
       // Attempt login with timeout
       console.log('[LoginForm] Step 3: Calling login() with timeout (15s)...');
@@ -464,8 +452,7 @@ const LoginForm: React.FC = () => {
           console.log('[LoginForm] Login timed out - trying fallback direct auth...');
           toast({
             title: "Connection slow...",
-            description: "Trying alternative login method",
-          });
+            description: "Trying alternative login method"});
         }
         
         // Try fallback direct auth
@@ -507,8 +494,7 @@ const LoginForm: React.FC = () => {
           DeviceTrustService.extendTrust();
           toast({
             title: "Welcome back!",
-            description: "Logged in with biometrics",
-          });
+            description: "Logged in with biometrics"});
           console.log('[LoginForm] Step 6: Device trusted, navigating to dashboard. Total time:', Date.now() - startTime, 'ms');
           navigate('/dashboard', { replace: true });
         } else {
@@ -585,8 +571,7 @@ const LoginForm: React.FC = () => {
       toast({
         title: 'Validation Error',
         description: 'Please enter both email and password',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
     
@@ -630,8 +615,7 @@ const LoginForm: React.FC = () => {
           toast({
             title: 'Login successful',
             description: 'Welcome to Forecura.ai',
-            variant: 'default',
-          });
+            variant: 'default'});
           navigate('/dashboard', { replace: true });
         }
       } else {
@@ -639,8 +623,7 @@ const LoginForm: React.FC = () => {
         toast({
           title: 'Authentication failed',
           description: 'Invalid email or password. If you forgot your password, click "Forgot Password" below to request a reset from an administrator.',
-          variant: 'destructive',
-        });
+          variant: 'destructive'});
       }
     } catch (error: any) {
       secureLog.error('Login error', error);
@@ -690,8 +673,7 @@ const LoginForm: React.FC = () => {
       toast({
         title: errorTitle,
         description: errorMessage,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setIsSubmitting(false);
     }
@@ -702,8 +684,7 @@ const LoginForm: React.FC = () => {
       // Validate password first by attempting to login
       const { error: loginError } = await supabase.auth.signInWithPassword({
         email,
-        password: enrollPassword,
-      });
+        password: enrollPassword});
 
       if (loginError) {
         throw new Error('Invalid password. Please check your password and try again.');
@@ -794,10 +775,8 @@ const LoginForm: React.FC = () => {
           browser: userAgent,
           device_fingerprint: deviceFingerprint,
           last_used_at: new Date().toISOString(),
-          enabled_at: new Date().toISOString(),
-        }, {
-          onConflict: 'user_id,device_identifier',
-        });
+          enabled_at: new Date().toISOString()}, {
+          onConflict: 'user_id,device_identifier'});
 
       if (error) throw error;
       
@@ -815,8 +794,7 @@ const LoginForm: React.FC = () => {
       
       toast({
         title: "Biometric Login Enabled",
-        description: `Logging you in...`,
-      });
+        description: `Logging you in...`});
       
       // User is already authenticated from signInWithPassword, check MFA and navigate
       const { data: factors } = await supabase.auth.mfa.listFactors();
@@ -840,8 +818,7 @@ const LoginForm: React.FC = () => {
     toast({
       title: 'Login successful',
       description: 'Welcome to Forecura.ai',
-      variant: 'default',
-    });
+      variant: 'default'});
     navigate('/dashboard', { replace: true });
   };
 
@@ -861,8 +838,7 @@ const LoginForm: React.FC = () => {
     setPendingBiometricCredentials(null);
     toast({
       title: 'Authentication successful',
-      description: 'Welcome to Forecura.ai',
-    });
+      description: 'Welcome to Forecura.ai'});
     navigate('/dashboard', { replace: true });
   };
 
@@ -1065,8 +1041,7 @@ const LoginForm: React.FC = () => {
           DeviceTrustService.trustDevice(biometricDeviceId, pendingLoginEmail);
           toast({
             title: "Device Remembered",
-            description: "This device is trusted for 30 days",
-          });
+            description: "This device is trusted for 30 days"});
         }
         setShowRememberDeviceDialog(false);
         navigate('/dashboard', { replace: true });

@@ -49,8 +49,7 @@ export const useRoleApprovals = () => {
       toast({
         title: 'Error',
         description: 'Failed to load approval requests',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }
@@ -77,15 +76,13 @@ export const useRoleApprovals = () => {
           previous_role: previousRole as DbUserRole | null,
           requested_role: requestedRole as DbUserRole,
           justification: justification || null,
-          status: 'pending',
-        });
+          status: 'pending'});
 
       if (error) throw error;
 
       toast({
         title: 'Approval Request Created',
-        description: 'Role change request has been submitted for approval',
-      });
+        description: 'Role change request has been submitted for approval'});
 
       await fetchApprovalRequests();
       return true;
@@ -94,8 +91,7 @@ export const useRoleApprovals = () => {
       toast({
         title: 'Error',
         description: error.message || 'Failed to create approval request',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return false;
     }
   };
@@ -113,16 +109,14 @@ export const useRoleApprovals = () => {
         .update({
           status: 'approved',
           reviewed_by: currentUser.user.id,
-          reviewed_at: new Date().toISOString(),
-        })
+          reviewed_at: new Date().toISOString()})
         .eq('id', requestId);
 
       if (error) throw error;
 
       toast({
         title: 'Request Approved',
-        description: 'Role change has been approved and applied',
-      });
+        description: 'Role change has been approved and applied'});
 
       await fetchApprovalRequests();
       return true;
@@ -131,8 +125,7 @@ export const useRoleApprovals = () => {
       toast({
         title: 'Error',
         description: error.message || 'Failed to approve request',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return false;
     }
   };
@@ -150,16 +143,14 @@ export const useRoleApprovals = () => {
         .update({
           status: 'rejected',
           reviewed_by: currentUser.user.id,
-          reviewed_at: new Date().toISOString(),
-        })
+          reviewed_at: new Date().toISOString()})
         .eq('id', requestId);
 
       if (error) throw error;
 
       toast({
         title: 'Request Rejected',
-        description: 'Role change request has been rejected',
-      });
+        description: 'Role change request has been rejected'});
 
       await fetchApprovalRequests();
       return true;
@@ -168,8 +159,7 @@ export const useRoleApprovals = () => {
       toast({
         title: 'Error',
         description: error.message || 'Failed to reject request',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return false;
     }
   };
@@ -185,8 +175,7 @@ export const useRoleApprovals = () => {
         {
           event: '*',
           schema: 'public',
-          table: 'role_approval_requests',
-        },
+          table: 'role_approval_requests'},
         () => {
           fetchApprovalRequests();
         }
@@ -204,6 +193,5 @@ export const useRoleApprovals = () => {
     fetchApprovalRequests,
     createApprovalRequest,
     approveRequest,
-    rejectRequest,
-  };
+    rejectRequest};
 };

@@ -28,8 +28,7 @@ const AgentPromptTester: React.FC = () => {
         toast({
           title: "Error",
           description: "Failed to load specialized agents",
-          variant: "destructive",
-        });
+          variant: "destructive"});
       }
     };
 
@@ -41,8 +40,7 @@ const AgentPromptTester: React.FC = () => {
       toast({
         title: "Validation Error",
         description: "Please select an agent and provide test context",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return;
     }
 
@@ -57,14 +55,12 @@ const AgentPromptTester: React.FC = () => {
       
       toast({
         title: "Test Complete",
-        description: "Agent prompt tested successfully",
-      });
+        description: "Agent prompt tested successfully"});
     } catch (error) {
       toast({
         title: "Test Failed",
         description: "Failed to test agent prompt",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     } finally {
       setLoading(false);
     }

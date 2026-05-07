@@ -48,15 +48,13 @@ export function SyntheticEcgGenerator() {
       const result = await SyntheticEcgDataService.generateFromPrompt(prompt, 50);
       toast({
         title: 'Synthetic ECG Generated',
-        description: `Generated ECG data using: ${title}`,
-      });
+        description: `Generated ECG data using: ${title}`});
     } catch (error) {
       console.error('Error generating from prompt:', error);
       toast({
         variant: 'destructive',
         title: 'Generation Failed',
-        description: 'Failed to generate synthetic ECG from prompt',
-      });
+        description: 'Failed to generate synthetic ECG from prompt'});
     } finally {
       setIsGenerating(false);
     }
@@ -67,8 +65,7 @@ export function SyntheticEcgGenerator() {
       toast({
         variant: 'destructive',
         title: 'Empty Prompt',
-        description: 'Please enter a custom prompt',
-      });
+        description: 'Please enter a custom prompt'});
       return;
     }
 
@@ -77,15 +74,13 @@ export function SyntheticEcgGenerator() {
       const result = await SyntheticEcgDataService.generateFromPrompt(customPrompt, 25);
       toast({
         title: 'Custom ECG Generated',
-        description: 'Generated ECG data from your custom prompt',
-      });
+        description: 'Generated ECG data from your custom prompt'});
     } catch (error) {
       console.error('Error generating custom ECG:', error);
       toast({
         variant: 'destructive',
         title: 'Generation Failed',
-        description: 'Failed to generate synthetic ECG from custom prompt',
-      });
+        description: 'Failed to generate synthetic ECG from custom prompt'});
     } finally {
       setIsGenerating(false);
     }

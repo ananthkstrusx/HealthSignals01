@@ -22,8 +22,7 @@ export const AppointmentCard: React.FC<AppointmentCardProps> = ({
   onEdit,
   onCancel,
   onJoin,
-  showActions = true,
-}) => {
+  showActions = true}) => {
   const [showWaitingRoom, setShowWaitingRoom] = useState(false);
 
   const getStatusColor = (status: string) => {

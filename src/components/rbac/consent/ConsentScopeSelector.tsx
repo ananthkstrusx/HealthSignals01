@@ -18,8 +18,7 @@ const SCOPE_DESCRIPTIONS: Record<ConsentScope, string> = {
   full: 'Full Access',
   vitals_only: 'Vitals Only',
   notes_only: 'Notes Only',
-  limited_time: 'Limited Time',
-};
+  limited_time: 'Limited Time'};
 
 export const ConsentScopeSelector: React.FC<ConsentScopeSelectorProps> = ({
   value,

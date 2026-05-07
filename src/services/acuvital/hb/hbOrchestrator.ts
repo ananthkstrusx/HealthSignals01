@@ -79,8 +79,7 @@ export function runHbIntelligence(input: EstimationInput): HbOrchestrationResult
     valueRange: proxy.valueRange,
     displayRange: proxy.displayRange,
     confidence: proxy.confidence,
-    calibrated: proxy.calibrated,
-  };
+    calibrated: proxy.calibrated};
 
   // Build full intelligence result
   const intelligence: HbIntelligenceResult = {
@@ -95,8 +94,7 @@ export function runHbIntelligence(input: EstimationInput): HbOrchestrationResult
     alerts,
     featureVector: features,
     pipelineVersion: HB_PIPELINE_VERSION,
-    timestamp: new Date().toISOString(),
-  };
+    timestamp: new Date().toISOString()};
 
   console.log('🩸 Hb Intelligence:', {
     risk: riskClassification.level,
@@ -106,8 +104,7 @@ export function runHbIntelligence(input: EstimationInput): HbOrchestrationResult
     stressLoad: stressLoad.classification,
     recovery: recoveryEfficiency.classification,
     alerts: alerts.length,
-    compensation: stressLoad.compensationPhaseDetected,
-  });
+    compensation: stressLoad.compensationPhaseDetected});
 
   return { riskBandEstimate, intelligence };
 }

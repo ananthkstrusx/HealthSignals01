@@ -20,8 +20,7 @@ import {
   Download,
   Play,
   RefreshCw,
-  Shield,
-} from 'lucide-react';
+  Shield} from 'lucide-react';
 import { PERFORMANCE_CONTRACT } from '@/services/qaTwin/performanceContract';
 import { runEvaluationCycle, type EvaluationCycleResult, type EvaluationStatus } from '@/services/qaTwin/qaEvaluationLoop';
 import { attemptAutoCorrection, type AutoCorrectionResult } from '@/services/qaTwin/qaAutoCorrection';
@@ -39,8 +38,7 @@ const StatusBadgePerf = ({ status }: { status: EvaluationStatus }) => {
   const colors: Record<EvaluationStatus, string> = {
     PASS: 'bg-green-500/20 text-green-400 border-green-500/30',
     WARN: 'bg-yellow-500/20 text-yellow-400 border-yellow-500/30',
-    FAIL: 'bg-red-500/20 text-red-400 border-red-500/30',
-  };
+    FAIL: 'bg-red-500/20 text-red-400 border-red-500/30'};
   return (
     <Badge variant="outline" className={`${colors[status]} flex items-center gap-1`}>
       <StatusIcon status={status} />

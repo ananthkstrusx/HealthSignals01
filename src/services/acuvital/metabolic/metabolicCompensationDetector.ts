@@ -13,8 +13,7 @@ import type { HbIntelligenceResult } from '../hb/hbTypes';
 import type {
   MetabolicFeatureVector,
   MetabolicCompensationState,
-  GlucoseIntelligenceResult,
-} from './metabolicTypes';
+  GlucoseIntelligenceResult} from './metabolicTypes';
 
 export function detectMetabolicCompensation(
   features: MetabolicFeatureVector,
@@ -71,12 +70,9 @@ export function detectMetabolicCompensation(
       value: clamped,
       valueRange: {
         min: Math.max(0, clamped - bandHalf),
-        max: Math.min(1, clamped + bandHalf),
-      },
+        max: Math.min(1, clamped + bandHalf)},
       displayRange: `${Math.max(0, clamped - bandHalf).toFixed(1)}–${Math.min(1, clamped + bandHalf).toFixed(1)}`,
-      confidence: 0.60,
-    },
+      confidence: 0.60},
     contributingSignals: signals,
-    riskCase,
-  };
+    riskCase};
 }

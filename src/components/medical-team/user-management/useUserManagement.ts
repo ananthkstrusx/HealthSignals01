@@ -17,8 +17,7 @@ const createUserSchema = z.object({
   userName: z.string().trim().min(1, 'Name is required').max(100, 'Name too long'),
   userRole: z.enum(['physician', 'nurse', 'pa_admin', 'org_admin', 'medical_provider'], {
     errorMap: () => ({ message: 'Please select a valid role' })
-  }),
-});
+  })});
 
 export const useUserManagement = () => {
   const { toast } = useToast();
@@ -29,8 +28,7 @@ export const useUserManagement = () => {
     userEmail: '',
     userName: '',
     userRole: 'medical_provider',
-    password: '',
-  });
+    password: ''});
 
   const updateFormData = (updates: Partial<CreateUserFormData>) => {
     setFormData(prev => ({ ...prev, ...updates }));
@@ -42,8 +40,7 @@ export const useUserManagement = () => {
       userEmail: '',
       userName: '',
       userRole: 'medical_provider',
-      password: '',
-    });
+      password: ''});
   };
 
   const handleCreateUser = async () => {
@@ -55,8 +52,7 @@ export const useUserManagement = () => {
       toast({
         title: 'Validation Error',
         description: errors,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -87,9 +83,7 @@ export const useUserManagement = () => {
           organization_id: null, // Will be set from user's organization
         },
         headers: {
-          Authorization: `Bearer ${session.access_token}`,
-        },
-      });
+          Authorization: `Bearer ${session.access_token}`}});
 
       if (error) {
         console.error('Edge function error:', error);
@@ -107,18 +101,15 @@ export const useUserManagement = () => {
       if (userExists) {
         toast({
           title: 'User Already Exists',
-          description: `${formData.userEmail} already has an account. Their profile has been updated.`,
-        });
+          description: `${formData.userEmail} already has an account. Their profile has been updated.`});
       } else if (isNewUser) {
         toast({
           title: 'User Created Successfully',
-          description: `Account created for ${formData.userName}. An email invitation will be sent to ${formData.userEmail}.`,
-        });
+          description: `Account created for ${formData.userName}. An email invitation will be sent to ${formData.userEmail}.`});
       } else {
         toast({
           title: 'Success',
-          description: `User account processed for ${formData.userEmail}`,
-        });
+          description: `User account processed for ${formData.userEmail}`});
       }
       
       setShowCreateUserDialog(false);
@@ -146,8 +137,7 @@ export const useUserManagement = () => {
       toast({
         title: 'Error Creating User',
         description: friendlyMessage,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }
@@ -159,6 +149,5 @@ export const useUserManagement = () => {
     formData,
     updateFormData,
     handleCreateUser,
-    loading,
-  };
+    loading};
 };

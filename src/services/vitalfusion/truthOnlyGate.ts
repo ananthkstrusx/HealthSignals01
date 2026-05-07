@@ -22,8 +22,7 @@ import {
   HRVProofInput,
   HydrationProofInput,
   UNDEFINED_DISPLAY_TEXT,
-  TRUTH_ONLY_THRESHOLDS,
-} from '@/types/truthOnlyMode';
+  TRUTH_ONLY_THRESHOLDS} from '@/types/truthOnlyMode';
 
 // Global Truth-Only Mode flag
 let truthOnlyModeEnabled = true;
@@ -78,8 +77,7 @@ function proofOfMeasurement(input: {
 
   return {
     isProven: failedConditions.length === 0,
-    failedConditions,
-  };
+    failedConditions};
 }
 
 /**
@@ -92,8 +90,7 @@ function createUndefinedResult<T>(failedConditions: string[] = []): TruthOnlyVal
     proof: null,
     displayText: UNDEFINED_DISPLAY_TEXT,
     timestamp: new Date().toISOString(),
-    failedConditions,
-  };
+    failedConditions};
 }
 
 /**
@@ -117,8 +114,7 @@ export function validateHRTruthOnly(input: HRProofInput): TruthOnlyValue<number>
       value: input.medianHR,
       proof: null,
       displayText: input.medianHR !== null ? `${Math.round(input.medianHR)} bpm` : UNDEFINED_DISPLAY_TEXT,
-      timestamp: new Date().toISOString(),
-    };
+      timestamp: new Date().toISOString()};
   }
 
   const proof = proofOfMeasurement({
@@ -130,8 +126,7 @@ export function validateHRTruthOnly(input: HRProofInput): TruthOnlyValue<number>
     confidence: input.confidence,
     confidenceThreshold: TRUTH_ONLY_THRESHOLDS.CONFIDENCE_THRESHOLD,
     measurementTimestamp: input.measurementTimestamp,
-    currentWindowStart: input.currentWindowStart,
-  });
+    currentWindowStart: input.currentWindowStart});
 
   // Additional HR-specific checks
   if (!input.rrIntervalDerived) {
@@ -158,11 +153,9 @@ export function validateHRTruthOnly(input: HRProofInput): TruthOnlyValue<number>
       minimumWindowSeconds: TRUTH_ONLY_THRESHOLDS.HR_MIN_WINDOW_SECONDS,
       confidence: input.confidence,
       confidenceThreshold: TRUTH_ONLY_THRESHOLDS.CONFIDENCE_THRESHOLD,
-      measurementInCurrentWindow: input.measurementTimestamp >= input.currentWindowStart,
-    },
+      measurementInCurrentWindow: input.measurementTimestamp >= input.currentWindowStart},
     displayText: `${Math.round(input.medianHR!)} bpm`,
-    timestamp: new Date().toISOString(),
-  };
+    timestamp: new Date().toISOString()};
 }
 
 /**
@@ -186,8 +179,7 @@ export function validateSpO2TruthOnly(input: SpO2ProofInput): TruthOnlyValue<num
       value: input.spo2Value,
       proof: null,
       displayText: input.spo2Value !== null ? `${Math.round(input.spo2Value)}%` : UNDEFINED_DISPLAY_TEXT,
-      timestamp: new Date().toISOString(),
-    };
+      timestamp: new Date().toISOString()};
   }
 
   const proof = proofOfMeasurement({
@@ -199,8 +191,7 @@ export function validateSpO2TruthOnly(input: SpO2ProofInput): TruthOnlyValue<num
     confidence: input.confidence,
     confidenceThreshold: TRUTH_ONLY_THRESHOLDS.CONFIDENCE_THRESHOLD,
     measurementTimestamp: input.measurementTimestamp,
-    currentWindowStart: input.currentWindowStart,
-  });
+    currentWindowStart: input.currentWindowStart});
 
   // Additional SpO2-specific checks
   if (!input.hasValidRedIRChannels) {
@@ -231,11 +222,9 @@ export function validateSpO2TruthOnly(input: SpO2ProofInput): TruthOnlyValue<num
       minimumWindowSeconds: TRUTH_ONLY_THRESHOLDS.SPO2_MIN_WINDOW_SECONDS,
       confidence: input.confidence,
       confidenceThreshold: TRUTH_ONLY_THRESHOLDS.CONFIDENCE_THRESHOLD,
-      measurementInCurrentWindow: input.measurementTimestamp >= input.currentWindowStart,
-    },
+      measurementInCurrentWindow: input.measurementTimestamp >= input.currentWindowStart},
     displayText: `${Math.round(input.spo2Value!)}%`,
-    timestamp: new Date().toISOString(),
-  };
+    timestamp: new Date().toISOString()};
 }
 
 /**
@@ -254,8 +243,7 @@ export function validateHRVTruthOnly(input: HRVProofInput): TruthOnlyValue<numbe
       value: input.hrvValue,
       proof: null,
       displayText: input.hrvValue !== null ? `${input.hrvValue.toFixed(1)} ms` : UNDEFINED_DISPLAY_TEXT,
-      timestamp: new Date().toISOString(),
-    };
+      timestamp: new Date().toISOString()};
   }
 
   // HRV depends on HR being proven
@@ -273,8 +261,7 @@ export function validateHRVTruthOnly(input: HRVProofInput): TruthOnlyValue<numbe
     confidence: input.confidence,
     confidenceThreshold: TRUTH_ONLY_THRESHOLDS.CONFIDENCE_THRESHOLD,
     measurementTimestamp: input.measurementTimestamp,
-    currentWindowStart: input.currentWindowStart,
-  });
+    currentWindowStart: input.currentWindowStart});
 
   // Additional HRV-specific checks
   if (input.cleanRRIntervalCount < TRUTH_ONLY_THRESHOLDS.MIN_CLEAN_RR_INTERVALS) {
@@ -311,11 +298,9 @@ export function validateHRVTruthOnly(input: HRVProofInput): TruthOnlyValue<numbe
       minimumWindowSeconds: TRUTH_ONLY_THRESHOLDS.HRV_MIN_WINDOW_SECONDS,
       confidence: input.confidence,
       confidenceThreshold: TRUTH_ONLY_THRESHOLDS.CONFIDENCE_THRESHOLD,
-      measurementInCurrentWindow: input.measurementTimestamp >= input.currentWindowStart,
-    },
+      measurementInCurrentWindow: input.measurementTimestamp >= input.currentWindowStart},
     displayText: `${input.hrvValue!.toFixed(1)} ms`,
-    timestamp: new Date().toISOString(),
-  };
+    timestamp: new Date().toISOString()};
 }
 
 /**
@@ -345,8 +330,7 @@ export function validateHydrationTruthOnly(
       value: hydrationValue,
       proof: null,
       displayText: hydrationValue !== null ? `${Math.round(hydrationValue)}%` : UNDEFINED_DISPLAY_TEXT,
-      timestamp: new Date().toISOString(),
-    };
+      timestamp: new Date().toISOString()};
   }
 
   const failedConditions: string[] = [];
@@ -377,8 +361,7 @@ export function validateHydrationTruthOnly(
     value: hydrationValue!,
     proof: null, // Hydration is derived, not directly measured
     displayText: `${Math.round(hydrationValue!)}%`,
-    timestamp: new Date().toISOString(),
-  };
+    timestamp: new Date().toISOString()};
 }
 
 /**
@@ -401,8 +384,7 @@ export function processStatelessWindow(input: {
   const spo2 = validateSpO2TruthOnly(input.spo2);
   const hrv = validateHRVTruthOnly({
     ...input.hrv,
-    hrIsProven: hr.status === 'proven',
-  });
+    hrIsProven: hr.status === 'proven'});
   const hydration = validateHydrationTruthOnly(hr, spo2, hrv, input.hydrationValue);
 
   return { hr, spo2, hrv, hydration };

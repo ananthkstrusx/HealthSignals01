@@ -8,8 +8,7 @@ import {
   Accordion,
   AccordionContent,
   AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
+  AccordionTrigger} from '@/components/ui/accordion';
 import { Progress } from '@/components/ui/progress';
 
 interface EnhancedSignalQualityPanelProps {
@@ -70,11 +69,8 @@ export function EnhancedSignalQualityPanel({ userId }: EnhancedSignalQualityPane
           // Motion/Light/Overall: use confidence directly (already 0-100 scale)
           motion: reading.confidence_score ? Math.round(reading.confidence_score) : undefined,
           light: reading.confidence_score ? Math.round(reading.confidence_score) : undefined,
-          overall: reading.confidence_score ? Math.round(reading.confidence_score) : undefined,
-        } as QualityMetrics,
-      })) as ScanWithQuality[];
-    },
-  });
+          overall: reading.confidence_score ? Math.round(reading.confidence_score) : undefined} as QualityMetrics})) as ScanWithQuality[];
+    }});
 
   // Group readings by user
   const groupedByUser = React.useMemo(() => {

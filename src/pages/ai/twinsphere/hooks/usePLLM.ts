@@ -84,8 +84,7 @@ const mapArtifactRow = (row: PLLMArtifactRow): PLLMArtifact => ({
   isAdvisoryOnly: true as const,
   isRankedRecommendation: false as const,
   createdAt: row.created_at,
-  updatedAt: row.updated_at,
-});
+  updatedAt: row.updated_at});
 
 const mapHypothesisRow = (row: PLLMHypothesisRow): PLLMHypothesis => ({
   id: row.id,
@@ -98,8 +97,7 @@ const mapHypothesisRow = (row: PLLMHypothesisRow): PLLMHypothesis => ({
   stabilityLevel: (row.stability_level as PLLMStabilityLevel) || 'low',
   isRankedRecommendation: false as const,
   isObservationalOnly: true as const,
-  createdAt: row.created_at,
-});
+  createdAt: row.created_at});
 
 const mapAuditLogRow = (row: PLLMAuditLogRow): PLLMAuditLog => ({
   id: row.id,
@@ -111,8 +109,7 @@ const mapAuditLogRow = (row: PLLMAuditLogRow): PLLMAuditLog => ({
   twinId: row.twin_id,
   userId: row.user_id,
   isImmutable: true as const,
-  createdAt: row.created_at,
-});
+  createdAt: row.created_at});
 
 // ==================== Fetch Functions ====================
 
@@ -188,8 +185,7 @@ export function usePLLM(twinId: string | null) {
   const {
     data: artifacts = [],
     isLoading: artifactsLoading,
-    error: artifactsError,
-  } = useQuery({
+    error: artifactsError} = useQuery({
     queryKey: ['pllm-artifacts', twinId],
     queryFn: () => fetchArtifacts(twinId!),
     enabled: !!twinId,
@@ -200,19 +196,16 @@ export function usePLLM(twinId: string | null) {
   const {
     data: hypotheses = [],
     isLoading: hypothesesLoading,
-    error: hypothesesError,
-  } = useQuery({
+    error: hypothesesError} = useQuery({
     queryKey: ['pllm-hypotheses', twinId],
     queryFn: () => fetchHypotheses(twinId!),
     enabled: !!twinId,
-    staleTime: 60000,
-  });
+    staleTime: 60000});
 
   // Fetch audit logs (GET only)
   const {
     data: auditLogs = [],
-    isLoading: auditLogsLoading,
-  } = useQuery({
+    isLoading: auditLogsLoading} = useQuery({
     queryKey: ['pllm-audit-logs', twinId],
     queryFn: () => fetchAuditLogs(twinId || undefined),
     enabled: true,
@@ -221,13 +214,11 @@ export function usePLLM(twinId: string | null) {
 
   // Fetch artifact count
   const {
-    data: totalArtifactsCount = 0,
-  } = useQuery({
+    data: totalArtifactsCount = 0} = useQuery({
     queryKey: ['pllm-artifact-count', twinId],
     queryFn: () => fetchArtifactCount(twinId!),
     enabled: !!twinId,
-    staleTime: 60000,
-  });
+    staleTime: 60000});
 
   const isLoading = artifactsLoading || hypothesesLoading || auditLogsLoading;
   const error = artifactsError || hypothesesError;
@@ -247,8 +238,7 @@ export function usePLLM(twinId: string | null) {
     isLoading,
     lastProcessedAt,
     totalArtifactsCount,
-    error: error ? String(error) : null,
-  };
+    error: error ? String(error) : null};
 
   return {
     ...state,
@@ -281,8 +271,7 @@ export function usePLLMTimeline(twinId: string | null) {
       timestamp: a.createdAt,
       category: a.artifactType,
       confidence: a.confidenceScore,
-      stability: a.stabilityLevel,
-    })),
+      stability: a.stabilityLevel})),
     ...hypotheses.map(h => ({
       id: h.id,
       type: 'hypothesis' as const,
@@ -290,15 +279,13 @@ export function usePLLMTimeline(twinId: string | null) {
       timestamp: h.createdAt,
       category: h.hypothesisType,
       confidence: h.confidenceScore,
-      stability: h.stabilityLevel,
-    })),
+      stability: h.stabilityLevel})),
   ].sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
 
   return {
     timeline,
     isLoading,
-    totalItems: timeline.length,
-  };
+    totalItems: timeline.length};
 }
 
 // ==================== Architecture State Hook ====================
@@ -322,6 +309,5 @@ export function usePLLMArchitectureState() {
     lastProcessedAt,
     recentViolations: recentViolations.length,
     isolationStatus: recentViolations.length === 0 ? 'enforced' : 'warning' as const,
-    isLoading,
-  };
+    isLoading};
 }

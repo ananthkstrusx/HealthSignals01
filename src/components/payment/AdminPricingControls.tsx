@@ -44,8 +44,7 @@ const AdminPricingControls: React.FC<AdminPricingControlsProps> = ({
       
       toast({
         title: 'Price Updated',
-        description: `Service pricing updated for ${userRegion}${userCountry ? ` - ${userCountry}` : ''}`,
-      });
+        description: `Service pricing updated for ${userRegion}${userCountry ? ` - ${userCountry}` : ''}`});
       
       // Clear editing state
       setEditingPrices(prev => {
@@ -67,8 +66,7 @@ const AdminPricingControls: React.FC<AdminPricingControlsProps> = ({
       await updateServiceAvailability(serviceId, isActive);
       toast({
         title: 'Availability Updated',
-        description: `Service ${isActive ? 'enabled' : 'disabled'} successfully`,
-      });
+        description: `Service ${isActive ? 'enabled' : 'disabled'} successfully`});
     } catch (error) {
       toast({
         title: 'Error',

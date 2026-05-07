@@ -76,8 +76,7 @@ export function validateStep7Compliance(result: ScanResultForValidation): Valida
     message: noValueWithoutBaseline 
       ? 'Numeric values have baseline references' 
       : 'VIOLATION: Numeric value displayed without baseline',
-    severity: noValueWithoutBaseline ? 'info' : 'error',
-  });
+    severity: noValueWithoutBaseline ? 'info' : 'error'});
   
   // ═══════════════════════════════════════════════════════════════════════
   // CHECK 2: No AI without baseline validity
@@ -92,8 +91,7 @@ export function validateStep7Compliance(result: ScanResultForValidation): Valida
     message: noAIWithoutValidity
       ? 'AI enhancement only with valid baselines'
       : 'VIOLATION: AI enhancement attempted without valid baseline',
-    severity: noAIWithoutValidity ? 'info' : 'error',
-  });
+    severity: noAIWithoutValidity ? 'info' : 'error'});
   
   // ═══════════════════════════════════════════════════════════════════════
   // CHECK 3: No stale baseline enhancement
@@ -108,8 +106,7 @@ export function validateStep7Compliance(result: ScanResultForValidation): Valida
     message: noStaleEnhancement
       ? 'Stale baselines show unenhanced values'
       : 'VIOLATION: Enhanced value shown for stale baseline',
-    severity: noStaleEnhancement ? 'info' : 'error',
-  });
+    severity: noStaleEnhancement ? 'info' : 'error'});
   
   // ═══════════════════════════════════════════════════════════════════════
   // CHECK 4: No population substitution
@@ -124,8 +121,7 @@ export function validateStep7Compliance(result: ScanResultForValidation): Valida
     message: noPopulationSubstitution
       ? 'No population default substitution for numeric values'
       : 'VIOLATION: Population default used as numeric value',
-    severity: noPopulationSubstitution ? 'info' : 'error',
-  });
+    severity: noPopulationSubstitution ? 'info' : 'error'});
   
   // ═══════════════════════════════════════════════════════════════════════
   // CHECK 5: No overwritten historical data (append-only)
@@ -138,8 +134,7 @@ export function validateStep7Compliance(result: ScanResultForValidation): Valida
     message: isAppendOnly
       ? 'Append-only storage enforced'
       : 'WARNING: Historical data may have been overwritten',
-    severity: isAppendOnly ? 'info' : 'warning',
-  });
+    severity: isAppendOnly ? 'info' : 'warning'});
   
   // ═══════════════════════════════════════════════════════════════════════
   // CHECK 6: All values timestamped
@@ -154,8 +149,7 @@ export function validateStep7Compliance(result: ScanResultForValidation): Valida
     message: allTimestamped
       ? 'All values have timestamps'
       : 'VIOLATION: Missing timestamps on values',
-    severity: allTimestamped ? 'info' : 'error',
-  });
+    severity: allTimestamped ? 'info' : 'error'});
   
   // ═══════════════════════════════════════════════════════════════════════
   // CHECK 7: Hover text replaces disclaimers
@@ -168,8 +162,7 @@ export function validateStep7Compliance(result: ScanResultForValidation): Valida
     message: hasNoStaticDisclaimer
       ? 'Static disclaimers replaced with hover tooltips'
       : 'WARNING: Static disclaimer text still present',
-    severity: hasNoStaticDisclaimer ? 'info' : 'warning',
-  });
+    severity: hasNoStaticDisclaimer ? 'info' : 'warning'});
   
   // ═══════════════════════════════════════════════════════════════════════
   // CHECK 8: Consistency gate enforced
@@ -182,8 +175,7 @@ export function validateStep7Compliance(result: ScanResultForValidation): Valida
     message: consistencyPassed
       ? 'Consistency gate (≤5% variation) enforced'
       : 'VIOLATION: Consistency gate failed but value displayed',
-    severity: consistencyPassed ? 'info' : 'error',
-  });
+    severity: consistencyPassed ? 'info' : 'error'});
   
   // ═══════════════════════════════════════════════════════════════════════
   // SUMMARY
@@ -200,8 +192,7 @@ export function validateStep7Compliance(result: ScanResultForValidation): Valida
     passed,
     checks,
     summary,
-    timestamp,
-  };
+    timestamp};
   
   // Log validation result
   if (!passed) {
@@ -243,6 +234,5 @@ export function logValidationSummary(results: ScanResultForValidation[]): void {
     total: results.length,
     passed: passedCount,
     failed: failedCount,
-    timestamp: new Date().toISOString(),
-  });
+    timestamp: new Date().toISOString()});
 }

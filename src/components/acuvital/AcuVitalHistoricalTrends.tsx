@@ -28,8 +28,7 @@ import {
   getCategoryPopulationBaselines, 
   PopulationBaselineValue,
   formatBaselineSource,
-  CATEGORY_METRICS,
-} from '@/services/acuvital/populationBaseline';
+  CATEGORY_METRICS} from '@/services/acuvital/populationBaseline';
 import { useUnifiedAnchors } from '@/hooks/acuvital/useUnifiedAnchors';
 import { UnifiedAnchor, formatSourceType } from '@/services/acuvital/unifiedAnchorReconciler';
 import { cn } from '@/lib/utils';
@@ -98,8 +97,7 @@ const METRIC_CONFIG: Record<string, {
   // Respiratory
   respiration_rate: { label: 'Respiration Rate', category: 'respiratory', color: '#0ea5e9' },
   breathing_pattern: { label: 'Breathing Pattern', category: 'respiratory', color: '#06b6d4' },
-  respiratory_strain: { label: 'Respiratory Strain', category: 'respiratory', color: '#f43f5e' },
-};
+  respiratory_strain: { label: 'Respiratory Strain', category: 'respiratory', color: '#f43f5e' }};
 
 // ============================================================================
 // CATEGORY TILE NAVIGATOR COMPONENT - United Airlines Themed
@@ -287,8 +285,7 @@ const CATEGORY_METRIC_MAPPING: Record<CategoryKey, string[]> = {
   electrolytes: ['sodium', 'potassium', 'chloride', 'calcium', 'magnesium'],
   renal: ['creatinine', 'bun', 'egfr'],
   neuro: ['circadian_rai', 'stress_level', 'fatigue', 'fall_risk', 'parkinsonian_cue'],
-  respiratory: ['respiration_rate', 'respiratory_rate', 'breathing_pattern', 'respiratory_strain'],
-};
+  respiratory: ['respiration_rate', 'respiratory_rate', 'breathing_pattern', 'respiratory_strain']};
 
 function formatMetricLabel(metricType: string): string {
   const config = METRIC_CONFIG[metricType];
@@ -433,15 +430,13 @@ interface RiskBandDistributionProps {
 function RiskBandDistribution({ data, metricLabel }: RiskBandDistributionProps) {
   const distribution = useMemo(() => {
     const counts: Record<RiskBandLevel, number> = {
-      'Low': 0, 'Moderate': 0, 'Elevated': 0, 'High': 0, 'Indeterminate': 0,
-    };
+      'Low': 0, 'Moderate': 0, 'Elevated': 0, 'High': 0, 'Indeterminate': 0};
     data.forEach(item => counts[item.riskBand]++);
     const total = data.length;
     return Object.entries(counts).map(([level, count]) => ({
       level: level as RiskBandLevel,
       count,
-      percentage: total > 0 ? Math.round((count / total) * 100) : 0,
-    }));
+      percentage: total > 0 ? Math.round((count / total) * 100) : 0}));
   }, [data]);
 
   const mostCommon = distribution.reduce((a, b) => a.count > b.count ? a : b);
@@ -707,8 +702,7 @@ export function AcuVitalHistoricalTrends({ userId }: AcuVitalHistoricalTrendsPro
                       style={{
                         backgroundColor: isSelected ? config.color : undefined,
                         borderColor: config.color,
-                        color: isSelected ? '#fff' : config.color,
-                      }}
+                        color: isSelected ? '#fff' : config.color}}
                     >
                       {config.label}
                     </Button>

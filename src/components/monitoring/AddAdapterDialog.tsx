@@ -53,8 +53,7 @@ const AddAdapterDialog: React.FC<AddAdapterDialogProps> = ({ open, onClose, onSu
         category,
         protocol: protocol.trim() || 'REST',
         api_endpoint: apiEndpoint.trim() || undefined,
-        auth_type: authType,
-      });
+        auth_type: authType});
       setName(''); setApiEndpoint(''); setProtocol('REST'); setAuthType('none'); setCategory('device');
       onClose();
     } finally {

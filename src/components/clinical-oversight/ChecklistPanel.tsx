@@ -19,21 +19,17 @@ const STATUS_CONFIG: Record<ValidationStatus, {
     icon: CheckCircle2,
     iconClass: 'text-emerald-500',
     chipClass: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300',
-    label: 'Consistent',
-  },
+    label: 'Consistent'},
   reduced_confidence: {
     icon: AlertTriangle,
     iconClass: 'text-amber-500',
     chipClass: 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300',
-    label: 'Review',
-  },
+    label: 'Review'},
   not_validated: {
     icon: XCircle,
     iconClass: 'text-red-500',
     chipClass: 'bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300',
-    label: 'Insufficient',
-  },
-};
+    label: 'Insufficient'}};
 
 interface ChecklistPanelProps {
   checklist: ReadonlyArray<ChecklistItem>;
@@ -76,8 +72,7 @@ function ChecklistRow({ item, index }: { item: ChecklistItem; index: number }) {
 export function ChecklistPanel({ checklist, agentVersion, timestamp }: ChecklistPanelProps) {
   const formattedTime = new Date(timestamp).toLocaleString(undefined, {
     dateStyle: 'medium',
-    timeStyle: 'short',
-  });
+    timeStyle: 'short'});
 
   const coreItems = checklist.filter(i => !i.isPrecisionDimension);
   const precisionItems = checklist.filter(i => i.isPrecisionDimension);

@@ -140,5 +140,4 @@ export const DEFAULT_ADJUSTMENTS: UnifiedCalibrationAdjustments = {
   bicarbonate_adjustment: 1.0,
   creatinine_adjustment: 1.0,
   bun_adjustment: 1.0,
-  egfr_adjustment: 1.0,
-};
+  egfr_adjustment: 1.0};

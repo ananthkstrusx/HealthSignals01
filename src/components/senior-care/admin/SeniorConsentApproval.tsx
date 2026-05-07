@@ -96,18 +96,14 @@ export const SeniorConsentApproval: React.FC = () => {
           senior_profile: {
             first_name: consent.senior_name?.split(' ')[0] || '',
             last_name: consent.senior_name?.split(' ').slice(1).join(' ') || '',
-            contact_email: consent.senior_contact_email || '',
-          },
+            contact_email: consent.senior_contact_email || ''},
           caregiver_profile: caregiverProfile ? {
             first_name: caregiverProfile.first_name || '',
             last_name: caregiverProfile.last_name || '',
-            contact_email: caregiverProfile.contact_email || '',
-          } : {
+            contact_email: caregiverProfile.contact_email || ''} : {
             first_name: consent.doctor_first_name || '',
             last_name: consent.doctor_last_name || '',
-            contact_email: '',
-          },
-        };
+            contact_email: ''}};
       });
 
       setRequests(formattedRequests as any);
@@ -116,8 +112,7 @@ export const SeniorConsentApproval: React.FC = () => {
       toast({
         title: 'Error',
         description: 'Failed to load consent requests. Please try again.',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }
@@ -132,8 +127,7 @@ export const SeniorConsentApproval: React.FC = () => {
     try {
       setProcessingId(requestId);
       const updateData: any = {
-        consent_status: status,
-      };
+        consent_status: status};
 
       if (status === 'approved') {
         updateData.approved_at = new Date().toISOString();
@@ -152,16 +146,14 @@ export const SeniorConsentApproval: React.FC = () => {
 
       toast({
         title: 'Success',
-        description: `Consent ${status} successfully`,
-      });
+        description: `Consent ${status} successfully`});
 
       fetchConsentRequests();
     } catch (error: any) {
       toast({
         title: 'Error',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setProcessingId(null);
     }

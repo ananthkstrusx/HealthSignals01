@@ -16,8 +16,7 @@ import type {
   TechniqueResultMap, 
   AggregatedModifiers,
   AdvancedTechniquesConfig,
-  TechniqueName,
-} from '@/services/acuvital/advancedTechniques/types';
+  TechniqueName} from '@/services/acuvital/advancedTechniques/types';
 import { DEFAULT_TECHNIQUES_CONFIG } from '@/services/acuvital/advancedTechniques/types';
 import { 
   executeAllTechniques, 
@@ -94,8 +93,7 @@ export function useAdvancedTechniques(
     enabled = true,
     techniques,
     config = DEFAULT_TECHNIQUES_CONFIG,
-    debounceMs = 100,
-  } = options;
+    debounceMs = 100} = options;
 
   const [results, setResults] = useState<TechniqueResultMap>(new Map());
   const [aggregated, setAggregated] = useState<AggregatedModifiers>(createEmptyModifiers());
@@ -195,8 +193,7 @@ export function useAdvancedTechniques(
     error,
     computedAt,
     computeTimeMs,
-    recompute,
-  };
+    recompute};
 }
 
 export default useAdvancedTechniques;

@@ -50,8 +50,7 @@ export const VALIDITY_WINDOWS: Record<string, ValidityWindows> = {
   spo2: { diabetic: 180, nonDiabetic: 180 },
   bp: { diabetic: 180, nonDiabetic: 180 },
   bpSystolic: { diabetic: 180, nonDiabetic: 180 },
-  bpDiastolic: { diabetic: 180, nonDiabetic: 180 },
-};
+  bpDiastolic: { diabetic: 180, nonDiabetic: 180 }};
 
 /**
  * Soft recommendation threshold (days) - show recalibration hint after this
@@ -243,24 +242,21 @@ export function getBaselineStatus(
         status: 'valid',
         tier,
         daysSince,
-        message: 'Baseline valid and current',
-      };
+        message: 'Baseline valid and current'};
     
     case 1.5:
       return {
         status: 'advisory',
         tier,
         daysSince,
-        message: 'Recalibrate for best accuracy',
-      };
+        message: 'Recalibrate for best accuracy'};
     
     case 2:
       return {
         status: 'stale',
         tier,
         daysSince,
-        message: 'Recalibration recommended',
-      };
+        message: 'Recalibration recommended'};
     
     case 3:
     default:
@@ -268,8 +264,7 @@ export function getBaselineStatus(
         status: 'missing',
         tier: 3,
         daysSince: null,
-        message: 'Lab baseline required for numeric estimate',
-      };
+        message: 'Lab baseline required for numeric estimate'};
   }
 }
 
@@ -322,8 +317,7 @@ export function buildBaselineMetadata(
     validUntil: validUntil.toISOString(),
     daysSinceBaseline: daysSince,
     showRecalibrationHint: daysSince > RECALIBRATION_ADVISORY_DAYS,
-    isDiabeticWindow: isDiabetic && parameter.toLowerCase() === 'glucose',
-  };
+    isDiabeticWindow: isDiabetic && parameter.toLowerCase() === 'glucose'};
 }
 
 /**
@@ -346,6 +340,5 @@ export function logBaselineDecision(
     tier: tierLabel,
     daysSince,
     validityWindow: `${window} days`,
-    isDiabetic,
-  });
+    isDiabetic});
 }

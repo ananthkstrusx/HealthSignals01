@@ -11,8 +11,7 @@ import {
   SyntheticDataStatistics,
   CalibrationComputeResult,
   BIOMARKER_CATEGORIES,
-  DEFAULT_CALIBRATION,
-} from '@/types/mlCalibration';
+  DEFAULT_CALIBRATION} from '@/types/mlCalibration';
 
 // Target reference values for calibration (clinical norms)
 const REFERENCE_VALUES: Record<string, { mean: number; tolerance: number }> = {
@@ -39,8 +38,7 @@ const REFERENCE_VALUES: Record<string, { mean: number; tolerance: number }> = {
   sodium: { mean: 140, tolerance: 5 },
   potassium: { mean: 4.2, tolerance: 0.5 },
   chloride: { mean: 102, tolerance: 5 },
-  bicarbonate: { mean: 24, tolerance: 3 },
-};
+  bicarbonate: { mean: 24, tolerance: 3 }};
 
 /**
  * Compute calibration adjustment from synthetic data statistics
@@ -74,8 +72,7 @@ export function computeCalibrationFromStatistics(
     adjustment_factor: clamped_adjustment,
     bias_correction: Math.max(-10, Math.min(10, bias_correction)), // Clamp bias
     confidence: Math.round(confidence * 100) / 100,
-    statistics: stats,
-  };
+    statistics: stats};
 }
 
 /**
@@ -103,10 +100,8 @@ export async function persistTrainingCalibration(
         category: calibration.category,
         mean: calibration.statistics.mean,
         target_mean: calibration.statistics.targetMean,
-        std_dev: calibration.statistics.stdDev,
-      }),
-      updated_at: new Date().toISOString(),
-    };
+        std_dev: calibration.statistics.stdDev}),
+      updated_at: new Date().toISOString()};
 
     const { error } = await supabase
       .from('biomarker_calibration_settings')
@@ -124,8 +119,7 @@ export async function persistTrainingCalibration(
       adjustment: calibration.adjustment_factor.toFixed(4),
       bias: calibration.bias_correction.toFixed(4),
       confidence: calibration.confidence,
-      samples: calibration.statistics.sampleCount,
-    });
+      samples: calibration.statistics.sampleCount});
 
     return true;
   } catch (error) {
@@ -236,8 +230,7 @@ function transformCalibrationData(
     sodium: 'sodium_adjustment',
     potassium: 'potassium_adjustment',
     chloride: 'chloride_adjustment',
-    bicarbonate: 'bicarbonate_adjustment',
-  };
+    bicarbonate: 'bicarbonate_adjustment'};
 
   let totalConfidence = 0;
   let count = 0;
@@ -297,8 +290,7 @@ export function computeStatisticsFromDataset(
     minValue: sorted[0],
     maxValue: sorted[sorted.length - 1],
     percentile_25: sorted[Math.floor(sorted.length * 0.25)],
-    percentile_75: sorted[Math.floor(sorted.length * 0.75)],
-  };
+    percentile_75: sorted[Math.floor(sorted.length * 0.75)]};
 }
 
 /**
@@ -335,5 +327,4 @@ export const mlCalibrationPersistence = {
   persistTrainingCalibration,
   fetchActiveCalibrations,
   computeStatisticsFromDataset,
-  batchPersistCalibrations,
-};
+  batchPersistCalibrations};

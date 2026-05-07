@@ -120,8 +120,7 @@ export const ModuleCalibrationPanel: React.FC = () => {
   const handleRecalibrate = (moduleId: string) => {
     toast({
       title: "Calibration Initiated",
-      description: `Starting recalibration for ${selectedModule.name} with synthetic data augmentation`,
-    });
+      description: `Starting recalibration for ${selectedModule.name} with synthetic data augmentation`});
   };
 
   const getStatusBadge = (status: BiomarkerModule['status']) => {

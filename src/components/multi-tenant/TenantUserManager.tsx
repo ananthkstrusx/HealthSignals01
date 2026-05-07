@@ -12,8 +12,7 @@ import {
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
-  AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
+  AlertDialogTitle} from '@/components/ui/alert-dialog';
 import { ArrowRightLeft, Users, Loader2 } from 'lucide-react';
 import { useTenantUsers } from './useTenantUsers';
 
@@ -41,8 +40,7 @@ const ROLE_OPTIONS = [
 
 export const TenantUserManager: React.FC<TenantUserManagerProps> = ({
   organizations,
-  onTransferComplete,
-}) => {
+  onTransferComplete}) => {
   const { users, isLoading, transferring, transferUsers } = useTenantUsers();
   const [sourceTenant, setSourceTenant] = useState<string>('all');
   const [roleFilter, setRoleFilter] = useState<string>('all');

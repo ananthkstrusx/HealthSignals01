@@ -62,8 +62,7 @@ export function generateMachineReport(
       testsPassed,
       testsFailed,
       autoCorrections: paramCorrections ? [paramCorrections] : [],
-      driftReport: paramDrift,
-    };
+      driftReport: paramDrift};
   });
 
   return {
@@ -74,9 +73,7 @@ export function generateMachineReport(
     summary: {
       ...cycleResult.summary,
       correctionsApplied: corrections.filter(c => c.corrected).length,
-      driftDetected: driftReports.filter(d => d.driftDetected).length,
-    },
-  };
+      driftDetected: driftReports.filter(d => d.driftDetected).length}};
 }
 
 /**

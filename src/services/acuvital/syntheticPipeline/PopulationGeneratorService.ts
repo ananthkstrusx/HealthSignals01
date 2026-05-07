@@ -28,8 +28,7 @@ import {
   BMI_DISTRIBUTION,
   CHRONOTYPE_DISTRIBUTION,
   CONDITION_PREVALENCE,
-  VALIDATION_CONSTRAINTS,
-} from '@/types/syntheticPipelineTypes';
+  VALIDATION_CONSTRAINTS} from '@/types/syntheticPipelineTypes';
 
 // Region-specific Fitzpatrick priors
 const REGION_FITZPATRICK_PRIORS: Record<SyntheticRegion, Record<FitzpatrickType, number>> = {
@@ -38,8 +37,7 @@ const REGION_FITZPATRICK_PRIORS: Record<SyntheticRegion, Record<FitzpatrickType,
   SE_Asia: { I: 0.02, II: 0.08, III: 0.25, IV: 0.40, V: 0.20, VI: 0.05 },
   Middle_East: { I: 0.05, II: 0.15, III: 0.30, IV: 0.30, V: 0.15, VI: 0.05 },
   Israel: { I: 0.15, II: 0.25, III: 0.30, IV: 0.20, V: 0.08, VI: 0.02 },
-  Mixed: { I: 0.10, II: 0.15, III: 0.25, IV: 0.25, V: 0.15, VI: 0.10 },
-};
+  Mixed: { I: 0.10, II: 0.15, III: 0.25, IV: 0.25, V: 0.15, VI: 0.10 }};
 
 // Age band distribution
 const AGE_DISTRIBUTION: Record<AgeBand, number> = {
@@ -49,8 +47,7 @@ const AGE_DISTRIBUTION: Record<AgeBand, number> = {
   '45-54': 0.18,
   '55-64': 0.15,
   '65-74': 0.10,
-  '75+': 0.07,
-};
+  '75+': 0.07};
 
 export interface PopulationGenerationConfig {
   targetCount: number;
@@ -150,8 +147,7 @@ export class PopulationGeneratorService {
       vascularCompliance,
       chronotype,
       createdAt: new Date().toISOString(),
-      batchId: this.config.batchId,
-    };
+      batchId: this.config.batchId};
   }
   
   /**
@@ -222,8 +218,7 @@ export class PopulationGeneratorService {
       '45-54': [45, 54],
       '55-64': [55, 64],
       '65-74': [65, 74],
-      '75+': [75, 95],
-    };
+      '75+': [75, 95]};
     const [min, max] = ranges[band];
     return rng.int(min, max);
   }
@@ -247,8 +242,7 @@ export class PopulationGeneratorService {
       normal: [18.5, 24.9],
       overweight: [25, 29.9],
       obese_i: [30, 34.9],
-      obese_ii_plus: [35, 50],
-    };
+      obese_ii_plus: [35, 50]};
     const [min, max] = ranges[category];
     return rng.clampedGaussian((min + max) / 2, (max - min) / 4, min, max);
   }
@@ -294,8 +288,7 @@ export class PopulationGeneratorService {
     return {
       jawRatio: 0.3 + facialFatIndex * 0.4 + rng.gaussian(0, 0.05),
       cheekFullness: 0.2 + facialFatIndex * 0.5 + rng.gaussian(0, 0.05),
-      facialFatIndex,
-    };
+      facialFatIndex};
   }
 
   private generateMelaninIndex(fitzpatrick: FitzpatrickType, rng: SeededRandom): number {
@@ -305,8 +298,7 @@ export class PopulationGeneratorService {
       III: 0.35,
       IV: 0.5,
       V: 0.7,
-      VI: 0.85,
-    };
+      VI: 0.85};
     const base = baseMelanin[fitzpatrick];
     return Math.max(0, Math.min(1, base + rng.gaussian(0, 0.05)));
   }
@@ -343,8 +335,7 @@ export class PopulationGeneratorService {
       SE_Asia: 0.01,
       Middle_East: 0.03,
       Israel: 0.01,
-      Mixed: 0.02,
-    };
+      Mixed: 0.02};
     const regionMod = regionModifiers[region];
     
     // ── GROUP 1: Blood Pressure (mutually exclusive: HTN vs pre-HTN) ──
@@ -457,8 +448,7 @@ export class PopulationGeneratorService {
     
     // Count by region
     const regionCounts: Record<SyntheticRegion, number> = {
-      US: 0, India: 0, SE_Asia: 0, Middle_East: 0, Israel: 0, Mixed: 0,
-    };
+      US: 0, India: 0, SE_Asia: 0, Middle_East: 0, Israel: 0, Mixed: 0};
     
     // Count by gender
     let maleCount = 0;
@@ -466,8 +456,7 @@ export class PopulationGeneratorService {
     
     // Count by age band
     const ageCounts: Record<AgeBand, number> = {
-      '18-24': 0, '25-34': 0, '35-44': 0, '45-54': 0, '55-64': 0, '65-74': 0, '75+': 0,
-    };
+      '18-24': 0, '25-34': 0, '35-44': 0, '45-54': 0, '55-64': 0, '65-74': 0, '75+': 0};
     
     // Count without conditions
     let noConditionCount = 0;
@@ -509,8 +498,7 @@ export class PopulationGeneratorService {
       ageDistribution: Object.fromEntries(
         Object.entries(ageCounts).map(([k, v]) => [k, v / total])
       ) as Record<AgeBand, number>,
-      errors,
-    };
+      errors};
   }
 
   /**
@@ -546,9 +534,7 @@ export class PopulationGeneratorService {
           bmi: {},
           ageBand: {},
           sex: {},
-          vascularCompliance: {},
-        },
-      };
+          vascularCompliance: {}}};
     }
     
     // Count distributions
@@ -632,9 +618,7 @@ export class PopulationGeneratorService {
         bmi: Object.fromEntries(Object.entries(bmiCount).map(([k, v]) => [k, v/total])),
         ageBand: Object.fromEntries(Object.entries(ageCount).map(([k, v]) => [k, v/total])),
         sex: Object.fromEntries(Object.entries(sexCount).map(([k, v]) => [k, v/total])),
-        vascularCompliance: Object.fromEntries(Object.entries(vascularCount).map(([k, v]) => [k, v/total])),
-      },
-    };
+        vascularCompliance: Object.fromEntries(Object.entries(vascularCount).map(([k, v]) => [k, v/total]))}};
   }
 }
 
@@ -649,8 +633,7 @@ export function createPopulationGenerator(
     targetCount,
     batchSize: 1000,
     baseSeed: seed,
-    batchId: `batch_${Date.now()}`,
-  });
+    batchId: `batch_${Date.now()}`});
 }
 
 /**
@@ -670,8 +653,7 @@ export function createEnhancedCohortGenerator(
     targetCount: 250000,
     batchSize: 1000,
     baseSeed: seed,
-    batchId: `enhanced_cohort_${Date.now()}`,
-  });
+    batchId: `enhanced_cohort_${Date.now()}`});
 }
 
 /**
@@ -688,6 +670,4 @@ export const ENHANCED_PIPELINE_CONFIG = {
     fitzpatrickVVI: 0.25,
     elderly65Plus: 0.25,
     extremeBMI: 0.30,
-    withConditions: 0.50,
-  },
-} as const;
+    withConditions: 0.50}} as const;

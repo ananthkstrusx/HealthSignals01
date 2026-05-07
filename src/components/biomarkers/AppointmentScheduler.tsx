@@ -41,8 +41,7 @@ export const AppointmentScheduler: React.FC<AppointmentSchedulerProps> = ({ abno
       toast({
         title: "Missing Information",
         description: "Please select a date, doctor, and time for your appointment.",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return;
     }
 
@@ -79,8 +78,7 @@ export const AppointmentScheduler: React.FC<AppointmentSchedulerProps> = ({ abno
 
       toast({
         title: "Appointment Scheduled",
-        description: `Your appointment has been scheduled for ${selectedDate.toLocaleDateString()} at ${selectedTime}.`,
-      });
+        description: `Your appointment has been scheduled for ${selectedDate.toLocaleDateString()} at ${selectedTime}.`});
 
       // Reset form
       setSelectedDate(undefined);
@@ -95,8 +93,7 @@ export const AppointmentScheduler: React.FC<AppointmentSchedulerProps> = ({ abno
       toast({
         title: "Scheduling Failed",
         description: "There was an error scheduling your appointment. Please try again.",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     }
   };
 
@@ -105,16 +102,14 @@ export const AppointmentScheduler: React.FC<AppointmentSchedulerProps> = ({ abno
       toast({
         title: "Select a Doctor",
         description: "Please select a doctor first to initiate a Teams call.",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return;
     }
 
     // In a real implementation, this would initiate a Teams call or create a meeting
     toast({
       title: "Microsoft Teams",
-      description: "Microsoft Teams meeting link has been sent to your email.",
-    });
+      description: "Microsoft Teams meeting link has been sent to your email."});
   };
 
   // Get available doctors

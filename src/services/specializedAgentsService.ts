@@ -158,9 +158,7 @@ export class SpecializedAgentsService {
           context,
           agentPrompt: agent.prompt,
           agentName: agent.name,
-          culturalContext: agent.culturalContext,
-        },
-      });
+          culturalContext: agent.culturalContext}});
 
       if (error) throw error;
 

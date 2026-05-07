@@ -22,8 +22,7 @@ import type {
   DriftAlert,
   WarningCue,
   CrossSystemInput,
-  CrossSystemModifiers,
-} from '@/services/acuvital/circadian/types/cisTypes';
+  CrossSystemModifiers} from '@/services/acuvital/circadian/types/cisTypes';
 import type { FatigueLevel } from '@/services/acuvital/hb/hbTypes';
 import type { PTIReserveState } from '@/services/pti/ptiReasoningEngine';
 import type { RhythmState } from '@/components/acurhythm/types';
@@ -84,8 +83,7 @@ export function useCISMetrics(input: CISMetricsInput): CISMetricsOutput {
       adaptationEffort: input.adaptationEffort,
       rhythmVariability: input.rhythmVariability,
       rhythmTrendStability: input.rhythmTrendStability,
-      rhythmState: input.rhythmState,
-    };
+      rhythmState: input.rhythmState};
 
     // NHV
     let nhv: NHVResult | null = null;
@@ -104,8 +102,7 @@ export function useCISMetrics(input: CISMetricsInput): CISMetricsOutput {
         nightHRVValues: input.nightHRVValues ?? [],
         hrvHistory: input.hrvHistory ?? [],
         hrHistory: input.hrHistory ?? [],
-        crossSystem,
-      });
+        crossSystem});
     }
 
     // RAI Amplification
@@ -122,15 +119,13 @@ export function useCISMetrics(input: CISMetricsInput): CISMetricsOutput {
       currentCIS: cis?.score ?? 75,
       nightHR: input.nightHR,
       restingHRBaseline: input.restingHRBaseline,
-      crossSystem,
-    });
+      crossSystem});
 
     // Default modifiers
     const crossSystemModifiers: CrossSystemModifiers = cis?.crossSystemModifiers ?? {
       fatigueImpact: 'None',
       rhythmQuality: 'Stable',
-      reserveStatus: 'Adequate',
-    };
+      reserveStatus: 'Adequate'};
 
     return {
       nhv,
@@ -139,8 +134,7 @@ export function useCISMetrics(input: CISMetricsInput): CISMetricsOutput {
       driftAlerts: driftResult.alerts,
       warningCues: driftResult.warningCues,
       crossSystemModifiers,
-      hasData: nhv !== null || cis !== null,
-    };
+      hasData: nhv !== null || cis !== null};
   }, [
     input.currentRMSSD, input.rmssdHistory, input.age,
     input.dayHRValues, input.nightHRValues, input.dayHRVValues, input.nightHRVValues,

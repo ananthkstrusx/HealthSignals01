@@ -50,8 +50,7 @@ export const ConsentRequestBanner: React.FC = () => {
       const formattedData = (data || []).map((item: any) => ({
         ...item,
         requester_first_name: item.doctor_first_name || '',
-        requester_last_name: item.doctor_last_name || '',
-      }));
+        requester_last_name: item.doctor_last_name || ''}));
 
       setRequests(formattedData);
     } catch (error) {
@@ -67,8 +66,7 @@ export const ConsentRequestBanner: React.FC = () => {
         .update({
           consent_status: approved ? 'approved' : 'declined',
           senior_id: user?.id,
-          updated_at: new Date().toISOString(),
-        })
+          updated_at: new Date().toISOString()})
         .eq('id', requestId);
 
       if (error) throw error;
@@ -77,8 +75,7 @@ export const ConsentRequestBanner: React.FC = () => {
         title: approved ? '✅ Consent Approved' : '❌ Consent Declined',
         description: approved
           ? 'You have approved access to your care team.'
-          : 'You have declined this consent request.',
-      });
+          : 'You have declined this consent request.'});
 
       setSelectedRequest(null);
       fetchConsentRequests();
@@ -86,8 +83,7 @@ export const ConsentRequestBanner: React.FC = () => {
       toast({
         title: 'Error',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }

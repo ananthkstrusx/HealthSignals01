@@ -83,8 +83,7 @@ export function getLanguageAuditReport() {
     preferredTerms: PREFERRED_TERMS,
     preferredCount: PREFERRED_TERMS.length,
     enforcementMethod: 'sanitizeNarrative(): regex replacement on all generated text',
-    lastUpdated: new Date().toISOString(),
-  };
+    lastUpdated: new Date().toISOString()};
 }
 
 /**

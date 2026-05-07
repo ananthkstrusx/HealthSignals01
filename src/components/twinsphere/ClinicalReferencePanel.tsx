@@ -65,8 +65,7 @@ export const ClinicalReferencePanel = ({
   clinicalVitals,
   lastReviewDate,
   referenceVersion = '2024.1',
-  className,
-}: ClinicalReferencePanelProps) => {
+  className}: ClinicalReferencePanelProps) => {
   // Build reference ranges with patient values
   const buildReferenceRanges = (): ReferenceRange[] => {
     const ranges: ReferenceRange[] = [
@@ -75,43 +74,37 @@ export const ClinicalReferencePanel = ({
         normalRange: '60-100', 
         unit: 'bpm', 
         source: 'AHA',
-        patientValue: clinicalVitals?.heartRate ?? null,
-      },
+        patientValue: clinicalVitals?.heartRate ?? null},
       { 
         metric: 'SpO2', 
         normalRange: '95-100', 
         unit: '%', 
         source: 'WHO',
-        patientValue: clinicalVitals?.oxygenSaturation ?? null,
-      },
+        patientValue: clinicalVitals?.oxygenSaturation ?? null},
       { 
         metric: 'Blood Pressure (Sys)', 
         normalRange: '<120', 
         unit: 'mmHg', 
         source: 'AHA',
-        patientValue: clinicalVitals?.bloodPressureSystolic ?? null,
-      },
+        patientValue: clinicalVitals?.bloodPressureSystolic ?? null},
       { 
         metric: 'Fasting Glucose', 
         normalRange: '70-100', 
         unit: 'mg/dL', 
         source: 'ADA',
-        patientValue: clinicalBloodWork?.glucoseLevel ? Number(clinicalBloodWork.glucoseLevel) : null,
-      },
+        patientValue: clinicalBloodWork?.glucoseLevel ? Number(clinicalBloodWork.glucoseLevel) : null},
       { 
         metric: 'Total Cholesterol', 
         normalRange: '<200', 
         unit: 'mg/dL', 
         source: 'AHA',
-        patientValue: clinicalBloodWork?.totalCholesterol ? Number(clinicalBloodWork.totalCholesterol) : null,
-      },
+        patientValue: clinicalBloodWork?.totalCholesterol ? Number(clinicalBloodWork.totalCholesterol) : null},
       { 
         metric: 'HbA1c', 
         normalRange: '<5.7', 
         unit: '%', 
         source: 'ADA',
-        patientValue: clinicalBloodWork?.a1c ? Number(clinicalBloodWork.a1c) : null,
-      },
+        patientValue: clinicalBloodWork?.a1c ? Number(clinicalBloodWork.a1c) : null},
     ];
     return ranges;
   };

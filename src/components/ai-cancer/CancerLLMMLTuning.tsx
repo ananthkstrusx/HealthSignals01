@@ -53,8 +53,7 @@ const CancerLLMMLInterpretation: React.FC = () => {
       base_model: baseModel,
       tuning_type: val,
       target_capability: target,
-      training_status: "initializing",
-    });
+      training_status: "initializing"});
 
     if (error) {
       console.error(error);

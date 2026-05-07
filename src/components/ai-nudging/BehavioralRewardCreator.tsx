@@ -51,8 +51,7 @@ const BehavioralRewardCreator: React.FC<BehavioralRewardCreatorProps> = ({ onRew
     timing: 'immediate',
     social_proof: false,
     engagement_score: 8,
-    completion_rate: 0.75,
-  });
+    completion_rate: 0.75});
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -60,8 +59,7 @@ const BehavioralRewardCreator: React.FC<BehavioralRewardCreatorProps> = ({ onRew
       toast({
         variant: 'destructive',
         title: 'Authentication Error',
-        description: 'You must be logged in to create rewards',
-      });
+        description: 'You must be logged in to create rewards'});
       return;
     }
 
@@ -69,8 +67,7 @@ const BehavioralRewardCreator: React.FC<BehavioralRewardCreatorProps> = ({ onRew
       toast({
         variant: 'destructive',
         title: 'Validation Error',
-        description: 'Title and description are required',
-      });
+        description: 'Title and description are required'});
       return;
     }
 
@@ -85,15 +82,12 @@ const BehavioralRewardCreator: React.FC<BehavioralRewardCreatorProps> = ({ onRew
         behavioral_trigger: {
           type: formData.trigger_type,
           timing: formData.timing,
-          social_proof: formData.social_proof,
-        },
+          social_proof: formData.social_proof},
         motivation_type: formData.motivation_type,
         reward_frequency: formData.reward_frequency,
         effectiveness_metrics: {
           engagement_score: formData.engagement_score,
-          completion_rate: formData.completion_rate,
-        },
-      };
+          completion_rate: formData.completion_rate}};
 
       console.log('Creating team reward with data:', rewardData);
       const result = await createTeamReward(rewardData);
@@ -101,8 +95,7 @@ const BehavioralRewardCreator: React.FC<BehavioralRewardCreatorProps> = ({ onRew
       if (result) {
         toast({
           title: 'Team Reward Created',
-          description: `${formData.reward_type.toUpperCase()} reward "${formData.title}" has been created successfully`,
-        });
+          description: `${formData.reward_type.toUpperCase()} reward "${formData.title}" has been created successfully`});
         
         // Reset form
         setFormData({
@@ -116,8 +109,7 @@ const BehavioralRewardCreator: React.FC<BehavioralRewardCreatorProps> = ({ onRew
           timing: 'immediate',
           social_proof: false,
           engagement_score: 8,
-          completion_rate: 0.75,
-        });
+          completion_rate: 0.75});
         
         onRewardCreated();
       }
@@ -126,8 +118,7 @@ const BehavioralRewardCreator: React.FC<BehavioralRewardCreatorProps> = ({ onRew
       toast({
         variant: 'destructive',
         title: 'Error Creating Reward',
-        description: error.message || 'Failed to create team reward. Please try again.',
-      });
+        description: error.message || 'Failed to create team reward. Please try again.'});
     } finally {
       setIsCreating(false);
     }

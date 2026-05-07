@@ -92,8 +92,7 @@ export function SimulationRunner({ patientId, modelId }: SimulationRunnerProps) 
   const [parameters, setParameters] = useState<Record<string, any>>({
     medication_type: 'antihypertensive',
     dosage_change: 10,
-    target_system: 'cardiovascular',
-  });
+    target_system: 'cardiovascular'});
   
   const contentRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
@@ -112,8 +111,7 @@ export function SimulationRunner({ patientId, modelId }: SimulationRunnerProps) 
       if (error) throw error;
       return data;
     },
-    enabled: !!patientId,
-  });
+    enabled: !!patientId});
 
   const runSimulationMutation = useMutation({
     mutationFn: async () => {
@@ -123,27 +121,22 @@ export function SimulationRunner({ patientId, modelId }: SimulationRunnerProps) 
           patient_id: patientId,
           simulation_type: simulationType,
           parameters,
-          duration_hours: durationHours,
-        },
-      });
+          duration_hours: durationHours}});
       if (error) throw error;
       return data;
     },
     onSuccess: (data) => {
       toast({
         title: "Simulation Complete",
-        description: `Computed in ${data.compute_time_ms}ms`,
-      });
+        description: `Computed in ${data.compute_time_ms}ms`});
       queryClient.invalidateQueries({ queryKey: ["twinsphere-simulations", patientId] });
     },
     onError: (error: any) => {
       toast({
         title: "Simulation Failed",
         description: error.message,
-        variant: "destructive",
-      });
-    },
-  });
+        variant: "destructive"});
+    }});
 
   const updateParameters = (key: string, value: any) => {
     setParameters(prev => ({ ...prev, [key]: value }));
@@ -387,8 +380,7 @@ export function SimulationRunner({ patientId, modelId }: SimulationRunnerProps) 
                     )}
                     style={{
                       backgroundColor: isSelected ? UA_NAVY : undefined,
-                      borderColor: isSelected ? UA_GOLD : UA_NAVY,
-                    }}
+                      borderColor: isSelected ? UA_GOLD : UA_NAVY}}
                   >
                     {isSelected && (
                       <div 

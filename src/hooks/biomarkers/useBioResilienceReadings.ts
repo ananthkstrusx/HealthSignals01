@@ -90,8 +90,7 @@ export const useBioResilienceReadings = (userId?: string) => {
         .insert([{
           ...readingData,
           user_id: userId,
-          scan_date: readingData.scan_date || new Date().toISOString(),
-        }])
+          scan_date: readingData.scan_date || new Date().toISOString()}])
         .select()
         .single();
 

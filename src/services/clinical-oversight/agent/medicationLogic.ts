@@ -11,8 +11,7 @@ import {
   classifyMedications,
   hasDrugClass,
   countAntihypertensiveClasses,
-  summarizeCardiovascularClasses,
-} from './drugClassifier';
+  summarizeCardiovascularClasses} from './drugClassifier';
 
 function isActiveMedication(med: MedicationRecord): boolean {
   if (med.status && med.status.toLowerCase() === 'discontinued') return false;
@@ -32,16 +31,14 @@ export function evaluateMedicationEffects(
   const base: Omit<ChecklistItem, 'status' | 'explanation'> = {
     dimension: 'Medication Effects',
     timestamp: ts,
-    agentVersion: AGENT_VERSION,
-  };
+    agentVersion: AGENT_VERSION};
 
   // Unknown medication state — conservative downgrade
   if (!medicationsLoaded) {
     return {
       ...base,
       status: 'reduced_confidence',
-      explanation: 'Medication list could not be retrieved; estimation may not account for pharmacological effects on physiology.',
-    };
+      explanation: 'Medication list could not be retrieved; estimation may not account for pharmacological effects on physiology.'};
   }
 
   const activeMeds = medications.filter(isActiveMedication);
@@ -50,8 +47,7 @@ export function evaluateMedicationEffects(
     return {
       ...base,
       status: 'validated',
-      explanation: 'No active medications on record; pharmacological suppressant effects are not a factor.',
-    };
+      explanation: 'No active medications on record; pharmacological suppressant effects are not a factor.'};
   }
 
   // ── Classify all active medications ──────────────────────────────────────────
@@ -99,8 +95,7 @@ export function evaluateMedicationEffects(
     return {
       ...base,
       status: 'reduced_confidence',
-      explanation: `Pharmacological conflict detected — ${conflicts[0]}; vital estimation is adjusted conservatively.`,
-    };
+      explanation: `Pharmacological conflict detected — ${conflicts[0]}; vital estimation is adjusted conservatively.`};
   }
 
   // ── Expected-Effect Validation (low HR / low BP / elevated BP) ────────────
@@ -114,8 +109,7 @@ export function evaluateMedicationEffects(
     return {
       ...base,
       status: 'validated',
-      explanation: 'Low heart rate is consistent with active beta-blocker therapy; pharmacological effect accounted for.',
-    };
+      explanation: 'Low heart rate is consistent with active beta-blocker therapy; pharmacological effect accounted for.'};
   }
 
   // Non-DHP CCB (diltiazem / verapamil) + low HR — expected, validate
@@ -123,8 +117,7 @@ export function evaluateMedicationEffects(
     return {
       ...base,
       status: 'validated',
-      explanation: 'Low heart rate is consistent with rate-limiting calcium channel blocker (diltiazem/verapamil) therapy; pharmacological effect accounted for.',
-    };
+      explanation: 'Low heart rate is consistent with rate-limiting calcium channel blocker (diltiazem/verapamil) therapy; pharmacological effect accounted for.'};
   }
 
   // Stimulant + elevated HR — expected pharmacological stimulation
@@ -132,8 +125,7 @@ export function evaluateMedicationEffects(
     return {
       ...base,
       status: 'validated',
-      explanation: 'Elevated heart rate is consistent with active stimulant medication; pharmacological effect accounted for.',
-    };
+      explanation: 'Elevated heart rate is consistent with active stimulant medication; pharmacological effect accounted for.'};
   }
 
   // Antihypertensive context: lower BP is expected
@@ -141,8 +133,7 @@ export function evaluateMedicationEffects(
     return {
       ...base,
       status: 'validated',
-      explanation: 'Lower blood pressure is consistent with active antihypertensive therapy; pharmacological effect accounted for.',
-    };
+      explanation: 'Lower blood pressure is consistent with active antihypertensive therapy; pharmacological effect accounted for.'};
   }
 
   // Corticosteroid + elevated BP — expected fluid-retention/mineralocorticoid effect
@@ -150,8 +141,7 @@ export function evaluateMedicationEffects(
     return {
       ...base,
       status: 'validated',
-      explanation: 'Elevated blood pressure is consistent with corticosteroid-induced fluid retention; pharmacological effect accounted for.',
-    };
+      explanation: 'Elevated blood pressure is consistent with corticosteroid-induced fluid retention; pharmacological effect accounted for.'};
   }
 
   // Alpha blocker + low diastolic — orthostatic hypotension context
@@ -159,8 +149,7 @@ export function evaluateMedicationEffects(
     return {
       ...base,
       status: 'validated',
-      explanation: 'Low diastolic pressure is consistent with alpha-blocker–induced orthostatic hypotension; pharmacological effect accounted for.',
-    };
+      explanation: 'Low diastolic pressure is consistent with alpha-blocker–induced orthostatic hypotension; pharmacological effect accounted for.'};
   }
 
   // SSRI/TCA + mildly low BP — postural hypotension context
@@ -168,8 +157,7 @@ export function evaluateMedicationEffects(
     return {
       ...base,
       status: 'validated',
-      explanation: 'Mildly low blood pressure is consistent with antidepressant-related postural hypotension; pharmacological effect accounted for.',
-    };
+      explanation: 'Mildly low blood pressure is consistent with antidepressant-related postural hypotension; pharmacological effect accounted for.'};
   }
 
   // ── All clear ─────────────────────────────────────────────────────────────
@@ -181,6 +169,5 @@ export function evaluateMedicationEffects(
   return {
     ...base,
     status: 'validated',
-    explanation: `Active medications (${activeMeds.length} on record) evaluated; no conflicting pharmacological effects detected. ${cvNote}`,
-  };
+    explanation: `Active medications (${activeMeds.length} on record) evaluated; no conflicting pharmacological effects detected. ${cvNote}`};
 }

@@ -20,8 +20,7 @@ import type {
   CISPhase,
   CISStatusLabel,
   CrossSystemInput,
-  CrossSystemModifiers,
-} from './types/cisTypes';
+  CrossSystemModifiers} from './types/cisTypes';
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // WEIGHTS
@@ -89,8 +88,7 @@ function computeAmplitude(input: CISInput, cs?: CrossSystemInput): CISAmplitude 
   return {
     score: adjustedScore,
     status: statusFromScore(adjustedScore),
-    fatiguePenalty: Math.round(fatiguePenalty * 10) / 10,
-  };
+    fatiguePenalty: Math.round(fatiguePenalty * 10) / 10};
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -136,8 +134,7 @@ function computeStability(input: CISInput, cs?: CrossSystemInput): CISStability 
     score: adjustedScore,
     status: statusFromScore(adjustedScore),
     reservePenalty: Math.round(reservePenalty * 10) / 10,
-    rhythmModifier: Math.round(rhythmModifier * 10) / 10,
-  };
+    rhythmModifier: Math.round(rhythmModifier * 10) / 10};
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -234,6 +231,5 @@ export function computeCIS(input: CISInput): CISResult {
     status: statusFromScore(finalScore),
     components: { amplitude, stability, phase },
     weights: { ...CIS_WEIGHTS },
-    crossSystemModifiers: buildModifiersSummary(input.crossSystem),
-  };
+    crossSystemModifiers: buildModifiersSummary(input.crossSystem)};
 }

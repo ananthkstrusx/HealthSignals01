@@ -89,8 +89,7 @@ const STORES = {
   FUSION_RESULTS: 'local_fusion_results',
   STABILITY_INDEX: 'local_stability_index',
   INSIGHT_MOMENTS: 'local_insight_moments',
-  BASELINES: 'local_baselines',
-};
+  BASELINES: 'local_baselines'};
 
 /**
  * Temporal smoothing using exponential moving average
@@ -137,8 +136,7 @@ function fuseObservations(
     bloodPressure: { systolic: 0, diastolic: 0, confidence: 0, source: 'none' },
     respiratoryRate: { value: 0, confidence: 0, source: 'none' },
     temperature: { value: 0, confidence: 0, source: 'none' },
-    glucose: { value: 0, confidence: 0, source: 'none' },
-  };
+    glucose: { value: 0, confidence: 0, source: 'none' }};
 
   const concordanceScores: Record<string, number> = {};
 
@@ -164,8 +162,7 @@ function fuseObservations(
     fusedState.heartRate = {
       value: Math.round(weight * deviceHR + (1 - weight) * hrAI),
       confidence: concordance,
-      source: concordance > 0.8 ? 'device' : 'fused',
-    };
+      source: concordance > 0.8 ? 'device' : 'fused'};
   } else if (hrDevice.length > 0) {
     fusedState.heartRate = { value: Math.round(temporalSmooth(hrDevice)), confidence: 0.9, source: 'device' };
   } else if (hrAI) {
@@ -183,8 +180,7 @@ function fuseObservations(
     fusedState.spo2 = {
       value: Math.round(weight * deviceSpO2 + (1 - weight) * spo2AI),
       confidence: concordance,
-      source: concordance > 0.8 ? 'device' : 'fused',
-    };
+      source: concordance > 0.8 ? 'device' : 'fused'};
   } else if (spo2Device.length > 0) {
     fusedState.spo2 = { value: Math.round(temporalSmooth(spo2Device)), confidence: 0.95, source: 'device' };
   } else if (spo2AI) {
@@ -200,8 +196,7 @@ function fuseObservations(
       systolic: Math.round(temporalSmooth(bpSysDevice)),
       diastolic: Math.round(temporalSmooth(bpDiaDevice)),
       confidence: 0.9,
-      source: 'device',
-    };
+      source: 'device'};
     if (bpAI) {
       concordanceScores.bloodPressure = computeConcordance(fusedState.bloodPressure.systolic, bpAI.systolic, 15);
     }
@@ -210,8 +205,7 @@ function fuseObservations(
       systolic: Math.round(bpAI.systolic),
       diastolic: Math.round(bpAI.diastolic),
       confidence: 0.65,
-      source: 'ai',
-    };
+      source: 'ai'};
   }
 
   // Fuse Respiratory Rate
@@ -254,8 +248,7 @@ function calculateStabilityIndex(
     biomarker: 0.25,
     concordance: 0.20,
     deviceReliability: 0.15,
-    baselineDeviation: 0.10,
-  };
+    baselineDeviation: 0.10};
 
   // Vitals stability score
   let vitalsScore = 100;
@@ -319,9 +312,7 @@ function calculateStabilityIndex(
       lowSpO2: fusedState.spo2.value < 92,
       abnormalHR: fusedState.heartRate.value < 50 || fusedState.heartRate.value > 120,
       highBP: fusedState.bloodPressure.systolic > 160,
-      lowConcordance: avgConcordance < 70,
-    },
-  };
+      lowConcordance: avgConcordance < 70}};
 }
 
 /**
@@ -338,8 +329,7 @@ function generateInsights(fusedState: FusedState, stabilityData: StabilityData):
       insightType: 'anomaly',
       supportingSignals: [{ parameter: 'spo2', value: fusedState.spo2.value, trend: 'low' }],
       severity: fusedState.spo2.value < 90 ? 'critical' : 'warning',
-      recommendedAction: 'Consider supplemental oxygen assessment and respiratory evaluation.',
-    });
+      recommendedAction: 'Consider supplemental oxygen assessment and respiratory evaluation.'});
   }
 
   // Heart rate concerns
@@ -350,8 +340,7 @@ function generateInsights(fusedState: FusedState, stabilityData: StabilityData):
       insightType: 'anomaly',
       supportingSignals: [{ parameter: 'heartRate', value: fusedState.heartRate.value, trend: 'high' }],
       severity: fusedState.heartRate.value > 130 ? 'critical' : 'warning',
-      recommendedAction: 'Monitor for signs of distress. Consider ECG if persistent.',
-    });
+      recommendedAction: 'Monitor for signs of distress. Consider ECG if persistent.'});
   } else if (fusedState.heartRate.value > 0 && fusedState.heartRate.value < 55) {
     insights.push({
       title: 'Low Heart Rate Noted',
@@ -359,8 +348,7 @@ function generateInsights(fusedState: FusedState, stabilityData: StabilityData):
       insightType: 'anomaly',
       supportingSignals: [{ parameter: 'heartRate', value: fusedState.heartRate.value, trend: 'low' }],
       severity: fusedState.heartRate.value < 45 ? 'critical' : 'warning',
-      recommendedAction: 'Verify with manual pulse check. Review medications.',
-    });
+      recommendedAction: 'Verify with manual pulse check. Review medications.'});
   }
 
   // Blood pressure concerns
@@ -371,8 +359,7 @@ function generateInsights(fusedState: FusedState, stabilityData: StabilityData):
       insightType: 'anomaly',
       supportingSignals: [{ parameter: 'bloodPressure', value: fusedState.bloodPressure.systolic, trend: 'high' }],
       severity: fusedState.bloodPressure.systolic > 180 ? 'critical' : 'warning',
-      recommendedAction: 'Re-measure after 5 minutes rest. Consider medication review.',
-    });
+      recommendedAction: 'Re-measure after 5 minutes rest. Consider medication review.'});
   }
 
   // Stability trend insight
@@ -385,8 +372,7 @@ function generateInsights(fusedState: FusedState, stabilityData: StabilityData):
         .filter(([_, v]) => v)
         .map(([k]) => ({ parameter: k, value: true, trend: 'concerning' })),
       severity: stabilityData.riskLevel === 'critical' ? 'critical' : 'warning',
-      recommendedAction: 'Increase monitoring frequency. Consider clinical review.',
-    });
+      recommendedAction: 'Increase monitoring frequency. Consider clinical review.'});
   }
 
   // Positive insight if stable
@@ -397,8 +383,7 @@ function generateInsights(fusedState: FusedState, stabilityData: StabilityData):
       insightType: 'trend',
       supportingSignals: [],
       severity: 'info',
-      recommendedAction: 'Continue current monitoring schedule.',
-    });
+      recommendedAction: 'Continue current monitoring schedule.'});
   }
 
   return insights;
@@ -420,8 +405,7 @@ async function storeFusionResultLocally(
     concordance_scores: fusionResult.concordanceScores,
     processing_time_ms: fusionResult.processingTimeMs,
     created_at: new Date().toISOString(),
-    synced: false,
-  };
+    synced: false};
 
   // Get existing results and append
   const storageKey = `${STORES.FUSION_RESULTS}_${patientId}`;
@@ -442,8 +426,7 @@ async function storeStabilityLocally(patientId: string, stabilityData: Stability
     admission_id: admissionId,
     ...stabilityData,
     created_at: new Date().toISOString(),
-    synced: false,
-  };
+    synced: false};
 
   const storageKey = `${STORES.STABILITY_INDEX}_${patientId}`;
   const existing = await offlineStorage.getItem<unknown[]>(storageKey) || [];
@@ -466,8 +449,7 @@ async function storeInsightsLocally(patientId: string, insights: InsightMoment[]
       admission_id: admissionId,
       ...insight,
       created_at: new Date().toISOString(),
-      synced: false,
-    };
+      synced: false};
     existing.push(entry);
   }
   
@@ -524,8 +506,7 @@ export async function processLocalFusion(input: FusionInput): Promise<FusionResu
     concordanceScores,
     stabilityData,
     insights,
-    processingTimeMs,
-  };
+    processingTimeMs};
 
   // Store results locally for offline access and potential sync
   try {

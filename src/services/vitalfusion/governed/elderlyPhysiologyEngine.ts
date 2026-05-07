@@ -17,8 +17,7 @@ import {
   RenalFeatures,
   MetabolicFeatures,
   NeuroCircadianFeatures,
-  EthnicityBaseline,
-} from '@/types/governedSyntheticData';
+  EthnicityBaseline} from '@/types/governedSyntheticData';
 import { ELDERLY_NONLINEAR_EFFECTS } from './ethnicityBaselines';
 
 /**
@@ -67,8 +66,7 @@ export function getElderlyAgingParameters(exactAge: number): ElderlyAgingParamet
     medication_sensitivity: 1 + (yearsOver80 * 0.08),
     
     // Fall risk increases (affects orthostatic measurements)
-    fall_risk_factor: 1 + (yearsOver80 * 0.12),
-  };
+    fall_risk_factor: 1 + (yearsOver80 * 0.12)};
 }
 
 /**
@@ -108,8 +106,7 @@ export function applyElderlyRenalAging(
     egfr: Math.round(adjustedEgfr),
     bun: Math.min(50, baseRenal.bun + bunRise),
     urine_acr: baseRenal.urine_acr * (adjustedEgfr < 45 ? 1.5 : 1.0),
-    fluid_balance_proxy: baseRenal.fluid_balance_proxy * fluidBalanceVariance,
-  };
+    fluid_balance_proxy: baseRenal.fluid_balance_proxy * fluidBalanceVariance};
 }
 
 /**
@@ -142,8 +139,7 @@ export function applyElderlyAutonomicDecline(
     // HR slightly lower in elderly
     heart_rate: baseVitals.heart_rate 
       ? Math.max(50, baseVitals.heart_rate * 0.95)
-      : undefined,
-  };
+      : undefined};
 }
 
 /**
@@ -187,8 +183,7 @@ export function applyElderlyCircadianDampening(
     // Cognitive load capacity decreases
     cognitive_load_proxy: baseCircadian.cognitive_load_proxy
       ? baseCircadian.cognitive_load_proxy * 0.85
-      : undefined,
-  };
+      : undefined};
 }
 
 /**
@@ -221,8 +216,7 @@ export function applySarcopeniaEffects(
     // Glycemic variability increases
     glycemic_variability_index: baseMetabolic.glycemic_variability_index
       ? baseMetabolic.glycemic_variability_index * 1.2
-      : undefined,
-  };
+      : undefined};
 }
 
 /**
@@ -303,8 +297,7 @@ export function generateElderlyOrthostaticRisk(
   return {
     sbp_drop: Math.min(50, baseDrop),
     recovery_seconds: Math.min(300, recoverySeconds),
-    fall_risk: fallRisk,
-  };
+    fall_risk: fallRisk};
 }
 
 /**
@@ -360,6 +353,5 @@ export function assessFrailtyStatus(
   return {
     is_frail: score >= 3,
     frailty_score: Math.min(10, score),
-    components,
-  };
+    components};
 }

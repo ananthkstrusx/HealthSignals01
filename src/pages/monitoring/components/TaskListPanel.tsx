@@ -35,8 +35,7 @@ export function TaskListPanel({
   onViewAll,
   isLoading,
   maxDisplay = 5,
-  className,
-}: TaskListPanelProps) {
+  className}: TaskListPanelProps) {
   // Sort tasks: overdue first, then by due time
   const sortedTasks = [...tasks].sort((a, b) => {
     // Overdue tasks first

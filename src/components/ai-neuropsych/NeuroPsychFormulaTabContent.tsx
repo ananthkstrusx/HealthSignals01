@@ -14,8 +14,7 @@ const NeuroPsychFormulaTabContent: React.FC<Props> = ({
   latex,
   description,
   definitions,
-  details,
-}) => (
+  details}) => (
   <div className="space-y-4">
     <h2 className="text-lg font-semibold">{title}</h2>
     <div className="my-2 px-2 py-2 bg-gray-50 rounded border">

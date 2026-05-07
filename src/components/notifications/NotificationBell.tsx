@@ -5,8 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import {
   Popover,
   PopoverContent,
-  PopoverTrigger,
-} from '@/components/ui/popover';
+  PopoverTrigger} from '@/components/ui/popover';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { usePatientNotifications } from '@/hooks/usePatientNotifications';
 import { useNavigate } from 'react-router-dom';
@@ -16,8 +15,7 @@ import { cn } from '@/lib/utils';
 const severityColors: Record<string, string> = {
   info: 'bg-blue-500/10 text-blue-600 dark:text-blue-400',
   warning: 'bg-yellow-500/10 text-yellow-600 dark:text-yellow-400',
-  critical: 'bg-red-500/10 text-red-600 dark:text-red-400',
-};
+  critical: 'bg-red-500/10 text-red-600 dark:text-red-400'};
 
 export const NotificationBell: React.FC = () => {
   const { notifications, unreadCount, markAsRead, markAllRead } = usePatientNotifications();

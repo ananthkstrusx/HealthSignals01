@@ -59,8 +59,7 @@ const SocialHistoryFormContent: React.FC<SocialHistoryFormContentProps> = ({
   onQuantityChange,
   onAddToMeal,
   addedMenuItems,
-  onRemoveMenuItem,
-}) => {
+  onRemoveMenuItem}) => {
   const isDietNutrition = category === 'diet_nutrition';
 
   return (

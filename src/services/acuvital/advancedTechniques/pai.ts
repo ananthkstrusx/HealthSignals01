@@ -32,8 +32,7 @@ export const PAI_THRESHOLDS = {
   SIGNIFICANT_MIN: 0.15,
   PERSISTENCE_MIN: 4,
   PERSISTENCE_WINDOW: 6,
-  SQI_REQUIREMENT: 0.85,
-} as const;
+  SQI_REQUIREMENT: 0.85} as const;
 
 export interface PAIInternalState {
   [key: string]: unknown;
@@ -168,8 +167,7 @@ export default async function computePAI(input: TechniqueInput): Promise<PAIResu
         computedAt: new Date(),
         inputsUsed: ['roiPhaseData.leftCheek', 'roiPhaseData.rightCheek', 'sqiScore', 'samplingRate'],
         version: '1.0.0',
-        computeTimeMs,
-      },
+        computeTimeMs},
       internal: {
         asymmetryPercent,
         persistenceCount,
@@ -177,9 +175,7 @@ export default async function computePAI(input: TechniqueInput): Promise<PAIResu
         sqiGatePassed,
         leftAmplitude,
         rightAmplitude,
-        timingDifferenceMs,
-      },
-    };
+        timingDifferenceMs}};
   } catch (error) {
     return createFailedPAIResult(error instanceof Error ? error.message : 'Unknown error');
   }
@@ -223,8 +219,7 @@ async function computePAIFromColorChannels(input: TechniqueInput, startTime: num
       computedAt: new Date(),
       inputsUsed: ['normalizedOD.G', 'sqiScore'],
       version: '1.0.0',
-      computeTimeMs,
-    },
+      computeTimeMs},
     internal: {
       asymmetryPercent,
       persistenceCount: 0,
@@ -232,9 +227,7 @@ async function computePAIFromColorChannels(input: TechniqueInput, startTime: num
       sqiGatePassed,
       leftAmplitude: firstAmplitude,
       rightAmplitude: secondAmplitude,
-      timingDifferenceMs: 0,
-    },
-  };
+      timingDifferenceMs: 0}};
 }
 
 /**
@@ -315,9 +308,7 @@ function calculatePAIModifiers(
     ebraAmplification: Math.max(0, Math.min(0.30, ebraAmplification)),
     scanGateWeight: 1.0,
     riskBandInfluence: {
-      neuro: asymmetryPercent >= PAI_THRESHOLDS.SIGNIFICANT_MIN ? 0.9 : 1.0,
-    },
-  };
+      neuro: asymmetryPercent >= PAI_THRESHOLDS.SIGNIFICANT_MIN ? 0.9 : 1.0}};
 }
 
 /**
@@ -332,8 +323,7 @@ function createFailedPAIResult(error: string): PAIResult {
       computedAt: new Date(),
       inputsUsed: [],
       version: '1.0.0',
-      computeTimeMs: 0,
-    },
+      computeTimeMs: 0},
     internal: {
       asymmetryPercent: 0,
       persistenceCount: 0,
@@ -341,7 +331,5 @@ function createFailedPAIResult(error: string): PAIResult {
       sqiGatePassed: false,
       leftAmplitude: 0,
       rightAmplitude: 0,
-      timingDifferenceMs: 0,
-    },
-  };
+      timingDifferenceMs: 0}};
 }

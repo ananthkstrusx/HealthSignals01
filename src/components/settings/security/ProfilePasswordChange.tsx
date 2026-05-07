@@ -83,8 +83,7 @@ const ProfilePasswordChange: React.FC = () => {
       
       const { error: signInError } = await supabase.auth.signInWithPassword({
         email: user.email,
-        password: currentPassword,
-      });
+        password: currentPassword});
       
       if (signInError) {
         throw new Error('Current password is incorrect');
@@ -92,8 +91,7 @@ const ProfilePasswordChange: React.FC = () => {
       
       // Update password
       const { error: updateError } = await supabase.auth.updateUser({
-        password: newPassword,
-      });
+        password: newPassword});
       
       if (updateError) throw updateError;
       

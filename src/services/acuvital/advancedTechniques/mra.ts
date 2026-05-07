@@ -87,13 +87,10 @@ export async function computeMRA(input: TechniqueInput): Promise<MRAResult> {
         computedAt: new Date(),
         inputsUsed,
         version: VERSION,
-        computeTimeMs,
-      },
+        computeTimeMs},
       internal: {
         recoverySlopeIndex,
-        recoveryCompletenessFlag,
-      },
-    };
+        recoveryCompletenessFlag}};
   } catch (error) {
     console.error('[MRA] Computation error:', error);
     return createFailedResult('MRA', error instanceof Error ? error.message : 'Unknown error') as MRAResult;
@@ -232,9 +229,7 @@ function calculateModifiers(recoverySlopeIndex: number, recoveryComplete: boolea
     ebraAmplification,
     scanGateWeight: 1, // MRA doesn't gate scans
     riskBandInfluence: {
-      neuro: recoverySlopeIndex < 0.4 ? MAX_NEURO_RISK : 0,
-    },
-  };
+      neuro: recoverySlopeIndex < 0.4 ? MAX_NEURO_RISK : 0}};
 }
 
 export default computeMRA;

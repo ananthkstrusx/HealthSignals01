@@ -84,8 +84,7 @@ export async function validateCredentialsIntegrity(): Promise<CredentialValidati
     warnings: [],
     platform,
     canAttemptLogin: false,
-    requiresReEnrollment: false,
-  };
+    requiresReEnrollment: false};
   
   console.log(`${prefix} Starting credential validation...`);
   
@@ -187,8 +186,7 @@ export async function validateCredentialsIntegrity(): Promise<CredentialValidati
       canAttemptLogin: result.canAttemptLogin,
       requiresReEnrollment: result.requiresReEnrollment,
       errors: result.errors,
-      warnings: result.warnings,
-    });
+      warnings: result.warnings});
     
   } catch (error) {
     console.error(`${prefix} Validation error:`, error);
@@ -211,8 +209,7 @@ export async function repairMissingCredentials(): Promise<RepairResult> {
     success: false,
     repairsAttempted: [],
     repairsSucceeded: [],
-    repairsFailed: [],
-  };
+    repairsFailed: []};
   
   console.log(`${prefix} Attempting credential repairs...`);
   
@@ -384,8 +381,7 @@ export function checkRpIdConsistency(): { isConsistent: boolean; storedRpId: str
   return {
     isConsistent: !storedRpId || storedRpId === currentRpId,
     storedRpId,
-    currentRpId,
-  };
+    currentRpId};
 }
 
 /**

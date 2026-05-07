@@ -48,8 +48,7 @@ export async function getUserBaselines(userId: string): Promise<Record<string, U
       meanValue: row.mean_value,
       stdValue: row.std_value,
       scanCount: row.scan_count,
-      recentValues: (row.recent_values as number[]) ?? [],
-    };
+      recentValues: (row.recent_values as number[]) ?? []};
   }
   return result;
 }
@@ -94,8 +93,7 @@ export async function updateBaseline(
     std_value: stdValue,
     scan_count: recentValues.length,
     recent_values: recentValues,
-    updated_at: new Date().toISOString(),
-  };
+    updated_at: new Date().toISOString()};
 
   if (existing) {
     await supabase
@@ -114,6 +112,5 @@ export async function updateBaseline(
     meanValue,
     stdValue,
     scanCount: recentValues.length,
-    recentValues,
-  };
+    recentValues};
 }

@@ -20,8 +20,7 @@ export const TeamsCredentialsSettings: React.FC = () => {
       toast({
         title: 'Missing Information',
         description: 'Please fill in all fields',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -37,8 +36,7 @@ export const TeamsCredentialsSettings: React.FC = () => {
           user_id: user.id,
           client_id: clientId,
           tenant_id: tenantId,
-          is_active: true,
-        });
+          is_active: true});
 
       if (error) throw error;
 
@@ -48,8 +46,7 @@ export const TeamsCredentialsSettings: React.FC = () => {
       
       toast({
         title: 'Success',
-        description: 'Microsoft Teams credentials saved successfully',
-      });
+        description: 'Microsoft Teams credentials saved successfully'});
 
       // Clear sensitive fields
       setClientSecret('');
@@ -58,8 +55,7 @@ export const TeamsCredentialsSettings: React.FC = () => {
       toast({
         title: 'Error',
         description: 'Failed to save credentials',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }

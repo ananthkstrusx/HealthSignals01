@@ -37,8 +37,7 @@ const getPAIData = (): {
   leftDominant: false,
   contextMessage: 'Balanced perfusion detected across facial regions • Normal physiological coordination',
   ebraContribution: 'Asymmetry combined with instability increases EBRA confidence in early risk detection',
-  volatilityEvent: null,
-});
+  volatilityEvent: null});
 
 type StatusType = 'Symmetric' | 'Minor Variation' | 'Shifting' | 'Persistent Imbalance' | 'Awaiting Data';
 
@@ -68,8 +67,7 @@ const STATUS_CONFIG: Record<StatusType, { color: string; bgColor: string; border
     color: 'text-gray-600 dark:text-gray-400', 
     bgColor: 'bg-gray-50 dark:bg-gray-800/50', 
     borderColor: 'border-gray-200 dark:border-gray-700' 
-  },
-};
+  }};
 
 export function PerfusionAsymmetryPanel({ className }: PerfusionAsymmetryPanelProps) {
   const data = getPAIData();

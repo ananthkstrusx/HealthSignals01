@@ -156,8 +156,7 @@ export async function registerDeviceFromCatalog(
       organization_id: deviceData.organization_id,
       connectivity_method: (catalogDevice.connectivity_options || [])[0],
       calibration_status: catalogDevice.requires_calibration ? 'required' : 'not_required',
-      status: 'active',
-    }])
+      status: 'active'}])
     .select()
     .single();
 

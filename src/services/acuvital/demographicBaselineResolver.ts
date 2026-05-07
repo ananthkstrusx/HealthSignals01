@@ -15,8 +15,7 @@ import {
   mapGenderToBiologicalSex,
   mapComorbiditesToConditions,
   calculateBMI,
-  type ClinicalCondition,
-} from './demographicMapping';
+  type ClinicalCondition} from './demographicMapping';
 import { 
   ETHNICITY_BASELINES, 
   AGE_MODIFICATIONS, 
@@ -90,8 +89,7 @@ const GENERIC_BASELINES: Record<string, AdjustedMetricBaseline> = {
   glucose:          { populationMean: 90,    normalMin: 70,    normalMax: 100,  unit: 'mg/dL' },
   cholesterol:      { populationMean: 180,   normalMin: 0,     normalMax: 200,  unit: 'mg/dL' },
   neuro_risk:       { populationMean: 20,    normalMin: 0,     normalMax: 30,   unit: 'score' },
-  respiratory_risk: { populationMean: 20,    normalMin: 0,     normalMax: 30,   unit: 'score' },
-};
+  respiratory_risk: { populationMean: 20,    normalMin: 0,     normalMax: 30,   unit: 'score' }};
 
 // ============================================================================
 // RESOLVER
@@ -169,8 +167,7 @@ export function resolveDemographicBaselines(input: DemographicInput): Demographi
     neuro_risk: baselines.neuro_risk,
     respiratory_risk: baselines.respiratory_risk,
     demographicFieldsUsed: fieldsUsed,
-    demographicAdjustmentApplied: fieldsUsed.length > 0,
-  };
+    demographicAdjustmentApplied: fieldsUsed.length > 0};
 }
 
 // ============================================================================

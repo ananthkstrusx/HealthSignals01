@@ -38,8 +38,7 @@ export function ChronotypePanel({ chronotype, sessions, onChronotypeUpdate }: Ch
   const sessionDistribution = {
     morning: sessions.filter(s => s.session_type === 'morning').length,
     midday: sessions.filter(s => s.session_type === 'midday').length,
-    evening: sessions.filter(s => s.session_type === 'evening').length,
-  };
+    evening: sessions.filter(s => s.session_type === 'evening').length};
   
   const totalSessions = sessions.length || 1;
   

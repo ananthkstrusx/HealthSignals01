@@ -21,8 +21,7 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogTrigger,
-} from '@/components/ui/alert-dialog';
+  AlertDialogTrigger} from '@/components/ui/alert-dialog';
 
 interface User {
   id: string;
@@ -52,8 +51,7 @@ const roleColors = {
   physician: 'bg-blue-100 text-blue-800 border-blue-200',
   nurse: 'bg-green-100 text-green-800 border-green-200',
   pa_admin: 'bg-yellow-100 text-yellow-800 border-yellow-200',
-  patient: 'bg-gray-100 text-gray-800 border-gray-200',
-};
+  patient: 'bg-gray-100 text-gray-800 border-gray-200'};
 
 const availableRoles: { value: UserRole; label: string }[] = [
   { value: 'patient', label: 'Patient' },
@@ -166,8 +164,7 @@ export const UserList: React.FC<UserListProps> = ({
 
       toast({
         title: 'User Updated',
-        description: `Successfully updated ${editFormData.first_name} ${editFormData.last_name}`,
-      });
+        description: `Successfully updated ${editFormData.first_name} ${editFormData.last_name}`});
 
       setIsEditDialogOpen(false);
       setEditingUser(null);
@@ -215,8 +212,7 @@ export const UserList: React.FC<UserListProps> = ({
 
       toast({
         title: 'User Deleted',
-        description: `Successfully deleted ${user.first_name} ${user.last_name}`,
-      });
+        description: `Successfully deleted ${user.first_name} ${user.last_name}`});
 
       onUserUpdate();
 

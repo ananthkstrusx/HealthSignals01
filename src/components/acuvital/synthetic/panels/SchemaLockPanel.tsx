@@ -28,8 +28,7 @@ const FROZEN_FEATURES = [
 
 export function SchemaLockPanel({
   onLockComplete,
-  isLocked: initialLocked,
-}: SchemaLockPanelProps) {
+  isLocked: initialLocked}: SchemaLockPanelProps) {
   const [isLocked, setIsLocked] = useState(initialLocked);
   const [lockTimestamp, setLockTimestamp] = useState<string | null>(null);
 

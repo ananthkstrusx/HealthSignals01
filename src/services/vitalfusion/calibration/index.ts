@@ -17,8 +17,7 @@ export {
   type ContextFactors,
   processPrediction,
   markFaceDataDeleted,
-  processLabUpload,
-} from './types';
+  processLabUpload} from './types';
 
 // Export CalibrationState interface from types (as a type)
 export type { CalibrationState } from './types';

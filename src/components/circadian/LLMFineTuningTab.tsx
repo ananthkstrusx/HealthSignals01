@@ -71,8 +71,7 @@ export const LLMFineTuningTab: React.FC = () => {
     
     toast({
       title: "Fine-tuning Started",
-      description: "Qwen2.5-7B-Instruct fine-tuning for CSV-to-RAI nudging has begun",
-    });
+      description: "Qwen2.5-7B-Instruct fine-tuning for CSV-to-RAI nudging has begun"});
 
     // Simulate training progress
     const totalEpochs = config.epochs;
@@ -99,8 +98,7 @@ export const LLMFineTuningTab: React.FC = () => {
           setIsTraining(false);
           toast({
             title: "Fine-tuning Complete",
-            description: "Qwen2.5 model has been successfully fine-tuned for circadian nudging",
-          });
+            description: "Qwen2.5 model has been successfully fine-tuned for circadian nudging"});
         }
         
         return newEpoch;
@@ -112,8 +110,7 @@ export const LLMFineTuningTab: React.FC = () => {
     setIsTraining(false);
     toast({
       title: "Fine-tuning Stopped",
-      description: "Training has been paused and can be resumed later",
-    });
+      description: "Training has been paused and can be resumed later"});
   };
 
   return (

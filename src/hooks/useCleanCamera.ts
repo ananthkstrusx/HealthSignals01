@@ -1,11 +1,15 @@
+// @deprecated UnifiedCameraProvider migration
 
 import { useRef, useState, useCallback, useEffect } from 'react';
 import { useMobileDetection } from './useMobileDetection';
 import { useAndroidCamera } from './useAndroidCamera';
 import { useIOSCamera } from './useIOSCamera';
 import { useIPadMacCamera } from './useIPadMacCamera';
+import { useUnifiedCamera } from '@/camera/useUnifiedCamera';
 
 export const useCleanCamera = () => {
+  const { acquireCameraStream } = useUnifiedCamera();
+
   const { isAndroid, isIOS, isIPad, isMacSafari } = useMobileDetection();
   const androidCamera = useAndroidCamera();
   const iosCamera = useIOSCamera();
@@ -40,7 +44,7 @@ export const useCleanCamera = () => {
         audio: false
       };
 
-      const stream = await navigator.mediaDevices.getUserMedia(constraints);
+      const stream = await acquireCameraStream(constraints);
       streamRef.current = stream;
       
       if (videoRef.current) {

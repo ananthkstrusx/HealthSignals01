@@ -48,8 +48,7 @@ const TrainingRecords: React.FC = () => {
       toast({
         title: 'Error loading training records',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }
@@ -62,15 +61,13 @@ const TrainingRecords: React.FC = () => {
 
       const { error } = await supabase.from('training_records').insert({
         ...formData,
-        user_id: user.id,
-      });
+        user_id: user.id});
 
       if (error) throw error;
 
       toast({
         title: 'Training record added',
-        description: 'Training record has been saved successfully',
-      });
+        description: 'Training record has been saved successfully'});
 
       await loadTrainingRecords();
       setIsCreateDialogOpen(false);
@@ -78,8 +75,7 @@ const TrainingRecords: React.FC = () => {
       toast({
         title: 'Error adding training record',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 
@@ -122,8 +118,7 @@ const TrainingRecords: React.FC = () => {
       gcp: 'bg-emerald-100 text-emerald-800',
       protocol: 'bg-blue-100 text-blue-800',
       device: 'bg-purple-100 text-purple-800',
-      software: 'bg-indigo-100 text-indigo-800',
-    };
+      software: 'bg-indigo-100 text-indigo-800'};
     return colors[type] || 'bg-gray-100 text-gray-800';
   };
 
@@ -258,8 +253,7 @@ const TrainingRecordForm: React.FC<TrainingRecordFormProps> = ({ onSubmit, onCan
     completion_date: '',
     expiry_date: '',
     trainer_name: '',
-    status: 'completed',
-  });
+    status: 'completed'});
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

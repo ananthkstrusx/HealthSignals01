@@ -89,8 +89,7 @@ export const preprocessOCRText = (rawText: string): string => {
           'S': '5',
           's': '5',
           'G': '6',
-          'B': '8',
-        };
+          'B': '8'};
         return corrections[match] || match;
       }
       return match;
@@ -117,8 +116,7 @@ export const extractFieldsFromText = (text: string) => {
       gender: 0,
       dob: 0,
       aadharNumber: 0,
-      address: 0,
-    }
+      address: 0}
   };
   
   // Split text into lines for processing
@@ -129,8 +127,7 @@ export const extractFieldsFromText = (text: string) => {
     aadhar: /\b\d{4}\s?\d{4}\s?\d{4}\b/g,
     dob: /\b(\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{4})\b/g,
     gender: /\b(MALE|FEMALE|पुरुष|महिला|स्त्री)\b/gi,
-    pincode: /\b\d{6}\b/g,
-  };
+    pincode: /\b\d{6}\b/g};
   
   // Extract Aadhar number
   const aadharMatches = text.match(patterns.aadhar);

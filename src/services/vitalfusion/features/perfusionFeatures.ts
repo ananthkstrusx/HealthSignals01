@@ -10,8 +10,7 @@ const PERFUSION_BOUNDS = {
   beatToBeatSlope: { min: -2.0, max: 2.0 },
   amplitudeCV: { min: 0.01, max: 0.5 },
   asymmetryRatio: { min: 0.3, max: 3.0 },
-  lowFreqDrift: { min: 0.0, max: 0.5 },
-};
+  lowFreqDrift: { min: 0.0, max: 0.5 }};
 
 /**
  * Extract perfusion dynamics from rPPG waveform
@@ -54,8 +53,7 @@ export function extractPerfusionFeatures(
     beatToBeatSlope,
     perfusionVariabilityIndex,
     pulseRiseDecayAsymmetry,
-    lowFrequencyDrift,
-  });
+    lowFrequencyDrift});
 
   return {
     beatToBeatSlope: clamp(beatToBeatSlope, PERFUSION_BOUNDS.beatToBeatSlope.min, PERFUSION_BOUNDS.beatToBeatSlope.max),
@@ -65,8 +63,7 @@ export function extractPerfusionFeatures(
     medianAmplitude,
     iqrAmplitude,
     physiologicalBoundsValid,
-    timestamp: new Date().toISOString(),
-  };
+    timestamp: new Date().toISOString()};
 }
 
 function detectBeats(waveform: number[], sampleRate: number): number[] {
@@ -227,8 +224,7 @@ function createEmptyPerfusionVector(): PerfusionFeatureVector {
     medianAmplitude: 0,
     iqrAmplitude: 0,
     physiologicalBoundsValid: false,
-    timestamp: new Date().toISOString(),
-  };
+    timestamp: new Date().toISOString()};
 }
 
 // Utility functions

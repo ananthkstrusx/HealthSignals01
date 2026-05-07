@@ -33,8 +33,7 @@ const DEFAULT_CONFIG: AcuteAnomalyConfig = {
   minSNR: 8,
   warningDeviationPercent: 20,
   criticalDeviationPercent: 40,
-  minElevatedHR: 100,
-};
+  minElevatedHR: 100};
 
 /**
  * Check if current HR reading represents a potential acute health event
@@ -63,8 +62,7 @@ export function checkAcuteAnomaly(
       level: 'none',
       reason: 'No baseline available for comparison',
       deviation: 0,
-      shouldPreserveRawHR: false,
-    };
+      shouldPreserveRawHR: false};
   }
   
   // Calculate deviation from baseline
@@ -77,8 +75,7 @@ export function checkAcuteAnomaly(
       level: 'none',
       reason: 'HR within normal range or below warning threshold',
       deviation: deviationPercent,
-      shouldPreserveRawHR: false,
-    };
+      shouldPreserveRawHR: false};
   }
   
   // HR is elevated - check signal quality
@@ -104,8 +101,7 @@ export function checkAcuteAnomaly(
     level: 'none',
     reason: `Elevated HR (${currentHR.toFixed(0)} bpm) but poor signal quality (${(signalQuality * 100).toFixed(0)}%) - allowing correction`,
     deviation: deviationPercent,
-    shouldPreserveRawHR: false,
-  };
+    shouldPreserveRawHR: false};
 }
 
 /**

@@ -75,6 +75,5 @@ export const useMedicalTeamLogic = () => {
     // Handlers
     handleEditMember,
     handleUpdateMember,
-    handleDeleteMember,
-  };
+    handleDeleteMember};
 };

@@ -1,3 +1,4 @@
+// @deprecated UnifiedCameraProvider migration
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -9,6 +10,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { FacePositioningGuide } from './FacePositioningGuide';
 import { Camera, Square, RotateCcw, Save, Eye, Lightbulb, Activity } from 'lucide-react';
+import { useUnifiedCamera } from '@/camera/useUnifiedCamera';
 
 interface LiveBiomarkers {
   pulse: number;
@@ -34,6 +36,8 @@ interface ODValues {
 export const SpectralCameraInterface: React.FC<{ onScanComplete?: (data: any) => void }> = ({ 
   onScanComplete 
 }) => {
+  const { acquireCameraStream } = useUnifiedCamera();
+
   const { user } = useAuth();
   const { toast } = useToast();
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -53,7 +57,7 @@ export const SpectralCameraInterface: React.FC<{ onScanComplete?: (data: any) =>
   // Initialize camera
   const initializeCamera = useCallback(async () => {
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
+      const stream = await acquireCameraStream({
         video: { 
           facingMode: 'user',
           width: { ideal: 640 },
@@ -217,8 +221,7 @@ export const SpectralCameraInterface: React.FC<{ onScanComplete?: (data: any) =>
     
     toast({
       title: "Scan Complete",
-      description: "All biomarkers successfully measured",
-    });
+      description: "All biomarkers successfully measured"});
     
     if (onScanComplete) {
       onScanComplete(results);

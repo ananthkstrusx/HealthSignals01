@@ -31,8 +31,7 @@ import {
   ArrowLeftRight,
   Compass,
   ShieldCheck,
-  Brain,
-} from 'lucide-react';
+  Brain} from 'lucide-react';
 import { SyntheticPipelineModule, MODULE_CONFIGS } from '@/types/syntheticPipelineTypes';
 
 const MODULE_ICONS: Record<SyntheticPipelineModule, React.ElementType> = {
@@ -61,8 +60,7 @@ const MODULE_ICONS: Record<SyntheticPipelineModule, React.ElementType> = {
   cross_system_load: ArrowLeftRight,
   context_anchoring: Compass,
   signal_reliability: ShieldCheck,
-  nce_synthetic_training: Brain,
-};
+  nce_synthetic_training: Brain};
 
 interface ModuleStatus {
   module: SyntheticPipelineModule;
@@ -82,8 +80,7 @@ export function SyntheticPipelineTileNavigator({
   selectedModule,
   onSelectModule,
   moduleStatuses,
-  isRunning,
-}: SyntheticPipelineTileNavigatorProps) {
+  isRunning}: SyntheticPipelineTileNavigatorProps) {
   const getModuleStatus = (moduleId: SyntheticPipelineModule): ModuleStatus | undefined => {
     return moduleStatuses.find(s => s.module === moduleId);
   };

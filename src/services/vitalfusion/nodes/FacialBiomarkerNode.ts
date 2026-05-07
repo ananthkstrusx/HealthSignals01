@@ -67,8 +67,7 @@ export class FacialBiomarkerNode implements ProcessingNode<FacialBiomarkerInput,
       sqiRppg: context.sqiGlobal,
       temporalStability: colorConsistency,
       physiologicConsistency: perfusionStability,
-      crossRoiAgreement,
-    });
+      crossRoiAgreement});
     
     // Apply perfusion gate
     const confidence = perfusionStable ? baseConfidence : baseConfidence * 0.5;
@@ -80,17 +79,14 @@ export class FacialBiomarkerNode implements ProcessingNode<FacialBiomarkerInput,
         hemoglobin: { value: hemoglobin, confidence: confidence * 0.9 },
         bilirubin: { value: bilirubin, confidence: confidence * 0.85 },
         cholesterol: { value: cholesterol, confidence: confidence * 0.8 },
-        melaninIndex: { value: melaninIndex, confidence: confidence },
-      },
+        melaninIndex: { value: melaninIndex, confidence: confidence }},
       confidence,
       uncertainty: 1 - confidence,
       metadata: {
         processingTimeMs,
         signalQuality: context.sqiGlobal,
         suppressed: !perfusionStable || confidence < nodeConfidenceThresholds.facialBiomarker,
-        suppressionReason: !perfusionStable ? 'Insufficient perfusion stability' : undefined,
-      },
-    };
+        suppressionReason: !perfusionStable ? 'Insufficient perfusion stability' : undefined}};
   }
 
   getRequiredInputs(): string[] {
@@ -136,8 +132,7 @@ export class FacialBiomarkerNode implements ProcessingNode<FacialBiomarkerInput,
       stdG,
       stdB,
       rGRatio: meanR / Math.max(meanG, 1),
-      bGRatio: meanB / Math.max(meanG, 1),
-    };
+      bGRatio: meanB / Math.max(meanG, 1)};
   }
 
   private standardDeviation(values: number[]): number {

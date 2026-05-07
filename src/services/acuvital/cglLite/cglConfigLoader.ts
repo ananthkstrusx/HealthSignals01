@@ -53,14 +53,12 @@ class CGLConfigLoaderService {
       metricCategoryMap: data.metric_category_map as Record<string, string>,
       regionBiases: data.region_biases as Record<string, Record<string, number>>,
       phenotypeBiases: data.phenotype_biases as Record<string, Record<string, number>>,
-      calibratedModePolicy: (data as Record<string, unknown>).calibrated_mode_policy as { enabled: boolean; config_id?: string } | undefined,
-    };
+      calibratedModePolicy: (data as Record<string, unknown>).calibrated_mode_policy as { enabled: boolean; config_id?: string } | undefined};
 
     this.cache = {
       config,
       loadedAt: new Date(),
-      expiresAt: new Date(Date.now() + CACHE_TTL_MS),
-    };
+      expiresAt: new Date(Date.now() + CACHE_TTL_MS)};
 
     console.log('✅ CGLConfigLoader: Loaded config', config.configVersion);
     return config;

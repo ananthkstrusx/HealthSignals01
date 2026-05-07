@@ -4,8 +4,7 @@ import {
   DialogContent,
   DialogDescription,
   DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
+  DialogTitle} from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -90,8 +89,7 @@ export const TrialUsersDialog: React.FC<TrialUsersDialogProps> = ({
           first_name: t.profiles.first_name,
           last_name: t.profiles.last_name,
           contact_email: t.profiles.contact_email,
-          role: rolesMap.get(t.user_id) || 'unknown',
-        }))
+          role: rolesMap.get(t.user_id) || 'unknown'}))
         .filter((u: TrialUser) => {
           const isExpired = new Date(u.trial_end_date) <= now;
           return filterType === 'expired' ? isExpired : !isExpired;

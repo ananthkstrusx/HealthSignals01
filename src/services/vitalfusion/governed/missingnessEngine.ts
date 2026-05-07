@@ -13,8 +13,7 @@ import {
   GovernedAgeBand,
   Ethnicity,
   StabilityProfile,
-  LongitudinalTimepoint,
-} from '@/types/governedSyntheticData';
+  LongitudinalTimepoint} from '@/types/governedSyntheticData';
 
 /**
  * Missingness configuration
@@ -55,22 +54,19 @@ const DEFAULT_MISSINGNESS_CONFIG: MissingnessConfig = {
     'indian_south_asian': 0.04,
     'asian_east_asian': 0.03,
     'american_caucasian': 0.02,
-    'middle_eastern_mena': 0.05,
-  },
+    'middle_eastern_mena': 0.05},
   
   stability_correlated: {
     'stable': 0.02,
     'slowly_drifting': 0.03,
     'episodic_instability': 0.08,  // Health events cause gaps
-    'highly_volatile': 0.12,
-  },
+    'highly_volatile': 0.12},
   
   sensor_failure_probability: 0.001,  // Per reading
   sensor_failure_duration_days: [1, 7],
   
   dropout_probability: 0.02,  // Per month
-  dropout_duration_days: [3, 21],
-};
+  dropout_duration_days: [3, 21]};
 
 /**
  * Feature-specific missingness rates
@@ -90,8 +86,7 @@ const FEATURE_MISSINGNESS_RATES: FeatureMissingnessRates = {
   lipids: 0.20,
   electrolytes: 0.18,
   renal: 0.12,
-  neuro_circadian: 0.08,
-};
+  neuro_circadian: 0.08};
 
 /**
  * Sensor failure state
@@ -119,8 +114,7 @@ export class MissingnessEngine {
       is_failing: false,
       failure_start_day: -1,
       failure_end_day: -1,
-      affected_features: [],
-    };
+      affected_features: []};
     this.dropoutPeriods = [];
   }
 
@@ -147,8 +141,7 @@ export class MissingnessEngine {
         
         this.dropoutPeriods.push({
           start: startDay,
-          end: Math.min(startDay + duration, timelineDays),
-        });
+          end: Math.min(startDay + duration, timelineDays)});
       }
     }
   }
@@ -178,8 +171,7 @@ export class MissingnessEngine {
         is_failing: true,
         failure_start_day: day,
         failure_end_day: Math.min(day + duration, timelineDays),
-        affected_features: this.selectAffectedFeatures(),
-      };
+        affected_features: this.selectAffectedFeatures()};
     }
   }
 
@@ -362,8 +354,7 @@ export class MissingnessEngine {
       missing_count: 0,
       missing_rate: 0,
       by_reason: {} as Record<string, number>,
-      by_domain: {} as Record<string, number>,
-    };
+      by_domain: {} as Record<string, number>};
 
     for (const tp of timepoints) {
       if (tp.is_missing) {

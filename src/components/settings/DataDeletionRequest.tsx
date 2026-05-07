@@ -14,8 +14,7 @@ import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
+  DialogTitle} from '@/components/ui/dialog';
 
 interface DataDeletionRequestProps {
   userId: string;
@@ -35,8 +34,7 @@ export const DataDeletionRequest: React.FC<DataDeletionRequestProps> = ({ userId
       toast({
         title: 'Email Mismatch',
         description: 'Please enter your correct email address to confirm',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -44,8 +42,7 @@ export const DataDeletionRequest: React.FC<DataDeletionRequestProps> = ({ userId
       toast({
         title: 'Password Required',
         description: 'Please enter your password to confirm deletion',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -53,8 +50,7 @@ export const DataDeletionRequest: React.FC<DataDeletionRequestProps> = ({ userId
       toast({
         title: 'Confirmation Required',
         description: 'Please check the confirmation box',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -68,15 +64,13 @@ export const DataDeletionRequest: React.FC<DataDeletionRequestProps> = ({ userId
       // Verify password first
       const { error: authError } = await supabase.auth.signInWithPassword({
         email: userEmail,
-        password: confirmPassword,
-      });
+        password: confirmPassword});
 
       if (authError) {
         toast({
           title: 'Authentication Failed',
           description: 'Incorrect password. Please try again.',
-          variant: 'destructive',
-        });
+          variant: 'destructive'});
         setIsProcessing(false);
         return;
       }
@@ -86,8 +80,7 @@ export const DataDeletionRequest: React.FC<DataDeletionRequestProps> = ({ userId
         body: {
           userId,
           requestType: 'soft_delete', // 30-day grace period
-        },
-      });
+        }});
 
       if (error) throw error;
 
@@ -95,8 +88,7 @@ export const DataDeletionRequest: React.FC<DataDeletionRequestProps> = ({ userId
         title: 'Deletion Request Submitted',
         description: `Your data will be permanently deleted on ${new Date(
           data.scheduled_deletion_date
-        ).toLocaleDateString()}. You have 30 days to cancel this request.`,
-      });
+        ).toLocaleDateString()}. You have 30 days to cancel this request.`});
 
       setShowConfirmDialog(false);
       setConfirmEmail('');
@@ -107,8 +99,7 @@ export const DataDeletionRequest: React.FC<DataDeletionRequestProps> = ({ userId
       toast({
         title: 'Request Failed',
         description: error instanceof Error ? error.message : 'Failed to submit deletion request',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setIsProcessing(false);
     }

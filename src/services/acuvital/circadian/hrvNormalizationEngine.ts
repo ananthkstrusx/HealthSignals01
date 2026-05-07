@@ -109,8 +109,7 @@ export function computeNHV(
     baselineRMSSD,
     baselineSource,
     nhvRatio: Math.round(nhvRatio * 100) / 100,
-    recoveryStatus: getRecoveryStatus(score),
-  };
+    recoveryStatus: getRecoveryStatus(score)};
 }
 
 export { AGE_BASELINES };

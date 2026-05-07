@@ -13,8 +13,7 @@ import {
   Accordion,
   AccordionContent,
   AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
+  AccordionTrigger} from '@/components/ui/accordion';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { 
   GraduationCap, 
@@ -24,41 +23,34 @@ import {
   Check, 
   AlertTriangle,
   Shield,
-  Info,
-} from 'lucide-react';
+  Info} from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { 
   TRAINING_AUTHORITY, 
   CALIBRATION_AUTHORITY, 
   RUN_AUTHORITY,
   exportAuthoritiesToText,
-  type SystemAuthority,
-} from '@/services/acuvital/syntheticPipeline/SystemAuthoritySpec';
+  type SystemAuthority} from '@/services/acuvital/syntheticPipeline/SystemAuthoritySpec';
 import {
   F_CRC_TRAINING_AUTHORITY,
   F_CRC_CALIBRATION_AUTHORITY,
-  F_CRC_RUN_AUTHORITY,
-} from '@/services/acuvital/syntheticPipeline/FraminghamContextAuthoritySpec';
+  F_CRC_RUN_AUTHORITY} from '@/services/acuvital/syntheticPipeline/FraminghamContextAuthoritySpec';
 import {
   MDC_TRAINING_AUTHORITY,
   MDC_CALIBRATION_AUTHORITY,
-  MDC_RUN_AUTHORITY,
-} from '@/services/acuvital/syntheticPipeline/MDCAuthoritySpec';
+  MDC_RUN_AUTHORITY} from '@/services/acuvital/syntheticPipeline/MDCAuthoritySpec';
 import {
   RSC_TRAINING_AUTHORITY,
   RSC_CALIBRATION_AUTHORITY,
-  RSC_RUN_AUTHORITY,
-} from '@/services/acuvital/syntheticPipeline/RSCAuthoritySpec';
+  RSC_RUN_AUTHORITY} from '@/services/acuvital/syntheticPipeline/RSCAuthoritySpec';
 import {
   LSC_TRAINING_AUTHORITY,
   LSC_CALIBRATION_AUTHORITY,
-  LSC_RUN_AUTHORITY,
-} from '@/services/acuvital/syntheticPipeline/LSCAuthoritySpec';
+  LSC_RUN_AUTHORITY} from '@/services/acuvital/syntheticPipeline/LSCAuthoritySpec';
 import {
   PLC_TRAINING_AUTHORITY,
   PLC_CALIBRATION_AUTHORITY,
-  PLC_RUN_AUTHORITY,
-} from '@/services/acuvital/syntheticPipeline/PLCAuthoritySpec';
+  PLC_RUN_AUTHORITY} from '@/services/acuvital/syntheticPipeline/PLCAuthoritySpec';
 
 const TAB_CONFIG: Record<string, {
   icon: typeof GraduationCap;
@@ -87,8 +79,7 @@ const TAB_CONFIG: Record<string, {
   // PLC - Sky
   plc_train: { icon: GraduationCap, color: 'text-sky-600', bgColor: 'bg-sky-50 dark:bg-sky-950/30', borderColor: 'border-sky-200 dark:border-sky-800', badgeColor: 'bg-sky-100 text-sky-700 dark:bg-sky-900 dark:text-sky-300' },
   plc_calibrate: { icon: Sliders, color: 'text-sky-600', bgColor: 'bg-sky-50 dark:bg-sky-950/30', borderColor: 'border-sky-200 dark:border-sky-800', badgeColor: 'bg-sky-100 text-sky-700 dark:bg-sky-900 dark:text-sky-300' },
-  plc_run: { icon: Play, color: 'text-sky-600', bgColor: 'bg-sky-50 dark:bg-sky-950/30', borderColor: 'border-sky-200 dark:border-sky-800', badgeColor: 'bg-sky-100 text-sky-700 dark:bg-sky-900 dark:text-sky-300' },
-};
+  plc_run: { icon: Play, color: 'text-sky-600', bgColor: 'bg-sky-50 dark:bg-sky-950/30', borderColor: 'border-sky-200 dark:border-sky-800', badgeColor: 'bg-sky-100 text-sky-700 dark:bg-sky-900 dark:text-sky-300' }};
 
 export function SystemAuthorityPanel() {
   const [activeTab, setActiveTab] = useState<string>('train');

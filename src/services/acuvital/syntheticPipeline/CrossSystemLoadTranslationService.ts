@@ -85,8 +85,7 @@ export class CrossSystemLoadTranslationService {
           targetDomain: tgt,
           transferMagnitude: Math.round(Math.abs(correlation) * 100) / 100,
           transferDirection: correlation > 0.1 ? 'positive' as const : correlation < -0.1 ? 'negative' as const : 'neutral' as const,
-          lagHours: Math.round(lagHours * 10) / 10,
-        };
+          lagHours: Math.round(lagHours * 10) / 10};
       });
       
       const avgMagnitude = vectors.reduce((s, v) => s + v.transferMagnitude, 0) / vectors.length;
@@ -102,10 +101,8 @@ export class CrossSystemLoadTranslationService {
           fitzpatrick: individual.fitzpatrick,
           age: individual.ageExact,
           bmi: individual.bmi,
-          conditions: individual.conditions,
-        },
-        generatedAt: new Date().toISOString(),
-      });
+          conditions: individual.conditions},
+        generatedAt: new Date().toISOString()});
     }
     
     return outputs;

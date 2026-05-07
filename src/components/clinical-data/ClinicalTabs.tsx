@@ -12,8 +12,7 @@ import {
   Scissors, 
   Syringe, 
   Calendar, 
-  FileText,
-} from "lucide-react";
+  FileText} from "lucide-react";
 
 // Import tab components
 import DiagnosesTab from "./tabs/DiagnosesTab";

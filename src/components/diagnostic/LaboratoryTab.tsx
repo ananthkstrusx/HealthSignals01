@@ -26,8 +26,7 @@ const LaboratoryTab: React.FC<LaboratoryTabProps> = ({ userId }) => {
     laboratoryGroups,
     laboratoryTests,
     laboratoryResults,
-    addLaboratoryResult,
-  } = useDiagnosticData();
+    addLaboratoryResult} = useDiagnosticData();
 
   console.log('LaboratoryTab rendering with data:', {
     isLoading,

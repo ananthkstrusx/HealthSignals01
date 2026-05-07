@@ -1,0 +1,3 @@
+total
+src/components/acuvital/synthetic/panels/RPPGSynthesisPanel.tsx
+src/components/acuvital/synthetic/panels/FairnessAuditPanel.tsx

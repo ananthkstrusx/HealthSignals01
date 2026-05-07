@@ -11,8 +11,7 @@ interface Props {
 export const HistoricalBiomarkerTrendsChart: React.FC<Props> = ({
   data,
   biomarkerKey,
-  biomarkerFields,
-}) => {
+  biomarkerFields}) => {
   const fieldMeta = biomarkerFields.find(f => f.key === biomarkerKey);
 
   // Prepare the data for chart
@@ -44,8 +43,7 @@ export const HistoricalBiomarkerTrendsChart: React.FC<Props> = ({
               value: fieldMeta?.unit ?? "",
               angle: -90,
               position: "insideLeft",
-              style: { textAnchor: "middle" },
-            }}
+              style: { textAnchor: "middle" }}}
             width={38}
           />
           <Tooltip

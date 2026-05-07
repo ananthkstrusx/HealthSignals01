@@ -69,8 +69,7 @@ export const SILENCE_MESSAGES: Record<SilenceReason, string> = {
   time_window_invalid: "Unavailable — time window requirements not met",
   calibration_required: "Unavailable — calibration required",
   motion_artifact: "Unavailable — excessive motion detected",
-  duration_insufficient: "Unavailable — scan duration too short",
-};
+  duration_insufficient: "Unavailable — scan duration too short"};
 
 /**
  * Technical details for each silence reason (for debugging/audit)
@@ -86,8 +85,7 @@ export const SILENCE_TECHNICAL_DETAILS: Record<SilenceReason, string> = {
   time_window_invalid: "Time window is not fixed or duration is invalid",
   calibration_required: "L1/L2/L3 calibration required but not available",
   motion_artifact: "Motion index exceeds acceptable threshold",
-  duration_insufficient: "Signal duration below minimum required for this domain",
-};
+  duration_insufficient: "Signal duration below minimum required for this domain"};
 
 // ============================================================================
 // QUALITY FLAG MAPPING
@@ -107,8 +105,7 @@ export const REASON_TO_FLAG: Record<SilenceReason, QualityFlag> = {
   time_window_invalid: 'suppressed',
   calibration_required: 'domain_gate_failed',
   motion_artifact: 'insufficient_signal',
-  duration_insufficient: 'insufficient_signal',
-};
+  duration_insufficient: 'insufficient_signal'};
 
 // ============================================================================
 // SILENT OUTPUT CREATION
@@ -133,8 +130,7 @@ export function createSilentOutput(
     quality_flag: REASON_TO_FLAG[reason],
     silence_reason: reason,
     user_message: SILENCE_MESSAGES[reason],
-    technical_details: SILENCE_TECHNICAL_DETAILS[reason],
-  };
+    technical_details: SILENCE_TECHNICAL_DETAILS[reason]};
 }
 
 /**
@@ -172,8 +168,7 @@ export function createDomainSilentOutput(
     outputs: createSilentOutputBatch(parameters, reason, timeWindow),
     domain,
     reason,
-    message: SILENCE_MESSAGES[reason],
-  };
+    message: SILENCE_MESSAGES[reason]};
 }
 
 // ============================================================================
@@ -227,8 +222,7 @@ export function flagToSilentOutput(
     'out_of_bounds': 'out_of_bounds',
     'domain_gate_failed': 'domain_gate_failed',
     'missing_inputs': 'missing_inputs',
-    'suppressed': 'sqi_invalid',
-  };
+    'suppressed': 'sqi_invalid'};
   
   const reason = flagToReason[qualityFlag] ?? 'insufficient_signal_quality';
   return createSilentOutput(reason, timeWindow);
@@ -263,8 +257,7 @@ export function countSilentOutputs(
     total: Object.keys(outputs).length,
     silent,
     valid,
-    silentByReason: silentByReason as Record<SilenceReason, number>,
-  };
+    silentByReason: silentByReason as Record<SilenceReason, number>};
 }
 
 /**
@@ -281,6 +274,5 @@ export function logSilenceEvent(
     parameter,
     reason,
     technicalDetails: SILENCE_TECHNICAL_DETAILS[reason],
-    ...context,
-  });
+    ...context});
 }

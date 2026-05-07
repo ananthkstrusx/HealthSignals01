@@ -29,8 +29,7 @@ const BehavioralNudgeCreator: React.FC<BehavioralNudgeCreatorProps> = ({ onNudge
     target_user_id: '',
     action_complexity: 'medium' as 'low' | 'medium' | 'high',
     personalization_level: 5,
-    timing_preference: 'optimal',
-  });
+    timing_preference: 'optimal'});
 
   // Auto-calculated scores based on behavioral model
   const motivationScore = BehavioralNudgeGenerator.generateMotivationScore(
@@ -60,8 +59,7 @@ const BehavioralNudgeCreator: React.FC<BehavioralNudgeCreatorProps> = ({ onNudge
       toast({
         variant: 'destructive',
         title: 'Authentication Error',
-        description: 'You must be logged in to create nudges',
-      });
+        description: 'You must be logged in to create nudges'});
       return;
     }
 
@@ -69,8 +67,7 @@ const BehavioralNudgeCreator: React.FC<BehavioralNudgeCreatorProps> = ({ onNudge
       toast({
         variant: 'destructive',
         title: 'Validation Error',
-        description: 'Title and message are required',
-      });
+        description: 'Title and message are required'});
       return;
     }
 
@@ -89,11 +86,8 @@ const BehavioralNudgeCreator: React.FC<BehavioralNudgeCreatorProps> = ({ onNudge
           model: 'fogg' as const,
           parameters: {
             timing: formData.timing_preference,
-            personalization: formData.personalization_level > 5,
-          },
-        },
-        status: 'pending' as const,
-      };
+            personalization: formData.personalization_level > 5}},
+        status: 'pending' as const};
 
       console.log('Creating nudge with data:', nudgeData);
       const result = await createBehavioralNudge(nudgeData);
@@ -101,8 +95,7 @@ const BehavioralNudgeCreator: React.FC<BehavioralNudgeCreatorProps> = ({ onNudge
       if (result) {
         toast({
           title: 'Behavioral Nudge Created',
-          description: `Nudge created with ${behaviorProbability.toFixed(1)}% predicted effectiveness`,
-        });
+          description: `Nudge created with ${behaviorProbability.toFixed(1)}% predicted effectiveness`});
         
         // Reset form
         setFormData({
@@ -112,8 +105,7 @@ const BehavioralNudgeCreator: React.FC<BehavioralNudgeCreatorProps> = ({ onNudge
           target_user_id: '',
           action_complexity: 'medium',
           personalization_level: 5,
-          timing_preference: 'optimal',
-        });
+          timing_preference: 'optimal'});
         
         onNudgeCreated();
       } else {
@@ -124,8 +116,7 @@ const BehavioralNudgeCreator: React.FC<BehavioralNudgeCreatorProps> = ({ onNudge
       toast({
         variant: 'destructive',
         title: 'Error',
-        description: error.message || 'Failed to create behavioral nudge',
-      });
+        description: error.message || 'Failed to create behavioral nudge'});
     } finally {
       setIsCreating(false);
     }

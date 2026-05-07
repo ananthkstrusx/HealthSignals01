@@ -1,3 +1,4 @@
+// @deprecated UnifiedCameraProvider migration
 
 import React, { useState, useRef, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -7,6 +8,7 @@ import { useToast } from '@/components/ui/use-toast';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { Camera, Brain, Eye, Thermometer, AlertTriangle, Activity } from 'lucide-react';
+import { useUnifiedCamera } from '@/camera/useUnifiedCamera';
 
 interface BehavioralAnalysisData {
   eyeMovementPatterns: {
@@ -54,6 +56,7 @@ export const BehavioralAnalysisEngine: React.FC = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const { acquireCameraStream } = useUnifiedCamera();
   const [analysisData, setAnalysisData] = useState<BehavioralAnalysisData | null>(null);
   const [stream, setStream] = useState<MediaStream | null>(null);
   const [analysisStartTime, setAnalysisStartTime] = useState<number | null>(null);
@@ -68,7 +71,7 @@ export const BehavioralAnalysisEngine: React.FC = () => {
 
   const startCamera = async () => {
     try {
-      const mediaStream = await navigator.mediaDevices.getUserMedia({ 
+      const mediaStream = await acquireCameraStream({ 
         video: { 
           width: 640, 
           height: 480,

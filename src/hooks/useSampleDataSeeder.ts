@@ -23,8 +23,7 @@ export const useSampleDataSeeder = () => {
           profile_image_url: null,
           bio: 'Board-certified geriatrician with 15 years of experience in senior care',
           credentials: 'MD, Board Certified in Geriatric Medicine',
-          languages: ['English', 'Spanish'],
-        },
+          languages: ['English', 'Spanish']},
         {
           name: 'Dr. Michael Chen',
           role: 'physician' as const,
@@ -34,8 +33,7 @@ export const useSampleDataSeeder = () => {
           profile_image_url: null,
           bio: 'Specializes in chronic disease management for elderly patients',
           credentials: 'MD, FACP, Board Certified in Internal Medicine',
-          languages: ['English', 'Mandarin'],
-        },
+          languages: ['English', 'Mandarin']},
       ];
 
       // Create sample nurses
@@ -49,8 +47,7 @@ export const useSampleDataSeeder = () => {
           profile_image_url: null,
           bio: 'Registered nurse with expertise in home care for seniors',
           credentials: 'RN, BSN',
-          languages: ['English', 'Spanish'],
-        },
+          languages: ['English', 'Spanish']},
         {
           name: 'Robert Williams',
           role: 'nurse' as const,
@@ -60,8 +57,7 @@ export const useSampleDataSeeder = () => {
           profile_image_url: null,
           bio: 'Certified wound care specialist with 10 years experience',
           credentials: 'RN, CWCN',
-          languages: ['English'],
-        },
+          languages: ['English']},
       ];
 
       // Create sample PAs
@@ -75,8 +71,7 @@ export const useSampleDataSeeder = () => {
           profile_image_url: null,
           bio: 'Physician assistant dedicated to preventive care and wellness',
           credentials: 'PA-C, MPAS',
-          languages: ['English'],
-        },
+          languages: ['English']},
         {
           name: 'David Rodriguez',
           role: 'physician_assistant' as const,
@@ -86,8 +81,7 @@ export const useSampleDataSeeder = () => {
           profile_image_url: null,
           bio: 'Experienced in managing diabetes, hypertension, and heart disease',
           credentials: 'PA-C, MS',
-          languages: ['English', 'Spanish'],
-        },
+          languages: ['English', 'Spanish']},
       ];
 
       // Insert all medical team members
@@ -109,8 +103,7 @@ export const useSampleDataSeeder = () => {
           phone: '+1-555-1001',
           is_primary_contact: true,
           can_book_appointments: true,
-          senior_id: user.id,
-        },
+          senior_id: user.id},
         {
           name: 'Mary Smith',
           relationship: 'Daughter',
@@ -118,8 +111,7 @@ export const useSampleDataSeeder = () => {
           phone: '+1-555-1002',
           is_primary_contact: false,
           can_book_appointments: true,
-          senior_id: user.id,
-        },
+          senior_id: user.id},
       ];
 
       // @ts-ignore - Types will be regenerated after migration
@@ -131,8 +123,7 @@ export const useSampleDataSeeder = () => {
 
       toast({
         title: 'Success',
-        description: `Created ${insertedMembers?.length} medical team members and ${familyMembers.length} family members`,
-      });
+        description: `Created ${insertedMembers?.length} medical team members and ${familyMembers.length} family members`});
 
       return true;
     } catch (error) {
@@ -140,8 +131,7 @@ export const useSampleDataSeeder = () => {
       toast({
         title: 'Error',
         description: 'Failed to create sample data',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return false;
     } finally {
       setLoading(false);

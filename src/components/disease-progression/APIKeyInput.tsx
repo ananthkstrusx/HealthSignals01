@@ -103,8 +103,7 @@ export function APIKeyInput({
       
       toast({
         title: 'Success',
-        description: `${title} configuration saved successfully`,
-      });
+        description: `${title} configuration saved successfully`});
     } catch (error: any) {
       console.error('Error saving API configuration:', error);
       // Don't show another toast if the parent already showed one

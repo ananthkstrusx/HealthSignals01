@@ -49,8 +49,7 @@ export function extractEnvironmentalFeatures(
     luxNormalizedAmplitude,
     phaseJitterScore,
     illuminationStability,
-    motionStability,
-  };
+    motionStability};
 }
 
 /**
@@ -219,6 +218,5 @@ function createEmptyEnvironmentalFeatures(): EnvironmentalConditionedFeatures {
     luxNormalizedAmplitude: 0,
     phaseJitterScore: 1,
     illuminationStability: 0,
-    motionStability: 0,
-  };
+    motionStability: 0};
 }

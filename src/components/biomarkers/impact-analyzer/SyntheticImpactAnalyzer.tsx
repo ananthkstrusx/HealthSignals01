@@ -142,8 +142,7 @@ export const SyntheticImpactAnalyzer: React.FC = () => {
   const verdictConfig = {
     'GO': { className: 'bg-green-100 text-green-700 border-green-300', label: 'GO' },
     'CONDITIONAL': { className: 'bg-amber-100 text-amber-700 border-amber-300', label: 'REVIEW' },
-    'NO-GO': { className: 'bg-red-100 text-red-700 border-red-300', label: 'BLOCKED' },
-  };
+    'NO-GO': { className: 'bg-red-100 text-red-700 border-red-300', label: 'BLOCKED' }};
 
   return (
     <div className="space-y-4">

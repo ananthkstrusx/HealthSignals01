@@ -138,8 +138,7 @@ class ContextRetrievalService {
       patientHistory,
       cohortSimilarity: [],
       anomalyHistory,
-      clinicalRules,
-    };
+      clinicalRules};
   }
 
   /**
@@ -172,8 +171,7 @@ class ContextRetrievalService {
         scored.push({
           entityId: candidate.entity_id,
           similarity: sim,
-          metadata: (candidate.metadata as Record<string, unknown>) || {},
-        });
+          metadata: (candidate.metadata as Record<string, unknown>) || {}});
       }
 
       scored.sort((a, b) => b.similarity - a.similarity);
@@ -211,8 +209,7 @@ class ContextRetrievalService {
         timestamp: doc.created_at || '',
         type: (doc.structured_data as Record<string, unknown>)?.type as string || 'unknown',
         severity: (doc.structured_data as Record<string, unknown>)?.severity as string || 'unknown',
-        details: (doc.structured_data as Record<string, unknown>) || {},
-      }));
+        details: (doc.structured_data as Record<string, unknown>) || {}}));
 
       this.cache.set(cacheKey, events);
       return events;
@@ -248,8 +245,7 @@ class ContextRetrievalService {
         id: row.id,
         condition: row.condition,
         action: (row.action as Record<string, unknown>) || {},
-        severity: row.severity,
-      }));
+        severity: row.severity}));
 
       this.cache.set(cacheKey, rules);
       return rules;
@@ -290,8 +286,7 @@ class ContextRetrievalService {
         scanId: s.id,
         timestamp: s.scan_timestamp,
         signalQuality: s.signal_quality_score || 0,
-        vitals: (s.context_profile as Record<string, number | null>) || {},
-      }));
+        vitals: (s.context_profile as Record<string, number | null>) || {}}));
 
       const calibRow = calibResult.data?.[0];
       const calibrationState: CalibrationSnapshot | null = calibRow
@@ -299,24 +294,21 @@ class ContextRetrievalService {
             calibrationType: calibRow.calibration_type,
             metricType: calibRow.metric_type,
             referenceValue: calibRow.reference_value,
-            source: calibRow.source,
-          }
+            source: calibRow.source}
         : null;
 
       return {
         recentScans,
         calibrationState,
         demographics: {},
-        baselineMetrics: {},
-      };
+        baselineMetrics: {}};
     } catch (err) {
       console.warn('[ContextRetrieval] Patient history failed:', err);
       return {
         recentScans: [],
         calibrationState: null,
         demographics: {},
-        baselineMetrics: {},
-      };
+        baselineMetrics: {}};
     }
   }
 

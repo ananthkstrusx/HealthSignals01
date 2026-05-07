@@ -47,8 +47,7 @@ const SpeechAnalysisPanel: React.FC = () => {
     setIsRecording(true);
     toast({
       title: "Recording Started",
-      description: "Speak naturally for 2-3 minutes for optimal analysis",
-    });
+      description: "Speak naturally for 2-3 minutes for optimal analysis"});
     
     // Simulate recording for demo
     setTimeout(() => {
@@ -95,8 +94,7 @@ const SpeechAnalysisPanel: React.FC = () => {
       
       toast({
         title: "Analysis Complete",
-        description: "Speech analysis completed with 87% confidence",
-      });
+        description: "Speech analysis completed with 87% confidence"});
     }, 3000);
   };
 
@@ -105,8 +103,7 @@ const SpeechAnalysisPanel: React.FC = () => {
     if (file) {
       toast({
         title: "File Uploaded",
-        description: `Processing ${file.name}...`,
-      });
+        description: `Processing ${file.name}...`});
       processAudio();
     }
   };

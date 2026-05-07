@@ -1020,8 +1020,7 @@ const handleOperation = async (input: any) => {
         found_in_environment: 'test',
         status: 'open',
         reported_by: userId,
-        reported_by_email: userEmail,
-      } as any);
+        reported_by_email: userEmail} as any);
     } catch (err) {
       console.warn('Failed to create GIDC bug fix (non-fatal):', err);
     }

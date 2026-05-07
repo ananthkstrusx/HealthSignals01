@@ -57,6 +57,5 @@ export function computeRisk(
     level,
     score: fusionScore,
     percentiles: pctMap,
-    confidenceAdjusted,
-  };
+    confidenceAdjusted};
 }

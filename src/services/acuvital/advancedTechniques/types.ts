@@ -268,9 +268,7 @@ export const DEFAULT_TECHNIQUES_CONFIG: AdvancedTechniquesConfig = {
     VRS: { enabled: true, weight: 1.0, version: '1.0.0' },
     NRI: { enabled: true, weight: 1.0, version: '1.0.0' },
     RDT: { enabled: true, weight: 1.0, version: '1.0.0' },
-    PAI: { enabled: true, weight: 1.0, version: '1.0.0' },
-  },
-};
+    PAI: { enabled: true, weight: 1.0, version: '1.0.0' }}};
 
 // ============================================================================
 // Utility Types
@@ -288,8 +286,7 @@ export const EMPTY_MODIFIERS: TechniqueModifiers = {
   confidenceAdjustment: 0,
   ebraAmplification: 0,
   scanGateWeight: 1,
-  riskBandInfluence: {},
-};
+  riskBandInfluence: {}};
 
 /** Create a failed technique result */
 export function createFailedResult(name: TechniqueName, error?: string): TechniqueResult {
@@ -301,8 +298,6 @@ export function createFailedResult(name: TechniqueName, error?: string): Techniq
       computedAt: new Date(),
       inputsUsed: [],
       version: DEFAULT_TECHNIQUES_CONFIG.techniques[name].version,
-      computeTimeMs: 0,
-    },
-    internal: { error: error || 'Computation failed' },
-  };
+      computeTimeMs: 0},
+    internal: { error: error || 'Computation failed' }};
 }

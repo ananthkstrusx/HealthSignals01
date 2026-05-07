@@ -137,8 +137,7 @@ export const BiomarkerEstimationPanel: React.FC<BiomarkerEstimationPanelProps> =
 
       toast({
         title: "Data Saved Successfully",
-        description: "Biomarker results and wellness score have been saved",
-      });
+        description: "Biomarker results and wellness score have been saved"});
 
     } catch (error) {
       console.error('Error saving biomarker results:', error);

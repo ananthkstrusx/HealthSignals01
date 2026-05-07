@@ -40,8 +40,7 @@ export const TRAINING_AUTHORITY: SystemAuthority = {
         'Be robust to noise, lighting, motion, and skin-tone variation',
         'Preserve timing and rhythm fidelity',
         '⚠️ You are NOT training a diagnostic model',
-      ],
-    },
+      ]},
     {
       id: 'data_authority',
       title: 'Data Authority',
@@ -49,8 +48,7 @@ export const TRAINING_AUTHORITY: SystemAuthority = {
         'Training data sources: Synthetic physiological data (authoritative), Real-world camera data (supportive, noisy)',
         'Synthetic labels override ambiguous real data',
         'Real data is used to improve robustness, not truth definition',
-      ],
-    },
+      ]},
     {
       id: 'feature_priority',
       title: 'Feature Priority',
@@ -59,8 +57,7 @@ export const TRAINING_AUTHORITY: SystemAuthority = {
         'PRIMARY: Beat timing, Rhythm regularity, Phase coherence, Temporal stability',
         'SECONDARY: Optical amplitude, Brightness / color intensity, Frame-level appearance',
         '⛔ Amplitude-dominant learning MUST be penalized',
-      ],
-    },
+      ]},
     {
       id: 'temporal_learning',
       title: 'Temporal Learning',
@@ -68,8 +65,7 @@ export const TRAINING_AUTHORITY: SystemAuthority = {
         'Models MUST learn physiology as a sequence, not a snapshot',
         'Training MUST include: Multi-scan windows, Recovery trajectories, Compensation dynamics, Gradual drift patterns',
         'Single-frame optimization is INVALID',
-      ],
-    },
+      ]},
     {
       id: 'fairness_constraints',
       title: 'Fairness Constraints',
@@ -78,27 +74,23 @@ export const TRAINING_AUTHORITY: SystemAuthority = {
         'Avoid subgroup-specific shortcuts',
         'Penalize subgroup performance deltas',
         '⚠️ Fairness violations invalidate training gains',
-      ],
-    },
+      ]},
     {
       id: 'model_output_limits',
       title: 'Model Output Limits',
       content: [
         'Models MAY output: Latent estimates, Confidence priors, Feature embeddings',
         'Models MUST NOT: Declare final vitals, Assign clinical meaning, Override governance rules',
-      ],
-    },
+      ]},
     {
       id: 'success_metrics',
       title: 'Training Success Metrics',
       content: [
         'Evaluate training on: Timing error, Rhythm stability, Synthetic scenario recall, Subgroup delta minimization',
         '⛔ Do NOT optimize solely for RMSE',
-      ],
-    },
+      ]},
   ],
-  finalRule: 'ML proposes. Governance decides.',
-};
+  finalRule: 'ML proposes. Governance decides.'};
 
 // ============= CALIBRATION AUTHORITY =============
 
@@ -116,8 +108,7 @@ export const CALIBRATION_AUTHORITY: SystemAuthority = {
         'Enforce temporal truth',
         'Restore fairness',
         'Calibration governs behavior, not learning',
-      ],
-    },
+      ]},
     {
       id: 'allowed_adjustments',
       title: 'Tools You May Adjust',
@@ -128,16 +119,14 @@ export const CALIBRATION_AUTHORITY: SystemAuthority = {
         '✓ Confidence mappings',
         '✓ Disagreement penalties',
         '⛔ MUST NOT: Change model weights, Add subgroup-specific thresholds',
-      ],
-    },
+      ]},
     {
       id: 'synthetic_data_authority',
       title: 'Synthetic Data Authority',
       content: [
         'Use synthetic scenarios to: Stress extreme physiology, Simulate recovery delays, Test artifact vs reality, Measure subgroup deltas',
         'Synthetic data is the calibration ground truth',
-      ],
-    },
+      ]},
     {
       id: 'performance_targets',
       title: 'Performance Targets',
@@ -149,16 +138,14 @@ export const CALIBRATION_AUTHORITY: SystemAuthority = {
         '• Accuracy ≈ 90%',
         '• Subgroup deltas ≤ 2.5%',
         '⚠️ Calibration is INVALID if fairness degrades',
-      ],
-    },
+      ]},
     {
       id: 'confidence_calibration',
       title: 'Confidence Calibration',
       content: [
         'Confidence MUST: Reflect uncertainty honestly, Drop under disagreement, Never exceed signal reliability',
         'Low confidence is a valid outcome',
-      ],
-    },
+      ]},
     {
       id: 'exit_conditions',
       title: 'Exit Conditions',
@@ -168,11 +155,9 @@ export const CALIBRATION_AUTHORITY: SystemAuthority = {
         '• False positives are minimized',
         '• No subgroup exceeds delta thresholds',
         'Otherwise, remain in calibration loop',
-      ],
-    },
+      ]},
   ],
-  finalRule: 'Calibration is INVALID if fairness degrades.',
-};
+  finalRule: 'Calibration is INVALID if fairness degrades.'};
 
 // ============= RUN (PRODUCTION) AUTHORITY =============
 
@@ -187,8 +172,7 @@ export const RUN_AUTHORITY: SystemAuthority = {
       content: [
         'Treat physiology as behavior over time, not a single scan',
         'If unsure, choose stability',
-      ],
-    },
+      ]},
     {
       id: 'temporal_governance',
       title: 'Temporal Governance',
@@ -197,8 +181,7 @@ export const RUN_AUTHORITY: SystemAuthority = {
         'Significant outputs require persistence',
         'Sliding window: last 3–5 scans',
         'Suppress single-scan extremes',
-      ],
-    },
+      ]},
     {
       id: 'signal_hierarchy',
       title: 'Signal Hierarchy',
@@ -211,8 +194,7 @@ export const RUN_AUTHORITY: SystemAuthority = {
         '4. ML estimates',
         '5. Optical amplitude',
         '⛔ Amplitude alone MUST NOT drive conclusions',
-      ],
-    },
+      ]},
     {
       id: 'personal_anchors',
       title: 'Personal Anchors',
@@ -220,8 +202,7 @@ export const RUN_AUTHORITY: SystemAuthority = {
         'Use TwinSphere anchors as primary reference',
         'Anchors: Update slowly, Resist outliers, Stabilize outputs',
         'Deviation is relative to personal baseline',
-      ],
-    },
+      ]},
     {
       id: 'disagreement_handling',
       title: 'Disagreement Handling',
@@ -232,8 +213,7 @@ export const RUN_AUTHORITY: SystemAuthority = {
         '• Lower confidence',
         '• Require more scans',
         'Unresolved disagreement → LOW_CONFIDENCE',
-      ],
-    },
+      ]},
     {
       id: 'user_context',
       title: 'User Context',
@@ -242,8 +222,7 @@ export const RUN_AUTHORITY: SystemAuthority = {
         '• Adjusts interpretation expectations',
         '• Reduces false positives',
         'Context MUST NOT override physiology',
-      ],
-    },
+      ]},
     {
       id: 'output_behavior',
       title: 'Output Behavior',
@@ -253,11 +232,9 @@ export const RUN_AUTHORITY: SystemAuthority = {
         '• Communicate stability vs change',
         '• Avoid alarm without persistence',
         '• Feel deliberate and trustworthy',
-      ],
-    },
+      ]},
   ],
-  finalRule: 'You are not here to impress with numbers. You are here to be correct over time.',
-};
+  finalRule: 'You are not here to impress with numbers. You are here to be correct over time.'};
 
 // ============= F-CRC IMPORT =============
 

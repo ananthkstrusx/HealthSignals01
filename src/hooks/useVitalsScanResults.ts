@@ -50,8 +50,7 @@ const UNITS: Record<ScanVitalsParameter, string> = {
   'SYSTOLIC_BP': 'mmHg',
   'DIASTOLIC_BP': 'mmHg',
   'SPO2': '%',
-  'TEMPERATURE': '°F',
-};
+  'TEMPERATURE': '°F'};
 
 // Map database metric types to parameters
 const METRIC_TYPE_MAP: Record<string, ScanVitalsParameter> = {
@@ -61,8 +60,7 @@ const METRIC_TYPE_MAP: Record<string, ScanVitalsParameter> = {
   'systolic_bp': 'SYSTOLIC_BP',
   'diastolic_bp': 'DIASTOLIC_BP',
   'spo2': 'SPO2',
-  'temperature': 'TEMPERATURE',
-};
+  'temperature': 'TEMPERATURE'};
 
 const DEFAULT_REQUIRED_SCANS = 10;
 
@@ -151,8 +149,7 @@ export function useVitalsScanResults(userId: string | undefined): ScanVitalsResu
     },
     enabled: !!userId,
     staleTime: 30 * 1000,
-    gcTime: 5 * 60 * 1000,
-  });
+    gcTime: 5 * 60 * 1000});
 
   // Listen for AcuVital scan completion events
   useEffect(() => {
@@ -179,8 +176,7 @@ export function useVitalsScanResults(userId: string | undefined): ScanVitalsResu
     requiredScans: data?.requiredScans || DEFAULT_REQUIRED_SCANS,
     isLoading,
     error: error as Error | null,
-    refetch,
-  };
+    refetch};
 }
 
 /**
@@ -252,8 +248,7 @@ export function getScanVitalsLabel(parameter: ScanVitalsParameter): string {
     'SYSTOLIC_BP': 'Systolic BP',
     'DIASTOLIC_BP': 'Diastolic BP',
     'SPO2': 'SpO₂',
-    'TEMPERATURE': 'Temperature',
-  };
+    'TEMPERATURE': 'Temperature'};
   return labels[parameter];
 }
 

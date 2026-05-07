@@ -52,8 +52,7 @@ export function runVitalLynxPipeline(input: VitalLynxPipelineInput): VitalLynxFe
     faceCoverageRatios: input.faceCoverageRatios,
     rppgWaveform: input.rppgWaveform,
     frameTimestamps: input.frameTimestamps,
-    sampleRate,
-  };
+    sampleRate};
   const sqi = computeSignalQualityIndex(sqiInputs);
 
   // Stage 3: Latent Compression
@@ -67,8 +66,7 @@ export function runVitalLynxPipeline(input: VitalLynxPipelineInput): VitalLynxFe
     sqi, latent, biomarkers, uncertainty,
     timestamp: new Date().toISOString(),
     processingTimeMs: performance.now() - startTime,
-    pipelineVersion: '1.0.0-vitallynx',
-  };
+    pipelineVersion: '1.0.0-vitallynx'};
 }
 
 export { resetLatentState };

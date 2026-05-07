@@ -1,3 +1,4 @@
+// @deprecated UnifiedCameraProvider migration
 
 import React, { useState, useRef } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -9,6 +10,7 @@ import { Mic, MicOff, Type, Brain, Heart } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
+import { useUnifiedCamera } from '@/camera/useUnifiedCamera';
 
 interface EmotionResult {
   emotion: string;
@@ -34,6 +36,7 @@ const SentimentEmotionClassifier: React.FC = () => {
   const { user } = useAuth();
   const { toast } = useToast();
   const [textInput, setTextInput] = useState('');
+  const { acquireCameraStream } = useUnifiedCamera();
   const [isRecording, setIsRecording] = useState(false);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [analysisResult, setAnalysisResult] = useState<AnalysisResult | null>(null);
@@ -52,7 +55,7 @@ const SentimentEmotionClassifier: React.FC = () => {
 
   const startRecording = async () => {
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const stream = await acquireCameraStream({ audio: true });
       const mediaRecorder = new MediaRecorder(stream);
       mediaRecorderRef.current = mediaRecorder;
       audioChunksRef.current = [];
@@ -174,8 +177,7 @@ const SentimentEmotionClassifier: React.FC = () => {
 
       toast({
         title: "Analysis Complete",
-        description: `Analyzed ${inputType} input with ${(data.sentiment.confidence * 100).toFixed(1)}% confidence`,
-      });
+        description: `Analyzed ${inputType} input with ${(data.sentiment.confidence * 100).toFixed(1)}% confidence`});
 
     } catch (error) {
       console.error('Sentiment analysis error:', error);

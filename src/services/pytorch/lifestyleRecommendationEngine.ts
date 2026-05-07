@@ -173,8 +173,7 @@ export class PyTorchLifestyleEngine {
       stress_level: Math.random() * 5,
       activity_level: Math.random() * 5,
       diet_quality: Math.random() * 5,
-      social_interaction: Math.random() * 5,
-    };
+      social_interaction: Math.random() * 5};
 
     return this.generateRecommendations(userId, mockData);
   }

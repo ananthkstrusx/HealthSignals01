@@ -133,8 +133,7 @@ export async function fetchPatientAdmissions(
       return {
         ...admission,
         patient_profile: profile || undefined,
-        diagnosis_info: diagnosisInfo || undefined,
-      } as PatientAdmission;
+        diagnosis_info: diagnosisInfo || undefined} as PatientAdmission;
     })
   );
 
@@ -175,8 +174,7 @@ export async function fetchPatientAdmission(admissionId: string): Promise<Patien
   return {
     ...data,
     patient_profile: profile || undefined,
-    diagnosis_info: diagnosisInfo || undefined,
-  } as PatientAdmission;
+    diagnosis_info: diagnosisInfo || undefined} as PatientAdmission;
 }
 
 // Create new admission
@@ -229,8 +227,7 @@ export async function dischargePatient(
       is_active: false,
       actual_discharge: new Date().toISOString(),
       ...dischargeData,
-      updated_at: new Date().toISOString(),
-    })
+      updated_at: new Date().toISOString()})
     .eq('id', admissionId);
 
   if (error) {
@@ -268,8 +265,7 @@ export async function fetchCareTeam(admissionId: string): Promise<DutyAssignment
 
       return {
         ...assignment,
-        staff_profile: profile || undefined,
-      } as DutyAssignment;
+        staff_profile: profile || undefined} as DutyAssignment;
     })
   );
 
@@ -316,8 +312,7 @@ export async function fetchPatientDevices(admissionId: string): Promise<PatientD
 
       return {
         ...pd,
-        device_info: device || undefined,
-      } as PatientDevice;
+        device_info: device || undefined} as PatientDevice;
     })
   );
 
@@ -338,8 +333,7 @@ export async function assignDeviceToPatient(
       device_id: deviceId,
       assignment_type: assignmentType,
       assigned_by: assignedBy,
-      is_active: true,
-    }])
+      is_active: true}])
     .select()
     .single();
 
@@ -361,8 +355,7 @@ export async function unassignDeviceFromPatient(
     .update({
       is_active: false,
       unassigned_at: new Date().toISOString(),
-      unassigned_by: unassignedBy,
-    })
+      unassigned_by: unassignedBy})
     .eq('id', patientDeviceId);
 
   if (error) {

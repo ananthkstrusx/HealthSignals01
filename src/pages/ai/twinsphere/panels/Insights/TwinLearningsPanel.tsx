@@ -25,8 +25,7 @@ import {
   Dna,
   Activity,
   Pill,
-  Layers,
-} from "lucide-react";
+  Layers} from "lucide-react";
 import { cn } from "@/lib/utils";
 import { usePLLM } from "../../hooks/usePLLM";
 import { 
@@ -48,14 +47,12 @@ const ARTIFACT_TYPE_CONFIG: Record<PLLMArtifactType, { icon: typeof Brain; color
   therapy: { icon: Pill, color: 'text-emerald-500', label: 'Therapy' },
   cross_domain: { icon: Layers, color: 'text-amber-500', label: 'Cross-Domain' },
   temporal: { icon: Clock, color: 'text-cyan-500', label: 'Temporal' },
-  behavioral: { icon: Activity, color: 'text-pink-500', label: 'Behavioral' },
-};
+  behavioral: { icon: Activity, color: 'text-pink-500', label: 'Behavioral' }};
 
 const STABILITY_COLORS = {
   low: 'bg-amber-500/10 text-amber-600 dark:text-amber-400',
   medium: 'bg-blue-500/10 text-blue-600 dark:text-blue-400',
-  high: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
-};
+  high: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'};
 
 function ArtifactCard({ artifact }: { artifact: PLLMArtifact }) {
   const [expanded, setExpanded] = useState(false);
@@ -135,8 +132,7 @@ export function TwinLearningsPanel({ twinId, className }: TwinLearningsPanelProp
     isLoading, 
     totalArtifactsCount,
     getArtifactsByType,
-    getHighConfidenceArtifacts,
-  } = usePLLM(twinId);
+    getHighConfidenceArtifacts} = usePLLM(twinId);
 
   const filteredArtifacts = selectedType === 'all' 
     ? (showHighConfidenceOnly ? getHighConfidenceArtifacts(0.7) : artifacts)

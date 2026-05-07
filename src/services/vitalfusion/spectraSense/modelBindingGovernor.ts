@@ -47,8 +47,7 @@ export const MODEL_BINDINGS: Record<string, ModelBinding> = {
     inputs: ['faceROI', 'rgbSignals', 'motionVectors', 'illumination', 'fitzpatrickReflectance'],
     outputs: ['Signal_Quality: GOOD|MARGINAL|POOR'],
     forbidden: ['producingVitals', 'smoothingSignals', 'alteringBaselines'],
-    description: 'Assess whether a scan is usable for downstream processing',
-  },
+    description: 'Assess whether a scan is usable for downstream processing'},
   
   Motion_Artifact_Model: {
     name: 'Motion_Artifact_Model',
@@ -57,8 +56,7 @@ export const MODEL_BINDINGS: Record<string, ModelBinding> = {
     inputs: ['videoFrames', 'headPose', 'occlusionPatterns'],
     outputs: ['Artifact_Flag: NONE|MILD|SEVERE'],
     forbidden: ['overridePerfusionGate', 'overrideBaselineGate'],
-    description: 'Detect motion, occlusion, lighting instability',
-  },
+    description: 'Detect motion, occlusion, lighting instability'},
   
   // Validator Models - Ensure physiological plausibility
   Physiological_Plausibility_Model: {
@@ -68,8 +66,7 @@ export const MODEL_BINDINGS: Record<string, ModelBinding> = {
     inputs: ['pefOutputs', 'baselineValues', 'shortTermDeltas', 'temporalContext'],
     outputs: ['Plausibility: CONSISTENT|QUESTIONABLE|CONFLICTING'],
     forbidden: ['alteringNumericValues'],
-    description: 'Ensure outputs make physiological sense',
-  },
+    description: 'Ensure outputs make physiological sense'},
   
   Consistency_Support_Model: {
     name: 'Consistency_Support_Model',
@@ -78,8 +75,7 @@ export const MODEL_BINDINGS: Record<string, ModelBinding> = {
     inputs: ['sequentialScans', 'baselineReference'],
     outputs: ['Consistency_Advisory: PASS|FAIL'],
     forbidden: ['overridingHardRule'],
-    description: 'Assist enforcement of ≤5% variation rule',
-  },
+    description: 'Assist enforcement of ≤5% variation rule'},
   
   BP_Context_Model: {
     name: 'BP_Context_Model',
@@ -88,8 +84,7 @@ export const MODEL_BINDINGS: Record<string, ModelBinding> = {
     inputs: ['hr', 'hrv', 'pulseMorphology', 'temporalState'],
     outputs: ['BP_Boundary_Context'],
     forbidden: ['outputtingSystolic', 'outputtingDiastolic', 'computingBPValues'],
-    description: 'Bound BP refinement context only',
-  },
+    description: 'Bound BP refinement context only'},
   
   Metabolic_Context_Model: {
     name: 'Metabolic_Context_Model',
@@ -98,8 +93,7 @@ export const MODEL_BINDINGS: Record<string, ModelBinding> = {
     inputs: ['labBaselines', 'timeSinceLab', 'hydrationTrend'],
     outputs: ['Context_Confidence'],
     forbidden: ['inferringLabs', 'computingGlucose', 'computingHbA1c'],
-    description: 'Validate metabolic coherence',
-  },
+    description: 'Validate metabolic coherence'},
   
   Renal_Coherence_Model: {
     name: 'Renal_Coherence_Model',
@@ -108,8 +102,7 @@ export const MODEL_BINDINGS: Record<string, ModelBinding> = {
     inputs: ['creatinine', 'bun', 'egfr', 'bpBaseline', 'electrolytes'],
     outputs: ['Renal_Coherence_Flag'],
     forbidden: ['computingRenalValues', 'inferringCreatinine', 'inferringEGFR'],
-    description: 'Detect renal inconsistency',
-  },
+    description: 'Detect renal inconsistency'},
   
   Electrolyte_Coherence_Model_Na: {
     name: 'Electrolyte_Coherence_Model_Na',
@@ -118,8 +111,7 @@ export const MODEL_BINDINGS: Record<string, ModelBinding> = {
     inputs: ['sodiumBaseline', 'renalContext', 'hydration'],
     outputs: ['Electrolyte_Coherence_Flag'],
     forbidden: ['modifyingSodiumValue'],
-    description: 'Validate sodium coherence',
-  },
+    description: 'Validate sodium coherence'},
   
   Electrolyte_Coherence_Model_K: {
     name: 'Electrolyte_Coherence_Model_K',
@@ -128,8 +120,7 @@ export const MODEL_BINDINGS: Record<string, ModelBinding> = {
     inputs: ['potassiumBaseline', 'renalContext', 'cardiacRhythm'],
     outputs: ['Electrolyte_Coherence_Flag'],
     forbidden: ['modifyingPotassiumValue'],
-    description: 'Validate potassium coherence',
-  },
+    description: 'Validate potassium coherence'},
   
   // Stratifier Models - Population screening only
   Population_Risk_Model: {
@@ -139,9 +130,7 @@ export const MODEL_BINDINGS: Record<string, ModelBinding> = {
     inputs: ['scanDerivedFeatures'],
     outputs: ['Risk: LOW|MODERATE|HIGH'],
     forbidden: ['outputtingNumericValues', 'useInIndividualMode', 'replacingBaselines'],
-    description: 'Group-level screening risk stratification only',
-  },
-};
+    description: 'Group-level screening risk stratification only'}};
 
 // ═══════════════════════════════════════════════════════════════════════════
 // GOVERNANCE ENFORCEMENT FUNCTIONS
@@ -210,8 +199,7 @@ export function validateModelUsage(
     compute_value: [], // NO ML model is allowed to compute values
     validate: ['validator'],
     gate: ['gate'],
-    stratify: ['stratifier'],
-  };
+    stratify: ['stratifier']};
   
   const allowedRoles = roleMap[intendedUse];
   
@@ -245,8 +233,7 @@ function logGovernanceViolation(modelName: string, operation: string, binding: M
     attemptedOperation: operation,
     modelRole: binding.role,
     forbiddenOperations: binding.forbidden,
-    timestamp: new Date().toISOString(),
-  });
+    timestamp: new Date().toISOString()});
 }
 
 /**
@@ -285,5 +272,4 @@ export const GOVERNANCE_STATEMENT = {
   proprietaryFormulae: 'compute values',
   baselines: 'define truth',
   version: 'SpectraSense_2_0',
-  lastUpdated: new Date().toISOString(),
-};
+  lastUpdated: new Date().toISOString()};

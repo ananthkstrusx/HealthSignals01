@@ -68,16 +68,14 @@ export class AdaptiveTherapyEngine {
         rationale: "Detected depressive markers; CBT is first-line intervention.",
         evidenceLevel: "clinical",
         interventionId: "CBT-DEP-" + now,
-        createdAt: now,
-      });
+        createdAt: now});
       recs.push({
         type: "MedicationGuidance",
         content: "Consider SSRIs (e.g., sertraline) if patient has moderate/severe symptoms.",
         rationale: "Medication guidance per psychiatric risk profile.",
         evidenceLevel: "clinical",
         interventionId: "MED-DEP-" + now,
-        createdAt: now,
-      });
+        createdAt: now});
     }
 
     // Anxiety
@@ -88,16 +86,14 @@ export class AdaptiveTherapyEngine {
         rationale: "Detected anxiety markers; non-pharma first-line.",
         evidenceLevel: "clinical",
         interventionId: "MOOD-ANX-" + now,
-        createdAt: now,
-      });
+        createdAt: now});
       recs.push({
         type: "MedicationGuidance",
         content: "Consider short-term anxiolytics if severe, with clinical oversight.",
         rationale: "Medication for acute anxiety based on risk stratification.",
         evidenceLevel: "clinical",
         interventionId: "MED-ANX-" + now,
-        createdAt: now,
-      });
+        createdAt: now});
     }
 
     // Schizophrenia (mock)
@@ -108,16 +104,14 @@ export class AdaptiveTherapyEngine {
         rationale: "Detected schizophrenia risk markers.",
         evidenceLevel: "clinical",
         interventionId: "MED-SCZ-" + now,
-        createdAt: now,
-      });
+        createdAt: now});
       recs.push({
         type: "CBT",
         content: "CBT for psychosis to support reality testing.",
         rationale: "Adjunctive support in schizophrenia spectrum conditions.",
         evidenceLevel: "clinical",
         interventionId: "CBT-SCZ-" + now,
-        createdAt: now,
-      });
+        createdAt: now});
     }
 
     // Respect patient preferences
@@ -128,8 +122,7 @@ export class AdaptiveTherapyEngine {
         rationale: "Honoring stated patient preference.",
         evidenceLevel: "expert-opinion",
         interventionId: "CBT-PREF-" + now,
-        createdAt: now,
-      });
+        createdAt: now});
     }
 
     // Default recommendation if no clear disorder detected
@@ -140,8 +133,7 @@ export class AdaptiveTherapyEngine {
         rationale: "No acute findings; prevention and engagement value.",
         evidenceLevel: "empirical",
         interventionId: "CBT-GENERIC-" + now,
-        createdAt: now,
-      });
+        createdAt: now});
     }
 
     return recs;
@@ -181,8 +173,7 @@ export class AdaptiveTherapyEngine {
           rationale: "No improvement w/ CBT, trial of mood interventions recommended.",
           evidenceLevel: "empirical",
           interventionId: "MOOD-SUBST-" + now,
-          createdAt: now,
-        });
+          createdAt: now});
       } else if (id.startsWith("MED")) {
         newPlan.push({
           type: "MedicationGuidance",
@@ -190,8 +181,7 @@ export class AdaptiveTherapyEngine {
           rationale: "No improvement w/ medication; review and escalate.",
           evidenceLevel: "clinical",
           interventionId: "MED-REVIEW-" + now,
-          createdAt: now,
-        });
+          createdAt: now});
       }
     });
 
@@ -203,8 +193,7 @@ export class AdaptiveTherapyEngine {
       new: newPlan,
       performedBy: "engine",
       complianceCheck: "PASS", // for real-world, audit all steps and ensure explainability/consent
-      notes: `Adjusted based on outcomes: improved: ${improvedIds.length}, worsened: ${worsenedIds.length}. Estimate reward: ${rewardScore}`,
-    };
+      notes: `Adjusted based on outcomes: improved: ${improvedIds.length}, worsened: ${worsenedIds.length}. Estimate reward: ${rewardScore}`};
 
     return { updatedPlan: newPlan, log };
   }

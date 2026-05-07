@@ -36,8 +36,7 @@ const VerdictBadge: React.FC<{ verdict: VerdictLevel }> = ({ verdict }) => {
       icon: XCircle, 
       className: 'bg-red-100 text-red-800 border-red-300',
       label: 'NO-GO - Deployment Blocked'
-    },
-  };
+    }};
 
   const { icon: Icon, className, label } = config[verdict];
 
@@ -61,8 +60,7 @@ const MetricCard: React.FC<{
   const statusConfig = {
     pass: { icon: CheckCircle2, color: 'text-green-600', bg: 'bg-green-50 border-green-200' },
     warning: { icon: AlertTriangle, color: 'text-amber-600', bg: 'bg-amber-50 border-amber-200' },
-    fail: { icon: XCircle, color: 'text-red-600', bg: 'bg-red-50 border-red-200' },
-  };
+    fail: { icon: XCircle, color: 'text-red-600', bg: 'bg-red-50 border-red-200' }};
 
   const config = statusConfig[metric.status as keyof typeof statusConfig] || statusConfig.pass;
   const Icon = config.icon;

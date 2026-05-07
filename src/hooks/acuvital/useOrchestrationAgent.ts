@@ -236,6 +236,5 @@ export function useOrchestrationAgent() {
     voiceIntensity,
     setVoiceIntensity,
     lastGeneratedText,
-    setLastGeneratedText,
-  };
+    setLastGeneratedText};
 }

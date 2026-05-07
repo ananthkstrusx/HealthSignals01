@@ -11,14 +11,12 @@ import { runCPHIPipeline, CPHIPipelineResult, CPHIPipelineInput } from './cphiPi
 import { useAcuVitalDataStore } from '@/stores/acuVitalDataStore';
 import {
   LongitudinalBaselineEngine,
-  LongitudinalBaselineResult,
-} from '@/services/vitals/longitudinalBaselineEngine';
+  LongitudinalBaselineResult} from '@/services/vitals/longitudinalBaselineEngine';
 import {
   computePTIState,
   getDefaultPTIState,
   PTIState,
-  PTIInput,
-} from '@/services/pti/ptiReasoningEngine';
+  PTIInput} from '@/services/pti/ptiReasoningEngine';
 
 export interface CPHIPatientRecord {
   userId: string;
@@ -59,8 +57,7 @@ function extractPipelineInput(outputs: Array<{ metric_type: string; value: numbe
     pulseAmplitude: pulseAmp ?? 2.0,
     perfusionIndex: get('perfusion_index') ?? get('perfusionIndex') ?? undefined,
     lfPower: get('lf_power') ?? get('lfPower') ?? undefined,
-    hfPower: get('hf_power') ?? get('hfPower') ?? undefined,
-  };
+    hfPower: get('hf_power') ?? get('hfPower') ?? undefined};
 }
 
 /**
@@ -73,8 +70,7 @@ function buildInputFromStore(vitals: { heartRate: number | null; hrv: number | n
     hrvSDNN: vitals.hrv,
     hrvRMSSD: vitals.hrv * 0.7,
     respirationRate: vitals.respiratoryRate ?? 16,
-    pulseAmplitude: 2.0,
-  };
+    pulseAmplitude: 2.0};
 }
 
 /**
@@ -89,8 +85,7 @@ function enrichWithBaseline(input: CPHIPipelineInput, baseline: LongitudinalBase
   return {
     ...input,
     baselineDeviationMagnitude: baseline.healthDeviationScore / 100,
-    baselineDeviations: Object.keys(deviationMap).length > 0 ? deviationMap : undefined,
-  };
+    baselineDeviations: Object.keys(deviationMap).length > 0 ? deviationMap : undefined};
 }
 
 /**
@@ -114,8 +109,7 @@ function buildPTIInput(result: CPHIPipelineResult, baseline?: LongitudinalBaseli
     stabilityIndex: result.vsi.score * 100,
     twinTrend,
     recoveryLatency: result.cphi.score >= 60 ? 0.3 : 0.6,
-    circadianAlignment: 0.8,
-  };
+    circadianAlignment: 0.8};
 
   try {
     return computePTIState(ptiInput);
@@ -164,8 +158,7 @@ export async function getLatestUserCPHI(userId: string): Promise<CPHIPatientReco
         hrvSDNN,
         hrvRMSSD: getBaseline('hrv_rmssd') ?? hrvSDNN * 0.7,
         respirationRate: getBaseline('respiratory_rate') ?? 16,
-        pulseAmplitude: getBaseline('pulse_amplitude') ?? 2.0,
-      };
+        pulseAmplitude: getBaseline('pulse_amplitude') ?? 2.0};
       // Get the scan ID from DB (lightweight — just the latest scan reference)
       const { data: latestScan } = await supabase
         .from('acuvital_scans')
@@ -222,8 +215,7 @@ export async function getLatestUserCPHI(userId: string): Promise<CPHIPatientReco
     scanTimestamp,
     pipelineResult,
     longitudinalBaseline: baseline?.scanCount ? baseline : undefined,
-    physioTraceState,
-  };
+    physioTraceState};
 }
 
 /**
@@ -261,8 +253,7 @@ export async function getRecentPatientScans(limit = 20): Promise<CPHIPatientReco
             hrvSDNN,
             hrvRMSSD: getVal('hrv_rmssd') ?? hrvSDNN * 0.7,
             respirationRate: getVal('respiratory_rate') ?? 16,
-            pulseAmplitude: getVal('pulse_amplitude') ?? 2.0,
-          };
+            pulseAmplitude: getVal('pulse_amplitude') ?? 2.0};
         }
       }
     } catch { /* baseline unavailable */ }
@@ -293,8 +284,7 @@ export async function getRecentPatientScans(limit = 20): Promise<CPHIPatientReco
       scanTimestamp: scan.scan_timestamp,
       pipelineResult,
       longitudinalBaseline: baseline?.scanCount ? baseline : undefined,
-      physioTraceState,
-    });
+      physioTraceState});
   }
 
   return results;
@@ -341,6 +331,5 @@ export async function getWorkforceCPHI(limit = 50): Promise<CPHIWorkerRecord[]> 
     ...r,
     role: ['Transport', 'Industrial', 'Elder Care'][i % 3],
     shift: ['Morning', 'Day', 'Night', 'Afternoon'][i % 4],
-    cleared: r.pipelineResult.cphi.score >= 55,
-  }));
+    cleared: r.pipelineResult.cphi.score >= 55}));
 }

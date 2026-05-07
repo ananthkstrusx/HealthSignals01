@@ -97,15 +97,12 @@ export class ContextAnchoringService {
           hrAdaptationCurve: hrCurve,
           hrvAdaptationCurve: hrvCurve,
           adaptationDurationHours: Math.round(adaptDurationHours * 10) / 10,
-          isFullyAdapted: adaptDurationHours < curveLength,
-        },
+          isFullyAdapted: adaptDurationHours < curveLength},
         phenotype: {
           fitzpatrick: individual.fitzpatrick,
           age: individual.ageExact,
-          chronotype: individual.chronotype,
-        },
-        generatedAt: new Date().toISOString(),
-      });
+          chronotype: individual.chronotype},
+        generatedAt: new Date().toISOString()});
     }
     
     return outputs;

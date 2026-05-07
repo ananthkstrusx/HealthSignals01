@@ -13,8 +13,7 @@ export const CognitiveWellbeing: React.FC = () => {
   const moodData = {
     overall: 'Positive',
     recentEmotions: ['Happy', 'Engaged', 'Calm'],
-    socialEngagement: 92,
-  };
+    socialEngagement: 92};
 
   const activities = [
     { name: 'Memory Games', completed: 12, total: 15, progress: 80 },

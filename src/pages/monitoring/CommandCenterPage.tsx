@@ -12,8 +12,7 @@ const riskColors: Record<string, string> = {
   low: 'bg-success/20 border-success/30',
   moderate: 'bg-warning/20 border-warning/30',
   high: 'bg-destructive/20 border-destructive/30',
-  critical: 'bg-destructive/40 border-destructive/50',
-};
+  critical: 'bg-destructive/40 border-destructive/50'};
 
 const CommandCenterPage: React.FC = () => {
   const navigate = useNavigate();

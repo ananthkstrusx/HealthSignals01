@@ -151,8 +151,7 @@ export const AllergyDrugDatabase: React.FC<AllergyDrugDatabaseProps> = ({
     
     toast({
       title: "Drug Allergy Added",
-      description: `${allergy.drugName} allergy has been recorded.`,
-    });
+      description: `${allergy.drugName} allergy has been recorded.`});
   };
 
   const removeDrugAllergy = (index: number) => {
@@ -223,8 +222,7 @@ export const AllergyDrugDatabase: React.FC<AllergyDrugDatabaseProps> = ({
     
     toast({
       title: "Drug Data Saved",
-      description: "Drug allergy and medication data has been recorded.",
-    });
+      description: "Drug allergy and medication data has been recorded."});
   };
 
   const generateRiskAssessment = () => {

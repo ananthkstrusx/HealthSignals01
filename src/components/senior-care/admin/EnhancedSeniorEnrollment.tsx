@@ -5,8 +5,7 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
-} from '@/components/ui/dialog';
+  DialogTrigger} from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -16,8 +15,7 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+  SelectValue} from '@/components/ui/select';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -61,8 +59,7 @@ export const EnhancedSeniorEnrollment: React.FC = () => {
     emergency_contact_name: '',
     emergency_contact_phone: '',
     medical_conditions: '',
-    medications: '',
-  });
+    medications: ''});
 
   const handleInputChange = (field: keyof SeniorEnrollmentData, value: string) => {
     setEnrollmentData(prev => ({ ...prev, [field]: value }));
@@ -80,8 +77,7 @@ export const EnhancedSeniorEnrollment: React.FC = () => {
         toast({
           title: 'Validation Error',
           description: error.errors[0]?.message || 'Invalid input',
-          variant: 'destructive',
-        });
+          variant: 'destructive'});
         return;
       }
     }
@@ -108,16 +104,14 @@ export const EnhancedSeniorEnrollment: React.FC = () => {
             emergency_contact_phone: enrollmentData.emergency_contact_phone || null,
             medical_conditions: enrollmentData.medical_conditions || null,
             medications: enrollmentData.medications || null,
-            senior_id: null,
-          } as any),
+            senior_id: null} as any),
         ]);
 
       if (error) throw error;
 
       toast({
         title: '✅ Senior Enrolled',
-        description: `${enrollmentData.first_name} ${enrollmentData.last_name} has been successfully added to the facility.`,
-      });
+        description: `${enrollmentData.first_name} ${enrollmentData.last_name} has been successfully added to the facility.`});
 
       setOpen(false);
       resetForm();
@@ -125,8 +119,7 @@ export const EnhancedSeniorEnrollment: React.FC = () => {
       toast({
         title: 'Error',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }
@@ -145,8 +138,7 @@ export const EnhancedSeniorEnrollment: React.FC = () => {
       emergency_contact_name: '',
       emergency_contact_phone: '',
       medical_conditions: '',
-      medications: '',
-    });
+      medications: ''});
   };
 
   return (

@@ -8,8 +8,7 @@ import {
   LongitudinalTimepoint,
   VitalsFeatures,
   EthnicityBaseline,
-  StabilityProfile,
-} from '@/types/governedSyntheticData';
+  StabilityProfile} from '@/types/governedSyntheticData';
 
 /**
  * BP phenotype configuration
@@ -34,8 +33,7 @@ export const BP_PHENOTYPE_CONFIGS: Record<BPPhenotype, BPPhenotypeConfig> = {
     orthostatic_dbp_change: [-5, 5],
     medication_probability: 0,
     min_medications: 0,
-    variability_factor: 1.0,
-  },
+    variability_factor: 1.0},
 
   stage1_hypertension: {
     sbp_range: [130, 139],
@@ -45,8 +43,7 @@ export const BP_PHENOTYPE_CONFIGS: Record<BPPhenotype, BPPhenotypeConfig> = {
     orthostatic_dbp_change: [-5, 3],
     medication_probability: 0.4,
     min_medications: 0,
-    variability_factor: 1.2,
-  },
+    variability_factor: 1.2},
 
   stage2_3_hypertension: {
     sbp_range: [140, 179],
@@ -56,8 +53,7 @@ export const BP_PHENOTYPE_CONFIGS: Record<BPPhenotype, BPPhenotypeConfig> = {
     orthostatic_dbp_change: [-8, 0],
     medication_probability: 0.8,
     min_medications: 1,
-    variability_factor: 1.5,
-  },
+    variability_factor: 1.5},
 
   resistant_hypertension: {
     sbp_range: [150, 190],
@@ -67,8 +63,7 @@ export const BP_PHENOTYPE_CONFIGS: Record<BPPhenotype, BPPhenotypeConfig> = {
     orthostatic_dbp_change: [-10, -2],
     medication_probability: 1.0,
     min_medications: 3,
-    variability_factor: 1.8,
-  },
+    variability_factor: 1.8},
 
   chronic_hypotension: {
     sbp_range: [85, 99],
@@ -78,8 +73,7 @@ export const BP_PHENOTYPE_CONFIGS: Record<BPPhenotype, BPPhenotypeConfig> = {
     orthostatic_dbp_change: [-3, 3],
     medication_probability: 0.1,
     min_medications: 0,
-    variability_factor: 1.1,
-  },
+    variability_factor: 1.1},
 
   orthostatic_hypotension: {
     sbp_range: [110, 140],
@@ -89,8 +83,7 @@ export const BP_PHENOTYPE_CONFIGS: Record<BPPhenotype, BPPhenotypeConfig> = {
     orthostatic_dbp_change: [-15, -5],
     medication_probability: 0.3,
     min_medications: 0,
-    variability_factor: 1.4,
-  },
+    variability_factor: 1.4},
 
   nocturnal_non_dipper: {
     sbp_range: [130, 155],
@@ -100,8 +93,7 @@ export const BP_PHENOTYPE_CONFIGS: Record<BPPhenotype, BPPhenotypeConfig> = {
     orthostatic_dbp_change: [-5, 3],
     medication_probability: 0.5,
     min_medications: 0,
-    variability_factor: 1.3,
-  },
+    variability_factor: 1.3},
 
   reverse_dipper: {
     sbp_range: [125, 150],
@@ -111,9 +103,7 @@ export const BP_PHENOTYPE_CONFIGS: Record<BPPhenotype, BPPhenotypeConfig> = {
     orthostatic_dbp_change: [-6, 0],
     medication_probability: 0.6,
     min_medications: 0,
-    variability_factor: 1.4,
-  },
-};
+    variability_factor: 1.4}};
 
 /**
  * Circadian BP pattern parameters
@@ -133,8 +123,7 @@ const DEFAULT_CIRCADIAN: CircadianPattern = {
   afternoon_dip_hour: 14,
   afternoon_dip_magnitude: 5,
   nocturnal_start_hour: 23,
-  nocturnal_end_hour: 6,
-};
+  nocturnal_end_hour: 6};
 
 /**
  * Generate circadian BP modifier for given hour
@@ -206,16 +195,14 @@ export function getPositionalChange(
 
     return {
       sbp_change: Math.round(sbpChange * multiplier),
-      dbp_change: Math.round(dbpChange * multiplier),
-    };
+      dbp_change: Math.round(dbpChange * multiplier)};
   }
 
   // Supine from standing - recovery
   if (position === 'supine' && previousPosition === 'standing') {
     return {
       sbp_change: Math.round(-config.orthostatic_sbp_change[0] * 0.8),
-      dbp_change: Math.round(-config.orthostatic_dbp_change[0] * 0.8),
-    };
+      dbp_change: Math.round(-config.orthostatic_dbp_change[0] * 0.8)};
   }
 
   return { sbp_change: 0, dbp_change: 0 };
@@ -328,8 +315,7 @@ export function applyBPVariance(
   // Ensure physiological bounds
   return {
     sbp: Math.round(Math.max(70, Math.min(220, sbpVar))),
-    dbp: Math.round(Math.max(40, Math.min(140, dbpVar))),
-  };
+    dbp: Math.round(Math.max(40, Math.min(140, dbpVar)))};
 }
 
 /**

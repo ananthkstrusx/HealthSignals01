@@ -57,8 +57,7 @@ const LLMFineTuningPanel: React.FC = () => {
       toast({
         title: "Selection Required",
         description: "Please select a fine-tuning scenario first.",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return;
     }
 
@@ -73,8 +72,7 @@ const LLMFineTuningPanel: React.FC = () => {
           setIsTraining(false);
           toast({
             title: "Training Complete",
-            description: "LLM interpretation has been completed successfully.",
-          });
+            description: "LLM interpretation has been completed successfully."});
           return 100;
         }
         return prev + Math.random() * 10;
@@ -83,16 +81,14 @@ const LLMFineTuningPanel: React.FC = () => {
 
     toast({
       title: "Training Started",
-      description: "LLM interpretation process has begun.",
-    });
+      description: "LLM interpretation process has begun."});
   };
 
   const handlePauseTraining = () => {
     setIsTraining(false);
     toast({
       title: "Training Paused",
-      description: "Fine-tuning process has been paused.",
-    });
+      description: "Fine-tuning process has been paused."});
   };
 
   const handleResetTraining = () => {
@@ -100,8 +96,7 @@ const LLMFineTuningPanel: React.FC = () => {
     setTrainingProgress(0);
     toast({
       title: "Training Reset",
-      description: "Training progress has been reset.",
-    });
+      description: "Training progress has been reset."});
   };
 
   const selectedScenarioData = scenarios.find(s => s.id === selectedScenario);

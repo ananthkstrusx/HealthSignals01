@@ -83,8 +83,7 @@ export class AcuVitalConsentEnforcement {
         accessType: 'owner',
         allowedCategories: ['vitals', 'metabolic', 'electrolytes', 'renal', 'neuro', 'respiratory'],
         allowedMetrics: [],
-        requiresAudit: false,
-      };
+        requiresAudit: false};
     }
 
     // Check for active consent
@@ -99,8 +98,7 @@ export class AcuVitalConsentEnforcement {
           allowedCategories: [],
           allowedMetrics: [],
           denialReason: 'Consent is read-only, annotation not permitted',
-          requiresAudit: true,
-        };
+          requiresAudit: true};
       }
       
       if (action === 'export' && consent.consent_type !== 'full_access') {
@@ -110,8 +108,7 @@ export class AcuVitalConsentEnforcement {
           allowedCategories: [],
           allowedMetrics: [],
           denialReason: 'Consent does not permit data export',
-          requiresAudit: true,
-        };
+          requiresAudit: true};
       }
 
       // Check category permissions
@@ -127,8 +124,7 @@ export class AcuVitalConsentEnforcement {
           allowedCategories: [],
           allowedMetrics: [],
           denialReason: `Consent does not include requested categories: ${requestedCategories.join(', ')}`,
-          requiresAudit: true,
-        };
+          requiresAudit: true};
       }
 
       return {
@@ -137,8 +133,7 @@ export class AcuVitalConsentEnforcement {
         consent,
         allowedCategories,
         allowedMetrics: consent.specific_metrics || [],
-        requiresAudit: true,
-      };
+        requiresAudit: true};
     }
 
     // Check for emergency access
@@ -151,8 +146,7 @@ export class AcuVitalConsentEnforcement {
         emergencyAccess: emergency,
         allowedCategories: emergency.access_scope,
         allowedMetrics: [],
-        requiresAudit: true,
-      };
+        requiresAudit: true};
     }
 
     // No consent or emergency access - deny
@@ -162,8 +156,7 @@ export class AcuVitalConsentEnforcement {
       allowedCategories: [],
       allowedMetrics: [],
       denialReason: 'No valid consent or emergency access',
-      requiresAudit: true,
-    };
+      requiresAudit: true};
   }
 
   /**
@@ -271,10 +264,8 @@ export class AcuVitalConsentEnforcement {
         is_active: true,
         granted_at: new Date().toISOString(),
         revoked_at: null,
-        revoked_reason: null,
-      }, {
-        onConflict: 'patient_id,grantee_id',
-      })
+        revoked_reason: null}, {
+        onConflict: 'patient_id,grantee_id'})
       .select()
       .single();
 
@@ -292,8 +283,7 @@ export class AcuVitalConsentEnforcement {
       resourceType: 'consent',
       resourceId: data.id,
       vitalCategories: params.vitalCategories,
-      accessGranted: true,
-    });
+      accessGranted: true});
 
     return { success: true, consent: data as AcuVitalConsent };
   }
@@ -311,8 +301,7 @@ export class AcuVitalConsentEnforcement {
       .update({
         is_active: false,
         revoked_at: new Date().toISOString(),
-        revoked_reason: reason || 'patient_revoked',
-      })
+        revoked_reason: reason || 'patient_revoked'})
       .eq('id', consentId)
       .eq('patient_id', patientId); // Ensure patient owns this consent
 
@@ -329,8 +318,7 @@ export class AcuVitalConsentEnforcement {
       action: 'consent_revoke',
       resourceType: 'consent',
       resourceId: consentId,
-      accessGranted: true,
-    });
+      accessGranted: true});
 
     return { success: true };
   }
@@ -354,8 +342,7 @@ export class AcuVitalConsentEnforcement {
         access_granted: params.accessGranted,
         denial_reason: params.denialReason,
         is_emergency_access: params.isEmergency || false,
-        emergency_justification: params.emergencyJustification,
-      });
+        emergency_justification: params.emergencyJustification});
     } catch (error) {
       console.error('Failed to log access:', error);
       // Don't throw - logging failure shouldn't block access
@@ -388,8 +375,7 @@ export class AcuVitalConsentEnforcement {
         status: 'active',
         expires_at: expiresAt,
         patient_notified: true,
-        patient_notified_at: new Date().toISOString(),
-      })
+        patient_notified_at: new Date().toISOString()})
       .select()
       .single();
 
@@ -408,8 +394,7 @@ export class AcuVitalConsentEnforcement {
       vitalCategories: params.accessScope,
       accessGranted: true,
       isEmergency: true,
-      emergencyJustification: params.justification,
-    });
+      emergencyJustification: params.justification});
 
     return { success: true, emergency: data as EmergencyAccess };
   }

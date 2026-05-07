@@ -44,8 +44,7 @@ const DEFAULT_CONFIG: VolatilityConfig = {
   zScoreThresholdSharp: 2.5,
   minWindowSize: 4,
   persistenceWindow: 4,
-  persistenceRequired: 2,
-};
+  persistenceRequired: 2};
 
 // ============= CORE DETECTION =============
 
@@ -92,8 +91,7 @@ function checkPersistence(
   
   return {
     persisted: count >= config.persistenceRequired,
-    scanCount: count,
-  };
+    scanCount: count};
 }
 
 /**
@@ -135,8 +133,7 @@ export function detectVolatility(
     type,
     magnitude,
     persisted: persistence.persisted,
-    scanCount: persistence.scanCount,
-  };
+    scanCount: persistence.scanCount};
 }
 
 /**
@@ -215,6 +212,5 @@ export function getVolatilityBadgeConfig(event: VolatilityEvent): VolatilityBadg
     color,
     bgColor,
     borderColor,
-    iconDirection: event.type === 'spike' ? 'up' : 'down',
-  };
+    iconDirection: event.type === 'spike' ? 'up' : 'down'};
 }

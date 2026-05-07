@@ -75,8 +75,7 @@ export function stratifySodiumRisk(signals: RPPGSignals): RiskStratificationResu
     riskBand,
     confidence: Math.min(0.75, signals.sqiGlobal * 0.9),
     signalIndicators: indicators,
-    assessedAt: new Date().toISOString(),
-  };
+    assessedAt: new Date().toISOString()};
 }
 
 /**
@@ -115,8 +114,7 @@ export function stratifyPotassiumRisk(signals: RPPGSignals): RiskStratificationR
     riskBand,
     confidence: Math.min(0.70, signals.sqiGlobal * 0.85),
     signalIndicators: indicators,
-    assessedAt: new Date().toISOString(),
-  };
+    assessedAt: new Date().toISOString()};
 }
 
 /**
@@ -158,8 +156,7 @@ export function stratifyGlucoseRisk(signals: RPPGSignals): RiskStratificationRes
     riskBand,
     confidence: Math.min(0.65, signals.sqiGlobal * 0.80),
     signalIndicators: indicators,
-    assessedAt: new Date().toISOString(),
-  };
+    assessedAt: new Date().toISOString()};
 }
 
 /**
@@ -195,8 +192,7 @@ export function stratifyHbA1cRisk(signals: RPPGSignals): RiskStratificationResul
     riskBand,
     confidence: Math.min(0.60, signals.sqiGlobal * 0.75),
     signalIndicators: indicators,
-    assessedAt: new Date().toISOString(),
-  };
+    assessedAt: new Date().toISOString()};
 }
 
 /**
@@ -235,8 +231,7 @@ export function stratifyCreatinineRisk(signals: RPPGSignals): RiskStratification
     riskBand,
     confidence: Math.min(0.65, signals.sqiGlobal * 0.80),
     signalIndicators: indicators,
-    assessedAt: new Date().toISOString(),
-  };
+    assessedAt: new Date().toISOString()};
 }
 
 /**
@@ -272,8 +267,7 @@ export function stratifyHemoglobinRisk(signals: RPPGSignals): RiskStratification
     riskBand,
     confidence: Math.min(0.65, signals.sqiGlobal * 0.80),
     signalIndicators: indicators,
-    assessedAt: new Date().toISOString(),
-  };
+    assessedAt: new Date().toISOString()};
 }
 
 /**
@@ -303,8 +297,7 @@ export function stratifyCholesterolRisk(signals: RPPGSignals): RiskStratificatio
     riskBand,
     confidence: Math.min(0.55, signals.sqiGlobal * 0.70), // Lower confidence for indirect estimation
     signalIndicators: indicators,
-    assessedAt: new Date().toISOString(),
-  };
+    assessedAt: new Date().toISOString()};
 }
 
 /**
@@ -339,7 +332,6 @@ export function stratifyParameterRisk(
         riskBand: 'moderate',
         confidence: 0.50,
         signalIndicators: ['Insufficient specific markers'],
-        assessedAt: new Date().toISOString(),
-      };
+        assessedAt: new Date().toISOString()};
   }
 }

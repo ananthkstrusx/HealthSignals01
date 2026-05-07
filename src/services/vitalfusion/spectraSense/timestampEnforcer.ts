@@ -38,8 +38,7 @@ export function formatDateForDisplay(isoDate: string): string {
   return date.toLocaleDateString('en-US', {
     month: 'short',
     day: 'numeric',
-    year: 'numeric',
-  });
+    year: 'numeric'});
 }
 
 /**
@@ -52,8 +51,7 @@ export function formatDateTimeForDisplay(isoDate: string): string {
     day: 'numeric',
     year: 'numeric',
     hour: '2-digit',
-    minute: '2-digit',
-  });
+    minute: '2-digit'});
 }
 
 /**
@@ -91,8 +89,7 @@ export function enforceTimestamp<T>(
     value,
     measuredAt: now,
     baselineMeasured: baselineDate,
-    displayTimestamp: getDisplayTimestamp(tier, baselineDate, now),
-  };
+    displayTimestamp: getDisplayTimestamp(tier, baselineDate, now)};
 }
 
 /**
@@ -139,8 +136,7 @@ export function getTimestampDisplay(
         primary: baselineDate 
           ? `Lab: ${formatDateForDisplay(baselineDate)}` 
           : `Calibrated: ${formatDateForDisplay(assessedAt)}`,
-        format: 'date',
-      };
+        format: 'date'};
     
     case 1.5:
       return {
@@ -148,8 +144,7 @@ export function getTimestampDisplay(
           ? `Last measured: ${formatDateForDisplay(baselineDate)}` 
           : `Calibrated: ${formatDateForDisplay(assessedAt)}`,
         secondary: '💡 Recalibrate for best accuracy',
-        format: 'date',
-      };
+        format: 'date'};
     
     case 2:
       return {
@@ -157,15 +152,13 @@ export function getTimestampDisplay(
           ? `Last: ${formatDateForDisplay(baselineDate)}` 
           : 'Baseline stale',
         secondary: '⚠️ Recalibration recommended',
-        format: 'date',
-      };
+        format: 'date'};
     
     case 3:
     default:
       return {
         primary: `Assessed: ${formatDateTimeForDisplay(assessedAt)}`,
-        format: 'datetime',
-      };
+        format: 'datetime'};
   }
 }
 

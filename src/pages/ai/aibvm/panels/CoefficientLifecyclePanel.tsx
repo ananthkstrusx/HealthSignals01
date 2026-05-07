@@ -16,8 +16,7 @@ import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
   GitBranch, Layers, AlertTriangle, CheckCircle, XCircle,
-  History, Search, RotateCcw, Activity, Shield, RefreshCw,
-} from 'lucide-react';
+  History, Search, RotateCcw, Activity, Shield, RefreshCw} from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import {
   coefficientResolver,
@@ -25,8 +24,7 @@ import {
   coefficientAuditService,
   type EffectiveCoefficient,
   type DriftResult,
-  type AuditEntry,
-} from '@/services/acuvital/clm';
+  type AuditEntry} from '@/services/acuvital/clm';
 
 export function CoefficientLifecyclePanel() {
   const { user } = useAuth();
@@ -79,8 +77,7 @@ export function CoefficientLifecyclePanel() {
       master: 'bg-blue-500/20 text-blue-400 border-blue-500/30',
       override: 'bg-purple-500/20 text-purple-400 border-purple-500/30',
       user: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',
-      default: 'bg-muted text-muted-foreground border-muted',
-    };
+      default: 'bg-muted text-muted-foreground border-muted'};
     return <Badge className={colors[source] || colors.default}>{source}</Badge>;
   };
 

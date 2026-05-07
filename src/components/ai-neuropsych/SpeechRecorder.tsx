@@ -1,3 +1,4 @@
+// @deprecated UnifiedCameraProvider migration
 
 import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -8,6 +9,7 @@ import { Mic, Square, Play, Upload, Save, Volume2 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
+import { useUnifiedCamera } from '@/camera/useUnifiedCamera';
 
 const SpeechRecorder: React.FC = () => {
   const { user } = useAuth();
@@ -17,6 +19,7 @@ const SpeechRecorder: React.FC = () => {
   const audioRef = useRef<HTMLAudioElement>(null);
   
   const [isRecording, setIsRecording] = useState(false);
+  const { acquireCameraStream } = useUnifiedCamera();
   const [recordedAudio, setRecordedAudio] = useState<string | null>(null);
   const [recordingTime, setRecordingTime] = useState(0);
   const [audioLevel, setAudioLevel] = useState(0);
@@ -64,7 +67,7 @@ const SpeechRecorder: React.FC = () => {
 
   const startRecording = useCallback(async () => {
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ 
+      const stream = await acquireCameraStream({ 
         audio: {
           echoCancellation: true,
           noiseSuppression: true,

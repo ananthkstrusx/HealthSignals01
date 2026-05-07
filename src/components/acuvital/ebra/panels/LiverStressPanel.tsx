@@ -14,8 +14,7 @@ import { cn } from '@/lib/utils';
 import {
   type LSCResult,
   getLSCStateLabel,
-  getLSCStateConfig,
-} from '@/services/acuvital/liverStressService';
+  getLSCStateConfig} from '@/services/acuvital/liverStressService';
 
 interface LiverStressPanelProps {
   className?: string;
@@ -27,8 +26,7 @@ const getSimulatedLSC = (): LSCResult => ({
   confidence: 0.58,
   ebraVigilanceModifier: 0,
   narrative: 'Hepatic load patterns appear low and stable.',
-  gatingPassed: true,
-});
+  gatingPassed: true});
 
 export function LiverStressPanel({ className }: LiverStressPanelProps) {
   const data = getSimulatedLSC();

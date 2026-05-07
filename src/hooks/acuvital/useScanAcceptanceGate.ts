@@ -57,8 +57,7 @@ export function useScanAcceptanceGate(
         stabilityScore: 1.0,
         stabilityClass: 'Stable' as const,
         userMessage: 'Scan ready for processing.',
-        rescanRecommended: false,
-      };
+        rescanRecommended: false};
     }
 
     const { scanAcceptance } = modifiers;
@@ -89,8 +88,7 @@ export function useScanAcceptanceGate(
       stabilityScore: issiScore,
       stabilityClass: issiClass,
       userMessage,
-      rescanRecommended,
-    };
+      rescanRecommended};
   }, [modifiers]);
 }
 

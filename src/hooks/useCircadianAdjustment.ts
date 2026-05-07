@@ -10,8 +10,7 @@ import {
   adjustBiomarkersForCircadianRhythm,
   hasCompleteLocationData,
   BiomarkerData,
-  CircadianAdjustmentResult,
-} from '@/services/vitalfusion/circadian';
+  CircadianAdjustmentResult} from '@/services/vitalfusion/circadian';
 
 export function useCircadianAdjustment() {
   const { user } = useAuth();
@@ -47,8 +46,7 @@ export function useCircadianAdjustment() {
         toast({
           title: 'Error',
           description: 'You must be logged in to apply circadian adjustments',
-          variant: 'destructive',
-        });
+          variant: 'destructive'});
         return null;
       }
 
@@ -62,8 +60,7 @@ export function useCircadianAdjustment() {
           toast({
             title: 'Location Data Required',
             description: 'Please complete your location information (City, State, Country, Timezone) in Profile Settings to enable circadian adjustments.',
-            variant: 'destructive',
-          });
+            variant: 'destructive'});
           return null;
         }
 
@@ -78,16 +75,14 @@ export function useCircadianAdjustment() {
           toast({
             title: 'Adjustment Failed',
             description: 'Could not apply circadian adjustment. Please check your location data.',
-            variant: 'destructive',
-          });
+            variant: 'destructive'});
           return null;
         }
 
         // Success
         toast({
           title: 'Circadian Adjustment Applied',
-          description: `Biomarkers adjusted for ${result.metadata.timeOfDay} (${result.metadata.daylightHours.toFixed(1)}h daylight)`,
-        });
+          description: `Biomarkers adjusted for ${result.metadata.timeOfDay} (${result.metadata.daylightHours.toFixed(1)}h daylight)`});
 
         return result;
       } catch (error) {
@@ -95,8 +90,7 @@ export function useCircadianAdjustment() {
         toast({
           title: 'Error',
           description: 'An error occurred while applying circadian adjustment',
-          variant: 'destructive',
-        });
+          variant: 'destructive'});
         return null;
       } finally {
         setIsAdjusting(false);
@@ -109,6 +103,5 @@ export function useCircadianAdjustment() {
     adjustBiomarkers,
     checkLocationData,
     isAdjusting,
-    hasLocationData,
-  };
+    hasLocationData};
 }

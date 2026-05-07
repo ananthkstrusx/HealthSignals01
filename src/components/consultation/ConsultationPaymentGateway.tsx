@@ -89,8 +89,7 @@ const ConsultationPaymentGateway: React.FC<ConsultationPaymentGatewayProps> = ({
     try {
       toast({
         title: 'Processing Payment',
-        description: `Redirecting to ${gatewayId} for secure payment...`,
-      });
+        description: `Redirecting to ${gatewayId} for secure payment...`});
 
       // Simulate payment processing
       setTimeout(() => {
@@ -98,8 +97,7 @@ const ConsultationPaymentGateway: React.FC<ConsultationPaymentGatewayProps> = ({
         
         toast({
           title: 'Payment Successful',
-          description: 'Your consultation has been booked successfully!',
-        });
+          description: 'Your consultation has been booked successfully!'});
         
         onPaymentSuccess(paymentId, selectedService.id);
         setProcessing(false);

@@ -13,8 +13,7 @@ const statusConfig: Record<HealthBand, { color: string; bg: string }> = {
   Watch: { color: 'text-yellow-400', bg: 'bg-yellow-500/20' },
   Elevated: { color: 'text-orange-400', bg: 'bg-orange-500/20' },
   Low: { color: 'text-blue-400', bg: 'bg-blue-500/20' },
-  Risk: { color: 'text-red-400', bg: 'bg-red-500/20' },
-};
+  Risk: { color: 'text-red-400', bg: 'bg-red-500/20' }};
 
 export function HealthLensSummaryCard({ data }: Props) {
   const config = statusConfig[data.overallStatus];

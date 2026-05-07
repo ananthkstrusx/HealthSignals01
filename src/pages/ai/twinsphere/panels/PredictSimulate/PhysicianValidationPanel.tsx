@@ -50,8 +50,7 @@ export function PhysicianValidationPanel({
           risk_level: horizon.riskLevel,
           confidence: horizon.confidence,
           validation_status: status,
-          validation_notes: validationNotes || undefined,
-        });
+          validation_notes: validationNotes || undefined});
       }
 
       toast.success(

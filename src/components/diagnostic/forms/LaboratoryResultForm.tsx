@@ -68,8 +68,7 @@ const LaboratoryResultForm: React.FC<LaboratoryResultFormProps> = ({
       unit: initialData?.unit || '',
       is_abnormal: initialData?.is_abnormal || false,
       notes: initialData?.notes || '',
-      status: initialData?.status || 'Normal',
-    }
+      status: initialData?.status || 'Normal'}
   });
   
   // Filter groups based on selected category

@@ -26,8 +26,7 @@ export const RBACSection: React.FC<RBACSectionProps> = ({
   allowedRoles = ['*'],
   children,
   fallback = null,
-  className,
-}) => {
+  className}) => {
   const { user } = useAuth();
   const { roles, loading } = useSecurePermissions(user?.id);
 

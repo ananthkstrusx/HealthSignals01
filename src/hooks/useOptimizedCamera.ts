@@ -1,5 +1,7 @@
+// @deprecated UnifiedCameraProvider migration\n// @deprecated UnifiedCameraProvider migration
 
 import { useRef, useState, useCallback, useEffect } from 'react';
+import { useUnifiedCamera } from '@/camera/useUnifiedCamera';
 
 interface CameraCapabilities {
   frameRate: { min: number; max: number; ideal: number };
@@ -13,6 +15,8 @@ interface CameraCapabilities {
 }
 
 export const useOptimizedCamera = () => {
+  const { acquireCameraStream } = useUnifiedCamera();
+
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -62,7 +66,7 @@ export const useOptimizedCamera = () => {
       const testRates = [60, 30, 24, 20, 15];
       for (const rate of testRates) {
         try {
-          const testStream = await navigator.mediaDevices.getUserMedia({
+          const testStream = await acquireCameraStream({
             video: { frameRate: { ideal: rate }, width: 640, height: 480 }
           });
           
@@ -156,7 +160,7 @@ export const useOptimizedCamera = () => {
       setCameraCapabilities(capabilities);
 
       // Request optimized camera stream
-      const stream = await navigator.mediaDevices.getUserMedia({
+      const stream = await acquireCameraStream({
         video: {
           facingMode: capabilities.facingMode,
           width: { ideal: capabilities.resolution.width },

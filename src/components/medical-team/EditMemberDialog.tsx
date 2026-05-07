@@ -15,8 +15,7 @@ export const EditMemberDialog: React.FC<EditMemberDialogProps> = ({
   editingMember,
   onClose,
   onUpdate,
-  loading,
-}) => {
+  loading}) => {
   return (
     <Dialog open={!!editingMember} onOpenChange={onClose}>
       <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
@@ -48,8 +47,7 @@ export const EditMemberDialog: React.FC<EditMemberDialogProps> = ({
               license_state: editingMember.license_state,
               years_of_experience: editingMember.years_of_experience,
               biography: editingMember.biography,
-              education: editingMember.education,
-            }}
+              education: editingMember.education}}
           />
         )}
       </DialogContent>

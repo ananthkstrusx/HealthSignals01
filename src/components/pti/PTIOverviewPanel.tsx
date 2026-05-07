@@ -13,8 +13,7 @@ const GOLD = 'hsl(45, 100%, 42%)';
 const DIRECTION_CONFIG = {
   improving: { icon: ArrowUp, color: '#22c55e', label: 'Improving' },
   drifting: { icon: ArrowDown, color: '#f97316', label: 'Drifting' },
-  stabilizing: { icon: ArrowRight, color: '#eab308', label: 'Stabilizing' },
-};
+  stabilizing: { icon: ArrowRight, color: '#eab308', label: 'Stabilizing' }};
 
 const VELOCITY_LABEL = { slow: 'Slow', moderate: 'Moderate', accelerating: 'Accelerating' };
 

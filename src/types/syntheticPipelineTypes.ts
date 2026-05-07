@@ -29,22 +29,19 @@ export const REGION_DISTRIBUTION: Record<SyntheticRegion, number> = {
   SE_Asia: 0.15,
   Middle_East: 0.12,
   Israel: 0.05,
-  Mixed: 0.10,
-} as const;
+  Mixed: 0.10} as const;
 
 export const BMI_DISTRIBUTION: Record<BMICategory, number> = {
   underweight: 0.06,
   normal: 0.34,
   overweight: 0.32,
   obese_i: 0.18,
-  obese_ii_plus: 0.10,
-} as const;
+  obese_ii_plus: 0.10} as const;
 
 export const CHRONOTYPE_DISTRIBUTION: Record<Chronotype, number> = {
   lark: 0.30,
   neutral: 0.45,
-  owl: 0.25,
-} as const;
+  owl: 0.25} as const;
 
 // ============= CLINICAL CONDITIONS =============
 
@@ -78,8 +75,7 @@ export const CONDITION_PREVALENCE: Record<ClinicalCondition, number> = {
   hypoglycemia: 0.05,
   dyslipidemia: 0.20,
   anemia: 0.12,
-  heart_failure: 0.03,
-} as const;
+  heart_failure: 0.03} as const;
 
 // ============= DISEASE NOISE PROFILES =============
 
@@ -109,8 +105,7 @@ export const DISEASE_NOISE_PROFILES: Record<ClinicalCondition, DiseaseNoiseProfi
     respiratory: { rrShiftMin: 0, rrShiftMax: 2, irregularity: 0 },
     circadian: { amplitudeScale: 1.3, dipperProbability: 0.70, disruptionLevel: 0.2 },
     neuro: { stressScale: 1.3, tremorScale: 0 },
-    physiotrace: { trajectoryBias: 'declining' },
-  },
+    physiotrace: { trajectoryBias: 'declining' }},
   pre_hypertension: {
     condition: 'pre_hypertension',
     ecg: { hrShiftMin: 2, hrShiftMax: 8, rrIrregularity: 0 },
@@ -120,8 +115,7 @@ export const DISEASE_NOISE_PROFILES: Record<ClinicalCondition, DiseaseNoiseProfi
     respiratory: { rrShiftMin: 0, rrShiftMax: 1, irregularity: 0 },
     circadian: { amplitudeScale: 1.1, dipperProbability: 0.85, disruptionLevel: 0.1 },
     neuro: { stressScale: 1.1, tremorScale: 0 },
-    physiotrace: { trajectoryBias: 'slow_drift' },
-  },
+    physiotrace: { trajectoryBias: 'slow_drift' }},
   type2_diabetes: {
     condition: 'type2_diabetes',
     ecg: { hrShiftMin: 3, hrShiftMax: 8, rrIrregularity: 0 },
@@ -131,8 +125,7 @@ export const DISEASE_NOISE_PROFILES: Record<ClinicalCondition, DiseaseNoiseProfi
     respiratory: { rrShiftMin: 0, rrShiftMax: 1, irregularity: 0 },
     circadian: { amplitudeScale: 0.8, dipperProbability: 0.75, disruptionLevel: 0.25 },
     neuro: { stressScale: 1.2, tremorScale: 0 },
-    physiotrace: { trajectoryBias: 'declining' },
-  },
+    physiotrace: { trajectoryBias: 'declining' }},
   prediabetes: {
     condition: 'prediabetes',
     ecg: { hrShiftMin: 1, hrShiftMax: 5, rrIrregularity: 0 },
@@ -142,8 +135,7 @@ export const DISEASE_NOISE_PROFILES: Record<ClinicalCondition, DiseaseNoiseProfi
     respiratory: { rrShiftMin: 0, rrShiftMax: 0, irregularity: 0 },
     circadian: { amplitudeScale: 0.9, dipperProbability: 0.85, disruptionLevel: 0.1 },
     neuro: { stressScale: 1.05, tremorScale: 0 },
-    physiotrace: { trajectoryBias: 'slow_drift' },
-  },
+    physiotrace: { trajectoryBias: 'slow_drift' }},
   metabolic_syndrome: {
     condition: 'metabolic_syndrome',
     ecg: { hrShiftMin: 3, hrShiftMax: 10, rrIrregularity: 0 },
@@ -153,8 +145,7 @@ export const DISEASE_NOISE_PROFILES: Record<ClinicalCondition, DiseaseNoiseProfi
     respiratory: { rrShiftMin: 0, rrShiftMax: 2, irregularity: 0 },
     circadian: { amplitudeScale: 0.85, dipperProbability: 0.75, disruptionLevel: 0.2 },
     neuro: { stressScale: 1.2, tremorScale: 0 },
-    physiotrace: { trajectoryBias: 'declining' },
-  },
+    physiotrace: { trajectoryBias: 'declining' }},
   ckd: {
     condition: 'ckd',
     ecg: { hrShiftMin: 5, hrShiftMax: 10, rrIrregularity: 0.05 },
@@ -164,8 +155,7 @@ export const DISEASE_NOISE_PROFILES: Record<ClinicalCondition, DiseaseNoiseProfi
     respiratory: { rrShiftMin: 2, rrShiftMax: 8, irregularity: 0.05 },
     circadian: { amplitudeScale: 0.6, dipperProbability: 0.50, disruptionLevel: 0.4 },
     neuro: { stressScale: 1.3, tremorScale: 0.1 },
-    physiotrace: { trajectoryBias: 'declining' },
-  },
+    physiotrace: { trajectoryBias: 'declining' }},
   copd: {
     condition: 'copd',
     ecg: { hrShiftMin: 10, hrShiftMax: 20, rrIrregularity: 0.05 },
@@ -175,8 +165,7 @@ export const DISEASE_NOISE_PROFILES: Record<ClinicalCondition, DiseaseNoiseProfi
     respiratory: { rrShiftMin: 6, rrShiftMax: 14, irregularity: 0.15 },
     circadian: { amplitudeScale: 0.5, dipperProbability: 0.60, disruptionLevel: 0.5 },
     neuro: { stressScale: 1.0, tremorScale: 0 },
-    physiotrace: { trajectoryBias: 'declining' },
-  },
+    physiotrace: { trajectoryBias: 'declining' }},
   bradycardia: {
     condition: 'bradycardia',
     ecg: { hrShiftMin: -30, hrShiftMax: -12, rrIrregularity: 0 },
@@ -186,8 +175,7 @@ export const DISEASE_NOISE_PROFILES: Record<ClinicalCondition, DiseaseNoiseProfi
     respiratory: { rrShiftMin: 0, rrShiftMax: 0, irregularity: 0 },
     circadian: { amplitudeScale: 1.4, dipperProbability: 0.90, disruptionLevel: 0 },
     neuro: { stressScale: 0.8, tremorScale: 0 },
-    physiotrace: { trajectoryBias: 'stable_low' },
-  },
+    physiotrace: { trajectoryBias: 'stable_low' }},
   tachycardia: {
     condition: 'tachycardia',
     ecg: { hrShiftMin: 30, hrShiftMax: 80, rrIrregularity: 0 },
@@ -197,8 +185,7 @@ export const DISEASE_NOISE_PROFILES: Record<ClinicalCondition, DiseaseNoiseProfi
     respiratory: { rrShiftMin: 2, rrShiftMax: 6, irregularity: 0.05 },
     circadian: { amplitudeScale: 0.6, dipperProbability: 0.55, disruptionLevel: 0.3 },
     neuro: { stressScale: 1.5, tremorScale: 0 },
-    physiotrace: { trajectoryBias: 'declining' },
-  },
+    physiotrace: { trajectoryBias: 'declining' }},
   atrial_fibrillation: {
     condition: 'atrial_fibrillation',
     ecg: { hrShiftMin: 10, hrShiftMax: 40, rrIrregularity: 0.4 },
@@ -208,8 +195,7 @@ export const DISEASE_NOISE_PROFILES: Record<ClinicalCondition, DiseaseNoiseProfi
     respiratory: { rrShiftMin: 0, rrShiftMax: 2, irregularity: 0.1 },
     circadian: { amplitudeScale: 0.4, dipperProbability: 0.40, disruptionLevel: 0.6 },
     neuro: { stressScale: 1.1, tremorScale: 0 },
-    physiotrace: { trajectoryBias: 'erratic' },
-  },
+    physiotrace: { trajectoryBias: 'erratic' }},
   hypoglycemia: {
     condition: 'hypoglycemia',
     ecg: { hrShiftMin: 10, hrShiftMax: 20, rrIrregularity: 0.05 },
@@ -219,8 +205,7 @@ export const DISEASE_NOISE_PROFILES: Record<ClinicalCondition, DiseaseNoiseProfi
     respiratory: { rrShiftMin: 2, rrShiftMax: 6, irregularity: 0.05 },
     circadian: { amplitudeScale: 0.7, dipperProbability: 0.65, disruptionLevel: 0.35 },
     neuro: { stressScale: 1.4, tremorScale: 0.3 },
-    physiotrace: { trajectoryBias: 'acute_dip' },
-  },
+    physiotrace: { trajectoryBias: 'acute_dip' }},
   dyslipidemia: {
     condition: 'dyslipidemia',
     ecg: { hrShiftMin: 0, hrShiftMax: 3, rrIrregularity: 0 },
@@ -230,8 +215,7 @@ export const DISEASE_NOISE_PROFILES: Record<ClinicalCondition, DiseaseNoiseProfi
     respiratory: { rrShiftMin: 0, rrShiftMax: 0, irregularity: 0 },
     circadian: { amplitudeScale: 1.0, dipperProbability: 0.85, disruptionLevel: 0.05 },
     neuro: { stressScale: 1.05, tremorScale: 0 },
-    physiotrace: { trajectoryBias: 'slow_drift' },
-  },
+    physiotrace: { trajectoryBias: 'slow_drift' }},
   anemia: {
     condition: 'anemia',
     ecg: { hrShiftMin: 10, hrShiftMax: 20, rrIrregularity: 0 },
@@ -241,8 +225,7 @@ export const DISEASE_NOISE_PROFILES: Record<ClinicalCondition, DiseaseNoiseProfi
     respiratory: { rrShiftMin: 2, rrShiftMax: 6, irregularity: 0 },
     circadian: { amplitudeScale: 0.9, dipperProbability: 0.80, disruptionLevel: 0.1 },
     neuro: { stressScale: 1.0, tremorScale: 0 },
-    physiotrace: { trajectoryBias: 'declining' },
-  },
+    physiotrace: { trajectoryBias: 'declining' }},
   heart_failure: {
     condition: 'heart_failure',
     ecg: { hrShiftMin: 8, hrShiftMax: 20, rrIrregularity: 0.1 },
@@ -252,9 +235,7 @@ export const DISEASE_NOISE_PROFILES: Record<ClinicalCondition, DiseaseNoiseProfi
     respiratory: { rrShiftMin: 4, rrShiftMax: 12, irregularity: 0.15 },
     circadian: { amplitudeScale: 0.4, dipperProbability: 0.40, disruptionLevel: 0.6 },
     neuro: { stressScale: 1.2, tremorScale: 0.05 },
-    physiotrace: { trajectoryBias: 'declining' },
-  },
-} as const;
+    physiotrace: { trajectoryBias: 'declining' }}} as const;
 
 // ============= ECG & RHYTHM =============
 
@@ -278,8 +259,7 @@ export const RHYTHM_DISTRIBUTION: Record<RhythmType, number> = {
   afib: 0.03,
   flutter: 0.01,
   svt: 0.01,
-  ventricular_ectopy: 0.01,
-} as const;
+  ventricular_ectopy: 0.01} as const;
 
 // ============= VASCULAR COMPLIANCE (PROMPT 2: MANDATORY PHENOTYPE SCHEMA) =============
 
@@ -392,8 +372,7 @@ import type {
   HemodynamicState, 
   HemodynamicStateFlags, 
   StructuralFunctionalBP,
-  VascularDominantEpisode,
-} from '@/types/hemodynamicsTypes';
+  VascularDominantEpisode} from '@/types/hemodynamicsTypes';
 
 export interface BPVascularData {
   individualId: string;
@@ -722,8 +701,7 @@ export const FAIRNESS_THRESHOLDS = {
     sqiDelta: 0.025,          // 2.5%
     sbpErrorDelta: 0.025,     // 2.5% (BP Authority Pattern)
     dbpErrorDelta: 0.025,     // 2.5% (BP Authority Pattern)
-  },
-} as const;
+  }} as const;
 
 /**
  * SECTION 13: Fairness Emergency Mode State
@@ -1012,8 +990,7 @@ export const VALIDATION_CONSTRAINTS = {
   maxFalseCrisisDeltaPercent: 1,        // False Crisis Delta (stricter)
   
   // Final Validation
-  hrP95ErrorMaxBpm: 2,
-} as const;
+  hrP95ErrorMaxBpm: 2} as const;
 
 // ============= REAL DATA INTEGRATION =============
 
@@ -1105,8 +1082,7 @@ export const DEFAULT_REAL_DATA_CONFIG: RealDataConfig = {
   prioritizeCalibrated: true,
   minSQI: 0.7,
   requireLabAnchor: false,
-  consentRequired: true,
-} as const;
+  consentRequired: true} as const;
 
 /**
  * Data source status for UI indicators

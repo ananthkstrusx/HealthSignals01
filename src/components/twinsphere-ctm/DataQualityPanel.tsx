@@ -32,8 +32,7 @@ const getCoverageStatus = (coverage: number) => {
 
 export const DataQualityPanel = ({
   metrics,
-  className,
-}: DataQualityPanelProps) => {
+  className}: DataQualityPanelProps) => {
   // Use the most recent metrics
   const latestMetrics = metrics[0];
 

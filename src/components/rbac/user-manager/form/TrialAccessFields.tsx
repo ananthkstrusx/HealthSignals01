@@ -8,8 +8,7 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+  SelectValue} from '@/components/ui/select';
 import { Clock, Calendar } from 'lucide-react';
 import { addDays, format } from 'date-fns';
 
@@ -32,8 +31,7 @@ export const TrialAccessFields: React.FC<TrialAccessFieldsProps> = ({
   onTrialUserChange,
   onTrialDurationChange,
   onAutoExtendChange,
-  onMaxExtensionsChange,
-}) => {
+  onMaxExtensionsChange}) => {
   const estimatedEndDate = addDays(new Date(), trialDurationDays);
 
   return (

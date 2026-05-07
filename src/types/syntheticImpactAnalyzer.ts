@@ -272,23 +272,19 @@ export const IMPACT_THRESHOLDS = {
     maxSubgroupDrift: 0.10,
     maxECEIncrease: 0.00,
     maxConfidenceInflation: 0.0,
-    m1VsM0Delta: 0.0,
-  },
+    m1VsM0Delta: 0.0},
   // CONDITIONAL thresholds (minor issues)
   conditional: {
     maxParameterDrift: 0.15,
     minParameterDrift: 0.10,
     maxECEIncrease: 0.05,
-    maxFairnessRegression: 0.02,
-  },
+    maxFairnessRegression: 0.02},
   // NO-GO triggers (blocking issues)
   noGo: {
     parameterDrift: 0.20,
     confidenceInflationOnErrors: true,
     fairnessCollapse: true,
-    m1BelowM0: true,
-  },
-} as const;
+    m1BelowM0: true}} as const;
 
 // Tile configuration
 export interface AnalysisTileConfig {

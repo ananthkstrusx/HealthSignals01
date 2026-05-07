@@ -36,8 +36,7 @@ const ProviderAvailabilityCalendar: React.FC = () => {
       breakEnd,
       slotDuration,
       consultationType,
-      consultationFee,
-    });
+      consultationFee});
   };
 
   const handleSyncTeams = async () => {

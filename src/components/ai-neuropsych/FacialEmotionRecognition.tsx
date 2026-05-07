@@ -120,8 +120,7 @@ const FacialEmotionRecognition: React.FC = () => {
 
         toast({
           title: "Analysis Complete",
-          description: `Facial emotion analysis completed with ${(data.confidence_score * 100).toFixed(1)}% confidence`,
-        });
+          description: `Facial emotion analysis completed with ${(data.confidence_score * 100).toFixed(1)}% confidence`});
       };
       reader.readAsDataURL(videoFile);
     } catch (error) {

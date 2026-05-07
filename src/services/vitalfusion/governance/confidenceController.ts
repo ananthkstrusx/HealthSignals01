@@ -35,41 +35,34 @@ export const CONFIDENCE_THRESHOLDS: Record<DomainType, Record<string, number>> =
     rr: 0.70,
     sbp: 0.75,
     dbp: 0.75,
-    hydration: 0.65,
-  },
+    hydration: 0.65},
   metabolic: {
     glucose: 0.70,
     hba1c: 0.65,
     total_cholesterol: 0.65,
     triglycerides: 0.65,
     hdl: 0.60,
-    ldl: 0.65,
-  },
+    ldl: 0.65},
   electrolytes: {
     sodium: 0.70,
     potassium: 0.75,  // Higher threshold due to clinical importance
     chloride: 0.65,
     calcium: 0.70,
-    magnesium: 0.65,
-  },
+    magnesium: 0.65},
   renal: {
     creatinine: 0.70,
     urea: 0.65,
     egfr: 0.70,
-    albumin: 0.65,
-  },
+    albumin: 0.65},
   neuro: {
     stress_score: 0.65,
     fatigue_score: 0.60,
     cognitive_load: 0.60,
-    attention_score: 0.60,
-  },
+    attention_score: 0.60},
   circadian: {
     stability_index: 0.60,
     sleep_debt: 0.55,
-    phase_shift: 0.60,
-  },
-};
+    phase_shift: 0.60}};
 
 /**
  * Default threshold when parameter not specified
@@ -108,8 +101,7 @@ export function executeConfidenceGate(
     confidence,
     message: passed 
       ? undefined 
-      : `Confidence ${(confidence * 100).toFixed(1)}% below threshold ${(threshold * 100).toFixed(1)}%`,
-  };
+      : `Confidence ${(confidence * 100).toFixed(1)}% below threshold ${(threshold * 100).toFixed(1)}%`};
 }
 
 /**
@@ -138,8 +130,7 @@ export function applyConfidenceGating(
       gatedOutputs[parameter] = {
         ...output,
         value: null,
-        quality_flag: 'low_confidence' as QualityFlag,
-      };
+        quality_flag: 'low_confidence' as QualityFlag};
     } else {
       gatedOutputs[parameter] = output;
     }
@@ -148,8 +139,7 @@ export function applyConfidenceGating(
   return {
     gatedOutputs,
     suppressedParameters,
-    gateResults,
-  };
+    gateResults};
 }
 
 /**
@@ -211,8 +201,7 @@ export function calculateDomainConfidence(
       aggregateConfidence: 0,
       passingCount: 0,
       totalCount: 0,
-      weightedConfidence: 0,
-    };
+      weightedConfidence: 0};
   }
   
   let totalConfidence = 0;
@@ -238,8 +227,7 @@ export function calculateDomainConfidence(
     aggregateConfidence: totalConfidence / entries.length,
     passingCount,
     totalCount: entries.length,
-    weightedConfidence: weightSum > 0 ? weightedSum / weightSum : 0,
-  };
+    weightedConfidence: weightSum > 0 ? weightedSum / weightSum : 0};
 }
 
 /**
@@ -259,13 +247,11 @@ export function createConfidenceAwareOutput<T>(
       ...output,
       value: null,
       confidence_score: confidence,
-      quality_flag: 'low_confidence',
-    };
+      quality_flag: 'low_confidence'};
   }
   
   return {
     ...output,
     value,
-    confidence_score: confidence,
-  };
+    confidence_score: confidence};
 }

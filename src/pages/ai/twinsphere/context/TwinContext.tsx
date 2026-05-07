@@ -12,16 +12,14 @@ import { useAcuVitalDatabaseFallback } from "@/hooks/acuvital/useAcuVitalDatabas
 const ACUVITAL_EVENTS = {
   SCAN_COMPLETE: 'acuvital:v1:scan-complete',
   SCAN_FAILED: 'acuvital:v1:scan-failed',
-  SQI_UPDATE: 'acuvital:v1:sqi-update',
-};
+  SQI_UPDATE: 'acuvital:v1:sqi-update'};
 
 // Health Data Management events for real-time sync
 const HEALTH_DATA_EVENTS = {
   CLINICAL_UPDATED: 'forecura:clinical-data-updated',
   DIAGNOSTIC_UPDATED: 'forecura:diagnostic-data-updated',
   PRESCREENING_UPDATED: 'forecura:prescreening-updated',
-  MEDICATION_UPDATED: 'forecura:medication-updated',
-};
+  MEDICATION_UPDATED: 'forecura:medication-updated'};
 
 interface TwinContextValue {
   twinState: TwinState;
@@ -79,8 +77,7 @@ export function TwinContextProvider({ children }: { children: React.ReactNode })
     biomarkers: dbFallbackBiomarkers,
     signalQuality: dbFallbackSignalQuality,
     timestamp: dbFallbackTimestamp,
-    isLoading: dbFallbackLoading,
-  } = useAcuVitalDatabaseFallback(patientId ?? undefined);
+    isLoading: dbFallbackLoading} = useAcuVitalDatabaseFallback(patientId ?? undefined);
 
   // Fetch data source counts to determine if real data exists
   const { data: dataSourceCounts, refetch: refetchCounts } = useQuery({
@@ -102,11 +99,9 @@ export function TwinContextProvider({ children }: { children: React.ReactNode })
         prescreeningCount: hpRes.count || 0,
         clinicalNotesCount: cnRes.count || 0,
         diagnosesCount: dgRes.count || 0,
-        hasRealData: (acuRes.count || 0) > 0 || (vsRes.count || 0) > 0 || (lrRes.count || 0) > 0 || (hpRes.count || 0) > 0,
-      };
+        hasRealData: (acuRes.count || 0) > 0 || (vsRes.count || 0) > 0 || (lrRes.count || 0) > 0 || (hpRes.count || 0) > 0};
     },
-    enabled: !!patientId,
-  });
+    enabled: !!patientId});
 
   // Legacy biomarker query removed - now using shared database fallback hook
   const biomarkerData = null; // Placeholder for compatibility
@@ -130,8 +125,7 @@ export function TwinContextProvider({ children }: { children: React.ReactNode })
       if (error) throw error;
       return data;
     },
-    enabled: !!patientId,
-  });
+    enabled: !!patientId});
 
   // Fetch Clinical Lab Baseline data
   const { data: labBaselineData, refetch: refetchLabBaseline } = useQuery({
@@ -146,8 +140,7 @@ export function TwinContextProvider({ children }: { children: React.ReactNode })
       if (error) throw error;
       return data;
     },
-    enabled: !!patientId,
-  });
+    enabled: !!patientId});
 
   // Build the twinState from available data
   // Priority: Zustand store > Database fallback (shared hook) > Legacy tables
@@ -174,8 +167,7 @@ export function TwinContextProvider({ children }: { children: React.ReactNode })
       glucose: storeBiomarkers?.glucose || dbFallbackBiomarkers?.glucose || legacyBiomarkers?.blood_glucose || legacyBiomarkers?.glucose || null,
       hba1c: storeBiomarkers?.hba1c || dbFallbackBiomarkers?.hba1c || legacyBiomarkers?.hba1c || null,
       cholesterol: storeBiomarkers?.cholesterol || dbFallbackBiomarkers?.cholesterol || legacyBiomarkers?.total_cholesterol || legacyBiomarkers?.cholesterol || null,
-      bilirubin: legacyBiomarkers?.bilirubin || null,
-    };
+      bilirubin: legacyBiomarkers?.bilirubin || null};
 
     // Calculate biomarker confidence from available sources
     const biomarkerConfidence = storeSignalQuality 
@@ -209,8 +201,7 @@ export function TwinContextProvider({ children }: { children: React.ReactNode })
         hrv: effectiveVitals.hrv,
         temperature: effectiveVitals.temperature,
         confidence: effectiveSignalQuality ? effectiveSignalQuality / 100 : 0,
-        lastUpdated: effectiveLastUpdated,
-      } : createEmptyTwinState(patientId).vitals,
+        lastUpdated: effectiveLastUpdated} : createEmptyTwinState(patientId).vitals,
       
       // Biomarkers from combined sources
       biomarkers: {
@@ -220,19 +211,16 @@ export function TwinContextProvider({ children }: { children: React.ReactNode })
         cholesterol: combinedBiomarkers.cholesterol,
         bilirubin: combinedBiomarkers.bilirubin,
         confidence: biomarkerConfidence,
-        lastUpdated: effectiveLastUpdated || biomarkerData?.created_at || null,
-      },
+        lastUpdated: effectiveLastUpdated || biomarkerData?.created_at || null},
       
       // Data source info
-      isLoading: modelLoading || dbFallbackLoading,
-    };
+      isLoading: modelLoading || dbFallbackLoading};
 
     console.log('🔄 TwinSphere: Built state', {
       vitals: newState.vitals,
       biomarkers: newState.biomarkers,
       source: vitalsSource,
-      hasDbFallback: !!dbFallbackVitals,
-    });
+      hasDbFallback: !!dbFallbackVitals});
 
     setTwinState(newState);
   }, [patientId, model, modelLoading, storeVitals, storeBiomarkers, storeSignalQuality, storeLastUpdated, biomarkerData, dataSourceCounts, labBaselineData, dbFallbackVitals, dbFallbackBiomarkers, dbFallbackSignalQuality, dbFallbackTimestamp, dbFallbackLoading]);
@@ -257,8 +245,7 @@ export function TwinContextProvider({ children }: { children: React.ReactNode })
       // Show subtle toast notification
       toast.success('TwinSphere Updated', {
         description: 'New AcuVital scan data synchronized',
-        duration: 3000,
-      });
+        duration: 3000});
     };
     
     const handleScanFailed = (event: CustomEvent) => {
@@ -283,8 +270,7 @@ export function TwinContextProvider({ children }: { children: React.ReactNode })
       
       toast.success('TwinSphere Updated', {
         description: 'Health data changes synchronized',
-        duration: 3000,
-      });
+        duration: 3000});
     };
     
     // Add event listeners for AcuVital scans
@@ -327,8 +313,7 @@ export function TwinContextProvider({ children }: { children: React.ReactNode })
       refreshAll,
       isClinician,
       setIsClinician,
-      lastScanEvent,
-    }),
+      lastScanEvent}),
     [twinState, patientId, refreshAll, isClinician, lastScanEvent]
   );
 

@@ -22,8 +22,7 @@ import {
   shouldExitFallback,
   calculatePopulationBaselineFallback,
   shouldUseFallback,
-  PopulationBaselineOutput,
-} from '@/services/acuvital/populationBaselineFallback';
+  PopulationBaselineOutput} from '@/services/acuvital/populationBaselineFallback';
 import { resolveDemographicBaselines, type DemographicAdjustedBaselines } from '@/services/acuvital/demographicBaselineResolver';
 
 // ============================================================================
@@ -93,8 +92,7 @@ export function useCalibrationState(profileData?: any, comorbidities?: any[]): U
       bmi: profileData.clinical?.bmi || profileData.bmi,
       heightCm: profileData.height_value,
       weightKg: profileData.weight_value,
-      comorbidities: comorbidities || [],
-    });
+      comorbidities: comorbidities || []});
   }, [
     profileData?.gender,
     profileData?.nationality,
@@ -185,8 +183,7 @@ export function useCalibrationState(profileData?: any, comorbidities?: any[]): U
             convergenceScore,
             temporalVariance: mode === 'calibrated' ? 0.08 : 0.2,
             biasUncertainty: mode === 'calibrated' ? 0.05 : 0.2,
-            lastCalibrationAt: data?.[0]?.created_at ? new Date(data[0].created_at) : null,
-          };
+            lastCalibrationAt: data?.[0]?.created_at ? new Date(data[0].created_at) : null};
         }
         
         setStates(newStates);
@@ -246,8 +243,7 @@ export function useCalibrationState(profileData?: any, comorbidities?: any[]): U
       
       return {
         ...prev,
-        [metricType]: newState,
-      };
+        [metricType]: newState};
     });
   }, []);
   
@@ -255,8 +251,7 @@ export function useCalibrationState(profileData?: any, comorbidities?: any[]): U
   const resetMetric = useCallback((metricType: MetricType) => {
     setStates(prev => ({
       ...prev,
-      [metricType]: createInitialCalibrationState(),
-    }));
+      [metricType]: createInitialCalibrationState()}));
   }, []);
   
   // Calculate overall statistics
@@ -270,8 +265,7 @@ export function useCalibrationState(profileData?: any, comorbidities?: any[]): U
       overallProgress: Math.min(100, avgProgress),
       calibratedCount: calibrated,
       totalMetrics: total,
-      hasUncalibratedMetrics: calibrated < total,
-    };
+      hasUncalibratedMetrics: calibrated < total};
   }, [states]);
   
   return {
@@ -284,8 +278,7 @@ export function useCalibrationState(profileData?: any, comorbidities?: any[]): U
     calibratedCount,
     totalMetrics,
     hasUncalibratedMetrics,
-    isLoading,
-  };
+    isLoading};
 }
 
 export default useCalibrationState;

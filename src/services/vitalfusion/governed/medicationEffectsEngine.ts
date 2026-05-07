@@ -14,8 +14,7 @@ import {
   LipidFeatures,
   NeuroCircadianFeatures,
   BiologicalSex,
-  Ethnicity,
-} from '@/types/governedSyntheticData';
+  Ethnicity} from '@/types/governedSyntheticData';
 import { ETHNICITY_BASELINES } from './ethnicityBaselines';
 
 /**
@@ -40,8 +39,7 @@ export const MEDICATION_CLASSES: Record<string, MedicationClassDefinition> = {
       { target_domain: 'electrolyte', target_feature: 'potassium', effect_type: 'additive', effect_magnitude: 0.3, onset_days: 7, peak_days: 30, variance_modifier: 1.2 },
     ],
     contraindications: ['bilateral_renal_stenosis', 'hyperkalemia', 'pregnancy'],
-    elderly_sensitivity: 1.15,
-  },
+    elderly_sensitivity: 1.15},
 
   arb: {
     class: 'arb',
@@ -53,8 +51,7 @@ export const MEDICATION_CLASSES: Record<string, MedicationClassDefinition> = {
       { target_domain: 'electrolyte', target_feature: 'potassium', effect_type: 'additive', effect_magnitude: 0.25, onset_days: 7, peak_days: 30, variance_modifier: 1.15 },
     ],
     contraindications: ['bilateral_renal_stenosis', 'hyperkalemia', 'pregnancy'],
-    elderly_sensitivity: 1.1,
-  },
+    elderly_sensitivity: 1.1},
 
   diuretic: {
     class: 'diuretic',
@@ -69,8 +66,7 @@ export const MEDICATION_CLASSES: Record<string, MedicationClassDefinition> = {
       { target_domain: 'metabolic', target_feature: 'fasting_glucose', effect_type: 'additive', effect_magnitude: 5, onset_days: 30, peak_days: 90, variance_modifier: 1.1 },
     ],
     contraindications: ['severe_hypokalemia', 'anuria', 'sulfa_allergy'],
-    elderly_sensitivity: 1.3,
-  },
+    elderly_sensitivity: 1.3},
 
   beta_blocker: {
     class: 'beta_blocker',
@@ -83,8 +79,7 @@ export const MEDICATION_CLASSES: Record<string, MedicationClassDefinition> = {
       { target_domain: 'metabolic', target_feature: 'fasting_glucose', effect_type: 'additive', effect_magnitude: 3, onset_days: 30, peak_days: 90, variance_modifier: 1.05 },
     ],
     contraindications: ['severe_bradycardia', 'heart_block', 'asthma'],
-    elderly_sensitivity: 1.2,
-  },
+    elderly_sensitivity: 1.2},
 
   metformin: {
     class: 'metformin',
@@ -96,8 +91,7 @@ export const MEDICATION_CLASSES: Record<string, MedicationClassDefinition> = {
       { target_domain: 'lipid', target_feature: 'triglycerides', effect_type: 'multiplicative', effect_magnitude: 0.9, onset_days: 60, peak_days: 180, variance_modifier: 0.95 },
     ],
     contraindications: ['egfr_below_30', 'lactic_acidosis_risk', 'acute_kidney_injury'],
-    elderly_sensitivity: 1.1,
-  },
+    elderly_sensitivity: 1.1},
 
   insulin: {
     class: 'insulin',
@@ -109,8 +103,7 @@ export const MEDICATION_CLASSES: Record<string, MedicationClassDefinition> = {
       { target_domain: 'metabolic', target_feature: 'glycemic_variability_index', effect_type: 'multiplicative', effect_magnitude: 1.2, onset_days: 1, peak_days: 30, variance_modifier: 1.3 },
     ],
     contraindications: ['hypoglycemia_unawareness'],
-    elderly_sensitivity: 1.4,
-  },
+    elderly_sensitivity: 1.4},
 
   sulfonylurea: {
     class: 'sulfonylurea',
@@ -121,8 +114,7 @@ export const MEDICATION_CLASSES: Record<string, MedicationClassDefinition> = {
       { target_domain: 'metabolic', target_feature: 'glycemic_variability_index', effect_type: 'multiplicative', effect_magnitude: 1.15, onset_days: 7, peak_days: 30, variance_modifier: 1.2 },
     ],
     contraindications: ['severe_renal_impairment', 'hepatic_impairment'],
-    elderly_sensitivity: 1.35,
-  },
+    elderly_sensitivity: 1.35},
 
   statin: {
     class: 'statin',
@@ -134,9 +126,7 @@ export const MEDICATION_CLASSES: Record<string, MedicationClassDefinition> = {
       { target_domain: 'lipid', target_feature: 'hdl', effect_type: 'multiplicative', effect_magnitude: 1.08, onset_days: 30, peak_days: 90, variance_modifier: 0.95 },
     ],
     contraindications: ['active_liver_disease', 'pregnancy', 'myopathy'],
-    elderly_sensitivity: 1.1,
-  },
-};
+    elderly_sensitivity: 1.1}};
 
 /**
  * Calculate medication effect at given day
@@ -271,8 +261,7 @@ export function generateMedicationProfile(
   const profile: MedicationProfile = {
     antihypertensives: [],
     glucose_lowering: [],
-    lipid_lowering: [],
-  };
+    lipid_lowering: []};
 
   // Seeded random
   const random = () => {
@@ -288,8 +277,7 @@ export function generateMedicationProfile(
       dosage: [5, 10, 20][Math.floor(random() * 3)],
       unit: 'mg',
       started_day: 0,
-      effects: [],
-    });
+      effects: []});
   } else if (bpPhenotype === 'stage2_3_hypertension') {
     // Usually 2 medications
     profile.antihypertensives.push({
@@ -298,8 +286,7 @@ export function generateMedicationProfile(
       dosage: [10, 20][Math.floor(random() * 2)],
       unit: 'mg',
       started_day: 0,
-      effects: [],
-    });
+      effects: []});
     if (random() < 0.7) {
       profile.antihypertensives.push({
         class: 'diuretic',
@@ -307,8 +294,7 @@ export function generateMedicationProfile(
         dosage: [12.5, 25][Math.floor(random() * 2)],
         unit: 'mg',
         started_day: 0,
-        effects: [],
-      });
+        effects: []});
     }
   } else if (bpPhenotype === 'resistant_hypertension') {
     // 3+ medications
@@ -328,8 +314,7 @@ export function generateMedicationProfile(
         dosage: [500, 1000, 1500, 2000][Math.floor(random() * 4)],
         unit: 'mg',
         started_day: 0,
-        effects: [],
-      });
+        effects: []});
     }
     if (random() < 0.3) {
       profile.glucose_lowering.push({
@@ -338,8 +323,7 @@ export function generateMedicationProfile(
         dosage: random() < 0.5 ? 5 : 20,
         unit: random() < 0.5 ? 'mg' : 'units',
         started_day: 0,
-        effects: [],
-      });
+        effects: []});
     }
   }
 
@@ -351,8 +335,7 @@ export function generateMedicationProfile(
       dosage: [10, 20, 40][Math.floor(random() * 3)],
       unit: 'mg',
       started_day: 0,
-      effects: [],
-    });
+      effects: []});
   }
 
   return profile;

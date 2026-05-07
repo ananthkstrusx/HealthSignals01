@@ -50,8 +50,7 @@ export const usePHIStorageConsent = (userId?: string): PHIStorageConsent => {
       toast({
         title: 'Error',
         description: 'User not authenticated',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -60,8 +59,7 @@ export const usePHIStorageConsent = (userId?: string): PHIStorageConsent => {
         .from('profiles')
         .update({
           phi_local_storage_consent: true,
-          phi_storage_consent_date: new Date().toISOString(),
-        })
+          phi_storage_consent_date: new Date().toISOString()})
         .eq('id', userId);
 
       if (error) throw error;
@@ -76,21 +74,17 @@ export const usePHIStorageConsent = (userId?: string): PHIStorageConsent => {
         resource_type: 'local_storage',
         details: {
           timestamp: new Date().toISOString(),
-          consent_type: 'phi_local_storage',
-        },
-      });
+          consent_type: 'phi_local_storage'}});
 
       toast({
         title: 'Consent Granted',
-        description: 'Local caching enabled. Your health data will be encrypted and stored for offline access.',
-      });
+        description: 'Local caching enabled. Your health data will be encrypted and stored for offline access.'});
     } catch (error) {
       console.error('Error granting PHI storage consent:', error);
       toast({
         title: 'Error',
         description: 'Failed to save consent preference',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 
@@ -102,8 +96,7 @@ export const usePHIStorageConsent = (userId?: string): PHIStorageConsent => {
       const { error } = await supabase
         .from('profiles')
         .update({
-          phi_local_storage_consent: false,
-        })
+          phi_local_storage_consent: false})
         .eq('id', userId);
 
       if (error) throw error;
@@ -121,21 +114,17 @@ export const usePHIStorageConsent = (userId?: string): PHIStorageConsent => {
         resource_type: 'local_storage',
         details: {
           timestamp: new Date().toISOString(),
-          consent_type: 'phi_local_storage',
-        },
-      });
+          consent_type: 'phi_local_storage'}});
 
       toast({
         title: 'Consent Revoked',
-        description: 'Local caching disabled. All cached data has been cleared.',
-      });
+        description: 'Local caching disabled. All cached data has been cleared.'});
     } catch (error) {
       console.error('Error revoking PHI storage consent:', error);
       toast({
         title: 'Error',
         description: 'Failed to revoke consent',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 
@@ -149,6 +138,5 @@ export const usePHIStorageConsent = (userId?: string): PHIStorageConsent => {
     showConsentDialog,
     grantConsent,
     revokeConsent,
-    checkConsent,
-  };
+    checkConsent};
 };

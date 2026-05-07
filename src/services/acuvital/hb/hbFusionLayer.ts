@@ -38,8 +38,7 @@ const POPULATION_NORMS = {
   // recovery
   overnightRecoverySlope: { mean: 0, std: 1 },
   restlessnessIndex: { mean: 0, std: 1 },
-  sleepEfficiencyProxy: { mean: 0, std: 1 },
-};
+  sleepEfficiencyProxy: { mean: 0, std: 1 }};
 
 type NormKey = keyof typeof POPULATION_NORMS;
 
@@ -114,6 +113,5 @@ export function fuseHbFeatures(
     normalizedFeatures,
     normalizationMethod: usePersonal ? 'personal' : 'population',
     temporalWindow: 'short', // single scan = short window
-    featureCount: normalizedFeatures.length,
-  };
+    featureCount: normalizedFeatures.length};
 }

@@ -39,8 +39,7 @@ const MedicationForm: React.FC<MedicationFormProps> = ({
       start_date: initialData?.start_date || today,
       end_date: initialData?.end_date || '',
       active: initialData?.active !== undefined ? initialData.active : true,
-      notes: initialData?.notes || '',
-    }
+      notes: initialData?.notes || ''}
   });
   
   const handleFormSubmit = (data: any) => {

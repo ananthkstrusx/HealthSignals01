@@ -107,9 +107,7 @@ class NCECoefficientDerivationServiceImpl {
       validation: {
         coefficientStability: stability,
         crossValidationScore: crossValScore,
-        sampleCoverage: this.computeSampleCoverage(records),
-      },
-    };
+        sampleCoverage: this.computeSampleCoverage(records)}};
   }
 
   /**
@@ -230,8 +228,7 @@ class NCECoefficientDerivationServiceImpl {
       face: faceCorr / total,
       eye: eyeCorr / total,
       physio: physioCorr / total,
-      eeg: eegCorr / total,
-    };
+      eeg: eegCorr / total};
   }
 
   /**
@@ -275,8 +272,7 @@ class NCECoefficientDerivationServiceImpl {
         neuro_risk: 0.08,
         seizure_risk: 0.05,
         decline_risk: 0.05,
-        emotional_stability: 0.10,
-      };
+        emotional_stability: 0.10};
     }
 
     // Compute optimal alpha from state autocorrelation
@@ -308,8 +304,7 @@ class NCECoefficientDerivationServiceImpl {
       ...alphas,
       seizure_risk: 0.05,
       decline_risk: 0.05,
-      emotional_stability: 0.10,
-    };
+      emotional_stability: 0.10};
   }
 
   /**
@@ -344,19 +339,15 @@ class NCECoefficientDerivationServiceImpl {
     return {
       deltaAlpha: {
         normal: percentile(normalDA, 0.75),
-        risk: percentile(riskDA, 0.25),
-      },
+        risk: percentile(riskDA, 0.25)},
       thetaAlpha: {
         normalMin: percentile(thetaAlphaRatios.filter(r => !r.risk).map(r => r.ratio), 0.1),
         normalMax: percentile(thetaAlphaRatios.filter(r => !r.risk).map(r => r.ratio), 0.9),
-        risk: percentile(thetaAlphaRatios.filter(r => r.risk).map(r => r.ratio), 0.25),
-      },
+        risk: percentile(thetaAlphaRatios.filter(r => r.risk).map(r => r.ratio), 0.25)},
       alphaBeta: {
         normalMin: percentile(alphaBetaRatios.filter(r => !r.risk).map(r => r.ratio), 0.1),
         normalMax: percentile(alphaBetaRatios.filter(r => !r.risk).map(r => r.ratio), 0.9),
-        risk: percentile(alphaBetaRatios.filter(r => r.risk).map(r => r.ratio), 0.75),
-      },
-    };
+        risk: percentile(alphaBetaRatios.filter(r => r.risk).map(r => r.ratio), 0.75)}};
   }
 
   /**
@@ -387,8 +378,7 @@ class NCECoefficientDerivationServiceImpl {
       fatigue: rec.behavioralSignals.blink_rate / 50,
       attention: rec.behavioralSignals.gaze_stability,
       cognitive_load: (rec.behavioralSignals.pupil_diameter - 2) / 6,
-      neuro_risk: 1 - rec.behavioralSignals.expression_variability,
-    };
+      neuro_risk: 1 - rec.behavioralSignals.expression_variability};
   }
 
   private checkCoefficientStability(face: number[][], eye: number[][], physio: number[][]): number {

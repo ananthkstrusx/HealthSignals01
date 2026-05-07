@@ -75,8 +75,7 @@ export const useMeasurements = (timeframe?: TimeframeFilter) => {
       toast({
         title: "Error",
         description: `Failed to fetch measurements: ${error.message}`,
-        variant: "destructive",
-      });
+        variant: "destructive"});
     } finally {
       setIsLoading(false);
     }
@@ -100,15 +99,13 @@ export const useMeasurements = (timeframe?: TimeframeFilter) => {
       const { error } = await supabase.from('body_measurements').insert({
         ...formData,
         bmi,
-        user_id: user.user.id,
-      });
+        user_id: user.user.id});
       
       if (error) throw error;
       
       toast({
         title: "Success",
-        description: "Measurements saved successfully",
-      });
+        description: "Measurements saved successfully"});
       
       fetchMeasurements(); // Refresh the list
       return true;
@@ -117,8 +114,7 @@ export const useMeasurements = (timeframe?: TimeframeFilter) => {
       toast({
         title: "Error",
         description: `Failed to save measurements: ${error.message}`,
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return false;
     } finally {
       setIsLoading(false);

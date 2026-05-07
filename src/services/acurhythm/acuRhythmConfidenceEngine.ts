@@ -13,8 +13,7 @@ import {
   type SignalQuality,
   type RhythmState,
   type IBIDataPoint,
-  type WaveformPoint,
-} from '@/components/acurhythm/types';
+  type WaveformPoint} from '@/components/acurhythm/types';
 import { coefficientLoaderService } from '@/services/acuvital/CoefficientLoaderService';
 import type { RhythmCoefficients } from '@/services/acuvital/syntheticPipeline/SyntheticToCoefficientsService';
 
@@ -112,8 +111,7 @@ function generateIBISeries(rhythmState: RhythmState): IBIDataPoint[] {
     points.push({
       time: i * 5,
       ibi: Math.round(baseIBI + jitter),
-      irregular,
-    });
+      irregular});
   }
   return points;
 }
@@ -200,6 +198,5 @@ export function generateResultFromScanData(
     afibRiskLevel: getAfibRiskLevel(afibRiskScore),
     ibiSeries: generateIBISeries(rhythmState),
     waveformData: generateWaveform(rhythmState),
-    timestamp: timestamp || new Date().toISOString(),
-  };
+    timestamp: timestamp || new Date().toISOString()};
 }

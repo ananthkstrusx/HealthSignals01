@@ -82,8 +82,7 @@ const PARAMETER_THRESHOLDS: Record<TPGParameter, ParameterThresholds> = {
   diastolicBP: {
     maxDeltaPerHour: 10,   // mmHg/hr
     hardDeltaPerHour: 18,  // mmHg/hr
-  },
-};
+  }};
 
 const TRAJECTORY_CONFIDENCE_BYPASS_THRESHOLD = 0.50;
 const PSNR_SOFT_GATE_THRESHOLD = 0.60; // PSNR level below which soft violations trigger
@@ -116,8 +115,7 @@ function gateParameter(
       maxDeltaUsed,
       hardDeltaUsed,
       requiresEBRAIndeterminate: false,
-      requiresReScan: false,
-    };
+      requiresReScan: false};
   }
 
   // ── Rule 3 (checked first): Hard violation overrides all ────────────────
@@ -133,8 +131,7 @@ function gateParameter(
       maxDeltaUsed,
       hardDeltaUsed,
       requiresEBRAIndeterminate: true,
-      requiresReScan: true,
-    };
+      requiresReScan: true};
   }
 
   // ── Rule 2: Soft violation — only when PSNR is also poor ────────────────
@@ -151,8 +148,7 @@ function gateParameter(
       maxDeltaUsed,
       hardDeltaUsed,
       requiresEBRAIndeterminate: false,
-      requiresReScan: false,
-    };
+      requiresReScan: false};
   }
 
   // ── Pass ─────────────────────────────────────────────────────────────────
@@ -166,8 +162,7 @@ function gateParameter(
     maxDeltaUsed,
     hardDeltaUsed,
     requiresEBRAIndeterminate: false,
-    requiresReScan: false,
-  };
+    requiresReScan: false};
 }
 
 // ─── Main API ─────────────────────────────────────────────────────────────────
@@ -216,17 +211,14 @@ export function runTrajectoryPlausibilityGate(input: TPGInput): TPGResult {
     violations: results.filter((r) => r.decision !== 'pass' && r.decision !== 'bypassed').map((r) => ({
       parameter: r.parameter,
       decision: r.decision,
-      delta: r.absoluteDelta.toFixed(1),
-    })),
-  });
+      delta: r.absoluteDelta.toFixed(1)}))});
 
   return {
     parameters: results,
     hasHardViolation,
     hasSoftViolation,
     allBypassed,
-    passes,
-  };
+    passes};
 }
 
 /**
@@ -261,9 +253,7 @@ export function buildTPGInputFromPhysioTrace(
       trajectory: {
         trajectoryMedian: hrBandAnalysis.hrMedian,
         iqr: hrBandAnalysis.hrIQR ?? 10,
-        trajectoryConfidence: hrBandAnalysis.trajectoryConfidence ?? 0,
-      },
-    };
+        trajectoryConfidence: hrBandAnalysis.trajectoryConfidence ?? 0}};
   }
 
   if (currentValues?.systolicBP !== undefined && bpBandAnalysis?.systolicMedian !== undefined) {
@@ -272,9 +262,7 @@ export function buildTPGInputFromPhysioTrace(
       trajectory: {
         trajectoryMedian: bpBandAnalysis.systolicMedian,
         iqr: bpBandAnalysis.systolicIQR ?? 10,
-        trajectoryConfidence: bpBandAnalysis.trajectoryConfidence ?? 0,
-      },
-    };
+        trajectoryConfidence: bpBandAnalysis.trajectoryConfidence ?? 0}};
   }
 
   if (currentValues?.diastolicBP !== undefined && bpBandAnalysis?.diastolicMedian !== undefined) {
@@ -283,9 +271,7 @@ export function buildTPGInputFromPhysioTrace(
       trajectory: {
         trajectoryMedian: bpBandAnalysis.diastolicMedian,
         iqr: bpBandAnalysis.diastolicIQR ?? 8,
-        trajectoryConfidence: bpBandAnalysis.trajectoryConfidence ?? 0,
-      },
-    };
+        trajectoryConfidence: bpBandAnalysis.trajectoryConfidence ?? 0}};
   }
 
   return tpgInput;

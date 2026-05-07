@@ -45,8 +45,7 @@ export const SecurityMonitor: React.FC = () => {
       if (data.violations.length === 0) {
         toast({
           title: "Security Scan Passed",
-          description: "No security violations detected",
-        });
+          description: "No security violations detected"});
       } else {
         toast({
           title: "Security Issues Detected",
@@ -77,8 +76,7 @@ export const SecurityMonitor: React.FC = () => {
 
       toast({
         title: "Security Issues Fixed",
-        description: `Secured ${data.result.tables_processed} tables`,
-      });
+        description: `Secured ${data.result.tables_processed} tables`});
 
       // Re-run scan to verify fixes
       await runSecurityScan();

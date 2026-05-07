@@ -59,9 +59,7 @@ function createIsolatedAuthClient() {
       persistSession: false,
       autoRefreshToken: false,
       detectSessionInUrl: false,
-      flowType: 'pkce',
-    },
-  });
+      flowType: 'pkce'}});
 }
 
 async function resetLocalAuthState() {
@@ -92,8 +90,7 @@ async function directSignInWithIsolatedClient(email: string, password: string): 
   const isolatedClient = createIsolatedAuthClient();
   const { data, error } = await isolatedClient.auth.signInWithPassword({
     email: email.trim().toLowerCase(),
-    password,
-  });
+    password});
 
   if (error) {
     const errorMessage = error.message && error.message !== '{}' ? error.message : 'Authentication service error';
@@ -112,8 +109,7 @@ async function directSignInWithIsolatedClient(email: string, password: string): 
 
   const { error: sessionError } = await supabase.auth.setSession({
     access_token: data.session.access_token,
-    refresh_token: data.session.refresh_token,
-  });
+    refresh_token: data.session.refresh_token});
 
   if (sessionError) {
     secureLog.error('AuthService: Error setting main client session from isolated auth', { errorType: sessionError.name });
@@ -177,8 +173,7 @@ export const authService = {
           const sess = (winner as any).response.session;
           const { error: sessionError } = await supabase.auth.setSession({
             access_token: sess.access_token,
-            refresh_token: sess.refresh_token,
-          });
+            refresh_token: sess.refresh_token});
           if (sessionError) throw sessionError;
         }
         // Direct path already sets session internally via setSession
@@ -194,8 +189,7 @@ export const authService = {
             const sess = (r.value as any).response.session;
             await supabase.auth.setSession({
               access_token: sess.access_token,
-              refresh_token: sess.refresh_token,
-            });
+              refresh_token: sess.refresh_token});
           }
           secureLog.info(`AuthService: Sign in succeeded via ${r.value.source} path (after allSettled)`);
           return true;
@@ -232,8 +226,7 @@ export const authService = {
 
     try {
       const { error } = await supabase.auth.updateUser({
-        data: { avatar_url: imageUrl },
-      });
+        data: { avatar_url: imageUrl }});
 
       if (error) {
         secureLog.error('Error updating user profile image', { errorType: error.name });
@@ -245,5 +238,4 @@ export const authService = {
       secureLog.error('Unexpected error updating profile image', { errorType: error?.name });
       return false;
     }
-  },
-};
+  }};

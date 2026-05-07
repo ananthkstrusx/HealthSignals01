@@ -11,16 +11,14 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-  DialogFooter,
-} from '@/components/ui/dialog';
+  DialogFooter} from '@/components/ui/dialog';
 import {
   Form,
   FormControl,
   FormField,
   FormItem,
   FormLabel,
-  FormMessage,
-} from '@/components/ui/form';
+  FormMessage} from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import {
@@ -28,15 +26,13 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+  SelectValue} from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { Calendar } from '@/components/ui/calendar';
 import {
   Popover,
   PopoverContent,
-  PopoverTrigger,
-} from '@/components/ui/popover';
+  PopoverTrigger} from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
@@ -50,8 +46,7 @@ const formSchema = z.object({
   reaction: z.string().optional(),
   manufacturer: z.string().optional(),
   lotNumber: z.string().optional(),
-  notes: z.string().optional(),
-});
+  notes: z.string().optional()});
 
 type FormValues = z.infer<typeof formSchema>;
 
@@ -64,8 +59,7 @@ interface ImmunizationFormProps {
 const ImmunizationForm: React.FC<ImmunizationFormProps> = ({
   isOpen,
   onClose,
-  onSuccess,
-}) => {
+  onSuccess}) => {
   const { user } = useAuth();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -78,9 +72,7 @@ const ImmunizationForm: React.FC<ImmunizationFormProps> = ({
       reaction: '',
       manufacturer: '',
       lotNumber: '',
-      notes: '',
-    },
-  });
+      notes: ''}});
 
   const onSubmit = async (data: FormValues) => {
     if (!user) {

@@ -50,8 +50,7 @@ export const TwinSphereDashboard = ({
   confidence,
   lastUpdated,
   stabilityState: overrideStabilityState,
-  className,
-}: TwinSphereDashboardProps) => {
+  className}: TwinSphereDashboardProps) => {
   const freshness = useTwinFreshness(lastUpdated);
   
   const stabilityState = useMemo(() => {

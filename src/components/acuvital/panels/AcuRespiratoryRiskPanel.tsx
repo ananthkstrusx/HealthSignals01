@@ -58,37 +58,31 @@ const RESPIRATORY_STATUS_CONFIG: Record<RespiratoryStatus, RespiratoryStatusConf
     bgClass: 'bg-green-50 dark:bg-green-900/20',
     textClass: 'text-green-700 dark:text-green-400',
     borderClass: 'border-green-200 dark:border-green-800',
-    trend: 'stable',
-  },
+    trend: 'stable'},
   'Uneven': {
     label: 'Uneven',
     bgClass: 'bg-yellow-50 dark:bg-yellow-900/20',
     textClass: 'text-yellow-700 dark:text-yellow-400',
     borderClass: 'border-yellow-200 dark:border-yellow-800',
-    trend: 'up',
-  },
+    trend: 'up'},
   'Labored': {
     label: 'Labored',
     bgClass: 'bg-orange-50 dark:bg-orange-900/20',
     textClass: 'text-orange-700 dark:text-orange-400',
     borderClass: 'border-orange-200 dark:border-orange-800',
-    trend: 'up',
-  },
+    trend: 'up'},
   'Irregular': {
     label: 'Irregular',
     bgClass: 'bg-red-50 dark:bg-red-900/20',
     textClass: 'text-red-700 dark:text-red-400',
     borderClass: 'border-red-200 dark:border-red-800',
-    trend: 'down',
-  },
+    trend: 'down'},
   'Awaiting Data': {
     label: 'Awaiting Data',
     bgClass: 'bg-muted/50',
     textClass: 'text-muted-foreground',
     borderClass: 'border-muted',
-    trend: 'none',
-  },
-};
+    trend: 'none'}};
 
 function getTrendIcon(trend: 'up' | 'down' | 'stable' | 'none') {
   switch (trend) {
@@ -130,8 +124,7 @@ export function AcuRespiratoryRiskPanel({ userId }: AcuRespiratoryRiskPanelProps
     const DEFAULT_STATUSES: Record<string, RespiratoryStatus> = {
       'respiratory_rate': 'Smooth',
       'respiratory_effort': 'Smooth',
-      'cardio_respiratory_coupling': 'Smooth',
-    };
+      'cardio_respiratory_coupling': 'Smooth'};
 
     return RESPIRATORY_METRICS.map(metric => {
       const anchor = getAnchor(metric.id);
@@ -165,8 +158,7 @@ export function AcuRespiratoryRiskPanel({ userId }: AcuRespiratoryRiskPanelProps
         ...metric,
         isCalibrated,
         status,
-        config,
-      };
+        config};
     });
   }, [getAnchor]);
 

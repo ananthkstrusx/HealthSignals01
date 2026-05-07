@@ -17,8 +17,7 @@ export const ChaseStyleLoginOptions: React.FC<ChaseStyleLoginOptionsProps> = ({
   biometricTypeName,
   onBiometricClick,
   onPasswordClick,
-  showSetupMode = false,
-}) => {
+  showSetupMode = false}) => {
   const platform = getBiometricPlatform();
   
   // Determine the label based on platform

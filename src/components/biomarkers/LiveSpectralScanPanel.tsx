@@ -1,3 +1,4 @@
+// @deprecated UnifiedCameraProvider migration
 
 import React, { useState, useRef, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -11,6 +12,7 @@ import { useToast } from '@/components/ui/use-toast';
 import BiomarkerCards from './forecura/BiomarkerCards';
 import { ScanInterface } from './forecura/ScanInterface';
 import { generateRefinedBiomarkers, type CalibrationVector } from './forecura/utils/refinedBiomarkerCalc';
+import { useUnifiedCamera } from '@/camera/useUnifiedCamera';
 
 interface LiveOdValues {
   R: number[];
@@ -29,6 +31,8 @@ interface BiomarkerCard {
 }
 
 const LiveSpectralScanPanel: React.FC = () => {
+  const { acquireCameraStream } = useUnifiedCamera();
+
   const { user } = useAuth();
   const { toast } = useToast();
   
@@ -56,7 +60,7 @@ const LiveSpectralScanPanel: React.FC = () => {
   const initializeCamera = async () => {
     try {
       setCameraError(null);
-      const stream = await navigator.mediaDevices.getUserMedia({
+      const stream = await acquireCameraStream({
         video: {
           width: { ideal: 640 },
           height: { ideal: 480 },
@@ -70,8 +74,7 @@ const LiveSpectralScanPanel: React.FC = () => {
         
         toast({
           title: "Camera Active",
-          description: "Real spectral scanning ready - REAL DATA ONLY mode enabled",
-        });
+          description: "Real spectral scanning ready - REAL DATA ONLY mode enabled"});
       }
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Unknown camera error';
@@ -181,8 +184,7 @@ const LiveSpectralScanPanel: React.FC = () => {
     
     toast({
       title: "Real Spectral Scan Started",
-      description: `${SCAN_DURATION}s scan in progress - REAL DATA collection`,
-    });
+      description: `${SCAN_DURATION}s scan in progress - REAL DATA collection`});
     
     // Start frame processing interval
     const frameInterval = setInterval(processVideoFrame, 1000 / FRAME_RATE);
@@ -248,8 +250,7 @@ const LiveSpectralScanPanel: React.FC = () => {
     
     toast({
       title: "Real Scan Complete",
-      description: `${biomarkerCards.length} biomarkers extracted from real spectral data`,
-    });
+      description: `${biomarkerCards.length} biomarkers extracted from real spectral data`});
   };
 
   // Stop scan
@@ -260,8 +261,7 @@ const LiveSpectralScanPanel: React.FC = () => {
     
     toast({
       title: "Scan Stopped",
-      description: "Real spectral scan terminated",
-    });
+      description: "Real spectral scan terminated"});
   };
 
   // Cleanup on unmount

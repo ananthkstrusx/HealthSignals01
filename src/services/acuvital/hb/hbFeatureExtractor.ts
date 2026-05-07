@@ -16,8 +16,7 @@ import type {
   HbPerfusionFeatures,
   HbCardioRespiratoryFeatures,
   HbHrvFeatures,
-  HbRecoveryFeatures,
-} from './hbTypes';
+  HbRecoveryFeatures} from './hbTypes';
 
 // ============================================================================
 // HELPERS
@@ -115,8 +114,7 @@ function extractOpticalFeatures(input: EstimationInput): HbOpticalFeatures {
     pulseWidth,
     riseTime,
     areaUnderPulse,
-    dicroticNotchDepth,
-  };
+    dicroticNotchDepth};
 }
 
 // ============================================================================
@@ -142,8 +140,7 @@ function extractPerfusionFeatures(input: EstimationInput): HbPerfusionFeatures {
   return {
     perfusionIndex: Math.min(perfusionIndex, 20), // cap at physiological max
     pulseVariability,
-    peripheralStability,
-  };
+    peripheralStability};
 }
 
 // ============================================================================
@@ -194,8 +191,7 @@ function extractCardioRespiratoryFeatures(input: EstimationInput): HbCardioRespi
   return {
     rsaStrength: Math.min(rsaStrength, 1),
     hrRrCouplingStrength: Math.min(hrRrCouplingStrength, 1),
-    breathToPulseRatio,
-  };
+    breathToPulseRatio};
 }
 
 // ============================================================================
@@ -274,6 +270,5 @@ export function extractHbFeatures(input: EstimationInput): HbFeatureVector {
     cardioRespiratory: extractCardioRespiratoryFeatures(input),
     hrv: extractHrvFeatures(input),
     recovery: extractRecoveryFeatures(input),
-    timestamp: new Date().toISOString(),
-  };
+    timestamp: new Date().toISOString()};
 }

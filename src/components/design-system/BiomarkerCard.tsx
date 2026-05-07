@@ -6,8 +6,7 @@ import { TrendingUp, TrendingDown, Minus, Sparkles, Info } from 'lucide-react';
 import {
   Tooltip,
   TooltipContent,
-  TooltipTrigger,
-} from '@/components/ui/tooltip';
+  TooltipTrigger} from '@/components/ui/tooltip';
 
 export type TrendDirection = 'up' | 'down' | 'stable';
 
@@ -35,8 +34,7 @@ export interface BiomarkerCardProps {
 const trendIcons: Record<TrendDirection, React.ElementType> = {
   up: TrendingUp,
   down: TrendingDown,
-  stable: Minus,
-};
+  stable: Minus};
 
 export function BiomarkerCard({
   name,
@@ -49,8 +47,7 @@ export function BiomarkerCard({
   confidence,
   explanation,
   className,
-  compact = false,
-}: BiomarkerCardProps) {
+  compact = false}: BiomarkerCardProps) {
   const TrendIcon = trend ? trendIcons[trend] : null;
   const numericValue = typeof value === 'number' ? value : parseFloat(value);
 
@@ -143,8 +140,7 @@ export function BiomarkerCard({
                 className="absolute h-full bg-success/20"
                 style={{
                   left: `${((range.optimalMin - range.min) / (range.max - range.min)) * 100}%`,
-                  width: `${((range.optimalMax - range.optimalMin) / (range.max - range.min)) * 100}%`,
-                }}
+                  width: `${((range.optimalMax - range.optimalMin) / (range.max - range.min)) * 100}%`}}
               />
             )}
             

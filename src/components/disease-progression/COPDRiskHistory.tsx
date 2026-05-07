@@ -108,8 +108,7 @@ const COPDRiskHistory: React.FC = () => {
 
       toast({
         title: "Assessment Generated",
-        description: "New COPD risk assessment has been generated successfully",
-      });
+        description: "New COPD risk assessment has been generated successfully"});
 
       // Refresh the history
       await fetchRiskHistory();

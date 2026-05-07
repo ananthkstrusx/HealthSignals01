@@ -84,8 +84,7 @@ export function SpectraSensePanelRenderer({
   isFamilyMember,
   isNurse,
   canAccessCameraManagement,
-  canAccessAlerts,
-}: SpectraSensePanelRendererProps) {
+  canAccessAlerts}: SpectraSensePanelRendererProps) {
   switch (activePanel) {
     case 'vitals':
       return <VitalsPanel />;

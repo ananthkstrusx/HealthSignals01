@@ -94,8 +94,7 @@ export const MLCalibrationPanel: React.FC<MLCalibrationPanelProps> = ({
       if (success) {
         toast({
           title: 'Calibration Added',
-          description: 'ML model is being fine-tuned with your data. Future readings will be more accurate.',
-        });
+          description: 'ML model is being fine-tuned with your data. Future readings will be more accurate.'});
         setActualValues({ systolicBP: '', diastolicBP: '', heartRate: '' });
       } else {
         throw new Error('Failed to add calibration data');

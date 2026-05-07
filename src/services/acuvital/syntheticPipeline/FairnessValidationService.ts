@@ -27,8 +27,7 @@ import {
   DataSplit,
   PipelineValidationResult,
   VALIDATION_CONSTRAINTS,
-  FAIRNESS_THRESHOLDS,
-} from '@/types/syntheticPipelineTypes';
+  FAIRNESS_THRESHOLDS} from '@/types/syntheticPipelineTypes';
 
 /**
  * SECTION 7 COMPLIANT: HR Feature Weighting
@@ -43,8 +42,7 @@ export const HR_FEATURE_WEIGHTS = {
   
   // Amplitude features (MUST be ≤ 40%) - Total: 30%
   signalAmplitude: 0.15,
-  snr: 0.15,
-} as const;
+  snr: 0.15} as const;
 
 // Validate weights sum to 1.0 and timing ≥ 60%
 const timingTotal = HR_FEATURE_WEIGHTS.peakTiming + HR_FEATURE_WEIGHTS.rhythmRegularity + HR_FEATURE_WEIGHTS.ibiConsistency;
@@ -136,8 +134,7 @@ export class FairnessValidationService {
       maxDBPErrorDelta,
       bpFairnessPassedWithinThreshold,
       allDeltasWithinThreshold,
-      pipelineFailedOnViolation: !allDeltasWithinThreshold,
-    };
+      pipelineFailedOnViolation: !allDeltasWithinThreshold};
   }
 
   /**
@@ -174,11 +171,9 @@ export class FairnessValidationService {
         darkSkin: darkSkinCount,
         highBMI: highBMICount,
         arrhythmias: arrhythmiaCount,
-        lowLight: lowLightCount,
-      },
+        lowLight: lowLightCount},
       identityLeakageChecked: true,
-      noLeakageConfirmed: true,
-    };
+      noLeakageConfirmed: true};
   }
 
   /**
@@ -236,14 +231,12 @@ export class FairnessValidationService {
       allConstraintsSatisfied,
       fairnessPassedWithinThreshold,
       exportAllowed,
-      exportAbortReason: exportAllowed ? undefined : errors.join('; '),
-    };
+      exportAbortReason: exportAllowed ? undefined : errors.join('; ')};
   }
 
   private groupByFitzpatrick(data: FairnessValidationInput[]): Record<FitzpatrickType, FairnessValidationInput[]> {
     const grouped: Record<FitzpatrickType, FairnessValidationInput[]> = {
-      I: [], II: [], III: [], IV: [], V: [], VI: [],
-    };
+      I: [], II: [], III: [], IV: [], V: [], VI: []};
     
     for (const item of data) {
       grouped[item.individual.fitzpatrick].push(item);
@@ -254,8 +247,7 @@ export class FairnessValidationService {
 
   private groupByRegion(data: FairnessValidationInput[]): Record<SyntheticRegion, FairnessValidationInput[]> {
     const grouped: Record<SyntheticRegion, FairnessValidationInput[]> = {
-      US: [], India: [], SE_Asia: [], Middle_East: [], Israel: [], Mixed: [],
-    };
+      US: [], India: [], SE_Asia: [], Middle_East: [], Israel: [], Mixed: []};
     
     for (const item of data) {
       grouped[item.individual.region].push(item);
@@ -266,8 +258,7 @@ export class FairnessValidationService {
 
   private groupByGender(data: FairnessValidationInput[]): Record<BiologicalSex, FairnessValidationInput[]> {
     const grouped: Record<BiologicalSex, FairnessValidationInput[]> = {
-      male: [], female: [],
-    };
+      male: [], female: []};
     
     for (const item of data) {
       grouped[item.individual.sex].push(item);
@@ -326,8 +317,7 @@ export class FairnessValidationService {
         sbpError: 0,
         dbpError: 0,
         lowConfidenceFrequency: 0,
-        confidenceDistribution: { high: 0, medium: 0, low: 0 },
-      };
+        confidenceDistribution: { high: 0, medium: 0, low: 0 }};
     }
     
     // Calculate HR errors
@@ -397,9 +387,7 @@ export class FairnessValidationService {
       confidenceDistribution: {
         high: highConfCount / total,
         medium: medConfCount / total,
-        low: lowConfCount / total,
-      },
-    };
+        low: lowConfCount / total}};
   }
 
   /**

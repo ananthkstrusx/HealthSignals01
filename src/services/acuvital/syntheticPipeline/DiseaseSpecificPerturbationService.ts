@@ -17,8 +17,7 @@ import type {
   ECGGroundTruth,
   RPPGSynthesisOutput,
   BPVascularData,
-  CircadianTimeSeries,
-} from '@/types/syntheticPipelineTypes';
+  CircadianTimeSeries} from '@/types/syntheticPipelineTypes';
 import { DISEASE_NOISE_PROFILES } from '@/types/syntheticPipelineTypes';
 
 // ═══════════════════════════════════════════════════════════════
@@ -37,8 +36,7 @@ const PHYSIOLOGICAL_CLAMPS = {
   rrMin: 6,
   rrMax: 40,
   sqiMin: 0,
-  sqiMax: 1,
-} as const;
+  sqiMax: 1} as const;
 
 // ═══════════════════════════════════════════════════════════════
 // Disease Perturbation Result Types
@@ -132,8 +130,7 @@ export class DiseaseSpecificPerturbationService {
       neuro: this.computeNeuroPerturbation(profiles, rng),
       physiotrace: this.computePhysioTracePerturbation(profiles),
       conditionsApplied: conditions,
-      comorbidityCount: conditions.length,
-    };
+      comorbidityCount: conditions.length};
   }
 
   /**
@@ -375,8 +372,7 @@ export class DiseaseSpecificPerturbationService {
   private computePhysioTracePerturbation(profiles: readonly DiseaseNoiseProfile[]): PhysioTracePerturbationResult {
     // Priority: erratic > acute_dip > declining > slow_drift > stable_low > stable
     const priorities: Record<string, number> = {
-      erratic: 6, acute_dip: 5, declining: 4, slow_drift: 3, stable_low: 2, stable: 1,
-    };
+      erratic: 6, acute_dip: 5, declining: 4, slow_drift: 3, stable_low: 2, stable: 1};
     
     let bestBias: DiseaseNoiseProfile['physiotrace']['trajectoryBias'] = 'stable';
     let bestPriority = 0;
@@ -406,8 +402,7 @@ export class DiseaseSpecificPerturbationService {
       neuro: { stressScale: 1, tremorScale: 0 },
       physiotrace: { trajectoryBias: 'stable' },
       conditionsApplied: [],
-      comorbidityCount: 0,
-    };
+      comorbidityCount: 0};
   }
 
   private clamp(value: number, min: number, max: number): number {

@@ -30,8 +30,7 @@ export const useRadiology = () => {
       toast({
         title: "Error",
         description: "Failed to load radiology tests",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     } finally {
       setIsLoading(false);
     }
@@ -46,8 +45,7 @@ export const useRadiology = () => {
       if (result) {
         toast({
           title: "Success",
-          description: "Radiology test added successfully",
-        });
+          description: "Radiology test added successfully"});
         
         // Refresh the tests
         loadRadiologyTests();
@@ -60,8 +58,7 @@ export const useRadiology = () => {
       toast({
         title: "Error",
         description: "Could not add radiology test",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return null;
     }
   };
@@ -73,8 +70,7 @@ export const useRadiology = () => {
       if (result) {
         toast({
           title: "Success",
-          description: "Radiology test updated successfully",
-        });
+          description: "Radiology test updated successfully"});
         
         // Refresh the tests
         loadRadiologyTests();
@@ -87,8 +83,7 @@ export const useRadiology = () => {
       toast({
         title: "Error",
         description: "Could not update radiology test",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return null;
     }
   };
@@ -100,8 +95,7 @@ export const useRadiology = () => {
       if (success) {
         toast({
           title: "Success",
-          description: "Radiology test deleted successfully",
-        });
+          description: "Radiology test deleted successfully"});
         
         // Refresh the tests
         loadRadiologyTests();
@@ -114,8 +108,7 @@ export const useRadiology = () => {
       toast({
         title: "Error",
         description: "Could not delete radiology test",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return false;
     }
   };

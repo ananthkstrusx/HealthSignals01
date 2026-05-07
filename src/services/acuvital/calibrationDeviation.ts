@@ -28,8 +28,7 @@ const DEVIATION_THRESHOLDS: Record<string, number> = {
   ldl_cholesterol: 20,
   hdl_cholesterol: 20,
   triglycerides: 25,
-  hematocrit: 15,
-};
+  hematocrit: 15};
 
 const METRIC_LABELS: Record<string, string> = {
   hemoglobin: 'Hemoglobin',
@@ -40,8 +39,7 @@ const METRIC_LABELS: Record<string, string> = {
   ldl_cholesterol: 'LDL Cholesterol',
   hdl_cholesterol: 'HDL Cholesterol',
   triglycerides: 'Triglycerides',
-  hematocrit: 'Hematocrit',
-};
+  hematocrit: 'Hematocrit'};
 
 const METRIC_UNITS: Record<string, string> = {
   hemoglobin: 'g/dL',
@@ -52,8 +50,7 @@ const METRIC_UNITS: Record<string, string> = {
   ldl_cholesterol: 'mg/dL',
   hdl_cholesterol: 'mg/dL',
   triglycerides: 'mg/dL',
-  hematocrit: '%',
-};
+  hematocrit: '%'};
 
 /**
  * Fetch user's calibration values from acuvital_calibrations table
@@ -137,8 +134,7 @@ export async function checkCalibrationDeviation(
         deviationPercent: Math.round(deviationPercent),
         requiresLabCheck,
         flagMessage: `Deviates ${Math.round(deviationPercent)}% from calibrated value (${calibratedValue.toFixed(1)}). Consider verifying with lab test.`,
-        unit: METRIC_UNITS[metric] || '',
-      });
+        unit: METRIC_UNITS[metric] || ''});
     }
   }
 

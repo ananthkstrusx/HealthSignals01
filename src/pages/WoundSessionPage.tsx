@@ -41,8 +41,7 @@ const WoundSessionPage: React.FC = () => {
     confidence_score: 0.92,
     processing_time_ms: 1850,
     created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
-  };
+    updated_at: new Date().toISOString()};
 
   const mockImageUrl = '/placeholder.svg';
 

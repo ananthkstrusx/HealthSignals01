@@ -73,8 +73,7 @@ export const ConsentAuditLog: React.FC = () => {
       const formattedLogs = logsData.map((log: any) => ({
         ...log,
         senior_profile: profilesData?.find(p => p.id === log.senior_id) || null,
-        caregiver_profile: profilesData?.find(p => p.id === log.caregiver_id) || null,
-      }));
+        caregiver_profile: profilesData?.find(p => p.id === log.caregiver_id) || null}));
 
       setLogs(formattedLogs);
     } catch (error: any) {
@@ -104,8 +103,7 @@ export const ConsentAuditLog: React.FC = () => {
       approved: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200',
       denied: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200',
       revoked: 'bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200',
-      pending: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200',
-    };
+      pending: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200'};
 
     return (
       <Badge className={variants[status] || 'bg-gray-100 text-gray-800'}>

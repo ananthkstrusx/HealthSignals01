@@ -10,8 +10,7 @@ interface MeetingSettingsProps {
 
 export const MeetingSettings: React.FC<MeetingSettingsProps> = ({
   recordingEnabled,
-  transcriptionEnabled,
-}) => {
+  transcriptionEnabled}) => {
   return (
     <div className="flex gap-2 flex-wrap">
       <Badge variant={recordingEnabled ? "default" : "outline"} className="flex items-center gap-1">

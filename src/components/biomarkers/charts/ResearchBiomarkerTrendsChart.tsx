@@ -10,8 +10,7 @@ interface Props {
 
 export const ResearchBiomarkerTrendsChart: React.FC<Props> = ({
   data,
-  biomarkerKey,
-}) => {
+  biomarkerKey}) => {
   const fieldMeta = RESEARCH_BIOMARKER_REFERENCES[biomarkerKey];
 
   if (!fieldMeta) {
@@ -55,8 +54,7 @@ export const ResearchBiomarkerTrendsChart: React.FC<Props> = ({
               value: fieldMeta?.unit ?? "",
               angle: -90,
               position: "insideLeft",
-              style: { textAnchor: "middle" },
-            }}
+              style: { textAnchor: "middle" }}}
             width={38}
           />
           <Tooltip

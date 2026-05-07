@@ -57,10 +57,8 @@ export const useTenantUsers = () => {
         contact_email: p.contact_email,
         organization_id: p.organization_id,
         organization_name: p.organization_id ? orgMap.get(p.organization_id) || null : null,
-        roles: roleMap.get(p.id) || [],
-      })) as TenantUser[];
-    },
-  });
+        roles: roleMap.get(p.id) || []})) as TenantUser[];
+    }});
 
   const transferUsers = async (userIds: string[], targetOrgId: string | null) => {
     setTransferring(true);
@@ -76,23 +74,20 @@ export const useTenantUsers = () => {
         userIds,
         targetOrgId,
         count: userIds.length,
-        timestamp: new Date().toISOString(),
-      });
+        timestamp: new Date().toISOString()});
 
       await queryClient.invalidateQueries({ queryKey: ['tenant-users-all'] });
 
       toast({
         title: 'Transfer Complete',
-        description: `${userIds.length} user(s) transferred successfully.`,
-      });
+        description: `${userIds.length} user(s) transferred successfully.`});
 
       return true;
     } catch (error: any) {
       toast({
         title: 'Transfer Failed',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return false;
     } finally {
       setTransferring(false);

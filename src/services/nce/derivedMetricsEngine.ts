@@ -10,8 +10,7 @@ function band(value: number): BandedValue {
   return {
     value: clamped,
     low: Math.max(0, clamped * 0.9),
-    high: Math.min(1, clamped * 1.1),
-  };
+    high: Math.min(1, clamped * 1.1)};
 }
 
 function vectorVariance(vectors: ZVector[]): number {
@@ -77,6 +76,5 @@ export function computeDerivedMetrics(
     stability: band(stability),
     deviation: band(deviation),
     recovery_rate: band(recoveryRate),
-    variability_signature: band(variability),
-  };
+    variability_signature: band(variability)};
 }

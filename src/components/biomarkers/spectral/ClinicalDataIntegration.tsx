@@ -224,8 +224,7 @@ export const ClinicalDataIntegration: React.FC = () => {
     
     toast({
       title: "Training Complete",
-      description: "ML model has been trained with your clinical data",
-    });
+      description: "ML model has been trained with your clinical data"});
   };
 
   useEffect(() => {

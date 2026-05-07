@@ -1,7 +1,11 @@
+// @deprecated UnifiedCameraProvider migration
 
 import { useRef, useState, useCallback, useEffect } from 'react';
+import { useUnifiedCamera } from '@/camera/useUnifiedCamera';
 
 export const useFacialRecordingCamera = () => {
+  const { acquireCameraStream } = useUnifiedCamera();
+
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
@@ -29,7 +33,7 @@ export const useFacialRecordingCamera = () => {
         audio: false
       };
 
-      const stream = await navigator.mediaDevices.getUserMedia(constraints);
+      const stream = await acquireCameraStream(constraints);
       streamRef.current = stream;
       
       if (videoRef.current) {

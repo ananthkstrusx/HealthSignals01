@@ -61,8 +61,7 @@ export function applyFailSafe(
       showCalibrationRequired: true,
       message: 'Lab baseline required for numeric estimate',
       guidance: 'Upload recent lab results or complete calibration wizard',
-      reason: 'NO_BASELINE',
-    };
+      reason: 'NO_BASELINE'};
   }
   
   // Rule 2: Low signal quality (SQI < 0.3)
@@ -76,8 +75,7 @@ export function applyFailSafe(
       showCalibrationRequired: false,
       message: 'Signal quality insufficient for estimation',
       guidance: 'Ensure proper lighting and face positioning',
-      reason: 'LOW_SIGNAL_QUALITY',
-    };
+      reason: 'LOW_SIGNAL_QUALITY'};
   }
   
   // Rule 3: Invalid value in baseline
@@ -91,8 +89,7 @@ export function applyFailSafe(
       showCalibrationRequired: true,
       message: 'Baseline value is invalid',
       guidance: 'Please recalibrate with valid lab values',
-      reason: 'INVALID_VALUE',
-    };
+      reason: 'INVALID_VALUE'};
   }
   
   // Rule 4: Severely expired baseline (> 365 days)
@@ -106,8 +103,7 @@ export function applyFailSafe(
       showCalibrationRequired: false,
       message: 'Baseline is over 1 year old',
       guidance: 'Please update with recent lab results for accurate estimates',
-      reason: 'EXPIRED_BASELINE',
-    };
+      reason: 'EXPIRED_BASELINE'};
   }
   
   // No fail-safe needed
@@ -118,8 +114,7 @@ export function applyFailSafe(
     showCalibrationRequired: false,
     message: null,
     guidance: null,
-    reason: 'NONE',
-  };
+    reason: 'NONE'};
 }
 
 /**
@@ -135,32 +130,27 @@ export function getFailSafeDisplayMessage(result: FailSafeResult): {
       return {
         title: 'Calibration Required',
         description: 'Upload lab results to enable numeric estimates',
-        actionLabel: 'Calibrate Now',
-      };
+        actionLabel: 'Calibrate Now'};
     case 'LOW_SIGNAL_QUALITY':
       return {
         title: 'Poor Signal Quality',
         description: 'Position your face properly and ensure good lighting',
-        actionLabel: 'Retry Scan',
-      };
+        actionLabel: 'Retry Scan'};
     case 'INVALID_VALUE':
       return {
         title: 'Recalibration Needed',
         description: 'Baseline data is invalid, please recalibrate',
-        actionLabel: 'Recalibrate',
-      };
+        actionLabel: 'Recalibrate'};
     case 'EXPIRED_BASELINE':
       return {
         title: 'Update Recommended',
         description: 'Baseline is outdated, update for better accuracy',
-        actionLabel: 'Update Labs',
-      };
+        actionLabel: 'Update Labs'};
     default:
       return {
         title: 'Ready',
         description: 'System is calibrated and ready',
-        actionLabel: '',
-      };
+        actionLabel: ''};
   }
 }
 
@@ -192,8 +182,7 @@ export function getFailSafeSummary(
     LOW_SIGNAL_QUALITY: [],
     INVALID_VALUE: [],
     EXPIRED_BASELINE: [],
-    NONE: [],
-  };
+    NONE: []};
   
   let totalTriggered = 0;
   

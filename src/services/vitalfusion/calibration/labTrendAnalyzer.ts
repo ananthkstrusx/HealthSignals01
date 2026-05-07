@@ -51,8 +51,7 @@ export async function analyzeLabTrend(
     const dataPoints: TrendDataPoint[] = (anchors || []).map(a => ({
       value: a.anchor_value,
       date: a.source_date,
-      source: a.source_type,
-    }));
+      source: a.source_type}));
 
     if (dataPoints.length < 2) {
       return {
@@ -67,8 +66,7 @@ export async function analyzeLabTrend(
         changePercent: 0,
         velocity: 'none',
         forecast: 'unknown',
-        riskAlert: 'normal',
-      };
+        riskAlert: 'normal'};
     }
 
     const values = dataPoints.map(d => d.value);
@@ -121,8 +119,7 @@ export async function analyzeLabTrend(
       changePercent,
       velocity,
       forecast: trend === 'stable' ? 'stable' : trend === 'rising' ? 'worsening' : 'improving',
-      riskAlert: Math.abs(changePercent) > 20 ? 'warning' : 'normal',
-    };
+      riskAlert: Math.abs(changePercent) > 20 ? 'warning' : 'normal'};
   } catch (error) {
     console.error('Failed to analyze lab trend:', error);
     return {
@@ -137,8 +134,7 @@ export async function analyzeLabTrend(
       changePercent: 0,
       velocity: 'none',
       forecast: 'unknown',
-      riskAlert: 'normal',
-    };
+      riskAlert: 'normal'};
   }
 }
 

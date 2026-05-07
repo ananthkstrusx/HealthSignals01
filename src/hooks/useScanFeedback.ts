@@ -82,8 +82,7 @@ export function useScanFeedback(options: UseScanFeedbackOptions = {}): UseScanFe
         const notificationMap = {
           success: NotificationType.Success,
           warning: NotificationType.Warning,
-          error: NotificationType.Error,
-        };
+          error: NotificationType.Error};
         
         if (isNative) {
           await Haptics.notification({ type: notificationMap[style] });
@@ -93,8 +92,7 @@ export function useScanFeedback(options: UseScanFeedbackOptions = {}): UseScanFe
             const patterns = {
               success: [50, 50, 50],
               warning: [100, 50, 100],
-              error: [200, 100, 200],
-            };
+              error: [200, 100, 200]};
             navigator.vibrate(patterns[style]);
           }
         }
@@ -103,8 +101,7 @@ export function useScanFeedback(options: UseScanFeedbackOptions = {}): UseScanFe
         const impactMap = {
           light: ImpactStyle.Light,
           medium: ImpactStyle.Medium,
-          heavy: ImpactStyle.Heavy,
-        };
+          heavy: ImpactStyle.Heavy};
         
         if (isNative) {
           await Haptics.impact({ style: impactMap[style] });
@@ -221,8 +218,7 @@ export function useScanFeedback(options: UseScanFeedbackOptions = {}): UseScanFe
       face_lost: 1000,
       distance_warning: 1000,
       scan_start: 500,
-      scan_complete: 1000,
-    };
+      scan_complete: 1000};
     
     if (!shouldTrigger(type, debounceIntervals[type])) {
       return;
@@ -295,6 +291,5 @@ export function useScanFeedback(options: UseScanFeedbackOptions = {}): UseScanFe
     playSuccessChime,
     playErrorBeep,
     playWarningTone,
-    triggerHaptic,
-  };
+    triggerHaptic};
 }

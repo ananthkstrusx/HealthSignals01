@@ -45,8 +45,7 @@ export const CareMessaging: React.FC = () => {
     inApp: true,
     email: false,
     sms: false,
-    whatsapp: false,
-  });
+    whatsapp: false});
   const [sending, setSending] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState(false);
@@ -102,8 +101,7 @@ export const CareMessaging: React.FC = () => {
         return {
           ...msg,
           sender_profile: senderProfile || null,
-          recipient_profile: recipientProfile || null,
-        };
+          recipient_profile: recipientProfile || null};
       });
 
       setMessages(formattedMessages as any);
@@ -119,8 +117,7 @@ export const CareMessaging: React.FC = () => {
       toast({
         title: 'Missing fields',
         description: 'Please fill in all required fields',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -129,8 +126,7 @@ export const CareMessaging: React.FC = () => {
       toast({
         title: 'Error',
         description: 'Selected recipient not found',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -139,8 +135,7 @@ export const CareMessaging: React.FC = () => {
       toast({
         title: 'No delivery method',
         description: 'Please select at least one delivery method',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -156,8 +151,7 @@ export const CareMessaging: React.FC = () => {
             recipient_id: selectedRecipient,
             subject,
             message,
-            priority,
-          });
+            priority});
 
         if (error) throw error;
       }
@@ -169,35 +163,28 @@ export const CareMessaging: React.FC = () => {
             recipient: {
               name: selectedRecipientData.name,
               email: selectedRecipientData.email,
-              phone: selectedRecipientData.phone,
-            },
+              phone: selectedRecipientData.phone},
             message: {
               subject,
               content: message,
-              priority,
-            },
+              priority},
             channels: {
               email: deliveryMethods.email,
               sms: deliveryMethods.sms,
-              whatsapp: deliveryMethods.whatsapp,
-            },
-          },
-        });
+              whatsapp: deliveryMethods.whatsapp}}});
 
         if (externalError) {
           console.error('Error sending external messages:', externalError);
           toast({
             title: 'Partial success',
             description: 'Message saved but some external channels failed. Check recipient contact details.',
-            variant: 'default',
-          });
+            variant: 'default'});
         }
       }
 
       toast({
         title: 'Message sent',
-        description: `Message sent successfully via ${Object.keys(deliveryMethods).filter(k => deliveryMethods[k as keyof typeof deliveryMethods]).join(', ')}`,
-      });
+        description: `Message sent successfully via ${Object.keys(deliveryMethods).filter(k => deliveryMethods[k as keyof typeof deliveryMethods]).join(', ')}`});
 
       // Reset form
       setSelectedRecipient('');
@@ -212,8 +199,7 @@ export const CareMessaging: React.FC = () => {
       toast({
         title: 'Error sending message',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setSending(false);
     }

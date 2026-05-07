@@ -25,8 +25,7 @@ export function PeriodSelectionGate({
   onPeriodSelected,
   isValidating,
   children,
-  periodConfirmed,
-}: PeriodSelectionGateProps) {
+  periodConfirmed}: PeriodSelectionGateProps) {
   const [periodType, setPeriodType] = useState<PeriodType>('latest');
   const [startDate, setStartDate] = useState<Date | undefined>();
   const [endDate, setEndDate] = useState<Date | undefined>();

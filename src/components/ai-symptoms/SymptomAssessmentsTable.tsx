@@ -6,8 +6,7 @@ import {
   TableCell,
   TableHead,
   TableHeader,
-  TableRow,
-} from '@/components/ui/table';
+  TableRow} from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Brain, Stethoscope } from 'lucide-react';
 
@@ -57,8 +56,7 @@ function getAIModelBadge(aiModel: string, enhanced: boolean) {
 
 const SymptomAssessmentsTable: React.FC<SymptomAssessmentsTableProps> = ({
   assessments,
-  onRowClick,
-}) => {
+  onRowClick}) => {
   return (
     <Table>
       <TableHeader>

@@ -40,16 +40,14 @@ const SyntheticDataManager: React.FC = () => {
       // Save to database
       toast({
         title: 'Data Generated',
-        description: `Generated ${allData.length} synthetic training samples. Saving to database...`,
-      });
+        description: `Generated ${allData.length} synthetic training samples. Saving to database...`});
 
       await FWPRPersistenceService.saveSyntheticTrainingData(allData);
       setGenerationProgress(100);
 
       toast({
         title: 'Success',
-        description: `Successfully generated and saved ${allData.length} synthetic training samples`,
-      });
+        description: `Successfully generated and saved ${allData.length} synthetic training samples`});
 
       // Refresh stats
       loadStats();
@@ -58,8 +56,7 @@ const SyntheticDataManager: React.FC = () => {
       toast({
         variant: 'destructive',
         title: 'Generation Failed',
-        description: 'Failed to generate synthetic training data',
-      });
+        description: 'Failed to generate synthetic training data'});
     } finally {
       setIsGenerating(false);
       setGenerationProgress(0);

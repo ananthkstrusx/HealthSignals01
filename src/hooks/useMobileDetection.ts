@@ -37,8 +37,7 @@ export const useMobileDetection = (): MobileDetection => {
     supportsAdvancedCamera: false,
     isIPad: false,
     isMacSafari: false,
-    isIPadOrMac: false,
-  });
+    isIPadOrMac: false});
 
   useEffect(() => {
     const userAgent = navigator.userAgent;
@@ -211,8 +210,7 @@ export const useMobileDetection = (): MobileDetection => {
       supportsAdvancedCamera,
       isIPad,
       isMacSafari,
-      isIPadOrMac,
-    });
+      isIPadOrMac});
 
     // Enhanced logging for debugging iPhone 12+ devices
     console.log('📱 Enhanced Mobile Detection Results:', {

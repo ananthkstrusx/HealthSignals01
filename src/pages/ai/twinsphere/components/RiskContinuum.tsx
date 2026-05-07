@@ -67,32 +67,28 @@ export function RiskContinuum() {
       shortLabel: "CV",
       icon: <Heart className="h-4 w-4" />,
       score: cardioRisk,
-      band: getRiskBand(cardioRisk),
-    },
+      band: getRiskBand(cardioRisk)},
     {
       id: "metabolic",
       label: "Metabolic",
       shortLabel: "Meta",
       icon: <Activity className="h-4 w-4" />,
       score: metabolicRisk,
-      band: getRiskBand(metabolicRisk),
-    },
+      band: getRiskBand(metabolicRisk)},
     {
       id: "autonomic",
       label: "Autonomic",
       shortLabel: "Auto",
       icon: <Brain className="h-4 w-4" />,
       score: autonomicRisk,
-      band: getRiskBand(autonomicRisk),
-    },
+      band: getRiskBand(autonomicRisk)},
     {
       id: "overall",
       label: "Overall",
       shortLabel: "All",
       icon: <Gauge className="h-4 w-4" />,
       score: overallRisk,
-      band: getRiskBand(overallRisk),
-    },
+      band: getRiskBand(overallRisk)},
   ];
 
   return (

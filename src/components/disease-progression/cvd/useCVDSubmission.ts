@@ -19,8 +19,7 @@ export function useCVDSubmission(
       toast({
         title: "Error",
         description: "User not authenticated.",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return;
     }
 
@@ -71,23 +70,20 @@ export function useCVDSubmission(
 
         toast({
           title: "Success",
-          description: "CVD risk data has been submitted successfully and CVD assessment has been enabled.",
-        });
+          description: "CVD risk data has been submitted successfully and CVD assessment has been enabled."});
       } else {
         console.error('CVD Submit: Failed to persist data:', result);
         toast({
           title: "Error",
           description: result.message || "Failed to submit CVD risk data.",
-          variant: "destructive",
-        });
+          variant: "destructive"});
       }
     } catch (error) {
       console.error('CVD Submit: Error during submission:', error);
       toast({
         title: "Error",
         description: "An unexpected error occurred while submitting data.",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     } finally {
       setIsSubmitting(false);
     }
@@ -99,8 +95,7 @@ export function useCVDSubmission(
       toast({
         title: "Error",
         description: "User not authenticated.",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return;
     }
 
@@ -127,15 +122,13 @@ export function useCVDSubmission(
 
       toast({
         title: "Success",
-        description: "CVD risk data has been cleared successfully and CVD assessment has been disabled.",
-      });
+        description: "CVD risk data has been cleared successfully and CVD assessment has been disabled."});
     } catch (error) {
       console.error('CVD Clear: Error during clearing:', error);
       toast({
         title: "Error",
         description: "Failed to clear CVD data.",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     } finally {
       setIsClearing(false);
     }

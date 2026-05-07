@@ -56,8 +56,7 @@ class InferenceAuditService {
       decision: JSON.parse(JSON.stringify(decision)) as Json,
       explanation: JSON.parse(JSON.stringify(explanation)) as Json,
       signals_snapshot: JSON.parse(JSON.stringify(signals)) as Json,
-      context_used: JSON.parse(JSON.stringify(context)) as Json,
-    }]).then(({ error }) => {
+      context_used: JSON.parse(JSON.stringify(context)) as Json}]).then(({ error }) => {
       if (error) console.warn('[InferenceAudit] Log failed:', error);
     });
   }
@@ -83,8 +82,7 @@ class InferenceAuditService {
         model_type: modelType,
         version,
         metadata: JSON.parse(JSON.stringify(metadata)) as Json,
-        is_active: true,
-      }]);
+        is_active: true}]);
 
       if (error) console.warn('[InferenceAudit] Model registration failed:', error);
     } catch (err) {
@@ -113,8 +111,7 @@ class InferenceAuditService {
         version: data.version,
         metadata: (data.metadata as Record<string, unknown>) || {},
         isActive: data.is_active ?? true,
-        createdAt: data.created_at,
-      };
+        createdAt: data.created_at};
     } catch {
       return null;
     }
@@ -146,8 +143,7 @@ class InferenceAuditService {
         explanation: row.explanation as unknown as Explanation | null,
         signalsSnapshot: (row.signals_snapshot as Record<string, unknown>) || {},
         contextUsed: (row.context_used as Record<string, unknown>) || {},
-        createdAt: row.created_at,
-      }));
+        createdAt: row.created_at}));
     } catch {
       return [];
     }

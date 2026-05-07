@@ -13,7 +13,5 @@ export const healthLensClinicianMenu: MenuGroup = {
       label: 'HealthLens (Clinician)',
       path: '/healthlens-clinician',
       icon: Stethoscope,
-      roles: ['physician', 'nurse', 'pa_admin', 'super_user'],
-    },
-  ],
-};
+      roles: ['physician', 'nurse', 'pa_admin', 'super_user']},
+  ]};

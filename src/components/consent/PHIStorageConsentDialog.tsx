@@ -5,8 +5,7 @@ import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
+  DialogTitle} from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Alert, AlertDescription } from '@/components/ui/alert';
@@ -24,8 +23,7 @@ export const PHIStorageConsentDialog: React.FC<PHIStorageConsentDialogProps> = (
   open,
   onAccept,
   onDecline,
-  userLanguage = 'en',
-}) => {
+  userLanguage = 'en'}) => {
   const [understood, setUnderstood] = useState(false);
 
   const handleAccept = () => {

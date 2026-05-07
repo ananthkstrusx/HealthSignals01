@@ -92,8 +92,7 @@ function AcuVitalOneContent() {
     verifyBiometric,
     skipVerification,
     closeDialog,
-    resetVerification,
-  } = useScanBiometricVerification(user?.id);
+    resetVerification} = useScanBiometricVerification(user?.id);
   
   // Track verification failure for UI feedback
   const [verificationFailed, setVerificationFailed] = useState(false);
@@ -571,8 +570,7 @@ function PhysiologicalIntelligencePanelWrapper({
   sqi,
   sysAnchor,
   diaAnchor,
-  showDetailedView = false,
-}: PhysiologicalIntelligencePanelWrapperProps) {
+  showDetailedView = false}: PhysiologicalIntelligencePanelWrapperProps) {
   const { analyze, analysis } = usePhysiologicalIntelligence();
   
   // Analyze when values change

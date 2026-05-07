@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { memo,  useState  } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Loader2, AlertCircle, Watch, Wifi, Shield, RefreshCw, Apple } from 'lucide-react';

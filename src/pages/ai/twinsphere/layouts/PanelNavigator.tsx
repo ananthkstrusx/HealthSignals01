@@ -44,8 +44,7 @@ export function PanelNavigator({ activePanel, onPanelChange, showAdmin = false }
                   : "bg-white dark:bg-white/5 text-[hsl(210,100%,13%)] dark:text-white border-[hsl(210,100%,13%)] dark:border-white/20 hover:border-[hsl(45,50%,52%)]"
               )}
               style={{
-                backgroundColor: isActive ? UA_NAVY : undefined,
-              }}
+                backgroundColor: isActive ? UA_NAVY : undefined}}
             >
               {isActive && (
                 <div 
@@ -92,8 +91,7 @@ export function PanelNavigator({ activePanel, onPanelChange, showAdmin = false }
                   : "bg-white dark:bg-white/5 text-[hsl(210,100%,13%)] dark:text-white border-[hsl(210,100%,13%)] dark:border-white/20"
               )}
               style={{
-                backgroundColor: isActive ? UA_NAVY : undefined,
-              }}
+                backgroundColor: isActive ? UA_NAVY : undefined}}
             >
               {isActive && (
                 <div 

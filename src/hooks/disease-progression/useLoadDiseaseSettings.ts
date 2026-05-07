@@ -72,6 +72,5 @@ export function useLoadDiseaseSettings() {
   return {
     settings,
     setSettings,
-    isLoading,
-  };
+    isLoading};
 }

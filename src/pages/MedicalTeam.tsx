@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { memo } from 'react';
 import { MedicalServiceMobileLayout, MobileInfoCard } from '@/components/medical-services/MedicalServiceMobileLayout';
 import { MedicalTeamTabs } from '@/components/medical-team/MedicalTeamTabs';
 import { EditMemberDialog } from '@/components/medical-team/EditMemberDialog';
@@ -30,8 +30,7 @@ const MedicalTeam = () => {
     editingMember,
     handleEditMember,
     handleUpdateMember,
-    handleDeleteMember,
-  } = useMedicalTeamLogic();
+    handleDeleteMember} = useMedicalTeamLogic();
 
   const [showConvertDialog, setShowConvertDialog] = React.useState(false);
   const isPatient = user?.role === 'patient';

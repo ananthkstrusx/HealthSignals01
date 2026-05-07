@@ -9,8 +9,7 @@ import type {
   AgeBand,
   FitzpatrickType,
   RiskProxy,
-  GlobalDemographics,
-} from '@/types/globalSyntheticData';
+  GlobalDemographics} from '@/types/globalSyntheticData';
 import { COUNTRY_PROXY_WEIGHTS } from './globalCountryProfiles';
 
 // Base country loss multipliers (higher = more weight in training)
@@ -48,8 +47,7 @@ const FITZPATRICK_WEIGHT_MULTIPLIERS: Record<FitzpatrickType, number> = {
 const PROXY_SEVERITY_MULTIPLIERS = {
   mild: 1.0,
   moderate: 1.2,
-  severe: 1.5,
-};
+  severe: 1.5};
 
 // Compound condition multipliers (multiple proxies)
 const COMPOUND_CONDITION_MULTIPLIERS = [
@@ -117,8 +115,7 @@ export function getCountryWeightStrategy(countryCode: CountryCode): {
       age_weighting: 1.0,
       fitzpatrick_weighting: 1.0,
       proxy_weighting: 1.0,
-      ...proxyWeights,
-    },
+      ...proxyWeights},
     codeSnippet: `
 # PyTorch WeightedRandomSampler for ${countryCode}
 import torch
@@ -156,8 +153,7 @@ def get_${countryCode.toLowerCase()}_sampler(dataset):
         num_samples=len(weights),
         replacement=True
     )
-`,
-  };
+`};
 }
 
 /**
@@ -225,6 +221,5 @@ export function getFairnessLossWeights(countryCode: CountryCode): {
     bp: 1.0 + proxyWeights.vascular_stiffness * 0.5,
     rr: 1.0 + proxyWeights.obesity_motion * 0.3,
     hrv: 1.0 + proxyWeights.autonomic_imbalance * 0.5 + proxyWeights.frailty_signal_loss * 0.3,
-    stress: 1.0 + proxyWeights.autonomic_imbalance * 0.4,
-  };
+    stress: 1.0 + proxyWeights.autonomic_imbalance * 0.4};
 }

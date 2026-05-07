@@ -27,8 +27,7 @@ export const RSC_TRAINING_AUTHORITY: SystemAuthority = {
         '⛔ It is NOT CKD staging',
         '⛔ It is NOT kidney disease diagnosis',
         '⛔ It is NOT lab value inference',
-      ],
-    },
+      ]},
     {
       id: 'rsc_training_data',
       title: 'Training Data',
@@ -40,8 +39,7 @@ export const RSC_TRAINING_AUTHORITY: SystemAuthority = {
         '• Nighttime recovery degradation',
         '• EBRA recovery failure signals',
         '• Longitudinal Twinsphere trajectories',
-      ],
-    },
+      ]},
     {
       id: 'rsc_exclusions',
       title: 'Explicit Exclusions (Mandatory)',
@@ -54,8 +52,7 @@ export const RSC_TRAINING_AUTHORITY: SystemAuthority = {
         '⛔ Use disease labels — FORBIDDEN',
         '⛔ Single-scan activation — FORBIDDEN',
         'Missing inputs MUST reduce confidence rather than infer values',
-      ],
-    },
+      ]},
     {
       id: 'rsc_learning_objective',
       title: 'Learning Objective',
@@ -66,8 +63,7 @@ export const RSC_TRAINING_AUTHORITY: SystemAuthority = {
         '• Persistent stress behavior',
         'Multi-day persistence required',
         'Longitudinal consistency > absolute values',
-      ],
-    },
+      ]},
     {
       id: 'rsc_internal_states',
       title: 'Allowed Internal States (Not Diagnostic)',
@@ -77,11 +73,9 @@ export const RSC_TRAINING_AUTHORITY: SystemAuthority = {
         'REDUCED_RESILIENCE',
         'PERSISTENT',
         '⚠️ These states are INTERNAL — never exposed as clinical diagnoses',
-      ],
-    },
+      ]},
   ],
-  finalRule: 'You are learning STRESS LOAD PATTERNS, not renal disease.',
-};
+  finalRule: 'You are learning STRESS LOAD PATTERNS, not renal disease.'};
 
 // ============= RSC CALIBRATION AUTHORITY =============
 
@@ -98,8 +92,7 @@ export const RSC_CALIBRATION_AUTHORITY: SystemAuthority = {
         '✓ Single-day elevation = informational only',
         '✓ Confidence decay when context is missing',
         '✓ Influence strength on EBRA prioritization',
-      ],
-    },
+      ]},
     {
       id: 'rsc_calibration_prohibitions',
       title: 'You Must NOT',
@@ -109,8 +102,7 @@ export const RSC_CALIBRATION_AUTHORITY: SystemAuthority = {
         '⛔ Output probabilities or percentages',
         '⛔ Escalate EBRA states alone',
         '⛔ Introduce subgroup-specific thresholds',
-      ],
-    },
+      ]},
     {
       id: 'rsc_fairness',
       title: 'Fairness Enforcement',
@@ -120,19 +112,16 @@ export const RSC_CALIBRATION_AUTHORITY: SystemAuthority = {
         'Thresholds global and subgroup-agnostic',
         'Confidence must degrade under low SQI',
         '⚠️ Fairness violations invalidate calibration gains',
-      ],
-    },
+      ]},
     {
       id: 'rsc_language_guard',
       title: 'Language Guard',
       content: [
         'Always describe as: "patterns consistent with increased renal stress"',
         'Never imply disease or diagnosis',
-      ],
-    },
+      ]},
   ],
-  finalRule: 'RSC context may INFLUENCE interpretation, but NEVER decide outcomes.',
-};
+  finalRule: 'RSC context may INFLUENCE interpretation, but NEVER decide outcomes.'};
 
 // ============= RSC RUN AUTHORITY =============
 
@@ -148,8 +137,7 @@ export const RSC_RUN_AUTHORITY: SystemAuthority = {
         'Confidence ≥ LOW',
         'Persistence criteria met (≥3 days)',
         'Signal quality gates passed',
-      ],
-    },
+      ]},
     {
       id: 'rsc_run_display',
       title: 'What to Show',
@@ -158,8 +146,7 @@ export const RSC_RUN_AUTHORITY: SystemAuthority = {
         'Confidence level',
         'Plain-language explanation',
         'Longitudinal trend arrow',
-      ],
-    },
+      ]},
     {
       id: 'rsc_run_rules',
       title: 'Runtime Rules',
@@ -170,8 +157,7 @@ export const RSC_RUN_AUTHORITY: SystemAuthority = {
         'No alerts',
         'May explain EBRA changes',
         'Cannot escalate EBRA independently',
-      ],
-    },
+      ]},
     {
       id: 'rsc_approved_language',
       title: 'Approved UI Language',
@@ -179,8 +165,7 @@ export const RSC_RUN_AUTHORITY: SystemAuthority = {
         '"Patterns suggest sustained renal load. No disease diagnosis."',
         '"Cardio-renal load patterns appear stable."',
         '"Recent trends indicate improving renal stress resilience."',
-      ],
-    },
+      ]},
     {
       id: 'rsc_disallowed_language',
       title: 'Disallowed Language',
@@ -190,11 +175,9 @@ export const RSC_RUN_AUTHORITY: SystemAuthority = {
         '⛔ "CKD" or "chronic kidney disease"',
         '⛔ "eGFR" or "creatinine"',
         '⛔ Any lab value reference',
-      ],
-    },
+      ]},
   ],
-  finalRule: 'RSC provides renal context, not renal conclusions.',
-};
+  finalRule: 'RSC provides renal context, not renal conclusions.'};
 
 // ============= COMBINED EXPORT =============
 

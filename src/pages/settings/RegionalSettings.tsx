@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { memo } from 'react';
 import { Card } from '@/components/ui/card';
 import { ProfileRegionalSettings } from '@/components/regional-settings/ProfileRegionalSettings';
 import { useRegionalSettings } from '@/hooks/useRegionalSettings';

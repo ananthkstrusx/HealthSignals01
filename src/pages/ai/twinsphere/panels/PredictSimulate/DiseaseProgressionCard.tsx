@@ -208,8 +208,7 @@ function useDiseaseProgression(patientId: string) {
       return progressionModels;
     },
     enabled: !!patientId,
-    staleTime: 5 * 60 * 1000,
-  });
+    staleTime: 5 * 60 * 1000});
 }
 
 const getStatusBadge = (status: string) => {

@@ -1,0 +1,34 @@
+src/components/biomarkers/forecura/LivePreview.tsx:      const mediaStream = await navigator.mediaDevices.getUserMedia({
+src/components/biomarkers/forecura/hooks/useCameraManager.ts:      const stream = await navigator.mediaDevices.getUserMedia({
+src/components/biomarkers/forecura/FaceDetectionScanner.tsx:      const stream = await navigator.mediaDevices.getUserMedia(constraints);
+src/components/biomarkers/LiveSpectralScanPanel.tsx:      const stream = await navigator.mediaDevices.getUserMedia({
+src/components/biomarkers/spectral/SpectralCameraInterface.tsx:      const stream = await navigator.mediaDevices.getUserMedia({
+src/components/biomarkers/SpectralSignalExtractor.tsx:      const stream = await navigator.mediaDevices.getUserMedia({
+src/components/ai-eye/ENTDiagnosticsPanel.tsx:      const stream = await navigator.mediaDevices.getUserMedia({ 
+src/components/ai-eye/GazeTrackingPanel.tsx:      const stream = await navigator.mediaDevices.getUserMedia({ 
+src/components/ai-neuropsych/behavioral/BehavioralAnalysisEngine.tsx:      const mediaStream = await navigator.mediaDevices.getUserMedia({ 
+src/components/ai-neuropsych/speech/SpeechAnalysisInterface.tsx:      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+src/components/ai-neuropsych/SpeechRecorder.tsx:      const stream = await navigator.mediaDevices.getUserMedia({ 
+src/components/ai-neuropsych/SentimentEmotionClassifier.tsx:      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+src/components/wound-management/WoundCameraCapture.tsx:      const mediaStream = await navigator.mediaDevices.getUserMedia({
+src/components/gaze/GazeTrackingComponent.tsx:      const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+src/components/respiratory/RespiratoryCapture.tsx:      const stream = await navigator.mediaDevices.getUserMedia({
+src/components/acuvital/orchestrator/ModeSelectionStep.tsx:      navigator.mediaDevices.getUserMedia({ audio: true })
+src/hooks/useIPadMacCamera.ts:      const stream = await navigator.mediaDevices.getUserMedia(constraints);
+src/hooks/usePersistentCamera.ts:      const stream = await navigator.mediaDevices.getUserMedia({
+src/hooks/useIOSCamera.ts:      const stream = await navigator.mediaDevices.getUserMedia(constraints);
+src/hooks/useStablePersistentCamera.ts:      const stream = await navigator.mediaDevices.getUserMedia(constraints);
+src/hooks/useCleanCamera.ts:      const stream = await navigator.mediaDevices.getUserMedia(constraints);
+src/hooks/useOptimizedCamera.ts:          const testStream = await navigator.mediaDevices.getUserMedia({
+src/hooks/useOptimizedCamera.ts:      const stream = await navigator.mediaDevices.getUserMedia({
+src/hooks/useEmotionalClipRecorder.ts:      const stream = await navigator.mediaDevices.getUserMedia(constraints);
+src/hooks/useStreamPersistentCamera.ts:      const stream = await navigator.mediaDevices.getUserMedia({
+src/hooks/useAndroidCamera.ts:      const stream = await navigator.mediaDevices.getUserMedia(constraints);
+src/hooks/useCamera.ts:      const stream = await navigator.mediaDevices.getUserMedia({
+src/hooks/useFacialRecordingCamera.ts:      const stream = await navigator.mediaDevices.getUserMedia(constraints);
+src/hooks/useAudioRecorder.ts:      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+src/hooks/acuvital/useRealtimeVoice.ts:      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+src/pages/ai/asd-360/components/MultimodalCapture.tsx:      const stream = await navigator.mediaDevices.getUserMedia({ 
+src/pages/ai/asd-360/components/MultimodalCapture.tsx:      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+src/services/vitalfusion/optical/cameraQualityDiagnostic.ts:    return await navigator.mediaDevices.getUserMedia(constraints);
+src/services/vitalfusion/optical/cameraQualityDiagnostic.ts:    return await navigator.mediaDevices.getUserMedia({

@@ -18,8 +18,7 @@ import {
   Activity,
   Droplets,
   Zap,
-  Brain,
-} from 'lucide-react';
+  Brain} from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useUnifiedAnchors } from '@/hooks/acuvital/useUnifiedAnchors';
 
@@ -28,15 +27,13 @@ const EXPECTED_METRICS = {
   vital: ['heart_rate', 'blood_pressure_systolic', 'blood_pressure_diastolic', 'spo2', 'respiratory_rate', 'temperature'],
   metabolic: ['hemoglobin', 'hba1c', 'glucose', 'cholesterol_total'],
   electrolyte: ['sodium', 'potassium', 'chloride', 'calcium', 'magnesium'],
-  renal: ['creatinine', 'bun', 'egfr'],
-};
+  renal: ['creatinine', 'bun', 'egfr']};
 
 const CATEGORY_CONFIG = {
   vital: { label: 'Core Vitals', icon: Activity, color: 'text-united-gold' },
   metabolic: { label: 'Metabolic Panel', icon: Droplets, color: 'text-united-blue' },
   electrolyte: { label: 'Electrolytes', icon: Zap, color: 'text-purple-500' },
-  renal: { label: 'Renal Function', icon: Brain, color: 'text-orange-500' },
-};
+  renal: { label: 'Renal Function', icon: Brain, color: 'text-orange-500' }};
 
 interface CategoryStatusProps {
   category: keyof typeof EXPECTED_METRICS;
@@ -129,8 +126,7 @@ export function CalibrationStatusOverview() {
     'Population Baseline': 'bg-muted text-muted-foreground',
     'Early Calibration': 'bg-orange-100 text-orange-800 border-orange-300',
     'Partial Calibration': 'bg-united-gold/20 text-united-navy border-united-gold',
-    'Fully Calibrated': 'bg-green-100 text-green-800 border-green-300',
-  };
+    'Fully Calibrated': 'bg-green-100 text-green-800 border-green-300'};
 
   if (isLoading) {
     return (

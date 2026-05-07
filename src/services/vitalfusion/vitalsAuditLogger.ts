@@ -69,8 +69,7 @@ export function logVitalRejection(
     motion_context: context.motionContext ?? 'unknown',
     source_type: context.sourceType ?? 'unknown',
     validation_checks_passed: context.validationChecksPassed ?? [],
-    validation_checks_failed: context.validationChecksFailed ?? [reason],
-  };
+    validation_checks_failed: context.validationChecksFailed ?? [reason]};
 
   auditBuffer.push(log);
 
@@ -108,8 +107,7 @@ export function logVitalAccepted(
     motion_context: context.motionContext ?? 'unknown',
     source_type: context.sourceType ?? 'derived',
     validation_checks_passed: context.validationChecksPassed ?? ['within_range', 'confidence_threshold'],
-    validation_checks_failed: [],
-  };
+    validation_checks_failed: []};
 
   auditBuffer.push(log);
 
@@ -177,8 +175,7 @@ function createViolationAlert(
     message,
     vital_type: vitalType,
     value,
-    context,
-  };
+    context};
 
   violationAlerts.push(alert);
 
@@ -257,8 +254,7 @@ export function getAuditStats(): {
     suppressedCount,
     acceptedCount,
     byVitalType,
-    violationCount: violationAlerts.length,
-  };
+    violationCount: violationAlerts.length};
 }
 
 /**
@@ -288,8 +284,7 @@ export function logHydrationExecution(
     hr_used: context.hrUsed,
     spo2_used: context.spo2Used,
     reason: context.reason,
-    used_inferred: context.usedInferred,
-  };
+    used_inferred: context.usedInferred};
 
   // Log to console for audit trail
   console.log(`📋 HydrationAudit: Status=${status}, HR_used=${context.hrUsed}, SpO2_used=${context.spo2Used}${context.reason ? `, Reason: ${context.reason}` : ''}`);
@@ -316,8 +311,7 @@ function createHydrationViolationAlert(
     message: `Hydration computed using inferred vitals (violation of VitalFusion AI spec)`,
     vital_type: 'hydration',
     value: null,
-    context,
-  });
+    context});
 
   // Trim alerts buffer
   while (violationAlerts.length > MAX_ALERTS_SIZE) {

@@ -130,8 +130,7 @@ const BiomarkerVisualization: React.FC = () => {
       hba1c: generateMockData('hba1c', biomarkers?.hbA1c || 5.5),
       totalCholesterol: generateMockData('total_cholesterol', biomarkers?.total_cholesterol || 180),
       bloodGlucose: generateMockData('blood_glucose', biomarkers?.blood_glucose || 90),
-      bilirubin: generateMockData('bilirubin', biomarkers?.bilirubin || 0.7),
-    };
+      bilirubin: generateMockData('bilirubin', biomarkers?.bilirubin || 0.7)};
   }, [selectedPeriod, vitals, biomarkers]);
 
   return (

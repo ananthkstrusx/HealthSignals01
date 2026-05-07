@@ -1,6 +1,26 @@
 import UIKit
 import Capacitor
 
+
+
+    var privacyBlurView: UIVisualEffectView?
+
+    func applicationWillResignActive(_ application: UIApplication) {
+        let blurEffect = UIBlurEffect(style: .regular)
+        privacyBlurView = UIVisualEffectView(effect: blurEffect)
+        privacyBlurView?.frame = window?.bounds ?? UIScreen.main.bounds
+
+        if let blurView = privacyBlurView {
+            window?.addSubview(blurView)
+        }
+    }
+
+    func applicationDidBecomeActive(_ application: UIApplication) {
+        privacyBlurView?.removeFromSuperview()
+        privacyBlurView = nil
+    }
+
+
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
 

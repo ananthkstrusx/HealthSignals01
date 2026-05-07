@@ -12,8 +12,7 @@ const generateSyntheticIndexInputs = (): RealTimeNeuroPsychInputs => {
   const eeg: EEGData = {
     theta: [Math.random() * 8 + 10, Math.random() * 7 + 12, Math.random() * 6 + 9, Math.random() * 6 + 8],
     alpha: [Math.random() * 14 + 18, Math.random() * 12 + 12, Math.random() * 8 + 17, Math.random() * 7 + 14],
-    beta:  [Math.random() * 16 + 20, Math.random() * 15 + 14, Math.random() * 13 + 18, Math.random() * 8 + 19],
-  };
+    beta:  [Math.random() * 16 + 20, Math.random() * 15 + 14, Math.random() * 13 + 18, Math.random() * 8 + 19]};
   const ecg: ECGData = {
     lf: Math.random() * 800 + 700,
     hf: Math.random() * 400 + 400,

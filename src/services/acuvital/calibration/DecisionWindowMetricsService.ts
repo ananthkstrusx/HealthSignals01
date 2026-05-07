@@ -12,8 +12,7 @@ import {
   DecisionWindow,
   ScanResultForWindow,
   SimulationConfig,
-  DEFAULT_SIMULATION_CONFIG,
-} from '@/types/calibrationTypes';
+  DEFAULT_SIMULATION_CONFIG} from '@/types/calibrationTypes';
 
 // Ground truth labels from synthetic data
 export interface SyntheticGroundTruth {
@@ -149,8 +148,7 @@ function createDecisionWindow(
     persistenceValidated,
     startTime: scans[0].timestamp,
     endTime: scans[scans.length - 1].timestamp,
-    consistency,
-  };
+    consistency};
 }
 
 /**
@@ -236,9 +234,7 @@ export function calculateDecisionWindowMetrics(
     windowBreakdown: {
       crisisWindows,
       stableWindows,
-      invalidatedWindows: windows.length - validatedWindows.length,
-    },
-  };
+      invalidatedWindows: windows.length - validatedWindows.length}};
 }
 
 /**
@@ -260,9 +256,7 @@ function createEmptyMetrics(persistenceThreshold: number): DecisionWindowMetrics
     windowBreakdown: {
       crisisWindows: 0,
       stableWindows: 0,
-      invalidatedWindows: 0,
-    },
-  };
+      invalidatedWindows: 0}};
 }
 
 /**
@@ -281,8 +275,7 @@ export function compareMetrics(
     sensitivityDelta: after.sensitivity - before.sensitivity,
     specificityDelta: after.specificity - before.specificity,
     accuracyDelta: after.accuracy - before.accuracy,
-    falseCrisisDelta: after.falseCrisisRate - before.falseCrisisRate,
-  };
+    falseCrisisDelta: after.falseCrisisRate - before.falseCrisisRate};
 }
 
 /**
@@ -300,6 +293,5 @@ export function formatMetricsForDisplay(metrics: DecisionWindowMetrics): {
     specificity: `${(metrics.specificity * 100).toFixed(1)}%`,
     accuracy: `${(metrics.accuracy * 100).toFixed(1)}%`,
     falseCrisisRate: `${(metrics.falseCrisisRate * 100).toFixed(1)}%`,
-    falseReassuranceRate: `${(metrics.falseReassuranceRate * 100).toFixed(1)}%`,
-  };
+    falseReassuranceRate: `${(metrics.falseReassuranceRate * 100).toFixed(1)}%`};
 }

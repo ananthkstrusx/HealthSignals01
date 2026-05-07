@@ -5,8 +5,7 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
-} from '@/components/ui/dialog';
+  DialogTrigger} from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -16,8 +15,7 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+  SelectValue} from '@/components/ui/select';
 import { UserPlus, Users } from 'lucide-react';
 import { useSeniorManagement } from '@/hooks/useSeniorManagement';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -57,16 +55,14 @@ export const FamilyMemberApprovalManager: React.FC = () => {
           (data || []).map((item: any) => ({
             senior_id: item.senior_id,
             senior_name: item.senior_name,
-            senior_contact_email: item.senior_contact_email,
-          }))
+            senior_contact_email: item.senior_contact_email}))
         );
       } catch (error) {
         console.error('Error loading enrolled seniors for family approval:', error);
         toast({
           title: 'Error loading seniors',
           description: 'Unable to load enrolled seniors for selection.',
-          variant: 'destructive',
-        });
+          variant: 'destructive'});
       }
     };
 
@@ -77,8 +73,7 @@ export const FamilyMemberApprovalManager: React.FC = () => {
     can_view_medical_records: false,
     can_book_appointments: false,
     can_receive_updates: true,
-    emergency_contact: false,
-  });
+    emergency_contact: false});
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -93,8 +88,7 @@ export const FamilyMemberApprovalManager: React.FC = () => {
       ...permissions,
       email: familyMemberEmail,
       name: familyMemberName,
-      relationship,
-    });
+      relationship});
     
     setLoading(false);
     setOpen(false);
@@ -108,8 +102,7 @@ export const FamilyMemberApprovalManager: React.FC = () => {
       can_view_medical_records: false,
       can_book_appointments: false,
       can_receive_updates: true,
-      emergency_contact: false,
-    });
+      emergency_contact: false});
   };
 
   const getStatusColor = (status: string) => {

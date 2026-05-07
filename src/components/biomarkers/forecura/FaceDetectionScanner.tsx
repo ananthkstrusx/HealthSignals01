@@ -1,3 +1,4 @@
+// @deprecated UnifiedCameraProvider migration
 import React, { useRef, useEffect, useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
@@ -5,6 +6,7 @@ import LiveLightingGuidance from '../LiveLightingGuidance';
 import { ScannerCamera } from './components/ScannerCamera';
 import { ScanProgress } from './components/ScanProgress';
 import { ScanControls } from './components/ScanControls';
+import { useUnifiedCamera } from '@/camera/useUnifiedCamera';
 
 interface FaceDetectionScannerProps {
   onScanStart: () => void;
@@ -80,7 +82,7 @@ export const FaceDetectionScanner: React.FC<FaceDetectionScannerProps> = ({
         audio: false
       };
 
-      const stream = await navigator.mediaDevices.getUserMedia(constraints);
+      const stream = await acquireCameraStream(constraints);
       streamRef.current = stream;
 
       if (videoRef.current) {

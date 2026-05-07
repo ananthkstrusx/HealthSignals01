@@ -17,8 +17,7 @@ import {
   type ABSEReading,
   type ABSEBaseline,
   type StabilizedReading,
-  type ABSEStabilizationResult,
-} from '@/services/biomarkers/abseService';
+  type ABSEStabilizationResult} from '@/services/biomarkers/abseService';
 
 // Re-export types for backwards compatibility
 export type RawBiomarkerInput = Partial<ABSEReading> & { user_id?: string; device_id?: string };
@@ -69,8 +68,7 @@ export function useABSE(options: UseABSEOptions = {}) {
     enabled = true,
     autoLoadBaseline = true,
     autoLoadHistory = false,
-    historyLimit = 30,
-  } = options;
+    historyLimit = 30} = options;
 
   const [state, setState] = useState<ABSEState>({
     isStabilizing: false,
@@ -79,8 +77,7 @@ export function useABSE(options: UseABSEOptions = {}) {
     history: [],
     stabilityTrend: null,
     deviceId: null,
-    error: null,
-  });
+    error: null});
 
   // Initialize device calibration on mount
   useEffect(() => {
@@ -134,8 +131,7 @@ export function useABSE(options: UseABSEOptions = {}) {
         diastolicBP: rawInput.diastolicBP ?? null,
         hemoglobin: rawInput.hemoglobin ?? null,
         glucose: rawInput.glucose ?? null,
-        confidence: rawInput.confidence ?? 0.7,
-      };
+        confidence: rawInput.confidence ?? 0.7};
 
       const result = await stabilizeBiomarkers(user.id, reading);
 
@@ -152,27 +148,22 @@ export function useABSE(options: UseABSEOptions = {}) {
           confidence_score: result.scores.confidence_score,
           stability_score: result.scores.stability_score,
           coherence_score: result.scores.coherence_score,
-          environment_score: result.scores.environment_score,
-        },
+          environment_score: result.scores.environment_score},
         corrections_applied: result.corrections_applied,
         coherence_violations: result.coherence_violations,
         processing_time_ms: 50,
         abse_version: '2.0',
         raw_values: {
           hemoglobin: reading.hemoglobin ?? 0,
-          glucose: reading.glucose ?? 0,
-        },
+          glucose: reading.glucose ?? 0},
         stabilized_values: {
           hemoglobin: result.stabilized_values?.hemoglobin ?? 0,
-          glucose: result.stabilized_values?.blood_glucose ?? 0,
-        },
-      };
+          glucose: result.stabilized_values?.blood_glucose ?? 0}};
 
       setState(prev => ({
         ...prev,
         isStabilizing: false,
-        lastResult: output,
-      }));
+        lastResult: output}));
 
       return output;
 
@@ -181,8 +172,7 @@ export function useABSE(options: UseABSEOptions = {}) {
       setState(prev => ({
         ...prev,
         isStabilizing: false,
-        error: errorMessage,
-      }));
+        error: errorMessage}));
       return null;
     }
   }, [enabled, user?.id]);
@@ -285,8 +275,7 @@ export function useABSE(options: UseABSEOptions = {}) {
     // Utilities
     getQualityAssessment,
     hasCoherenceIssues,
-    getStabilizationDelta,
-  };
+    getStabilizationDelta};
 }
 
 export default useABSE;

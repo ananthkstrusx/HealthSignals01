@@ -4,8 +4,7 @@ import { Signal, SignalLow, SignalMedium, SignalHigh, Wifi, WifiOff } from 'luci
 import {
   Tooltip,
   TooltipContent,
-  TooltipTrigger,
-} from '@/components/ui/tooltip';
+  TooltipTrigger} from '@/components/ui/tooltip';
 
 export type SignalQuality = 'excellent' | 'good' | 'fair' | 'poor' | 'none';
 
@@ -34,24 +33,21 @@ const qualityColors: Record<SignalQuality, string> = {
   good: 'text-success',
   fair: 'text-warning',
   poor: 'text-destructive',
-  none: 'text-muted-foreground',
-};
+  none: 'text-muted-foreground'};
 
 const qualityBgColors: Record<SignalQuality, string> = {
   excellent: 'bg-success',
   good: 'bg-success',
   fair: 'bg-warning',
   poor: 'bg-destructive',
-  none: 'bg-muted',
-};
+  none: 'bg-muted'};
 
 const qualityLabels: Record<SignalQuality, string> = {
   excellent: 'Excellent',
   good: 'Good',
   fair: 'Fair',
   poor: 'Poor',
-  none: 'No Signal',
-};
+  none: 'No Signal'};
 
 export function ConfidenceIndicator({
   value,
@@ -59,8 +55,7 @@ export function ConfidenceIndicator({
   showLabel = false,
   size = 'md',
   variant = 'ring',
-  className,
-}: ConfidenceIndicatorProps) {
+  className}: ConfidenceIndicatorProps) {
   // Normalize to 0-100
   const normalized = value <= 1 ? value * 100 : value;
   const quality = getQuality(normalized);
@@ -68,8 +63,7 @@ export function ConfidenceIndicator({
   const sizes = {
     sm: { ring: 32, stroke: 3, text: 'text-[10px]', icon: 'h-3 w-3' },
     md: { ring: 48, stroke: 4, text: 'text-xs', icon: 'h-4 w-4' },
-    lg: { ring: 64, stroke: 5, text: 'text-sm', icon: 'h-5 w-5' },
-  };
+    lg: { ring: 64, stroke: 5, text: 'text-sm', icon: 'h-5 w-5' }};
 
   const config = sizes[size];
 

@@ -87,8 +87,7 @@ export function useValidateForecast() {
         .upsert({
           ...submission,
           validated_by: user.id,
-          validated_at: new Date().toISOString(),
-        }, {
+          validated_at: new Date().toISOString()}, {
           onConflict: 'patient_id,forecast_generated_at,horizon_hours'
         })
         .select()
@@ -102,8 +101,7 @@ export function useValidateForecast() {
       queryClient.invalidateQueries({ 
         queryKey: ['forecast-validation', variables.patient_id, variables.forecast_generated_at] 
       });
-    },
-  });
+    }});
 }
 
 /**

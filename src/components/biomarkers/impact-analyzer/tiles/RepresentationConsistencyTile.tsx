@@ -35,8 +35,7 @@ const GaugeCard: React.FC<{
   const statusColors = {
     good: 'text-green-600',
     warning: 'text-amber-600',
-    bad: 'text-red-600',
-  };
+    bad: 'text-red-600'};
 
   const displayValue = format === 'percent' 
     ? `${(value * 100).toFixed(1)}%` 

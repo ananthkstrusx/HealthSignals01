@@ -310,5 +310,4 @@ export const FALL_RISK_GOVERNOR_IDS = {
   OUTPUT: 'neuro.fall_risk.output',
   MESSAGING: 'neuro.fall_risk.messaging',
   SUPPRESSION: 'neuro.fall_risk.suppression',
-  SYSTEM_LAW: 'neuro.fall_risk.system_law',
-} as const;
+  SYSTEM_LAW: 'neuro.fall_risk.system_law'} as const;

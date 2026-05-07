@@ -23,8 +23,7 @@ export const PhysicianRatingDialog: React.FC<PhysicianRatingDialogProps> = ({
   physicianName,
   onSubmit,
   initialRating = 0,
-  initialComment = '',
-}) => {
+  initialComment = ''}) => {
   const [rating, setRating] = useState(initialRating);
   const [hoveredRating, setHoveredRating] = useState(0);
   const [comment, setComment] = useState(initialComment);
@@ -49,8 +48,7 @@ export const PhysicianRatingDialog: React.FC<PhysicianRatingDialogProps> = ({
     2: 'Poor',
     3: 'Average',
     4: 'Good',
-    5: 'Excellent',
-  };
+    5: 'Excellent'};
 
   return (
     <Dialog open={open} onOpenChange={onClose}>

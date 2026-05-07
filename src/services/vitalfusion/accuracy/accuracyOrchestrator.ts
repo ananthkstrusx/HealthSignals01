@@ -215,8 +215,7 @@ export class AccuracyOrchestrator {
           age: input.demographics.age,
           ethnicity: input.demographics.ethnicity as any,
           lqi: quality.lqi,
-          timestamp: new Date(),
-        };
+          timestamp: new Date()};
         this.validationPipeline.addSample(sample);
       }
       layersApplied.push('Layer 10: Validation');
@@ -228,21 +227,18 @@ export class AccuracyOrchestrator {
       rppg: {
         snr: quality.snr,
         pulse_strength: 0.85,
-        motion: 0.15,
-      },
+        motion: 0.15},
       facial: {
         illumination: quality.lqi,
         roi_stability: 0.9,
         texture_clarity: 0.85,
-        perfusion_contrast: input.demographics?.perfusionIndex || 1.5,
-      },
+        perfusion_contrast: input.demographics?.perfusionIndex || 1.5},
       quality: (() => {
         const overallScore = (quality.vpq + quality.lqi + quality.snr) / 3;
         if (overallScore < 0.5) return 'low';
         if (overallScore < 0.7) return 'medium';
         return 'high';
-      })(),
-    };
+      })()};
 
     // Compute confidence scores
     const confidence: Record<string, number> = {};
@@ -264,9 +260,7 @@ export class AccuracyOrchestrator {
       metadata: {
         layersApplied,
         processingTimeMs,
-        rescanRecommended,
-      },
-    };
+        rescanRecommended}};
   }
 
   /**

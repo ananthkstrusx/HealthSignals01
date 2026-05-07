@@ -90,16 +90,14 @@ export function fuseNeuralClassical(
       neuralWeight: 0,
       classicalWeight: 1,
       fusionApplied: false,
-      neuralConfidence: 0,
-    };
+      neuralConfidence: 0};
   }
 
   // Below confidence threshold → 100% classical
   if (neuralOutput.confidence < NEURAL_CONFIDENCE_THRESHOLD) {
     console.log('🧠 Neural-Classical Fusion: Neural confidence too low', {
       neuralConfidence: neuralOutput.confidence,
-      threshold: NEURAL_CONFIDENCE_THRESHOLD,
-    });
+      threshold: NEURAL_CONFIDENCE_THRESHOLD});
     return {
       hrFinal: classicalHR,
       neuralHR: null,
@@ -107,8 +105,7 @@ export function fuseNeuralClassical(
       neuralWeight: 0,
       classicalWeight: 1,
       fusionApplied: false,
-      neuralConfidence: neuralOutput.confidence,
-    };
+      neuralConfidence: neuralOutput.confidence};
   }
 
   // Extract HR from neural waveform
@@ -123,8 +120,7 @@ export function fuseNeuralClassical(
       neuralWeight: 0,
       classicalWeight: 1,
       fusionApplied: false,
-      neuralConfidence: neuralOutput.confidence,
-    };
+      neuralConfidence: neuralOutput.confidence};
   }
 
   // Fuse: HR_final = 0.6 × neural_HR + 0.4 × classical_HR
@@ -136,8 +132,7 @@ export function fuseNeuralClassical(
     hrFinal: hrFinal.toFixed(1),
     neuralWeight: NEURAL_WEIGHT,
     classicalWeight: CLASSICAL_WEIGHT,
-    neuralConfidence: neuralOutput.confidence,
-  });
+    neuralConfidence: neuralOutput.confidence});
 
   return {
     hrFinal,
@@ -146,6 +141,5 @@ export function fuseNeuralClassical(
     neuralWeight: NEURAL_WEIGHT,
     classicalWeight: CLASSICAL_WEIGHT,
     fusionApplied: true,
-    neuralConfidence: neuralOutput.confidence,
-  };
+    neuralConfidence: neuralOutput.confidence};
 }

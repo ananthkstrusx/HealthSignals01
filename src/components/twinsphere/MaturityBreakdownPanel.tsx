@@ -32,8 +32,7 @@ const getLevelConfig = (level: QualitativeLevel) => {
     shallow: { label: 'Shallow', segments: 2, color: 'bg-amber-500/60' },
     moderate: { label: 'Moderate', segments: 3, color: 'bg-amber-500' },
     deep: { label: 'Deep', segments: 4, color: 'bg-blue-500' },
-    extensive: { label: 'Extensive', segments: 5, color: 'bg-emerald-500' },
-  };
+    extensive: { label: 'Extensive', segments: 5, color: 'bg-emerald-500' }};
   return levels[level];
 };
 
@@ -62,8 +61,7 @@ export const MaturityBreakdownPanel = ({
   coverage = 'shallow',
   stability = 'extensive',
   consistency = 'deep',
-  className,
-}: MaturityBreakdownPanelProps) => {
+  className}: MaturityBreakdownPanelProps) => {
   const dimensions: MaturityDimension[] = [
     { name: 'Temporal Depth', icon: Clock, level: temporalDepth },
     { name: 'Completeness', icon: Grid3X3, level: completeness },

@@ -22,8 +22,7 @@ const EncountersTab: React.FC<EncountersTabProps> = ({ encounters }) => {
   const handleNewEncounterSuccess = () => {
     toast({
       title: "Success",
-      description: "Encounter added successfully",
-    });
+      description: "Encounter added successfully"});
   };
 
   const openHistory = (encounterId: string) => {

@@ -48,8 +48,7 @@ const getConcordanceBadge = (status: 'concordant' | 'discordant' | 'insufficient
 export const ClinicalAIComparisonPanel = ({
   clinicalVitals,
   aiVitals,
-  className,
-}: ClinicalAIComparisonPanelProps) => {
+  className}: ClinicalAIComparisonPanelProps) => {
   const metrics: ComparisonMetric[] = [
     {
       label: 'Heart Rate',
@@ -57,32 +56,28 @@ export const ClinicalAIComparisonPanel = ({
       clinicalValue: clinicalVitals.heartRate,
       aiValue: aiVitals.heartRate,
       unit: 'bpm',
-      tolerance: 10,
-    },
+      tolerance: 10},
     {
       label: 'SpO2',
       icon: <Droplets className="h-4 w-4" />,
       clinicalValue: clinicalVitals.oxygenSaturation,
       aiValue: aiVitals.spo2,
       unit: '%',
-      tolerance: 3,
-    },
+      tolerance: 3},
     {
       label: 'Respiratory Rate',
       icon: <Wind className="h-4 w-4" />,
       clinicalValue: clinicalVitals.respiratoryRate,
       aiValue: aiVitals.respiratoryRate,
       unit: 'bpm',
-      tolerance: 15,
-    },
+      tolerance: 15},
     {
       label: 'Temperature',
       icon: <Thermometer className="h-4 w-4" />,
       clinicalValue: clinicalVitals.temperature ? Number(clinicalVitals.temperature) : null,
       aiValue: aiVitals.temperature,
       unit: '°C',
-      tolerance: 2,
-    },
+      tolerance: 2},
   ];
 
   const formatValue = (value: number | null, unit: string) => {

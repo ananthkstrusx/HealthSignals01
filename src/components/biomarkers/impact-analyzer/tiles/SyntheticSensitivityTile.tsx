@@ -20,8 +20,7 @@ export const SyntheticSensitivityTile: React.FC<SyntheticSensitivityTileProps> =
     linearDependencyDetected,
     regressionSlope,
     regressionR2,
-    optimalProportion,
-  } = data;
+    optimalProportion} = data;
 
   // Find max values for scaling charts
   const maxDrift = Math.max(...proportionResults.map(p => p.parameterDrift));

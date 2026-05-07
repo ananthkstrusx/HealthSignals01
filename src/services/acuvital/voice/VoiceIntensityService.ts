@@ -14,8 +14,7 @@ const STORAGE_KEY = 'acuvital_voice_intensity';
 const SPEAK_MATRIX: Record<VoiceIntensity, Set<VoiceIntent>> = {
   full: new Set(['guide', 'explain', 'warn']),
   minimal: new Set(['explain', 'warn']),
-  off: new Set(),
-};
+  off: new Set()};
 
 export function shouldSpeak(intent: VoiceIntent, intensity: VoiceIntensity): boolean {
   return SPEAK_MATRIX[intensity].has(intent);

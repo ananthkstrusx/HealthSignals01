@@ -20,8 +20,7 @@ import {
   type RhythmCoefficients,
   type CPHIWeights,
   type TrajectoryThresholds,
-  type CircadianCoefficients,
-} from './syntheticPipeline/SyntheticToCoefficientsService';
+  type CircadianCoefficients} from './syntheticPipeline/SyntheticToCoefficientsService';
 import type { NCECoefficientBundle } from './syntheticPipeline/NCECoefficientDerivationService';
 
 interface CachedCoefficients {
@@ -54,8 +53,7 @@ const NEUTRAL_FALLBACKS: Record<string, any> = {
   cphi: { weights: { stability: 0.25, metabolic: 0.20, autonomic: 0.20, risk: 0.20, baseline: 0.15 }, reference_ranges: { hr: { mean: 72, std: 12 }, hrvSDNN: { min: 20, max: 120 }, rr: { mean: 16, std: 4 }, pulseAmp: { min: 0.5, max: 5.0 }, perfusion: { min: 0.1, max: 2.0 } }, vsi_weights: { hrv: 0.4, hr_deviation: 0.3, rr_variability: 0.3 }, mbi_weights: { perfusion: 0.5, hrv: 0.3, pulse_amplitude: 0.2 }, nrc_weights: { coherence: 0.6, respiration_coupling: 0.4 } },
   trajectory: { hr_hard_delta: 25, hr_soft_delta: 15, sys_hard_delta: 25, sys_soft_delta: 15, dia_hard_delta: 18, dia_soft_delta: 10, confidence_bypass: 0.50 },
   circadian: { nighttime_recovery_weight: 0.35, non_dipping_threshold: 0.10, amplitude_ratio_baseline: 1.15, rhythm_consistency_weight: 0.25, disruption_decay_rate: 0.08 },
-  nce: null,
-};
+  nce: null};
 
 class CoefficientLoaderService {
   private cache: CachedCoefficients | null = null;
@@ -87,8 +85,7 @@ class CoefficientLoaderService {
       this.defaultsCache = {
         defaults,
         loadedAt: new Date(),
-        expiresAt: new Date(Date.now() + CACHE_TTL_MS),
-      };
+        expiresAt: new Date(Date.now() + CACHE_TTL_MS)};
 
       console.log('✅ CoefficientLoader: Loaded defaults from DB for domains:', Object.keys(defaults).join(', '));
       return defaults;
@@ -125,8 +122,7 @@ class CoefficientLoaderService {
       demographic_adjustments: demo,
       fairness_validated: false,
       max_subgroup_delta: 0,
-      is_active: false,
-    };
+      is_active: false};
   }
 
   /**
@@ -189,15 +185,13 @@ class CoefficientLoaderService {
       trajectory_thresholds: (data as any).trajectory_thresholds || undefined,
       noise_profiles: (data as any).noise_profiles || undefined,
       circadian_coefficients: (data as any).circadian_coefficients || undefined,
-      nce_coefficients: (data as any).nce_coefficients || undefined,
-    };
+      nce_coefficients: (data as any).nce_coefficients || undefined};
     
     this.cache = {
       bundle,
       userId,
       loadedAt: new Date(),
-      expiresAt: new Date(Date.now() + CACHE_TTL_MS),
-    };
+      expiresAt: new Date(Date.now() + CACHE_TTL_MS)};
     
     console.log('✅ CoefficientLoader: Loaded active coefficients', bundle.coefficient_version);
     return bundle;

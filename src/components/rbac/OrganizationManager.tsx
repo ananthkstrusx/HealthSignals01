@@ -144,8 +144,7 @@ export const OrganizationManager: React.FC = () => {
       
       toast({
         title: 'Organization Created',
-        description: `Successfully created ${orgName} with access code ${accessCode}`,
-      });
+        description: `Successfully created ${orgName} with access code ${accessCode}`});
       
       setOrgName('');
       setAccessCode('');

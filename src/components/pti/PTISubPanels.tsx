@@ -16,8 +16,7 @@ const IDI_COLORS: Record<IDIState, string> = {
   'Stable': '#22c55e',
   'Mild Drift': '#eab308',
   'Accelerating Drift': '#f97316',
-  'Constrained Drift': '#ef4444',
-};
+  'Constrained Drift': '#ef4444'};
 
 export function IntentDriftPanel({ idiResult }: { idiResult: IDIResult }) {
   const color = IDI_COLORS[idiResult.state];
@@ -46,8 +45,7 @@ export function IntentDriftPanel({ idiResult }: { idiResult: IDIResult }) {
 const PATH_ICONS = {
   'arrow-right': ArrowRight,
   'arrow-up-right': ArrowUpRight,
-  'arrow-down-right': ArrowDownRight,
-};
+  'arrow-down-right': ArrowDownRight};
 const PATH_COLORS = { amber: '#eab308', green: '#22c55e', 'red-orange': '#f97316' };
 
 export function TrajectoryPathsPanel({ trajectories }: { trajectories: TrajectoryPath[] }) {
@@ -86,8 +84,7 @@ export function TrajectoryPathsPanel({ trajectories }: { trajectories: Trajector
 const RESERVE_CONFIG = {
   adequate: { color: '#22c55e', label: 'Adequate', bar: 80 },
   strained: { color: '#eab308', label: 'Strained', bar: 50 },
-  depleting: { color: '#f97316', label: 'Depleting', bar: 25 },
-};
+  depleting: { color: '#f97316', label: 'Depleting', bar: 25 }};
 
 export function ReserveStatusPanel({ ptiState }: { ptiState: PTIState }) {
   const config = RESERVE_CONFIG[ptiState.reserveState];
@@ -132,8 +129,7 @@ export function ReserveStatusPanel({ ptiState }: { ptiState: PTIState }) {
 const REV_CONFIG = {
   open: { color: '#22c55e', label: 'Open', desc: 'The current trajectory is fully reversible. The system retains sufficient flexibility to change course with behavioral or environmental adjustment.' },
   narrowing: { color: '#eab308', label: 'Narrowing', desc: 'The reversibility window is narrowing. The system is committing resources that reduce future flexibility. Earlier intervention preserves more options.' },
-  closing: { color: '#f97316', label: 'Closing', desc: 'The reversibility window is closing. The system has committed significant resources to its current trajectory. Immediate load reduction is needed to preserve remaining flexibility.' },
-};
+  closing: { color: '#f97316', label: 'Closing', desc: 'The reversibility window is closing. The system has committed significant resources to its current trajectory. Immediate load reduction is needed to preserve remaining flexibility.' }};
 
 export function ReversibilityPanel({ ptiState }: { ptiState: PTIState }) {
   const config = REV_CONFIG[ptiState.reversibility];
@@ -214,32 +210,28 @@ function getGuidancePrompts(ptiState: PTIState): { title: string; text: string }
   if (ptiState.reserveState === 'depleting' || ptiState.reserveState === 'strained') {
     prompts.push({
       title: 'Load & Recovery Balance',
-      text: 'This trajectory often stabilizes when recovery exceeds load. Consider whether current demands allow sufficient restoration time.',
-    });
+      text: 'This trajectory often stabilizes when recovery exceeds load. Consider whether current demands allow sufficient restoration time.'});
   }
 
   // Adaptation effort
   if (ptiState.adaptationEffort === 'high') {
     prompts.push({
       title: 'Adaptation Effort',
-      text: 'The system is investing significant effort to maintain function. Periods of reduced demand may allow the system to redirect effort toward reserve replenishment.',
-    });
+      text: 'The system is investing significant effort to maintain function. Periods of reduced demand may allow the system to redirect effort toward reserve replenishment.'});
   }
 
   // Direction awareness
   if (ptiState.direction === 'drifting') {
     prompts.push({
       title: 'Directional Awareness',
-      text: 'The system is moving away from its baseline trajectory. This drift is a signal of changing conditions, not necessarily a negative outcome. Awareness itself is the first step.',
-    });
+      text: 'The system is moving away from its baseline trajectory. This drift is a signal of changing conditions, not necessarily a negative outcome. Awareness itself is the first step.'});
   }
 
   // Reversibility
   if (ptiState.reversibility === 'narrowing' || ptiState.reversibility === 'closing') {
     prompts.push({
       title: 'Reversibility Reflection',
-      text: 'The window for trajectory change is narrowing. Earlier adjustments tend to preserve more options than delayed ones.',
-    });
+      text: 'The window for trajectory change is narrowing. Earlier adjustments tend to preserve more options than delayed ones.'});
   }
 
   // Always include a positive reflection
@@ -247,8 +239,7 @@ function getGuidancePrompts(ptiState: PTIState): { title: string; text: string }
     title: 'System Resilience',
     text: ptiState.direction === 'improving'
       ? 'The system demonstrates adaptive resilience. Continuing supportive conditions strengthens this trajectory.'
-      : 'Every physiological system has inherent adaptive capacity. The trajectory reflects current conditions, which are within your awareness to influence.',
-  });
+      : 'Every physiological system has inherent adaptive capacity. The trajectory reflects current conditions, which are within your awareness to influence.'});
 
   return prompts;
 }

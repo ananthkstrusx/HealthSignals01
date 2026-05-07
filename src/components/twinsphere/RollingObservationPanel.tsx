@@ -36,8 +36,7 @@ export const RollingObservationPanel = ({
   totalObservations,
   windowStart,
   windowEnd,
-  className,
-}: RollingObservationPanelProps) => {
+  className}: RollingObservationPanelProps) => {
   // Calculate real data points from observation counts
   const realTotal = observationCounts?.total ?? totalObservations ?? 0;
 

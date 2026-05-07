@@ -53,8 +53,7 @@ export const CarePlanManagementPanel: React.FC = () => {
       toast({
         title: 'Error',
         description: 'Please select a diagnosis code',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -88,8 +87,7 @@ export const CarePlanManagementPanel: React.FC = () => {
 
       toast({
         title: 'Success',
-        description: 'Care plan created successfully',
-      });
+        description: 'Care plan created successfully'});
 
       setSelectedDiagnosis('');
       setCustomGoals('');
@@ -99,8 +97,7 @@ export const CarePlanManagementPanel: React.FC = () => {
       toast({
         title: 'Error',
         description: 'Failed to create care plan',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setIsCreating(false);
     }
@@ -121,8 +118,7 @@ export const CarePlanManagementPanel: React.FC = () => {
 
       toast({
         title: 'Success',
-        description: 'Care plan synced to ThoroughCare',
-      });
+        description: 'Care plan synced to ThoroughCare'});
 
       loadCarePlans();
     } catch (error) {
@@ -130,8 +126,7 @@ export const CarePlanManagementPanel: React.FC = () => {
       toast({
         title: 'Error',
         description: 'Failed to sync to ThoroughCare',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 

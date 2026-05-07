@@ -55,8 +55,7 @@ export function useSocialHistory() {
         toast({
           title: "Success",
           description: "Social history entry added successfully",
-          variant: "default",
-        });
+          variant: "default"});
         
         // Refresh entries
         await fetchEntries();
@@ -85,8 +84,7 @@ export function useSocialHistory() {
         toast({
           title: "Success",
           description: "Social history entry updated successfully",
-          variant: "default",
-        });
+          variant: "default"});
         
         // Refresh entries
         await fetchEntries();
@@ -115,8 +113,7 @@ export function useSocialHistory() {
         toast({
           title: "Success",
           description: "Social history entry deleted successfully",
-          variant: "default",
-        });
+          variant: "default"});
         
         // Refresh entries after deletion
         await fetchEntries();
@@ -145,8 +142,7 @@ export function useSocialHistory() {
         toast({
           title: "Success",
           description: "Initial social history entries created",
-          variant: "default",
-        });
+          variant: "default"});
         
         // Refresh entries
         await fetchEntries();

@@ -143,8 +143,7 @@ export class ElectrolyteRenalNode implements ProcessingNode<ElectrolyteRenalInpu
       spo2: input.spo2,
       spo2Variability: input.spo2Variability,
       pulseAmplitude: input.pulseAmplitude,
-      rr: input.rr,
-    };
+      rr: input.rr};
     
     // ════════════════════════════════════════════════════════════════════════
     // HYDRATION - Always Tier 1 (signal-derived)
@@ -157,8 +156,7 @@ export class ElectrolyteRenalNode implements ProcessingNode<ElectrolyteRenalInpu
       baselineValue: null,
       baselineSource: null,
       timestamp: now,
-      hydrationGatePassed: true,
-    });
+      hydrationGatePassed: true});
     
     // ════════════════════════════════════════════════════════════════════════
     // SODIUM - SpectraSense 2.0 PEF
@@ -181,13 +179,10 @@ export class ElectrolyteRenalNode implements ProcessingNode<ElectrolyteRenalInpu
       // CRITICAL: Create labAnchor from baselines if labAnchors.sodium is missing
       labAnchor: sodiumLabAnchor ? {
         value: sodiumLabAnchor.value,
-        date: sodiumLabAnchor.date ?? now,
-      } : sodiumBaseline ? {
+        date: sodiumLabAnchor.date ?? now} : sodiumBaseline ? {
         value: sodiumBaseline,
-        date: context.calibrationState?.lastCalibrationDate ?? now,
-      } : undefined,
-      hydrationGatePassed,
-    };
+        date: context.calibrationState?.lastCalibrationDate ?? now} : undefined,
+      hydrationGatePassed};
     
     const sodiumResult = PEF_Sodium(pefInput, sodiumContext);
     
@@ -208,12 +203,9 @@ export class ElectrolyteRenalNode implements ProcessingNode<ElectrolyteRenalInpu
       calibrationBaseline: potassiumBaseline,
       labAnchor: potassiumLabAnchor ? {
         value: potassiumLabAnchor.value,
-        date: potassiumLabAnchor.date ?? now,
-      } : potassiumBaseline ? {
+        date: potassiumLabAnchor.date ?? now} : potassiumBaseline ? {
         value: potassiumBaseline,
-        date: context.calibrationState?.lastCalibrationDate ?? now,
-      } : undefined,
-    };
+        date: context.calibrationState?.lastCalibrationDate ?? now} : undefined};
     
     const potassiumResult = PEF_Potassium(pefInput, potassiumContext);
     
@@ -239,13 +231,10 @@ export class ElectrolyteRenalNode implements ProcessingNode<ElectrolyteRenalInpu
       calibrationBaseline: creatinineBaseline,
       labAnchor: creatinineLabAnchor ? {
         value: creatinineLabAnchor.value,
-        date: creatinineLabAnchor.date ?? now,
-      } : creatinineBaseline ? {
+        date: creatinineLabAnchor.date ?? now} : creatinineBaseline ? {
         value: creatinineBaseline,
-        date: context.calibrationState?.lastCalibrationDate ?? now,
-      } : undefined,
-      demographics: context.calibrationState?.demographics,
-    };
+        date: context.calibrationState?.lastCalibrationDate ?? now} : undefined,
+      demographics: context.calibrationState?.demographics};
     
     const creatinineResult = PEF_Creatinine(pefInput, creatinineContext);
     
@@ -266,12 +255,9 @@ export class ElectrolyteRenalNode implements ProcessingNode<ElectrolyteRenalInpu
       calibrationBaseline: ureaBaseline,
       labAnchor: ureaLabAnchor ? {
         value: ureaLabAnchor.value,
-        date: ureaLabAnchor.date ?? now,
-      } : ureaBaseline ? {
+        date: ureaLabAnchor.date ?? now} : ureaBaseline ? {
         value: ureaBaseline,
-        date: context.calibrationState?.lastCalibrationDate ?? now,
-      } : undefined,
-    };
+        date: context.calibrationState?.lastCalibrationDate ?? now} : undefined};
     
     const ureaResult = PEF_Urea(pefInput, ureaContext);
     
@@ -287,8 +273,7 @@ export class ElectrolyteRenalNode implements ProcessingNode<ElectrolyteRenalInpu
       userId: context.userId ?? '',
       calibrationState: context.calibrationState,
       isDiabetic,
-      timestamp: now,
-    };
+      timestamp: now};
     
     // Build rPPG signals input for risk stratification
     const rppgSignals = {
@@ -298,8 +283,7 @@ export class ElectrolyteRenalNode implements ProcessingNode<ElectrolyteRenalInpu
       hydrationIndex: hydrationValue,
       spo2: input.spo2,
       spo2Variability: input.spo2Variability,
-      sqiGlobal: input.sqiGlobal,
-    };
+      sqiGlobal: input.sqiGlobal};
     
     // Apply lab governance to electrolyte parameters
     const sodiumGovernance = applyLabGovernance('NA', labGovernanceContext, rppgSignals);
@@ -317,16 +301,14 @@ export class ElectrolyteRenalNode implements ProcessingNode<ElectrolyteRenalInpu
       sodiumTier: sodiumGovernance.displayTier,
       potassiumTier: potassiumGovernance.displayTier,
       creatinineTier: creatinineGovernance.displayTier,
-      egfrTier: egfrGovernance.displayTier,
-    });
+      egfrTier: egfrGovernance.displayTier});
     
     // Compute overall confidence
     const baseConfidence = computeSignalConfidence({
       sqiRppg: input.sqiGlobal,
       temporalStability: this.computeSignalStability(input),
       physiologicConsistency: this.checkPhysiologicConsistency(input),
-      crossRoiAgreement: this.computeCrossFeatureAgreement(input),
-    });
+      crossRoiAgreement: this.computeCrossFeatureAgreement(input)});
     
     const confidence = computeHydrationGatedConfidence(
       baseConfidence,
@@ -344,13 +326,11 @@ export class ElectrolyteRenalNode implements ProcessingNode<ElectrolyteRenalInpu
         electrolytes: {
           sodium: this.mapToOutput(sodiumResult),
           potassium: this.mapToOutput(potassiumResult),
-          chloride: chlorideResult,
-        },
+          chloride: chlorideResult},
         renal: {
           creatinineRisk: this.mapToOutput(creatinineResult),
           ureaRisk: this.mapToOutput(ureaResult),
-          egfrEstimate: egfrResult ? this.mapToOutput(egfrResult) : undefined,
-        },
+          egfrEstimate: egfrResult ? this.mapToOutput(egfrResult) : undefined},
         gateStatus,
         // Lab Governance v1.1.0 results
         governance: {
@@ -359,17 +339,13 @@ export class ElectrolyteRenalNode implements ProcessingNode<ElectrolyteRenalInpu
             potassium: potassiumGovernance,
             chloride: chlorideGovernance,
             calcium: calciumGovernance,
-            magnesium: magnesiumGovernance,
-          },
+            magnesium: magnesiumGovernance},
           renal: {
             creatinine: creatinineGovernance,
             bun: bunGovernance,
-            egfr: egfrGovernance,
-          },
-        },
+            egfr: egfrGovernance}},
         // Legacy compatibility
-        hydrationIndexLegacy: { value: hydrationValue, confidence },
-      },
+        hydrationIndexLegacy: { value: hydrationValue, confidence }},
       confidence,
       uncertainty: 1 - confidence,
       metadata: {
@@ -385,10 +361,7 @@ export class ElectrolyteRenalNode implements ProcessingNode<ElectrolyteRenalInpu
           potassium: potassiumResult.tier,
           creatinine: creatinineResult.tier,
           urea: ureaResult.tier,
-          egfr: egfrResult?.tier ?? null,
-        },
-      },
-    };
+          egfr: egfrResult?.tier ?? null}}};
   }
 
   private mapToOutput(result: SpectraSenseOutput<number>): SpectraSenseElectrolyteOutput {
@@ -402,8 +375,7 @@ export class ElectrolyteRenalNode implements ProcessingNode<ElectrolyteRenalInpu
       advisory: 'advisory' in result ? result.advisory : undefined,
       warning: 'warning' in result ? result.warning : undefined,
       message: 'message' in result ? result.message : undefined,
-      isEstimate: result.isEstimate,
-    };
+      isEstimate: result.isEstimate};
   }
 
   private computeChlorideFromSodium(
@@ -420,8 +392,7 @@ export class ElectrolyteRenalNode implements ProcessingNode<ElectrolyteRenalInpu
         confidence: 0.50,
         measuredAt: now,
         message: 'Lab baseline required for numeric estimate',
-        isEstimate: true,
-      };
+        isEstimate: true};
     }
     
     const chlorideValue = Math.round(sodiumResult.value - 38);
@@ -437,8 +408,7 @@ export class ElectrolyteRenalNode implements ProcessingNode<ElectrolyteRenalInpu
       baselineMeasured: 'baselineMeasured' in sodiumResult ? sodiumResult.baselineMeasured : undefined,
       advisory: 'advisory' in sodiumResult ? sodiumResult.advisory : undefined,
       warning: 'warning' in sodiumResult ? sodiumResult.warning : undefined,
-      isEstimate: true,
-    };
+      isEstimate: true};
   }
 
   private computeHydrationValue(input: ElectrolyteRenalInput): number {

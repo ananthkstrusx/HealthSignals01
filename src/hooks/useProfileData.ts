@@ -13,6 +13,5 @@ export const useProfileData = () => {
   return {
     profileData,
     isLoading: isLoading || isUpdating || isUploading,
-    updateProfileData,
-  };
+    updateProfileData};
 };

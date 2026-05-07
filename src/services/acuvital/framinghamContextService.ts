@@ -253,19 +253,15 @@ const NARRATIVES: Record<FCRCContextBand, Record<FCRCDirection, string>> = {
   BELOW_BASELINE: {
     Improving: 'Trends indicate improving cardiovascular resilience. Patterns are favorable compared to population norms.',
     Stable: 'Cardiovascular patterns appear favorable and stable compared to similar profiles.',
-    Worsening: 'Although currently favorable, recent trends suggest a shift that warrants continued observation.',
-  },
+    Worsening: 'Although currently favorable, recent trends suggest a shift that warrants continued observation.'},
   AT_BASELINE: {
     Improving: 'Cardiovascular patterns are trending positively, approaching favorable ranges for similar profiles.',
     Stable: 'This pattern appears stable compared to population norms.',
-    Worsening: 'Recent trends suggest gradually increasing cardiovascular strain compared to similar profiles.',
-  },
+    Worsening: 'Recent trends suggest gradually increasing cardiovascular strain compared to similar profiles.'},
   ABOVE_BASELINE: {
     Improving: 'Although strain is higher than expected for similar profiles, trends indicate gradual improvement.',
     Stable: 'This pattern suggests cardiovascular strain is higher than expected for similar profiles.',
-    Worsening: 'Trends indicate increasing cardiovascular strain beyond expected levels for similar profiles.',
-  },
-};
+    Worsening: 'Trends indicate increasing cardiovascular strain beyond expected levels for similar profiles.'}};
 
 function generateNarrative(band: FCRCContextBand, direction: FCRCDirection): string {
   return NARRATIVES[band][direction];
@@ -291,8 +287,7 @@ export function computeFCRCContext(input: FCRCInput): FCRCResult {
       ebraVigilanceModifier: 0,
       narrative: 'Insufficient data for cardiovascular context assessment.',
       gatingPassed: false,
-      gatingReason: gating.reason,
-    };
+      gatingReason: gating.reason};
   }
   
   // Compute context
@@ -319,8 +314,7 @@ export function computeFCRCContext(input: FCRCInput): FCRCResult {
     ebraVigilanceModifier,
     narrative,
     gatingPassed: true,
-    volatilityEvent,
-  };
+    volatilityEvent};
 }
 
 /**
@@ -347,19 +341,16 @@ export function getContextBandConfig(band: FCRCContextBand): {
       return {
         color: 'text-green-700 dark:text-green-400',
         bgColor: 'bg-green-50 dark:bg-green-900/20',
-        borderColor: 'border-green-200 dark:border-green-800',
-      };
+        borderColor: 'border-green-200 dark:border-green-800'};
     case 'AT_BASELINE':
       return {
         color: 'text-blue-700 dark:text-blue-400',
         bgColor: 'bg-blue-50 dark:bg-blue-900/20',
-        borderColor: 'border-blue-200 dark:border-blue-800',
-      };
+        borderColor: 'border-blue-200 dark:border-blue-800'};
     case 'ABOVE_BASELINE':
       return {
         color: 'text-amber-700 dark:text-amber-400',
         bgColor: 'bg-amber-50 dark:bg-amber-900/20',
-        borderColor: 'border-amber-200 dark:border-amber-800',
-      };
+        borderColor: 'border-amber-200 dark:border-amber-800'};
   }
 }

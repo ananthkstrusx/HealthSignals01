@@ -138,8 +138,7 @@ export const ActiveSeniorsList: React.FC = () => {
         care_plan_type: item.care_plan_type,
         created_at: item.created_at,
         doctor_first_name: '',
-        doctor_last_name: '',
-      }));
+        doctor_last_name: ''}));
       
       setSeniors(formattedData);
     } catch (error) {

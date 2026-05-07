@@ -28,63 +28,53 @@ import {
   estimateLightingFromSignals,
   detectDeviceCalibration,
   type FitzpatrickType,
-  type NormalizedSignals,
-} from './opticalNormalization';
+  type NormalizedSignals} from './opticalNormalization';
 import {
   computeSQI,
   computeSQIWithPercentile,
   getSQIGatingDecision,
   SQI_PERCENTILE_CONFIG,
   type SQIInput,
-  type SQIResult,
-} from './sqi';
+  type SQIResult} from './sqi';
 import {
   runEstimationEngines,
   type EstimationInput,
   type AcuVitalEstimationResult,
-  type RiskBandEstimate,
-} from './estimationEngines';
+  type RiskBandEstimate} from './estimationEngines';
 import {
   executeAllTechniques,
   type TechniqueInput,
-  type AggregatedModifiers,
-} from './advancedTechniques';
+  type AggregatedModifiers} from './advancedTechniques';
 import { applyConfidenceModifiers } from './advancedTechniques/modifiersRegistry';
 import {
   computePSNR,
   mergePSNRWithSQIGating,
   PSNRStabilizer,
-  type PSNRResult,
-} from './psnrService';
+  type PSNRResult} from './psnrService';
 import {
   runTrajectoryPlausibilityGate,
   buildTPGInputFromPhysioTrace,
-  type TPGResult,
-} from './trajectoryPlausibilityGate';
+  type TPGResult} from './trajectoryPlausibilityGate';
 import {
-  checkArtifactCoherence,
-} from './ebraService';
+  checkArtifactCoherence} from './ebraService';
 import { runHardSignalGate, type HardSignalGateResult } from './hardSignalGate';
 import { enforceWindowLengths, type WindowEnforcerResult } from './windowLengthEnforcer';
 import {
   computeAllMetricConfidences,
   DEFAULT_REQUIRED_WINDOWS,
   type MetricConfidence,
-  type VitalMetricType,
-} from './perMetricConfidence';
+  type VitalMetricType} from './perMetricConfidence';
 // Phase A: Session aggregation
 import {
   addScanToSession,
   type ScanMetrics,
-  type AggregatedMetrics,
-} from './sessionAggregationEngine';
+  type AggregatedMetrics} from './sessionAggregationEngine';
 // Phase A: Self-calibration
 import { recordScanValue, applySelfCalibration } from './selfCalibrationEngine';
 // Phase B: Multi-ROI
 import {
   extractMultiROISignals,
-  type MultiROIExtractionResult,
-} from './multiRoiExtractor';
+  type MultiROIExtractionResult} from './multiRoiExtractor';
 import { scoreAllROIs, type ROIReliabilityScore } from './roiReliabilityScorer';
 import { fuseROISignals, type FusedSignal } from './roiSignalFusion';
 // Phase C: Neural rPPG
@@ -101,8 +91,7 @@ export const ACUVITAL_EVENTS = {
   SCAN_COMPLETE: 'acuvital:v1:scan-complete',
   SCAN_FAILED: 'acuvital:v1:scan-failed',
   PIPELINE_PROGRESS: 'acuvital:v1:pipeline-progress',
-  SQI_UPDATE: 'acuvital:v1:sqi-update',
-} as const;
+  SQI_UPDATE: 'acuvital:v1:sqi-update'} as const;
 
 export interface AcuVitalPipelineInput {
   // Raw OD signals from camera (shared infrastructure)
@@ -290,8 +279,7 @@ function applySignalConditioning(
     G: conditionedG,
     B: conditionedB,
     Y: conditionedY,
-    motionScore,
-  };
+    motionScore};
 }
 
 // NOTE: Local calculateSNR REMOVED — was time-domain mean/std (incorrect for rPPG).
@@ -340,8 +328,7 @@ export async function executeAcuVitalPipeline(
   onProgress?.({
     stage: 'conditioning',
     progress: 0.1,
-    message: 'Applying signal conditioning...',
-  });
+    message: 'Applying signal conditioning...'});
   
   const conditioned = applySignalConditioning(
     input.odSignals,
@@ -354,16 +341,14 @@ export async function executeAcuVitalPipeline(
   onProgress?.({
     stage: 'smoothing',
     progress: 0.25,
-    message: 'Applying temporal smoothing...',
-  });
+    message: 'Applying temporal smoothing...'});
   
   // Create smoothing engines for each channel
   const smoothingEngines = {
     R: createSmoothingEngine({ windowSizes: [5, 10, 15], sampleRate: input.samplingRate }),
     G: createSmoothingEngine({ windowSizes: [5, 10, 15], sampleRate: input.samplingRate }),
     B: createSmoothingEngine({ windowSizes: [5, 10, 15], sampleRate: input.samplingRate }),
-    Y: createSmoothingEngine({ windowSizes: [5, 10, 15], sampleRate: input.samplingRate }),
-  };
+    Y: createSmoothingEngine({ windowSizes: [5, 10, 15], sampleRate: input.samplingRate })};
   
   // Feed samples to smoothing engines and collect smoothed output arrays
   const smoothedArrays = { R: [] as number[], G: [] as number[], B: [] as number[] };
@@ -383,8 +368,7 @@ export async function executeAcuVitalPipeline(
     R: smoothingEngines.R.getSmoothedResult(),
     G: smoothingEngines.G.getSmoothedResult(),
     B: smoothingEngines.B.getSmoothedResult(),
-    Y: smoothingEngines.Y.getSmoothedResult(),
-  };
+    Y: smoothingEngines.Y.getSmoothedResult()};
   
   // Check temporal convergence
   const windowsConverged = [
@@ -395,8 +379,7 @@ export async function executeAcuVitalPipeline(
   
   const temporalConvergence = {
     status: smoothedResults.G.convergenceStatus,
-    windowsConverged,
-  };
+    windowsConverged};
   
   // RFC: Outputs suppressed until convergence
   if (temporalConvergence.status === 'pending') {
@@ -417,8 +400,7 @@ export async function executeAcuVitalPipeline(
   const lightnessForPSNR = estimateLightingFromSignals({
     R: conditioned.R,
     G: conditioned.G,
-    B: conditioned.B,
-  });
+    B: conditioned.B});
   const opticalSNRProxy = lightnessForPSNR.ambientLux >= 200 && lightnessForPSNR.ambientLux <= 3000
     ? Math.min(1, lightnessForPSNR.ambientLux / 1000)
     : lightnessForPSNR.ambientLux < 200 ? lightnessForPSNR.ambientLux / 200 : 0.4;
@@ -435,8 +417,7 @@ export async function executeAcuVitalPipeline(
     samplingRateHz: input.samplingRate,
     opticalSNR: opticalSNRProxy,
     motionIndex: conditioned.motionScore,
-    stabilizer: pipelinePSNRStabilizer,
-  });
+    stabilizer: pipelinePSNRStabilizer});
 
   // ============================================================================
   // STAGE 2.6: HARD SIGNAL GATE (non-negotiable)
@@ -476,8 +457,7 @@ export async function executeAcuVitalPipeline(
   onProgress?.({
     stage: 'normalization',
     progress: 0.4,
-    message: 'Normalizing optical signals...',
-  });
+    message: 'Normalizing optical signals...'});
   
   const deviceCalibration = detectDeviceCalibration();
   const lighting = lightnessForPSNR; // Reuse the estimate computed above
@@ -487,8 +467,7 @@ export async function executeAcuVitalPipeline(
       R: conditioned.R,
       G: conditioned.G,
       B: conditioned.B,
-      Y: conditioned.Y,
-    },
+      Y: conditioned.Y},
     deviceCalibration,
     lighting,
     input.fitzpatrickType || 'III'
@@ -500,8 +479,7 @@ export async function executeAcuVitalPipeline(
   onProgress?.({
     stage: 'sqi',
     progress: 0.55,
-    message: 'Computing signal quality index...',
-  });
+    message: 'Computing signal quality index...'});
   
   // Linear map PSNR ratio [0,1] → SNR-dB scale [0,35] expected by normalizeSNR()
   // PSNR 0.40 → 14 dB, PSNR 0.70 → 24.5 dB, PSNR 0.85 → 29.8 dB
@@ -535,9 +513,7 @@ export async function executeAcuVitalPipeline(
         sqiResult, 
         gatingDecision,
         percentileRank: sqiResult.percentileRank,
-        percentilePassed: sqiResult.percentilePassed,
-      },
-    }));
+        percentilePassed: sqiResult.percentilePassed}}));
   }
   
   // Log SQI decision with percentile info for debugging
@@ -548,8 +524,7 @@ export async function executeAcuVitalPipeline(
     absolutePassed: sqiResult.passed,
     confidenceLevel: sqiResult.confidenceLevel,
     penalties: sqiResult.penalties.length,
-    action: sqiResult.passed ? 'PROCEEDING TO ESTIMATION' : 'EVALUATING SOFT GATE',
-  });
+    action: sqiResult.passed ? 'PROCEEDING TO ESTIMATION' : 'EVALUATING SOFT GATE'});
   
   // RFC: SQI HARD GATE - suppress only if score < 0.35 (truly poor signal)
   // SOFT GATE: Allow marginal scans (0.35-0.50) to proceed with reduced confidence
@@ -569,14 +544,12 @@ export async function executeAcuVitalPipeline(
       processingTimeMs: performance.now() - startTime,
       timestamp: new Date(),
       suppressed: true,
-      suppressionReason: sqiResult.suppressionReason || 'SQI threshold not met',
-    };
+      suppressionReason: sqiResult.suppressionReason || 'SQI threshold not met'};
     
     // CRITICAL: Still dispatch SCAN_COMPLETE event so panels can update with fallback/anchor data
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent(ACUVITAL_EVENTS.SCAN_COMPLETE, {
-        detail: suppressedOutput,
-      }));
+        detail: suppressedOutput}));
     }
     
     return suppressedOutput;
@@ -596,16 +569,14 @@ export async function executeAcuVitalPipeline(
   onProgress?.({
     stage: 'estimation',
     progress: 0.7,
-    message: 'Running proprietary estimation engines...',
-  });
+    message: 'Running proprietary estimation engines...'});
   
   const estimationInput: EstimationInput = {
     normalizedOD: {
       R: normalizedSignals.R,
       G: normalizedSignals.G,
       B: normalizedSignals.B,
-      Y: normalizedSignals.Y,
-    },
+      Y: normalizedSignals.Y},
     sqiScore: sqiResult.score,
     sqiConfidence: sqiResult.confidenceLevel,
     calibrationAnchors: input.calibrationAnchors,
@@ -613,8 +584,7 @@ export async function executeAcuVitalPipeline(
     demographicAge: input.demographicAge,
     demographicGender: input.demographicGender,
     samplingRate: input.samplingRate,
-    windowSeconds: input.scanDurationSeconds,
-  };
+    windowSeconds: input.scanDurationSeconds};
   
   const estimation = runEstimationEngines(estimationInput);
   
@@ -624,8 +594,7 @@ export async function executeAcuVitalPipeline(
   onProgress?.({
     stage: 'gating',
     progress: 0.9,
-    message: 'Applying confidence gating...',
-  });
+    message: 'Applying confidence gating...'});
 
   // ── PSNR-aware visibility gating ─────────────────────────────────────────
   // Merge PSNR gating with SQI gating — take the MORE RESTRICTIVE result
@@ -658,8 +627,7 @@ export async function executeAcuVitalPipeline(
     bpBandWorsening: bpWorsening,
     hrvBandWorsening: hrvWorsening,
     psnrLevel: psnrResult.confidenceLevel,
-    tpgViolated: tpgResult.hasHardViolation || tpgResult.hasSoftViolation,
-  });
+    tpgViolated: tpgResult.hasHardViolation || tpgResult.hasSoftViolation});
 
   if (isArtifactCoherence) {
     console.warn('🛡️ Pipeline: Artifact-Coherence Discriminator triggered — suppressing estimation');
@@ -672,16 +640,14 @@ export async function executeAcuVitalPipeline(
       gatingDecision: {
         ...gatingDecision,
         outputVisibility: 'hide',
-        message: 'Artifact coherence block: all bands degrading under poor signal',
-      },
+        message: 'Artifact coherence block: all bands degrading under poor signal'},
       pipelineVersion: PIPELINE_VERSION,
       processingTimeMs: performance.now() - startTime,
       timestamp: new Date(),
       suppressed: true,
       suppressionReason: 'Artifact coherence block: all bands degrading under poor signal',
       psnrResult,
-      tpgResult,
-    };
+      tpgResult};
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent(ACUVITAL_EVENTS.SCAN_COMPLETE, { detail: artifactOutput }));
     }
@@ -695,23 +661,20 @@ export async function executeAcuVitalPipeline(
       return {
         ...estimate,
         confidence: Math.min(estimate.confidence, 0.45),
-        suppressReason: estimate.suppressReason || 'Improving signal quality',
-      };
+        suppressReason: estimate.suppressReason || 'Improving signal quality'};
     }
 
     if (mergedVisibility === 'hide') {
       return {
         ...estimate,
         confidence: Math.min(estimate.confidence, 0.35),
-        suppressReason: estimate.suppressReason || 'Low signal quality - use with caution',
-      };
+        suppressReason: estimate.suppressReason || 'Low signal quality - use with caution'};
     }
 
     if (mergedVisibility === 'trend_only' && estimate.confidence < 0.5) {
       return {
         ...estimate,
-        confidence: Math.min(estimate.confidence, 0.45),
-      };
+        confidence: Math.min(estimate.confidence, 0.45)};
     }
 
     return estimate;
@@ -724,20 +687,16 @@ export async function executeAcuVitalPipeline(
       heartRate: applyVisibilityGating(estimation.vitals.heartRate),
       bloodPressure: {
         systolic: applyVisibilityGating(estimation.vitals.bloodPressure.systolic),
-        diastolic: applyVisibilityGating(estimation.vitals.bloodPressure.diastolic),
-      },
+        diastolic: applyVisibilityGating(estimation.vitals.bloodPressure.diastolic)},
       respiratoryRate: applyVisibilityGating(estimation.vitals.respiratoryRate),
       hrv: applyVisibilityGating(estimation.vitals.hrv),
       spo2Proxy: applyVisibilityGating(estimation.vitals.spo2Proxy),
-      temperatureProxy: applyVisibilityGating(estimation.vitals.temperatureProxy),
-    },
+      temperatureProxy: applyVisibilityGating(estimation.vitals.temperatureProxy)},
     metabolic: {
       hemoglobin: applyVisibilityGating(estimation.metabolic.hemoglobin),
       hba1c: applyVisibilityGating(estimation.metabolic.hba1c),
       glucose: applyVisibilityGating(estimation.metabolic.glucose),
-      cholesterol: applyVisibilityGating(estimation.metabolic.cholesterol),
-    },
-  };
+      cholesterol: applyVisibilityGating(estimation.metabolic.cholesterol)}};
 
   // ============================================================================
   // STAGE 7: PER-METRIC CONFIDENCE PROPAGATION
@@ -779,8 +738,7 @@ export async function executeAcuVitalPipeline(
       respiratoryRate: (gatedEstimation.vitals.respiratoryRate.valueRange.min + gatedEstimation.vitals.respiratoryRate.valueRange.max) / 2,
       spo2: (gatedEstimation.vitals.spo2Proxy.valueRange.min + gatedEstimation.vitals.spo2Proxy.valueRange.max) / 2,
       confidence: gatedEstimation.overallConfidence,
-      timestamp: new Date(),
-    };
+      timestamp: new Date()};
     const aggregationResult = addScanToSession(scanMetrics);
     sessionAggregation = aggregationResult.aggregated;
     
@@ -788,8 +746,7 @@ export async function executeAcuVitalPipeline(
       console.log('📊 Session Aggregation active:', {
         scanCount: sessionAggregation.scanCount,
         outliersRemoved: sessionAggregation.outliersRemoved,
-        aggregatedConfidence: sessionAggregation.aggregatedConfidence.toFixed(2),
-      });
+        aggregatedConfidence: sessionAggregation.aggregatedConfidence.toFixed(2)});
     }
   }
 
@@ -816,8 +773,7 @@ export async function executeAcuVitalPipeline(
         console.log('📊 Multi-ROI extraction:', {
           regions: multiRoiResult.signals.length,
           stableFrameRatio: multiRoiResult.stableFrameRatio.toFixed(2),
-          fusionQuality: fusedSignalQuality.toFixed(2),
-        });
+          fusionQuality: fusedSignalQuality.toFixed(2)});
       }
     } catch (roiError) {
       console.warn('⚠️ Multi-ROI extraction failed (non-fatal):', roiError);
@@ -836,11 +792,9 @@ export async function executeAcuVitalPipeline(
           region: s.region,
           R: s.R,
           G: s.G,
-          B: s.B,
-        })),
+          B: s.B})),
         timestamps: Array.from({ length: multiRoiResult.frameCount }, (_, i) => i * (1000 / input.samplingRate)),
-        samplingRate: input.samplingRate,
-      });
+        samplingRate: input.samplingRate});
 
       const classicalHR = (gatedEstimation.vitals.heartRate.valueRange.min + gatedEstimation.vitals.heartRate.valueRange.max) / 2;
       neuralFusionResult = fuseNeuralClassical(neuralOutput, classicalHR, input.samplingRate);
@@ -860,8 +814,7 @@ export async function executeAcuVitalPipeline(
     normalizationQuality: normalizedSignals.normalizationQuality,
     gatingDecision: {
       ...gatingDecision,
-      outputVisibility: mergedVisibility,
-    },
+      outputVisibility: mergedVisibility},
     pipelineVersion: PIPELINE_VERSION,
     processingTimeMs: performance.now() - startTime,
     timestamp: new Date(),
@@ -876,14 +829,12 @@ export async function executeAcuVitalPipeline(
     multiRoiResult,
     roiReliabilityScores,
     fusedSignalQuality,
-    neuralFusionResult,
-  };
+    neuralFusionResult};
 
   // Emit completion event
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new CustomEvent(ACUVITAL_EVENTS.SCAN_COMPLETE, {
-      detail: output,
-    }));
+      detail: output}));
   }
 
   return output;
@@ -906,18 +857,15 @@ function createFailedOutput(reason: string, startTime: number): AcuVitalPipeline
       lightingStability: 0,
       lightingAdequacy: 0,
       windowConvergence: 0,
-      signalContinuity: 0,
-    },
+      signalContinuity: 0},
     penalties: [],
     recommendation: 'Please rescan',
-    suppressionReason: reason,
-  };
+    suppressionReason: reason};
   
   // Emit failure event
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new CustomEvent(ACUVITAL_EVENTS.SCAN_FAILED, {
-      detail: { reason },
-    }));
+      detail: { reason }}));
   }
   
   return {
@@ -929,14 +877,12 @@ function createFailedOutput(reason: string, startTime: number): AcuVitalPipeline
     gatingDecision: {
       allowEstimation: false,
       outputVisibility: 'hide',
-      message: reason,
-    },
+      message: reason},
     pipelineVersion: PIPELINE_VERSION,
     processingTimeMs: performance.now() - startTime,
     timestamp: new Date(),
     suppressed: true,
-    suppressionReason: reason,
-  };
+    suppressionReason: reason};
 }
 
 /**

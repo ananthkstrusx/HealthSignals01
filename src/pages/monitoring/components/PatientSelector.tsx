@@ -22,8 +22,7 @@ export function PatientSelector({
   onPatientSelect,
   mode,
   isLoading,
-  className,
-}: PatientSelectorProps) {
+  className}: PatientSelectorProps) {
   const getPatientDisplayInfo = (patient: PatientAdmission) => {
     const profile = patient.patient_profile;
     const name = profile
@@ -45,8 +44,7 @@ export function PatientSelector({
         age,
         gender,
         subtitle: location || 'No bed assigned',
-        icon: <Building2 className="h-4 w-4 text-muted-foreground" />,
-      };
+        icon: <Building2 className="h-4 w-4 text-muted-foreground" />};
     } else {
       const appointmentTime = patient.appointment_time
         ? format(new Date(patient.appointment_time), 'h:mm a')
@@ -57,8 +55,7 @@ export function PatientSelector({
         age,
         gender,
         subtitle: `${location}, ${appointmentTime}`,
-        icon: <Clock className="h-4 w-4 text-muted-foreground" />,
-      };
+        icon: <Clock className="h-4 w-4 text-muted-foreground" />};
     }
   };
 

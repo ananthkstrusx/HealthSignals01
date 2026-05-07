@@ -42,8 +42,7 @@ class DriftMonitorService {
       syntheticValue: syntheticK,
       driftValue,
       driftPercent,
-      status,
-    };
+      status};
   }
 
   /**
@@ -59,8 +58,7 @@ class DriftMonitorService {
         synthetic_value: result.syntheticValue,
         drift_value: result.driftValue,
         drift_percent: result.driftPercent,
-        status: result.status,
-      });
+        status: result.status});
 
     if (error) {
       console.warn('⚠️ CLM DriftMonitor: Failed to log drift:', error.message);
@@ -121,8 +119,7 @@ class DriftMonitorService {
       syntheticValue: row.synthetic_value,
       driftValue: row.drift_value,
       driftPercent: row.drift_percent,
-      status: row.status as DriftResult['status'],
-    }));
+      status: row.status as DriftResult['status']}));
   }
 }
 

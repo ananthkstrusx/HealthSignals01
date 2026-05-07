@@ -53,8 +53,7 @@ export async function createAdapter(adapter: {
       protocol: adapter.protocol.trim(),
       api_endpoint: adapter.api_endpoint?.trim() || null,
       auth_type: adapter.auth_type || 'none',
-      created_by: userData?.user?.id || null,
-    })
+      created_by: userData?.user?.id || null})
     .select()
     .single();
 

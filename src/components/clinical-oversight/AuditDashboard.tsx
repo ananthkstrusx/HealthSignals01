@@ -17,8 +17,7 @@ import {
   fetchPrecisionMetrics,
   type DimensionMetric,
   type VersionRecord,
-  type PrecisionMetrics,
-} from '@/services/clinical-oversight/audit/aggregationEngine';
+  type PrecisionMetrics} from '@/services/clinical-oversight/audit/aggregationEngine';
 import { useAuth } from '@/contexts/AuthContext';
 import { useOrganizations } from '@/hooks/useOrganizations';
 
@@ -40,8 +39,7 @@ function shortDimensionLabel(dim: string): string {
     'Trend Continuity': 'Trend',
     'Cross-System Coherence': 'Cross-Sys',
     'Signal Quality Sufficiency': 'Signal',
-    'Overall Clinical Plausibility': 'Overall',
-  };
+    'Overall Clinical Plausibility': 'Overall'};
   return map[dim] ?? dim.slice(0, 8);
 }
 
@@ -55,8 +53,7 @@ const PHASE_COLORS: Record<string, string> = {
   Stable: '#10b981',
   Adapting: '#3b82f6',
   Recovering: '#f59e0b',
-  Drifting: '#ef4444',
-};
+  Drifting: '#ef4444'};
 
 export function AuditDashboard() {
   const { user } = useAuth();
@@ -126,8 +123,7 @@ export function AuditDashboard() {
       .insert({
         validation_id: validationId,
         annotator_id: user.id,
-        annotation_text: text,
-      });
+        annotation_text: text});
 
     setSavingIds((prev) => {
       const next = new Set(prev);
@@ -149,8 +145,7 @@ export function AuditDashboard() {
       name: shortDimensionLabel(m.dimension),
       Consistent: m.validated,
       Review: m.reduced_confidence,
-      Insufficient: m.not_validated,
-    }));
+      Insufficient: m.not_validated}));
 
   const phaseChartData = precisionMetrics
     ? Object.entries(precisionMetrics.phaseDistribution)
@@ -327,13 +322,11 @@ export function AuditDashboard() {
               const statusColors: Record<string, string> = {
                 validated: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-300',
                 reduced_confidence: 'bg-amber-50 text-amber-700 dark:bg-amber-950/30 dark:text-amber-300',
-                not_validated: 'bg-red-50 text-red-700 dark:bg-red-950/30 dark:text-red-300',
-              };
+                not_validated: 'bg-red-50 text-red-700 dark:bg-red-950/30 dark:text-red-300'};
               const statusLabel: Record<string, string> = {
                 validated: 'Consistent',
                 reduced_confidence: 'Review',
-                not_validated: 'Insufficient',
-              };
+                not_validated: 'Insufficient'};
 
               return (
                 <div key={v.id} className="border border-border rounded-lg overflow-hidden">
@@ -345,8 +338,7 @@ export function AuditDashboard() {
                       <span className="text-xs text-muted-foreground">
                         {new Date(v.created_at).toLocaleString(undefined, {
                           dateStyle: 'short',
-                          timeStyle: 'short',
-                        })}
+                          timeStyle: 'short'})}
                       </span>
                       <span
                         className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${

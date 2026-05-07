@@ -60,8 +60,7 @@ export function extractNCEFaceInput(
 
   return {
     landmarks,
-    confidence: features.faceDetectionConfidence,
-  };
+    confidence: features.faceDetectionConfidence};
 }
 
 /**
@@ -101,8 +100,7 @@ export function extractNCEEyeInput(
     saccadeRate: features.saccadeVelocity,
     gazeStability,
     fixationDuration,
-    confidence: features.faceDetectionConfidence,
-  };
+    confidence: features.faceDetectionConfidence};
 }
 
 /**
@@ -125,9 +123,7 @@ export function buildNCEInputFromScan(
       spO2: scanRecord.vitals.spo2 ?? undefined,
       respiratoryRate: scanRecord.vitals.respiratoryRate ?? undefined,
       hrvSDNN: scanRecord.vitals.hrv ?? undefined,
-      signalQualityScore: scanRecord.signalQualityScore,
-    },
-  };
+      signalQualityScore: scanRecord.signalQualityScore}};
 
   // Extract face and eye features from OD signals if available
   if (odSignals && odSignals.R.length >= 30) {

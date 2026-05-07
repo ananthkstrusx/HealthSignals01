@@ -27,8 +27,7 @@ const WEIGHTS = {
   calibration: 0.20,
   bias: 0.15,
   temporal: 0.20,
-  pathological: 0.10,
-};
+  pathological: 0.10};
 
 /**
  * Compute confidence score for a metric
@@ -76,8 +75,7 @@ export function computeConfidence(factors: ConfidenceFactors): ConfidenceResult 
   return {
     score,
     factors,
-    penaltyReasons,
-  };
+    penaltyReasons};
 }
 
 /**
@@ -89,8 +87,7 @@ export function getDefaultConfidence(sqi: number): ConfidenceResult {
     calibrated: false,
     biasChecked: true,
     temporalStability: 0.5, // Neutral starting point
-    pathologicalSafe: true,
-  });
+    pathologicalSafe: true});
 }
 
 /**

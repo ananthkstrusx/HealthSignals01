@@ -73,8 +73,7 @@ export const LongitudinalBaselinePanel = ({
   metrics,
   baselineEstablishedDate,
   observationDays = 30,
-  className,
-}: LongitudinalBaselinePanelProps) => {
+  className}: LongitudinalBaselinePanelProps) => {
   // Build metrics from clinical data if not provided
   const buildMetrics = (): BaselineMetric[] => {
     const builtMetrics: BaselineMetric[] = [];

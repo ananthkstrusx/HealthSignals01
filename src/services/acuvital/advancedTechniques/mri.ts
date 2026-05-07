@@ -116,16 +116,13 @@ export default async function computeMRI(input: TechniqueInput): Promise<MRIResu
         computedAt: new Date(),
         inputsUsed: ['normalizedOD.G', 'sqiScore', 'samplingRate'],
         version: '1.0.0',
-        computeTimeMs,
-      },
+        computeTimeMs},
       internal: {
         recoveryCapacityIndex: adjustedRecoveryIndex,
         trendDirection: 'stable', // Requires longitudinal data to determine
         sessionsAnalyzed: 1, // Single scan baseline
         recoverySlope,
-        normalizationTimeMs,
-      },
-    };
+        normalizationTimeMs}};
   } catch (error) {
     return createFailedMRIResult(error instanceof Error ? error.message : 'Unknown error');
   }
@@ -219,9 +216,7 @@ function calculateMRIModifiers(recoveryIndex: number): TechniqueModifiers {
     ebraAmplification: Math.max(0, Math.min(0.30, ebraAmplification)),
     scanGateWeight: 1.0,
     riskBandInfluence: {
-      vitals: recoveryIndex < 0.4 ? 0.9 : 1.0,
-    },
-  };
+      vitals: recoveryIndex < 0.4 ? 0.9 : 1.0}};
 }
 
 /**
@@ -236,14 +231,11 @@ function createFailedMRIResult(error: string): MRIResult {
       computedAt: new Date(),
       inputsUsed: [],
       version: '1.0.0',
-      computeTimeMs: 0,
-    },
+      computeTimeMs: 0},
     internal: {
       recoveryCapacityIndex: 0,
       trendDirection: 'stable',
       sessionsAnalyzed: 0,
       recoverySlope: 0,
-      normalizationTimeMs: 0,
-    },
-  };
+      normalizationTimeMs: 0}};
 }

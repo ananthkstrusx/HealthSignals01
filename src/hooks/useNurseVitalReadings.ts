@@ -51,8 +51,7 @@ export const useNurseVitalReadings = (seniorId?: string) => {
       toast({
         title: 'Error',
         description: 'Failed to load vital readings',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }
@@ -73,8 +72,7 @@ export const useNurseVitalReadings = (seniorId?: string) => {
         .insert({
           ...reading,
           recorded_by: user.id,
-          recorder_name: profile?.contact_email || user.email || 'Unknown',
-        })
+          recorder_name: profile?.contact_email || user.email || 'Unknown'})
         .select()
         .single();
 
@@ -82,8 +80,7 @@ export const useNurseVitalReadings = (seniorId?: string) => {
 
       toast({
         title: 'Success',
-        description: 'Vital reading recorded successfully',
-      });
+        description: 'Vital reading recorded successfully'});
 
       await fetchReadings();
       return data;
@@ -92,8 +89,7 @@ export const useNurseVitalReadings = (seniorId?: string) => {
       toast({
         title: 'Error',
         description: 'Failed to record vital reading',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return null;
     }
   };
@@ -106,6 +102,5 @@ export const useNurseVitalReadings = (seniorId?: string) => {
     readings,
     loading,
     addReading,
-    refetch: fetchReadings,
-  };
+    refetch: fetchReadings};
 };

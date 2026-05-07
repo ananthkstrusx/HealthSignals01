@@ -14,8 +14,7 @@ export const TeamsRecordingControls: React.FC<TeamsRecordingControlsProps> = ({
   isRecording,
   onStartRecording,
   onStopRecording,
-  disabled,
-}) => {
+  disabled}) => {
   return (
     <div className="space-y-3">
       {isRecording && (

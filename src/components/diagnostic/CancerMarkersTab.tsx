@@ -26,8 +26,7 @@ const CancerMarkersTab: React.FC<CancerMarkersTabProps> = ({ userId }) => {
     cancerMarkers,
     addCancerMarker,
     updateCancerMarker,
-    deleteCancerMarker,
-  } = useCancerMarkers();
+    deleteCancerMarker} = useCancerMarkers();
 
   console.log('Cancer markers loaded:', cancerMarkers);
 

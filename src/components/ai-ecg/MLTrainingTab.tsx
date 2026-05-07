@@ -38,8 +38,7 @@ const MLTrainingTab: React.FC = () => {
             setIsGenerating(false);
             toast({
               title: "Synthetic Data Generated",
-              description: `Generated ${datasetSize} ECG samples for ${selectedEthnicity} ethnicity`,
-            });
+              description: `Generated ${datasetSize} ECG samples for ${selectedEthnicity} ethnicity`});
             return 100;
           }
           return prev + 2;
@@ -52,8 +51,7 @@ const MLTrainingTab: React.FC = () => {
       toast({
         variant: "destructive",
         title: "Generation Failed",
-        description: "Failed to generate synthetic ECG data",
-      });
+        description: "Failed to generate synthetic ECG data"});
     }
   };
 
@@ -70,8 +68,7 @@ const MLTrainingTab: React.FC = () => {
             setIsTraining(false);
             toast({
               title: "Training Complete",
-              description: "ECG ML model training completed successfully",
-            });
+              description: "ECG ML model training completed successfully"});
             return 100;
           }
           return prev + 1;
@@ -84,8 +81,7 @@ const MLTrainingTab: React.FC = () => {
       toast({
         variant: "destructive",
         title: "Training Failed",
-        description: "Failed to train ECG ML model",
-      });
+        description: "Failed to train ECG ML model"});
     }
   };
 

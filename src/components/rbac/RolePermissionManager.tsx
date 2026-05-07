@@ -28,8 +28,7 @@ export const RolePermissionManager: React.FC = () => {
     savePermissions,
     saving,
     displayRoles,
-    roleDisplayNames,
-  } = useMenuPermissions(currentUserRole);
+    roleDisplayNames} = useMenuPermissions(currentUserRole);
 
   const totalPermissions = groupedPermissions.reduce((sum, g) => sum + g.items.length, 0);
 

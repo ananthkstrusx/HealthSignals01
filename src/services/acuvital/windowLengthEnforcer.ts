@@ -84,8 +84,7 @@ export function enforceWindowLengths(
     autonomic: false,
     spo2: false,
     bp: false,
-    temperature: false,
-  };
+    temperature: false};
   
   const suppressedMetrics: MetricType[] = [];
   
@@ -106,8 +105,7 @@ export function enforceWindowLengths(
     availability,
     effectiveCleanWindowSeconds,
     suppressedMetrics,
-    coverageRatio,
-  };
+    coverageRatio};
 }
 
 export { WINDOW_REQUIREMENTS };

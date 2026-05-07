@@ -41,20 +41,17 @@ import {
   logSilenceEvent,
   type DomainSQI,
   type DomainType,
-  type GovernanceAuditEntry,
-} from '../governance';
+  type GovernanceAuditEntry} from '../governance';
 
 // Unified Calibration & Deviation Detection
 import {
   loadUnifiedCalibration,
   getCalibrationStateBaselines,
   getLabAnchorsFromCalibration,
-  type UnifiedCalibration,
-} from '../calibration/unifiedCalibrationLoader';
+  type UnifiedCalibration} from '../calibration/unifiedCalibrationLoader';
 import {
   detectAllDeviations,
-  type DeviationResult,
-} from '../calibration/deviationDetector';
+  type DeviationResult} from '../calibration/deviationDetector';
 
 // Pipeline Audit Logger Integration
 import {
@@ -84,8 +81,7 @@ import {
   finalizeAudit,
   savePipelineAudit,
   type PipelineAuditData,
-  type SuppressionReason,
-} from '../pipelineAuditLogger';
+  type SuppressionReason} from '../pipelineAuditLogger';
 
 export interface PipelineInput {
   roiTimeSeries: ROITimeSeries;
@@ -225,8 +221,7 @@ export class PipelineOrchestrator {
       // ═══════════════════════════════════════════════════════════════════════
       hasLabCalibration: calibration.hasLabCalibration,
       calibrationConfidence: calibration.calibrationConfidence,
-      calibrationSource: mappedCalibrationSource,
-    };
+      calibrationSource: mappedCalibrationSource};
     
     // Build base context with ZERO defaults (NO static fallbacks!)
     // Zero values indicate "no data" - let real measurements populate these
@@ -244,8 +239,7 @@ export class PipelineOrchestrator {
       },
       calibrationState: safeCalibrationState,
       timestamp: input.timestamp,
-      scanDuration: input.scanDuration,
-    };
+      scanDuration: input.scanDuration};
 
     // NODE 3: rPPG Core (Primary Engine)
     let rppgResult: NodeResult<RPPGCoreOutput>;
@@ -256,8 +250,7 @@ export class PipelineOrchestrator {
         roiTimeSeries: input.roiTimeSeries,
         motionStability: input.motionStability,
         lightingQuality: input.lightingQuality,
-        fps: input.fps,
-      }, baseContext);
+        fps: input.fps}, baseContext);
       nodeTimings.rppgCore = performance.now() - rppgStart;
       console.log('✅ Node 3: rPPG Core - Complete');
     } catch (error) {
@@ -282,9 +275,7 @@ export class PipelineOrchestrator {
         spo2Proxy: rppgData?.spo2Proxy?.value ?? 0,
         perfusionIndex: rppgData?.perfusionIndex?.value ?? 0,
         pulseMorphology: rppgData?.pulseMorphology?.features ?? [0, 0, 0, 0, 0],
-        pulseAmplitude: rppgData?.perfusionIndex?.value ?? 0,
-      },
-    };
+        pulseAmplitude: rppgData?.perfusionIndex?.value ?? 0}};
 
     // NODE 4: Blood Pressure (rPPG-Anchored with Demographics)
     let bpResult: NodeResult<BloodPressureOutput>;
@@ -297,8 +288,7 @@ export class PipelineOrchestrator {
         hrv: { rmssd: rppgData?.hrv?.rmssd ?? 0, lfHf: rppgData?.hrv?.lfHf ?? 0 },
         perfusionIndex: rppgData?.perfusionIndex?.value ?? 0,
         sqiPerRoi: rppgData?.sqi?.perRoi ?? {},
-        demographics: safeCalibrationState.demographics ? { age: safeCalibrationState.demographics.age, sex: safeCalibrationState.demographics.sex === 'other' ? 'male' : safeCalibrationState.demographics.sex } : undefined,
-      }, context);
+        demographics: safeCalibrationState.demographics ? { age: safeCalibrationState.demographics.age, sex: safeCalibrationState.demographics.sex === 'other' ? 'male' : safeCalibrationState.demographics.sex } : undefined}, context);
       nodeTimings.bloodPressure = performance.now() - bpStart;
       console.log('✅ Node 4: Blood Pressure - Complete');
     } catch (error) {
@@ -320,8 +310,7 @@ export class PipelineOrchestrator {
           const result = await this.facialNode.process({
             roiTimeSeries: input.roiTimeSeries,
             perfusionIndex: rppgData?.perfusionIndex?.value ?? 0,
-            sqiPerRoi: rppgData?.sqi?.perRoi ?? {},
-          }, context);
+            sqiPerRoi: rppgData?.sqi?.perRoi ?? {}}, context);
           nodeTimings.facialBiomarkers = performance.now() - start;
           console.log('✅ Node 5: Facial Biomarkers - Complete');
           return result;
@@ -343,8 +332,7 @@ export class PipelineOrchestrator {
             perfusionAmplitude: rppgData?.perfusionIndex?.value ?? 0,
             scanTimestamp: input.timestamp,
             historicalData: input.historicalData,
-            sqiGlobal: rppgData?.sqi?.global ?? 0.5,
-          }, context);
+            sqiGlobal: rppgData?.sqi?.global ?? 0.5}, context);
           nodeTimings.circadian = performance.now() - start;
           console.log('✅ Node 8: Circadian - Complete');
           return result;
@@ -366,8 +354,7 @@ export class PipelineOrchestrator {
             rr: rppgData?.rr?.value ?? 0,
             perfusionIndex: rppgData?.perfusionIndex?.value ?? 0,
             sqiPerRoi: rppgData?.sqi?.perRoi ?? {},
-            sqiGlobal: rppgData?.sqi?.global ?? 0.5,
-          }, context);
+            sqiGlobal: rppgData?.sqi?.global ?? 0.5}, context);
           nodeTimings.temperature = performance.now() - start;
           console.log('✅ Node 9: Temperature - Complete');
           return result;
@@ -384,8 +371,7 @@ export class PipelineOrchestrator {
     // Update context with circadian dampening
     const contextWithCircadian: NodeContext = {
       ...context,
-      circadianDampening: circadianResult.data.dampingFactors,
-    };
+      circadianDampening: circadianResult.data.dampingFactors};
 
     // v7.2.9: PARALLEL BATCH 2 - Run Metabolic, Cognitive, Electrolyte, Inflammation simultaneously
     console.log('📍 PARALLEL BATCH 2: Metabolic + Cognitive + Electrolyte + Inflammation - Starting...');
@@ -394,8 +380,7 @@ export class PipelineOrchestrator {
     const facialFeatures = input.facialFeatures || {
       blinkRate: 0,
       blinkVariability: 0,
-      microExpressions: { eyeOpenness: 0, browPosition: 0, mouthTension: 0 },
-    };
+      microExpressions: { eyeOpenness: 0, browPosition: 0, mouthTension: 0 }};
 
     const [metabolicResult, cognitiveResult, electrolyteResult, inflammationResult] = await Promise.all([
       // NODE 6: Metabolic Proxies
@@ -407,8 +392,7 @@ export class PipelineOrchestrator {
             hr: rppgData?.hr?.value ?? 0,
             hrv: { rmssd: rppgData?.hrv?.rmssd ?? 0, lfHf: rppgData?.hrv?.lfHf ?? 0 },
             temperatureOffset: (tempResult?.data?.coreTemperature?.value ?? 37.0) - 37.0,
-            sqiGlobal: rppgData?.sqi?.global ?? 0.5,
-          }, contextWithCircadian);
+            sqiGlobal: rppgData?.sqi?.global ?? 0.5}, contextWithCircadian);
           nodeTimings.metabolic = performance.now() - start;
           console.log('✅ Node 6: Metabolic Proxy - Complete');
           return result;
@@ -430,8 +414,7 @@ export class PipelineOrchestrator {
             hrv: { rmssd: rppgData?.hrv?.rmssd ?? 0, lfHf: rppgData?.hrv?.lfHf ?? 0 },
             rr: rppgData?.rr?.value ?? 0,
             hr: rppgData?.hr?.value ?? 0,
-            sqiGlobal: rppgData?.sqi?.global ?? 0.5,
-          }, contextWithCircadian);
+            sqiGlobal: rppgData?.sqi?.global ?? 0.5}, contextWithCircadian);
           nodeTimings.cognitive = performance.now() - start;
           console.log('✅ Node 7: Cognitive - Complete');
           return result;
@@ -456,8 +439,7 @@ export class PipelineOrchestrator {
             hr: rppgData?.hr?.value ?? 0,
             fatigue: 0, // Cognitive not available yet in this batch
             sqiGlobal: rppgData?.sqi?.global ?? 0.5,
-            sqiPerRoi: rppgData?.sqi?.perRoi ?? {},
-          }, contextWithCircadian);
+            sqiPerRoi: rppgData?.sqi?.perRoi ?? {}}, contextWithCircadian);
           nodeTimings.electrolyteRenal = performance.now() - start;
           console.log('✅ Node 9b: Electrolyte & Renal - Complete');
           return result;
@@ -480,8 +462,7 @@ export class PipelineOrchestrator {
             temperature: tempResult?.data?.coreTemperature?.value ?? 37.0,
             hr: rppgData?.hr?.value ?? 0,
             rr: rppgData?.rr?.value ?? 0,
-            sqiGlobal: rppgData?.sqi?.global ?? 0.5,
-          }, contextWithCircadian);
+            sqiGlobal: rppgData?.sqi?.global ?? 0.5}, contextWithCircadian);
           nodeTimings.inflammation = performance.now() - start;
           console.log('✅ Node 10: Inflammation - Complete');
           return result;
@@ -530,8 +511,7 @@ export class PipelineOrchestrator {
         crpEstimate: safeFeature(inflammationResult?.data?.crpEstimate),
         circadianStabilityIndex: safeFeature(circadianResult?.data?.circadianStabilityIndex),
         dampingFactors: circadianResult?.data?.dampingFactors ?? { stress: 1, cognitive: 1, cardiometabolic: 1 },
-        sqiGlobal: rppgData?.sqi?.global ?? 0.5,
-      }, contextWithCircadian);
+        sqiGlobal: rppgData?.sqi?.global ?? 0.5}, contextWithCircadian);
       nodeTimings.fusion = performance.now() - fusionStart;
       console.log('✅ Node 11: Fusion - Complete');
     } catch (error) {
@@ -550,8 +530,7 @@ export class PipelineOrchestrator {
         circadianStabilityIndex: circadianResult?.data?.circadianStabilityIndex?.value ?? 0,
         sleepDebtScore: circadianResult?.data?.sleepDebtScore?.value ?? 0,
         chronologicalAge: safeCalibrationState.demographics?.age,
-        sqiGlobal: rppgData?.sqi?.global ?? 0.5,
-      }, contextWithCircadian);
+        sqiGlobal: rppgData?.sqi?.global ?? 0.5}, contextWithCircadian);
       nodeTimings.compositeScores = performance.now() - compositeStart;
       console.log('✅ Node 12: Composite Scores - Complete');
     } catch (error) {
@@ -579,21 +558,17 @@ export class PipelineOrchestrator {
           potassium: safeElectrolyte(null),
           chloride: safeElectrolyte(null),
           calcium: safeElectrolyte(null),
-          magnesium: safeElectrolyte(null),
-        },
+          magnesium: safeElectrolyte(null)},
         renal: {
           creatinineRisk: { value: electrolyteResult?.data?.renal?.creatinineRisk?.value ?? 0, confidence: electrolyteResult?.data?.renal?.creatinineRisk?.confidence ?? 0 },
-          ureaRisk: { value: electrolyteResult?.data?.renal?.ureaRisk?.value ?? 0, confidence: electrolyteResult?.data?.renal?.ureaRisk?.confidence ?? 0 },
-        },
+          ureaRisk: { value: electrolyteResult?.data?.renal?.ureaRisk?.value ?? 0, confidence: electrolyteResult?.data?.renal?.ureaRisk?.confidence ?? 0 }},
         cognitive: {
           fatigue: safeFeature(cognitiveResult?.data?.fatigue),
           attention: safeFeature(cognitiveResult?.data?.attention),
-          alertness: safeFeature(cognitiveResult?.data?.alertness),
-        },
+          alertness: safeFeature(cognitiveResult?.data?.alertness)},
         temperature: safeFeature(tempResult?.data?.coreTemperature),
         sqiGlobal: rppgData?.sqi?.global ?? 0.5,
-        scanDuration: input.scanDuration,
-      }, contextWithCircadian);
+        scanDuration: input.scanDuration}, contextWithCircadian);
       nodeTimings.uiAdapter = performance.now() - uiStart;
       console.log('✅ Node 13: UI Adapter - Complete');
     } catch (error) {
@@ -730,8 +705,7 @@ export class PipelineOrchestrator {
         spo2: safeVal(rppgData?.spo2Proxy),
         rr: safeVal(rppgData?.rr),
         perfusion_index: safeVal(rppgData?.perfusionIndex),
-        confidence: rppgResult?.confidence ?? 0,
-      },
+        confidence: rppgResult?.confidence ?? 0},
       rppgResult?.metadata?.suppressed ? buildSuppressionReason('hr', 'SQI below threshold', safeVal(rppgData?.hr)) : []
     );
 
@@ -742,8 +716,7 @@ export class PipelineOrchestrator {
         dbp: safeVal(bpResult?.data?.dbp),
         map: safeVal(bpResult?.data?.map),
         pulse_pressure: safeVal(bpResult?.data?.pulsePressure),
-        confidence: bpResult?.confidence ?? 0,
-      },
+        confidence: bpResult?.confidence ?? 0},
       bpResult?.metadata?.suppressed ? buildSuppressionReason('sbp', 'Low BP estimation confidence', safeVal(bpResult?.data?.sbp)) : []
     );
 
@@ -751,8 +724,7 @@ export class PipelineOrchestrator {
       auditData,
       rppgResult?.metadata?.suppressed ? {} : {
         rr: safeVal(rppgData?.rr),
-        confidence: safeVal(rppgData?.rr, 'confidence'),
-      },
+        confidence: safeVal(rppgData?.rr, 'confidence')},
       rppgResult?.metadata?.suppressed ? buildSuppressionReason('rr', 'Insufficient signal quality', safeVal(rppgData?.rr)) : []
     );
 
@@ -762,8 +734,7 @@ export class PipelineOrchestrator {
         hemoglobin: safeVal(facialResult?.data?.hemoglobin),
         bilirubin: safeVal(facialResult?.data?.bilirubin),
         cholesterol: safeVal(facialResult?.data?.cholesterol),
-        confidence: facialResult?.confidence ?? 0,
-      },
+        confidence: facialResult?.confidence ?? 0},
       facialResult?.metadata?.suppressed ? buildSuppressionReason('hemoglobin', 'Low facial signal quality', safeVal(facialResult?.data?.hemoglobin)) : []
     );
 
@@ -773,8 +744,7 @@ export class PipelineOrchestrator {
         glucose: safeVal(metabolicResult?.data?.glucose),
         hba1c: safeVal(metabolicResult?.data?.hbA1c),
         fasting_state: 'unknown',
-        confidence: metabolicResult?.confidence ?? 0,
-      },
+        confidence: metabolicResult?.confidence ?? 0},
       metabolicResult?.metadata?.suppressed ? buildSuppressionReason('glucose', 'Insufficient metabolic estimation signal', safeVal(metabolicResult?.data?.glucose)) : []
     );
 
@@ -786,8 +756,7 @@ export class PipelineOrchestrator {
         chloride: safeVal(electrolyteResult?.data?.electrolytes?.chloride),
         calcium: safeVal(electrolyteResult?.data?.electrolytes?.calcium),
         magnesium: safeVal(electrolyteResult?.data?.electrolytes?.magnesium),
-        confidence: electrolyteResult?.confidence ?? 0,
-      },
+        confidence: electrolyteResult?.confidence ?? 0},
       electrolyteResult?.metadata?.suppressed ? buildSuppressionReason('sodium', 'Hydration gate failed', safeVal(electrolyteResult?.data?.electrolytes?.sodium)) : []
     );
 
@@ -798,8 +767,7 @@ export class PipelineOrchestrator {
         urea_risk: safeVal(electrolyteResult?.data?.renal?.ureaRisk),
         egfr: safeVal(electrolyteResult?.data?.renal?.egfrEstimate),
         hydration_index: safeVal(electrolyteResult?.data?.hydrationIndex),
-        confidence: electrolyteResult?.confidence ?? 0,
-      },
+        confidence: electrolyteResult?.confidence ?? 0},
       electrolyteResult?.metadata?.suppressed ? buildSuppressionReason('creatinine_risk', 'Below confidence threshold', safeVal(electrolyteResult?.data?.renal?.creatinineRisk)) : []
     );
 
@@ -811,8 +779,7 @@ export class PipelineOrchestrator {
         stress: safeVal(cognitiveResult?.data?.stressCognitiveLoad),
         alertness: safeVal(cognitiveResult?.data?.alertness),
         cognitive_reserve: safeVal(cognitiveResult?.data?.cognitiveReserve),
-        confidence: cognitiveResult?.confidence ?? 0,
-      },
+        confidence: cognitiveResult?.confidence ?? 0},
       cognitiveResult?.metadata?.suppressed ? buildSuppressionReason('fatigue', 'Insufficient facial-autonomic synchrony', safeVal(cognitiveResult?.data?.fatigue)) : []
     );
 
@@ -824,8 +791,7 @@ export class PipelineOrchestrator {
         phase_alignment: safeVal(circadianResult?.data?.autonomicPhaseAlignment),
         chronotype: circadianResult?.data?.chronotype ?? 'intermediate',
         current_phase: circadianResult?.data?.currentPhase ?? 'ascending',
-        confidence: circadianResult?.confidence ?? 0,
-      },
+        confidence: circadianResult?.confidence ?? 0},
       circadianResult?.metadata?.suppressed ? buildSuppressionReason('stability_index', 'Insufficient historical data', safeVal(circadianResult?.data?.circadianStabilityIndex)) : []
     );
 
@@ -835,8 +801,7 @@ export class PipelineOrchestrator {
         core_temp_c: safeVal(tempResult?.data?.coreTemperature),
         skin_temp_c: safeVal(tempResult?.data?.skinTemperature),
         fever_risk: tempResult?.data?.feverRisk ?? 'low',
-        confidence: tempResult?.confidence ?? 0,
-      },
+        confidence: tempResult?.confidence ?? 0},
       tempResult?.metadata?.suppressed ? buildSuppressionReason('core_temp_c', 'Low thermal signal confidence', safeVal(tempResult?.data?.coreTemperature)) : []
     );
 
@@ -847,8 +812,7 @@ export class PipelineOrchestrator {
         inflammation_proxy: safeVal(inflammationResult?.data?.inflammationProxy),
         inflammatory_state: inflammationResult?.data?.inflammatoryState ?? 'normal',
         autonomic_inflammation_index: safeVal(inflammationResult?.data?.autonomicInflammationIndex),
-        confidence: inflammationResult?.confidence ?? 0,
-      },
+        confidence: inflammationResult?.confidence ?? 0},
       inflammationResult?.metadata?.suppressed ? buildSuppressionReason('crp_estimate', 'Below inflammation confidence threshold', safeVal(inflammationResult?.data?.crpEstimate)) : []
     );
 
@@ -887,8 +851,7 @@ export class PipelineOrchestrator {
           domain: check.domain,
           parameter: check.param,
           type: critical.type as 'low' | 'high',
-          message: critical.message,
-        });
+          message: critical.message});
       }
     }
 
@@ -913,8 +876,7 @@ export class PipelineOrchestrator {
       glucose: { value: metabolicResult?.data?.glucose?.value ?? 0, confidence: metabolicResult?.data?.glucose?.confidence ?? 0, snr: 0.5 },
       hba1c: { value: metabolicResult?.data?.hbA1c?.value ?? 0, confidence: metabolicResult?.data?.hbA1c?.confidence ?? 0, snr: 0.5 },
       sodium: { value: electrolyteResult?.data?.electrolytes?.sodium?.value ?? 0, confidence: electrolyteResult?.data?.electrolytes?.sodium?.confidence ?? 0, snr: 0.4 },
-      potassium: { value: electrolyteResult?.data?.electrolytes?.potassium?.value ?? 0, confidence: electrolyteResult?.data?.electrolytes?.potassium?.confidence ?? 0, snr: 0.4 },
-    };
+      potassium: { value: electrolyteResult?.data?.electrolytes?.potassium?.value ?? 0, confidence: electrolyteResult?.data?.electrolytes?.potassium?.confidence ?? 0, snr: 0.4 }};
     
     const calibrationDeviations = detectAllDeviations(measurementValues, calibration);
     const healthAnomalies = calibrationDeviations.filter(d => 
@@ -943,8 +905,7 @@ export class PipelineOrchestrator {
         totalProcessingTimeMs,
         nodeTimings,
         overallConfidence: fusionResult.confidence,
-        signalQuality: rppgData?.sqi?.global ?? 0,
-      },
+        signalQuality: rppgData?.sqi?.global ?? 0},
       governance: {
         domainSQI,
         auditLog,
@@ -955,9 +916,7 @@ export class PipelineOrchestrator {
         hasPersonalCalibration: calibration.hasPersonalCalibration,
         calibrationDeviations,
         healthAnomalies,
-        physicianConsultRecommended,
-      },
-    };
+        physicianConsultRecommended}};
   }
 
   private computeFacialRedness(roiTimeSeries: ROITimeSeries): number {
@@ -1088,12 +1047,10 @@ export class PipelineOrchestrator {
         electrolytes: {
           sodium: defaultOutput,
           potassium: defaultOutput,
-          chloride: defaultOutput,
-        },
+          chloride: defaultOutput},
         renal: {
           creatinineRisk: defaultOutput,
-          ureaRisk: defaultOutput,
-        },
+          ureaRisk: defaultOutput},
         gateStatus: 'failed' as const
       },
       confidence: 0,

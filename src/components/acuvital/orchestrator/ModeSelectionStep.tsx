@@ -1,3 +1,4 @@
+// @deprecated UnifiedCameraProvider migration
 /**
  * ModeSelectionStep — Choose Voice or Text interaction mode.
  */
@@ -6,6 +7,7 @@ import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Mic, MessageSquare, AlertCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useUnifiedCamera } from '@/camera/useUnifiedCamera';
 
 interface ModeSelectionStepProps {
   onSelectMode: (mode: 'voice' | 'text') => void;
@@ -13,12 +15,13 @@ interface ModeSelectionStepProps {
 
 export function ModeSelectionStep({ onSelectMode }: ModeSelectionStepProps) {
   const [micAvailable, setMicAvailable] = useState<boolean | null>(null);
+  const { acquireCameraStream } = useUnifiedCamera();
   const [micError, setMicError] = useState<string | null>(null);
 
   useEffect(() => {
     // Check microphone availability
     if (navigator.mediaDevices?.getUserMedia) {
-      navigator.mediaDevices.getUserMedia({ audio: true })
+      acquireCameraStream({ audio: true })
         .then((stream) => {
           // Stop the stream immediately — we just checked permission
           stream.getTracks().forEach(t => t.stop());

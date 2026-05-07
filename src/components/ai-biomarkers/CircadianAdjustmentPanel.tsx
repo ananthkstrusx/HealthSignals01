@@ -24,8 +24,7 @@ interface CircadianAdjustmentPanelProps {
 
 const CircadianAdjustmentPanel: React.FC<CircadianAdjustmentPanelProps> = ({
   biomarkers,
-  onAdjusted,
-}) => {
+  onAdjusted}) => {
   const { adjustBiomarkers, isAdjusting, hasLocationData, checkLocationData } = useCircadianAdjustment();
   const [adjustmentResult, setAdjustmentResult] = React.useState<any>(null);
   const [showMetadata, setShowMetadata] = React.useState(false);

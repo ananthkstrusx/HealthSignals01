@@ -26,8 +26,7 @@ const MELANIN_REFERENCES: Record<number, { baselineMI: number; dcGainR: number; 
   3: { baselineMI: 0.20, dcGainR: 1.10, dcGainG: 1.06, dcGainB: 1.01 },
   4: { baselineMI: 0.28, dcGainR: 1.18, dcGainG: 1.12, dcGainB: 1.03 },
   5: { baselineMI: 0.35, dcGainR: 1.28, dcGainG: 1.18, dcGainB: 1.05 },
-  6: { baselineMI: 0.44, dcGainR: 1.38, dcGainG: 1.24, dcGainB: 1.08 },
-};
+  6: { baselineMI: 0.44, dcGainR: 1.38, dcGainG: 1.24, dcGainB: 1.08 }};
 
 /**
  * Estimate baseline skin color vector and chrominance coordinates
@@ -64,8 +63,7 @@ export function estimateSkinProfile(
     avgR, avgG, avgB,
     chrominanceR, chrominanceG,
     melaninIndex,
-    gainR, gainG, gainB,
-  };
+    gainR, gainG, gainB};
 }
 
 /**
@@ -119,8 +117,7 @@ export function applySkinToneNormalization(
     fitzpatrickType,
     melaninIndex: profile.melaninIndex.toFixed(3),
     gains: `R:${profile.gainR.toFixed(3)} G:${profile.gainG.toFixed(3)} B:${profile.gainB.toFixed(3)}`,
-    dcShifts: `R:${offsetR.toFixed(2)} G:${offsetG.toFixed(2)} B:${offsetB.toFixed(2)}`,
-  });
+    dcShifts: `R:${offsetR.toFixed(2)} G:${offsetG.toFixed(2)} B:${offsetB.toFixed(2)}`});
 
   return { r: normalizedR, g: normalizedG, b: normalizedB, profile };
 }

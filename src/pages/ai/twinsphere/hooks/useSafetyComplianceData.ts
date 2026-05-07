@@ -47,8 +47,7 @@ const CONSENT_KEY_MAP: Record<string, keyof Omit<ConsentStatus, 'lastUpdated'>> 
   'dashboard': 'clinicianSharing',
   'clinician-sharing': 'clinicianSharing',
   'research-use': 'researchUse',
-  'research': 'researchUse',
-};
+  'research': 'researchUse'};
 
 // Map action types to categories
 function getAuditCategory(action: string, resourceType: string): AuditLogEntry['category'] {
@@ -91,8 +90,7 @@ export function useSafetyComplianceData(patientId: string) {
     aiPredictions: false,
     clinicianSharing: false,
     researchUse: false,
-    lastUpdated: null,
-  });
+    lastUpdated: null});
   const [auditLog, setAuditLog] = useState<AuditLogEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -117,8 +115,7 @@ export function useSafetyComplianceData(patientId: string) {
           aiPredictions: false,
           clinicianSharing: false,
           researchUse: false,
-          lastUpdated: consents[0]?.updated_at || null,
-        };
+          lastUpdated: consents[0]?.updated_at || null};
 
         consents.forEach((consent) => {
           const consentType = CONSENT_KEY_MAP[consent.page_key];
@@ -167,8 +164,7 @@ export function useSafetyComplianceData(patientId: string) {
             second: '2-digit'
           }),
           details: formatDetails(log.details, log.action),
-          category: getAuditCategory(log.action, log.resource_type),
-        }));
+          category: getAuditCategory(log.action, log.resource_type)}));
 
         setAuditLog(formattedLogs);
       }
@@ -200,6 +196,5 @@ export function useSafetyComplianceData(patientId: string) {
     loading,
     error,
     refetchConsents: fetchConsentStatus,
-    refetchAuditLog: fetchAuditLog,
-  };
+    refetchAuditLog: fetchAuditLog};
 }

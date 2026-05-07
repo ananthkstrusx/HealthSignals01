@@ -1,3 +1,4 @@
+// @deprecated UnifiedCameraProvider migration
 /**
  * useRealtimeVoice — OpenAI Realtime WebRTC hook for AcuVital One.
  * Includes browser speechSynthesis fallback when WebRTC fails.
@@ -10,14 +11,14 @@ import type { VoiceGender, SessionRole, OrchestrationState } from './useOrchestr
 import { getVoiceScript, UNIVERSAL_SAFETY_PHRASES } from '@/services/acuvital/voiceScripts';
 import { speakWithBrowserTTS, stopBrowserTTS, ensureVoicesLoaded } from '@/utils/browserTTS';
 import { shouldSpeak, type VoiceIntensity } from '@/services/acuvital/voice/VoiceIntensityService';
+import { useUnifiedCamera } from '@/camera/useUnifiedCamera';
 
 // Voice ID mapping: gender → OpenAI voice
 const VOICE_MAP: Record<string, string> = {
   male_default: 'echo',
   male_alt: 'ash',
   female_default: 'shimmer',
-  female_alt: 'coral',
-};
+  female_alt: 'coral'};
 
 // Clinical Orchestrator system instruction — base template
 const CLINICAL_SYSTEM_INSTRUCTION_BASE = `You are the AcuVital One Clinical Scan Agent — a calm, reassuring voice assistant that guides users through a health scan journey.
@@ -77,6 +78,8 @@ export interface RealtimeVoiceState {
 }
 
 export function useRealtimeVoice() {
+  const { acquireCameraStream } = useUnifiedCamera();
+
   const [state, setState] = useState<RealtimeVoiceState>({
     isConnected: false,
     isConnecting: false,
@@ -84,8 +87,7 @@ export function useRealtimeVoice() {
     isFallbackMode: false,
     transcript: '',
     error: null,
-    voiceIntensity: 'full',
-  });
+    voiceIntensity: 'full'});
 
   const pcRef = useRef<RTCPeerConnection | null>(null);
   const dcRef = useRef<RTCDataChannel | null>(null);
@@ -138,8 +140,7 @@ export function useRealtimeVoice() {
       isFallbackMode: true,
       transcript: '',
       error: null,
-      voiceIntensity: s.voiceIntensity,
-    }));
+      voiceIntensity: s.voiceIntensity}));
 
     // Send initial greeting via browser TTS
     const currentRole = roleRef.current ?? 'patient';
@@ -150,8 +151,7 @@ export function useRealtimeVoice() {
       speakWithBrowserTTS(greeting, {
         lang: languageRef.current,
         gender: genderRef.current,
-        rate: currentRole === 'senior' ? 0.8 : 0.9,
-      });
+        rate: currentRole === 'senior' ? 0.8 : 0.9});
     });
   }, []);
 
@@ -192,10 +192,7 @@ export function useRealtimeVoice() {
         role: 'user',
         content: [{
           type: 'input_text',
-          text: `[SYSTEM CONTEXT — Session just started.] Greet the user naturally using this script: "${greeting}"`,
-        }],
-      },
-    }));
+          text: `[SYSTEM CONTEXT — Session just started.] Greet the user naturally using this script: "${greeting}"`}]}}));
     dc.send(JSON.stringify({ type: 'response.create' }));
   }, []);
 
@@ -220,8 +217,7 @@ export function useRealtimeVoice() {
       speakWithBrowserTTS(scriptText, {
         lang: languageRef.current,
         gender: genderRef.current,
-        rate: effectiveRole === 'senior' ? 0.8 : 0.9,
-      });
+        rate: effectiveRole === 'senior' ? 0.8 : 0.9});
       return;
     }
 
@@ -233,10 +229,7 @@ export function useRealtimeVoice() {
         role: 'user',
         content: [{
           type: 'input_text',
-          text: `[SYSTEM CONTEXT — Current step: ${orchState}] Follow this script naturally: "${scriptText}"`,
-        }],
-      },
-    });
+          text: `[SYSTEM CONTEXT — Current step: ${orchState}] Follow this script naturally: "${scriptText}"`}]}});
     sendEvent({ type: 'response.create' });
   }, [sendEvent]);
 
@@ -280,8 +273,7 @@ export function useRealtimeVoice() {
       isFallbackMode: true,
       transcript: '',
       error: null,
-      voiceIntensity: s.voiceIntensity,
-    }));
+      voiceIntensity: s.voiceIntensity}));
 
     const currentRole = role ?? 'patient';
     const greeting = getVoiceScript(currentRole, 'VOICE_PREFERENCES' as OrchestrationState, 'entry')
@@ -291,8 +283,7 @@ export function useRealtimeVoice() {
       speakWithBrowserTTS(greeting, {
         lang: language,
         gender: gender,
-        rate: currentRole === 'senior' ? 0.8 : 0.9,
-      });
+        rate: currentRole === 'senior' ? 0.8 : 0.9});
     });
 
     // Attempt WebRTC upgrade in the background (non-blocking)
@@ -314,9 +305,7 @@ export function useRealtimeVoice() {
         body: {
           voice: voiceId,
           model: 'gpt-4o-realtime-preview',
-          instructions: buildSystemInstruction(role ?? null),
-        },
-      });
+          instructions: buildSystemInstruction(role ?? null)}});
 
       if (error || !data?.client_secret) {
         console.warn('[RealtimeVoice] Background: token failed, staying in TTS mode');
@@ -326,8 +315,7 @@ export function useRealtimeVoice() {
       const ephemeralKey = data.client_secret;
 
       const pc = new RTCPeerConnection({
-        iceServers: [{ urls: 'stun:stun.l.google.com:19302' }],
-      });
+        iceServers: [{ urls: 'stun:stun.l.google.com:19302' }]});
       pcRef.current = pc;
 
       const audioEl = document.createElement('audio');
@@ -358,7 +346,7 @@ export function useRealtimeVoice() {
         }
       };
 
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const stream = await acquireCameraStream({ audio: true });
       streamRef.current = stream;
       stream.getTracks().forEach(track => pc.addTrack(track, stream));
 
@@ -381,8 +369,7 @@ export function useRealtimeVoice() {
           isFallbackMode: false,
           transcript: '',
           error: null,
-          voiceIntensity: s.voiceIntensity,
-        }));
+          voiceIntensity: s.voiceIntensity}));
 
         dc.send(JSON.stringify({
           type: 'session.update',
@@ -390,9 +377,7 @@ export function useRealtimeVoice() {
             instructions: buildSystemInstruction(role ?? null) + `\n\nUser language preference: ${language}`,
             voice: voiceId,
             input_audio_transcription: { model: 'whisper-1' },
-            turn_detection: { type: 'server_vad' },
-          },
-        }));
+            turn_detection: { type: 'server_vad' }}}));
 
         flushPendingEvents();
       };
@@ -448,10 +433,8 @@ export function useRealtimeVoice() {
           method: 'POST',
           headers: {
             'Authorization': `Bearer ${ephemeralKey}`,
-            'Content-Type': 'application/sdp',
-          },
-          body: localSdp,
-        }
+            'Content-Type': 'application/sdp'},
+          body: localSdp}
       );
 
       if (!sdpResponse.ok) {
@@ -494,8 +477,7 @@ export function useRealtimeVoice() {
       isFallbackMode: false,
       transcript: '',
       error: null,
-      voiceIntensity: 'full',
-    });
+      voiceIntensity: 'full'});
   }, []);
 
   const sendTextMessage = useCallback((text: string) => {
@@ -508,9 +490,7 @@ export function useRealtimeVoice() {
       item: {
         type: 'message',
         role: 'user',
-        content: [{ type: 'input_text', text }],
-      },
-    });
+        content: [{ type: 'input_text', text }]}});
     sendEvent({ type: 'response.create' });
   }, [sendEvent]);
 
@@ -534,6 +514,5 @@ export function useRealtimeVoice() {
     sendTextMessage,
     clearTranscript,
     promptForState,
-    setVoiceIntensity,
-  };
+    setVoiceIntensity};
 }

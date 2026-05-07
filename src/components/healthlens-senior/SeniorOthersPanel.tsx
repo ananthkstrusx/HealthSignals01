@@ -6,16 +6,14 @@ import { Badge } from '@/components/ui/badge';
 import {
   UserCircle, FlaskConical, Shield, ChevronRight, ChevronDown, ChevronUp,
   Users, CalendarDays, Video, FileText, Pill, ClipboardList,
-  Volume2, Lock, Bell, ShieldCheck, HelpCircle, MessageSquare, AlertCircle, Phone,
-} from 'lucide-react';
+  Volume2, Lock, Bell, ShieldCheck, HelpCircle, MessageSquare, AlertCircle, Phone} from 'lucide-react';
 import { ProfileStep } from '@/components/healthlens/steps/ProfileStep';
 import { CalibrationStep } from '@/components/healthlens/steps/CalibrationStep';
 import { ConsentCreationForm } from '@/components/rbac/consent/ConsentCreationForm';
 import { ActiveConsentsList } from '@/components/rbac/consent/ActiveConsentsList';
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
-  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
-} from '@/components/ui/alert-dialog';
+  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger} from '@/components/ui/alert-dialog';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { useToast } from '@/hooks/use-toast';
 
@@ -85,8 +83,7 @@ function CollapsibleGroup({ title, children, defaultOpen = false }: { title: str
 
 export function SeniorOthersPanel({
   profileComplete, isCalibrated, calibrationAgeDays, hasConsent,
-  onProfileComplete, onCalibrationComplete, onBack,
-}: Props) {
+  onProfileComplete, onCalibrationComplete, onBack}: Props) {
   const [activeSection, setActiveSection] = useState<Section>(null);
   const [consentRevoked, setConsentRevoked] = useState(false);
   const [familyConsentRefreshKey, setFamilyConsentRefreshKey] = useState(0);

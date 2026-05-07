@@ -27,8 +27,7 @@ const formSchema = z.object({
   timing: z.enum(['immediate', 'delayed', 'variable']).default('immediate'),
   social_proof: z.boolean().default(false),
   motivation_type: z.enum(['intrinsic', 'extrinsic', 'mixed']).default('intrinsic'),
-  reward_frequency: z.enum(['fixed', 'variable', 'intermittent']).default('variable'),
-});
+  reward_frequency: z.enum(['fixed', 'variable', 'intermittent']).default('variable')});
 
 type FormValues = z.infer<typeof formSchema>;
 
@@ -57,9 +56,7 @@ const CreateRewardDialog: React.FC<CreateRewardDialogProps> = ({
       timing: 'immediate',
       social_proof: false,
       motivation_type: 'intrinsic',
-      reward_frequency: 'variable',
-    },
-  });
+      reward_frequency: 'variable'}});
 
   const { data: organizations = [] } = useQuery({
     queryKey: ['organizations-for-rewards'],
@@ -74,8 +71,7 @@ const CreateRewardDialog: React.FC<CreateRewardDialogProps> = ({
         toast({
           variant: "destructive",
           title: "Error fetching organizations",
-          description: error.message,
-        });
+          description: error.message});
         return [];
       }
       
@@ -137,23 +133,19 @@ const CreateRewardDialog: React.FC<CreateRewardDialogProps> = ({
           behavioral_trigger: {
             type: values.trigger_type,
             timing: values.timing,
-            social_proof: values.social_proof,
-          },
+            social_proof: values.social_proof},
           motivation_type: values.motivation_type,
           reward_frequency: values.reward_frequency,
           effectiveness_metrics: {
             engagement_score: effectivenessScore,
-            completion_rate: 0,
-          },
-          status: 'pending',
-        });
+            completion_rate: 0},
+          status: 'pending'});
       
       if (error) throw error;
       
       toast({
         title: "Behavioral Reward Created",
-        description: `Reward created with ${effectivenessScore}% predicted effectiveness`,
-      });
+        description: `Reward created with ${effectivenessScore}% predicted effectiveness`});
       
       form.reset();
       onOpenChange(false);
@@ -163,8 +155,7 @@ const CreateRewardDialog: React.FC<CreateRewardDialogProps> = ({
       toast({
         variant: "destructive",
         title: "Error creating reward",
-        description: error.message,
-      });
+        description: error.message});
     }
   };
 

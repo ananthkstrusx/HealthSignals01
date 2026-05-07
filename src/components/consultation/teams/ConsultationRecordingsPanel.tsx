@@ -28,8 +28,7 @@ interface ConsultationRecordingsPanelProps {
 export const ConsultationRecordingsPanel: React.FC<ConsultationRecordingsPanelProps> = ({
   appointmentId,
   patientId,
-  physicianId,
-}) => {
+  physicianId}) => {
   const { toast } = useToast();
   const [recordings, setRecordings] = useState<Recording[]>([]);
   const [loading, setLoading] = useState(true);
@@ -66,8 +65,7 @@ export const ConsultationRecordingsPanel: React.FC<ConsultationRecordingsPanelPr
       toast({
         title: 'Error',
         description: 'Failed to fetch consultation recordings',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }
@@ -87,8 +85,7 @@ export const ConsultationRecordingsPanel: React.FC<ConsultationRecordingsPanelPr
       recording: 'secondary',
       failed: 'destructive',
       expired: 'outline',
-      pending: 'outline',
-    };
+      pending: 'outline'};
 
     return (
       <Badge variant={variants[status] || 'outline'}>

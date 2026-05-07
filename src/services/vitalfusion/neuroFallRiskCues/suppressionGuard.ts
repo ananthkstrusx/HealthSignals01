@@ -41,8 +41,7 @@ export class SuppressionGuard {
       return {
         suppressed: true,
         reason: 'camera_motion_dominant',
-        logReason: 'neuro_fall_risk_suppressed',
-      };
+        logReason: 'neuro_fall_risk_suppressed'};
     }
     
     // Check intentional sitting
@@ -51,8 +50,7 @@ export class SuppressionGuard {
       return {
         suppressed: true,
         reason: 'intentional_sitting_detected',
-        logReason: 'neuro_fall_risk_suppressed',
-      };
+        logReason: 'neuro_fall_risk_suppressed'};
     }
     
     // Check staff assist present
@@ -61,8 +59,7 @@ export class SuppressionGuard {
       return {
         suppressed: true,
         reason: 'staff_assist_present',
-        logReason: 'neuro_fall_risk_suppressed',
-      };
+        logReason: 'neuro_fall_risk_suppressed'};
     }
     
     // Check insufficient visibility
@@ -71,8 +68,7 @@ export class SuppressionGuard {
       return {
         suppressed: true,
         reason: 'insufficient_visibility',
-        logReason: 'neuro_fall_risk_suppressed',
-      };
+        logReason: 'neuro_fall_risk_suppressed'};
     }
     
     // Additional checks from camera analytics
@@ -85,8 +81,7 @@ export class SuppressionGuard {
     console.log(`[${FALL_RISK_GOVERNOR_IDS.SUPPRESSION}] Suppression check: passed`);
     return {
       suppressed: false,
-      logReason: 'neuro_fall_risk_not_suppressed',
-    };
+      logReason: 'neuro_fall_risk_not_suppressed'};
   }
   
   /**
@@ -99,8 +94,7 @@ export class SuppressionGuard {
       return {
         suppressed: true,
         reason: 'low_signal_quality',
-        logReason: 'neuro_fall_risk_suppressed',
-      };
+        logReason: 'neuro_fall_risk_suppressed'};
     }
     
     // Check if person detected
@@ -109,8 +103,7 @@ export class SuppressionGuard {
       return {
         suppressed: true,
         reason: 'no_person_detected',
-        logReason: 'neuro_fall_risk_suppressed',
-      };
+        logReason: 'neuro_fall_risk_suppressed'};
     }
     
     // Check presence confidence
@@ -119,8 +112,7 @@ export class SuppressionGuard {
       return {
         suppressed: true,
         reason: 'low_presence_confidence',
-        logReason: 'neuro_fall_risk_suppressed',
-      };
+        logReason: 'neuro_fall_risk_suppressed'};
     }
     
     // Check if assisted movement detected in activity
@@ -129,14 +121,12 @@ export class SuppressionGuard {
       return {
         suppressed: true,
         reason: 'assisted_movement_detected',
-        logReason: 'neuro_fall_risk_suppressed',
-      };
+        logReason: 'neuro_fall_risk_suppressed'};
     }
     
     return {
       suppressed: false,
-      logReason: 'neuro_fall_risk_not_suppressed',
-    };
+      logReason: 'neuro_fall_risk_not_suppressed'};
   }
   
   /**
@@ -147,8 +137,7 @@ export class SuppressionGuard {
       cameraMotionDominant: this.detectCameraMotion(cameraAnalytics),
       intentionalSittingDetected: this.detectIntentionalSitting(cameraAnalytics),
       staffAssistPresent: this.detectStaffAssist(cameraAnalytics),
-      insufficientVisibility: this.detectInsufficientVisibility(cameraAnalytics),
-    };
+      insufficientVisibility: this.detectInsufficientVisibility(cameraAnalytics)};
   }
   
   /**

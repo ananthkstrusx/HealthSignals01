@@ -59,8 +59,7 @@ const AuthContext = createContext<AuthContextType>({
   isMedicalProvider: () => false,
   roles: [],
   hasMenuAccess: () => undefined,
-  menuPermissionsLoaded: false,
-});
+  menuPermissionsLoaded: false});
 
 // Define props for AuthProvider component
 interface AuthProviderProps {
@@ -85,16 +84,14 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     checkFeatureAccess: checkAccess,
     setUserPermissions,
     hasMenuAccess,
-    menuPermissionsLoaded,
-  } = useUserPermissions();
+    menuPermissionsLoaded} = useUserPermissions();
 
   // SINGLE canonical permissions instance - shared via context
   const { hasRole, isAdmin, isMedicalProvider, roles, loading: secureLoading } = useSecurePermissions(user?.id);
 
   // Activity tracker for auto-logout after 10 minutes of inactivity
   const { extendSession, getRemainingTime, isExcludedContext } = useActivityTracker({
-    timeoutMinutes: 10,
-  });
+    timeoutMinutes: 10});
 
   // Check onboarding status AND profile completion
   const checkOnboardingStatus = async (userId: string) => {
@@ -348,8 +345,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     getRemainingTime,
     isInCriticalOperation: isExcludedContext,
     hasMenuAccess,
-    menuPermissionsLoaded,
-  };
+    menuPermissionsLoaded};
 
   return (
     <AuthContext.Provider value={value}>

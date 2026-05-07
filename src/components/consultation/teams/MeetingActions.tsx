@@ -18,8 +18,7 @@ export const MeetingActions: React.FC<MeetingActionsProps> = ({
   onGenerateMeeting,
   onStartMeeting,
   onEndMeeting,
-  platform = 'teams',
-}) => {
+  platform = 'teams'}) => {
   const platformName = platform === 'teams' ? 'Teams Meeting' : 'Google Meet';
 
   if (!meetingUrl) {

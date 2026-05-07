@@ -37,8 +37,7 @@ interface TwinSphereCTMDashboardProps {
 }
 
 export const TwinSphereCTMDashboard = ({
-  className,
-}: TwinSphereCTMDashboardProps) => {
+  className}: TwinSphereCTMDashboardProps) => {
   const queryClient = useQueryClient();
   const {
     configuration,
@@ -50,8 +49,7 @@ export const TwinSphereCTMDashboard = ({
     auditLogs,
     isLoading,
     isAuthorizedController,
-    toggleTrialMode,
-  } = useCTMData();
+    toggleTrialMode} = useCTMData();
 
   const [selectedProtocolId, setSelectedProtocolId] = useState<string | undefined>();
 
@@ -61,8 +59,7 @@ export const TwinSphereCTMDashboard = ({
 
   const handleExportRequest = (type: string) => {
     toast.info(`Export requested: ${type}`, {
-      description: 'Export functionality will be available in a future update.',
-    });
+      description: 'Export functionality will be available in a future update.'});
   };
 
   const handleDataSeeded = () => {

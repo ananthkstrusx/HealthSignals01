@@ -138,16 +138,13 @@ export default async function computeNRI(input: TechniqueInput): Promise<NRIResu
         computedAt: new Date(),
         inputsUsed: ['normalizedOD.G', 'hrvProxy', 'sqiScore'],
         version: '1.0.0',
-        computeTimeMs,
-      },
+        computeTimeMs},
       internal: {
         recoveryCompletenessScore: adjustedRecoveryScore,
         dippingDetected,
         dataQualityGate,
         scanTimeOfDay,
-        hrvRecoveryIndicator,
-      },
-    };
+        hrvRecoveryIndicator}};
   } catch (error) {
     return createFailedNRIResult(error instanceof Error ? error.message : 'Unknown error');
   }
@@ -230,8 +227,7 @@ function calculateNRIModifiers(
   if (dataQualityGate !== 'sufficient') {
     return {
       ...EMPTY_MODIFIERS,
-      scanGateWeight: 1.0,
-    };
+      scanGateWeight: 1.0};
   }
   
   // Poor nighttime recovery amplifies EBRA risk
@@ -250,8 +246,7 @@ function calculateNRIModifiers(
     confidenceAdjustment: Math.max(-0.15, Math.min(0.15, confidenceAdjustment)),
     ebraAmplification: Math.max(0, Math.min(0.30, ebraAmplification)),
     scanGateWeight: 1.0,
-    riskBandInfluence: {},
-  };
+    riskBandInfluence: {}};
 }
 
 /**
@@ -266,14 +261,11 @@ function createFailedNRIResult(error: string): NRIResult {
       computedAt: new Date(),
       inputsUsed: [],
       version: '1.0.0',
-      computeTimeMs: 0,
-    },
+      computeTimeMs: 0},
     internal: {
       recoveryCompletenessScore: 0,
       dippingDetected: false,
       dataQualityGate: 'insufficient',
       scanTimeOfDay: 'unknown',
-      hrvRecoveryIndicator: 0,
-    },
-  };
+      hrvRecoveryIndicator: 0}};
 }

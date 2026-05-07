@@ -19,8 +19,7 @@ import {
   Search, 
   Scale,
   Layers,
-  ArrowRight,
-} from 'lucide-react';
+  ArrowRight} from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface ReasoningStep {

@@ -50,9 +50,7 @@ const CAMERA_MODELS = {
           protocol: 'ONVIF S/G/T + VAPIX',
           rtsp: 'rtsp://<ip>/axis-media/media.amp',
           vendor_api: 'VAPIX',
-          use_case: 'Outdoor monitoring, parking lots, campuses',
-        },
-      },
+          use_case: 'Outdoor monitoring, parking lots, campuses'}},
       {
         value: 'axis_q6075',
         label: 'Axis Q6075 (Indoor/Semi-outdoor)',
@@ -64,9 +62,7 @@ const CAMERA_MODELS = {
           protocol: 'ONVIF S/G/T + VAPIX',
           rtsp: 'rtsp://<ip>/axis-media/media.amp',
           vendor_api: 'VAPIX',
-          use_case: 'Malls, hospitals, clinics, offices',
-        },
-      },
+          use_case: 'Malls, hospitals, clinics, offices'}},
       {
         value: 'axis_q6225_le',
         label: 'Axis Q6225-LE (Long-Range)',
@@ -78,11 +74,8 @@ const CAMERA_MODELS = {
           protocol: 'ONVIF S/G/T + VAPIX',
           rtsp: 'rtsp://<ip>/axis-media/media.amp',
           vendor_api: 'VAPIX',
-          use_case: 'Street-level, campuses, airports',
-        },
-      },
-    ],
-  },
+          use_case: 'Street-level, campuses, airports'}},
+    ]},
   'Hanwha Vision (Wisenet)': {
     brand: 'Hanwha Vision',
     models: [
@@ -97,9 +90,7 @@ const CAMERA_MODELS = {
           protocol: 'ONVIF S/G/T + SUNAPI',
           rtsp: 'rtsp://<ip>/profile1',
           vendor_api: 'SUNAPI',
-          use_case: 'General purpose, excellent SpectraSense stability',
-        },
-      },
+          use_case: 'General purpose, excellent SpectraSense stability'}},
       {
         value: 'hanwha_qnp_6320h',
         label: 'Hanwha QNP-6320H (32× zoom)',
@@ -111,9 +102,7 @@ const CAMERA_MODELS = {
           protocol: 'ONVIF S/G/T + SUNAPI',
           rtsp: 'rtsp://<ip>/profile1',
           vendor_api: 'SUNAPI',
-          use_case: 'Distance monitoring, large facilities',
-        },
-      },
+          use_case: 'Distance monitoring, large facilities'}},
       {
         value: 'hanwha_xnp_c9303rw',
         label: 'Hanwha XNP-C9303RW (4K)',
@@ -125,9 +114,7 @@ const CAMERA_MODELS = {
           protocol: 'ONVIF S/G/T + SUNAPI',
           rtsp: 'rtsp://<ip>/profile1',
           vendor_api: 'SUNAPI',
-          use_case: 'Heavy outdoor use, high detail capture',
-        },
-      },
+          use_case: 'Heavy outdoor use, high detail capture'}},
       {
         value: 'hanwha_xnp_6400',
         label: 'Hanwha XNP-6400 (40× zoom)',
@@ -139,11 +126,8 @@ const CAMERA_MODELS = {
           protocol: 'ONVIF S/G/T + SUNAPI',
           rtsp: 'rtsp://<ip>/profile1',
           vendor_api: 'SUNAPI',
-          use_case: 'Maximum range monitoring',
-        },
-      },
-    ],
-  },
+          use_case: 'Maximum range monitoring'}},
+    ]},
   'Bosch Security': {
     brand: 'Bosch',
     models: [
@@ -158,12 +142,8 @@ const CAMERA_MODELS = {
           protocol: 'ONVIF S/G/T',
           rtsp: 'rtsp://<ip>/video',
           vendor_api: 'Bosch Camera API',
-          use_case: 'Low-light environments, clean SpectraSense signals',
-        },
-      },
-    ],
-  },
-};
+          use_case: 'Low-light environments, clean SpectraSense signals'}},
+    ]}};
 
 interface CameraManagementProps {
   onCameraAdded?: () => void;
@@ -192,9 +172,7 @@ export function CameraManagement({ onCameraAdded }: CameraManagementProps) {
       resolution: '1920x1080',
       fps: 30,
       protocol: 'RTSP',
-      ptz_control: false,
-    },
-  });
+      ptz_control: false}});
 
   const areaTypes = [
     { value: 'common_area', label: 'Common Area' },
@@ -276,9 +254,7 @@ export function CameraManagement({ onCameraAdded }: CameraManagementProps) {
           metadata: newCamera.metadata || {
             cameraType: 'hd',
             resolution: '1920x1080',
-            fps: 30,
-          },
-        }])
+            fps: 30}}])
         .select()
         .single();
 
@@ -308,9 +284,7 @@ export function CameraManagement({ onCameraAdded }: CameraManagementProps) {
           resolution: '1920x1080',
           fps: 30,
           protocol: 'RTSP',
-          ptz_control: false,
-        },
-      });
+          ptz_control: false}});
       
       if (onCameraAdded) onCameraAdded();
     } catch (error: any) {
@@ -425,9 +399,7 @@ export function CameraManagement({ onCameraAdded }: CameraManagementProps) {
                               protocol: model.specs.protocol,
                               vendor_api: model.specs.vendor_api,
                               ptz_control: true,
-                              integration_notes: `${model.specs.features} | ${model.specs.use_case}`,
-                            },
-                          });
+                              integration_notes: `${model.specs.features} | ${model.specs.use_case}`}});
                           setShowIntegrationConfig(true);
                         }
                       }}
@@ -550,9 +522,7 @@ export function CameraManagement({ onCameraAdded }: CameraManagementProps) {
                         ...newCamera,
                         metadata: {
                           ...newCamera.metadata,
-                          onvif_endpoint: e.target.value,
-                        },
-                      })}
+                          onvif_endpoint: e.target.value}})}
                     />
                   </div>
 
@@ -566,8 +536,7 @@ export function CameraManagement({ onCameraAdded }: CameraManagementProps) {
                       fps: newCamera.metadata?.fps || 30,
                       resolution: newCamera.metadata?.resolution || '1920x1080',
                       ptz_control: true,
-                      vendor_api: newCamera.metadata?.vendor_api || 'API_NAME',
-                    }, null, 2)}</pre>
+                      vendor_api: newCamera.metadata?.vendor_api || 'API_NAME'}, null, 2)}</pre>
                   </div>
                 </div>
               )}

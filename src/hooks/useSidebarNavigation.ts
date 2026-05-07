@@ -27,6 +27,5 @@ export const useSidebarNavigation = () => {
   return {
     closeSidebarOnMobile,
     isMobile,
-    openMobile,
-  };
+    openMobile};
 };

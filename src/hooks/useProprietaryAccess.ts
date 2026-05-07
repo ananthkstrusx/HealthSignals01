@@ -39,6 +39,5 @@ export const useProprietaryAccess = () => {
     hasBasicAccess: accessLevel !== 'none',
     accessLevel: accessLevel || 'none',
     isLoading,
-    isAdmin: isAdmin(),
-  };
+    isAdmin: isAdmin()};
 };

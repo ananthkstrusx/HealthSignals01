@@ -31,8 +31,7 @@ export type {
   FallRiskMessaging,
   CameraAnalyticsResult,
   FallRiskInput,
-  QARegressionTest,
-} from './types';
+  QARegressionTest} from './types';
 
 export { FALL_RISK_GOVERNOR_IDS } from './types';
 
@@ -47,8 +46,7 @@ export {
   getLongitudinalWeight,
   getPerEventPrecision,
   validateCameraSource,
-  getCameraWeightingInfo,
-} from './cameraRegistry';
+  getCameraWeightingInfo} from './cameraRegistry';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // ENGINE EXPORTS
@@ -70,8 +68,7 @@ export {
   getMessaging,
   getDetailedStaffMessage,
   getDetailedUserMessage,
-  validateMessageSafety,
-} from './messagingEngine';
+  validateMessageSafety} from './messagingEngine';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // QA EXPORTS
@@ -80,5 +77,4 @@ export {
 export {
   QA_REGRESSION_TESTS,
   runQARegressionTests,
-  type QATestResult,
-} from './qaRegressionTests';
+  type QATestResult} from './qaRegressionTests';

@@ -24,8 +24,7 @@ const OVERESTIMATION_GUARD = {
 const SECOND_HARMONIC_GUARD = {
   min_suspicious_hr: 120, // Only check HR values above this
   fundamental_range_min: 55, // Expected fundamental should be in this range
-  fundamental_range_max: 95,
-};
+  fundamental_range_max: 95};
 
 /**
  * Resolve harmonic ambiguity in HR estimation

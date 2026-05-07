@@ -32,8 +32,7 @@ export const useCancerMarkers = () => {
       toast({
         title: "Error",
         description: "Failed to load cancer markers",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     } finally {
       setIsLoading(false);
     }
@@ -49,8 +48,7 @@ export const useCancerMarkers = () => {
       if (result) {
         toast({
           title: "Success",
-          description: "Cancer marker added successfully",
-        });
+          description: "Cancer marker added successfully"});
         
         // Refresh the markers
         await loadCancerMarkers();
@@ -63,8 +61,7 @@ export const useCancerMarkers = () => {
       toast({
         title: "Error",
         description: "Could not add cancer marker",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return null;
     }
   };
@@ -75,8 +72,7 @@ export const useCancerMarkers = () => {
       if (result) {
         toast({
           title: "Success",
-          description: "Cancer marker updated successfully",
-        });
+          description: "Cancer marker updated successfully"});
         await loadCancerMarkers();
         return result;
       }
@@ -86,8 +82,7 @@ export const useCancerMarkers = () => {
       toast({
         title: "Error",
         description: "Could not update cancer marker",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return null;
     }
   };
@@ -98,8 +93,7 @@ export const useCancerMarkers = () => {
       if (success) {
         toast({
           title: "Success",
-          description: "Cancer marker deleted successfully",
-        });
+          description: "Cancer marker deleted successfully"});
         await loadCancerMarkers();
         return true;
       }
@@ -109,8 +103,7 @@ export const useCancerMarkers = () => {
       toast({
         title: "Error",
         description: "Could not delete cancer marker",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return false;
     }
   };

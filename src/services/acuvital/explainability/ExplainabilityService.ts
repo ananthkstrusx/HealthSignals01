@@ -52,8 +52,7 @@ const REFERENCE_RANGES: Record<string, { mean: number; std: number; unit: string
   cholesterol: { mean: 190, std: 30, unit: 'mg/dL' },
   temperature: { mean: 36.6, std: 0.3, unit: '°C' },
   hemoglobin: { mean: 14.5, std: 1.5, unit: 'g/dL' },
-  cphi: { mean: 75, std: 15, unit: 'score' },
-};
+  cphi: { mean: 75, std: 15, unit: 'score' }};
 
 // ─── Service ───
 
@@ -88,8 +87,7 @@ class ExplainabilityService {
       contributors,
       reasoningPath,
       timestamp: new Date().toISOString(),
-      confidence,
-    };
+      confidence};
 
     // Fire-and-forget: store in DB
     if (patientId) {
@@ -152,8 +150,7 @@ class ExplainabilityService {
         impact: direction === 'negative' ? impact : Math.abs(impact) * 0.5,
         direction,
         deviation,
-        description: desc,
-      });
+        description: desc});
     }
 
     // Sort by absolute impact descending
@@ -176,14 +173,12 @@ class ExplainabilityService {
       steps.push({
         step: step++,
         description: `Detected ${abnormalSignals.length} abnormal signal(s)`,
-        evidence: abnormalSignals.map(s => `${s.signal}: ${s.description}`).join('; '),
-      });
+        evidence: abnormalSignals.map(s => `${s.signal}: ${s.description}`).join('; ')});
     } else {
       steps.push({
         step: step++,
         description: 'All signals within expected ranges',
-        evidence: 'No significant deviations detected',
-      });
+        evidence: 'No significant deviations detected'});
     }
 
     // Step 2: Policy triggers
@@ -191,24 +186,21 @@ class ExplainabilityService {
       steps.push({
         step: step++,
         description: `${decision.triggers.length} clinical rule(s) triggered`,
-        evidence: decision.triggers.join(', '),
-      });
+        evidence: decision.triggers.join(', ')});
     }
 
     // Step 3: Risk level determination
     steps.push({
       step: step++,
       description: `Risk level assessed as ${decision.riskLevel}`,
-      evidence: `Based on ${decision.matchedPolicies.length} matched policies and ${abnormalSignals.length} abnormal signals`,
-    });
+      evidence: `Based on ${decision.matchedPolicies.length} matched policies and ${abnormalSignals.length} abnormal signals`});
 
     // Step 4: Actions
     if (decision.actions.length > 0) {
       steps.push({
         step: step++,
         description: `${decision.actions.length} action(s) recommended`,
-        evidence: decision.actions.map(a => `${a.type}: ${a.message}`).join('; '),
-      });
+        evidence: decision.actions.map(a => `${a.type}: ${a.message}`).join('; ')});
     }
 
     return steps;
@@ -245,10 +237,8 @@ class ExplainabilityService {
           risk_level: explanation.riskLevel,
           contributors: explanation.contributors,
           reasoning_path: explanation.reasoningPath,
-          confidence: explanation.confidence,
-        })) as Json,
-        decision_id: decision.matchedPolicies[0] || null,
-      }]);
+          confidence: explanation.confidence})) as Json,
+        decision_id: decision.matchedPolicies[0] || null}]);
     } catch (err) {
       console.warn('[Explainability] Failed to store explanation:', err);
     }

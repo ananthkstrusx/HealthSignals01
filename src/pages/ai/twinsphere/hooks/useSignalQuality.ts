@@ -79,7 +79,6 @@ export function useSignalQuality(): SignalQuality {
       qualityLabel,
       isReliable,
       shouldSuppressInsights,
-      issues,
-    };
+      issues};
   }, [twinState]);
 }

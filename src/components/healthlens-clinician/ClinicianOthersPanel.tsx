@@ -34,8 +34,7 @@ export function ClinicianOthersPanel({ patient }: Props) {
         { label: 'View Patient Profile', icon: User, route: '/settings/profile' },
         { label: 'View Calibration Data', icon: Stethoscope, route: '/vital-signals/acuvital-one' },
         { label: 'View/Manage Consent', icon: Shield, route: '/consent' },
-      ],
-    },
+      ]},
     {
       title: 'Clinical Actions',
       items: [
@@ -43,15 +42,13 @@ export function ClinicianOthersPanel({ patient }: Props) {
         { label: 'View Diagnostic Data', icon: TestTube, route: '/health-vault/diagnostic' },
         { label: 'Medications & Prescriptions', icon: Pill, route: '/health-vault/medication' },
         { label: 'Health Prescreening', icon: Stethoscope, route: '/health-data' },
-      ],
-    },
+      ]},
     {
       title: 'Medical Team',
       items: [
         { label: 'Schedule Appointment', icon: Calendar, route: '/appointments' },
         { label: 'Video Teleconsultation', icon: Video, route: '/services/telemedicine' },
-      ],
-    },
+      ]},
     {
       title: 'Support',
       items: [
@@ -59,8 +56,7 @@ export function ClinicianOthersPanel({ patient }: Props) {
         { label: 'Contact Support', icon: MessageSquare, route: '/itsm-support' },
         { label: 'Report Issue', icon: AlertCircle, route: '/itsm-support' },
         { label: 'Chat / Call Support', icon: Phone, route: '/itsm-support' },
-      ],
-    },
+      ]},
   ];
 
   return (

@@ -17,8 +17,7 @@ export const SymptomsOrchestratorPanel: React.FC<SymptomsOrchestratorPanelProps>
   const [sources, setSources] = useState<{ encounters: boolean; clinical_notes: boolean; vitals: boolean }>({
     encounters: true,
     clinical_notes: true,
-    vitals: true,
-  });
+    vitals: true});
 
   const selectedSources = useMemo(() => Object.entries(sources).filter(([, v]) => v).map(([k]) => k), [sources]);
 
@@ -35,9 +34,7 @@ export const SymptomsOrchestratorPanel: React.FC<SymptomsOrchestratorPanelProps>
       const { data, error } = await supabase.functions.invoke("symptoms-orchestrator", {
         body: {
           symptoms,
-          sources: selectedSources,
-        },
-      });
+          sources: selectedSources}});
 
       if (error) {
         console.error("Orchestrator error:", error);

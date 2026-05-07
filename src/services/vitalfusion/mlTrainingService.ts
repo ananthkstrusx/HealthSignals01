@@ -237,8 +237,7 @@ export class MLTrainingService {
       creatinine: 0.6,
       urea: 0.6,
       crp: 0.5,
-      bilirubin: 0.65,
-    };
+      bilirubin: 0.65};
     
     for (const biomarker of biomarkers) {
       const m = session.metrics[biomarker];

@@ -108,7 +108,6 @@ export function useTwinBaseline(): TwinBaseline {
       diagnosticContribution,
       prescreeningContribution,
       vitalSignsContribution,
-      measurementsContribution,
-    };
+      measurementsContribution};
   }, [twinState, observationCounts]);
 }

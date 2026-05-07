@@ -61,8 +61,7 @@ const AdaptiveCalibrationModal: React.FC = () => {
       
       toast({
         title: "Calibration Applied",
-        description: `RAI model updated with correction factor: ${correctionFactor.toFixed(3)}`,
-      });
+        description: `RAI model updated with correction factor: ${correctionFactor.toFixed(3)}`});
       
       setIsOpen(false);
       setSubjectiveFatigue('');

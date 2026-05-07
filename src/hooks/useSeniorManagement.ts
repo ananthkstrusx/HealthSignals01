@@ -96,8 +96,7 @@ export const useSeniorManagement = () => {
           status: item.status,
           consent_status: item.consent_status,
           consent_date: item.consent_date,
-          created_at: item.created_at,
-        };
+          created_at: item.created_at};
       });
 
       setSeniors(formattedSeniors);
@@ -106,8 +105,7 @@ export const useSeniorManagement = () => {
       toast({
         title: 'Error fetching seniors',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }
@@ -128,8 +126,7 @@ export const useSeniorManagement = () => {
         toast({
           title: 'Senior not found',
           description: 'No user found with this email. Please ensure the senior has an account.',
-          variant: 'destructive',
-        });
+          variant: 'destructive'});
         return;
       }
 
@@ -142,23 +139,20 @@ export const useSeniorManagement = () => {
           relationship_type: relationshipType,
           status: 'pending',
           consent_status: 'pending',
-          consent_notes: notes,
-        });
+          consent_notes: notes});
 
       if (error) throw error;
 
       toast({
         title: 'Senior added successfully',
-        description: 'Consent request has been sent to the senior.',
-      });
+        description: 'Consent request has been sent to the senior.'});
 
       fetchSeniors();
     } catch (error: any) {
       toast({
         title: 'Error adding senior',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 
@@ -188,8 +182,7 @@ export const useSeniorManagement = () => {
             senior_id: authData.id,
             relationship_type: senior.relationshipType,
             status: 'pending',
-            consent_status: 'pending',
-          });
+            consent_status: 'pending'});
 
         if (error) {
           errorCount++;
@@ -204,8 +197,7 @@ export const useSeniorManagement = () => {
     toast({
       title: 'Bulk upload completed',
       description: `${successCount} seniors added, ${errorCount} failed.`,
-      variant: successCount > 0 ? 'default' : 'destructive',
-    });
+      variant: successCount > 0 ? 'default' : 'destructive'});
 
     fetchSeniors();
   };
@@ -226,23 +218,20 @@ export const useSeniorManagement = () => {
           care_team_member_id: careTeamMemberId,
           requested_by: user.id,
           consent_scope: consentScope,
-          request_message: message,
-        });
+          request_message: message});
 
       if (error) throw error;
 
       toast({
         title: 'Consent request sent',
-        description: 'The senior will be notified to approve the care team member.',
-      });
+        description: 'The senior will be notified to approve the care team member.'});
 
       fetchConsentRequests();
     } catch (error: any) {
       toast({
         title: 'Error requesting consent',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 
@@ -260,23 +249,20 @@ export const useSeniorManagement = () => {
           senior_id: seniorId,
           family_member_id: familyMemberId,
           requested_by: user.id,
-          requested_permissions: permissions,
-        });
+          requested_permissions: permissions});
 
       if (error) throw error;
 
       toast({
         title: 'Family member approval requested',
-        description: 'The senior will be notified to approve this family member.',
-      });
+        description: 'The senior will be notified to approve this family member.'});
 
       fetchFamilyApprovals();
     } catch (error: any) {
       toast({
         title: 'Error requesting approval',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 
@@ -329,6 +315,5 @@ export const useSeniorManagement = () => {
     bulkAddSeniors,
     requestCareTeamConsent,
     requestFamilyMemberApproval,
-    refetch: fetchSeniors,
-  };
+    refetch: fetchSeniors};
 };

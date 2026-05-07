@@ -15,8 +15,7 @@ const LaboratoryTestTable: React.FC<LaboratoryTestTableProps> = ({
   results,
   tests,
   groups,
-  categories,
-}) => {
+  categories}) => {
   // Sort results by test date (most recent first)
   const sortedResults = [...results].sort((a, b) => 
     new Date(b.test_date).getTime() - new Date(a.test_date).getTime()

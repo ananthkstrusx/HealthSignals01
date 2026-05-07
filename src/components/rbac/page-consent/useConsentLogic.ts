@@ -81,6 +81,5 @@ export const useConsentLogic = () => {
     hasConsent,
     handleConsentChange,
     handleGrantConsent,
-    getConsentStatus,
-  };
+    getConsentStatus};
 };

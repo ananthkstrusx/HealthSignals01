@@ -36,8 +36,7 @@ export const STABILITY_DISTRIBUTION: Record<StabilityProfile, number> = {
   stable: 0.40,
   slowly_drifting: 0.30,
   episodic_instability: 0.20,
-  highly_volatile: 0.10,
-};
+  highly_volatile: 0.10};
 
 // ==================== BLOOD PRESSURE PHENOTYPES ====================
 
@@ -61,8 +60,7 @@ export const BP_PHENOTYPE_DISTRIBUTION: Record<BPPhenotype, number> = {
   chronic_hypotension: 0.07,
   orthostatic_hypotension: 0.08,
   nocturnal_non_dipper: 0.07,
-  reverse_dipper: 0.05,
-};
+  reverse_dipper: 0.05};
 
 // ==================== FEATURE DOMAINS ====================
 
@@ -478,13 +476,11 @@ export const AGE_BAND_RANGES: Record<GovernedAgeBand, [number, number]> = {
   '41-55': [41, 55],
   '56-70': [56, 70],
   '71-79': [71, 79],
-  '80-95+': [80, 95],
-};
+  '80-95+': [80, 95]};
 
 /** Default fairness constraints */
 export const DEFAULT_FAIRNESS_CONSTRAINTS: FairnessConstraints = {
   sensitivity_variance_max: 0.03,  // ±3%
   specificity_variance_max: 0.03,  // ±3%
   calibration_drift_max: 0.05,
-  min_subgroup_samples: 100,
-};
+  min_subgroup_samples: 100};

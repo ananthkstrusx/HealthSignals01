@@ -84,8 +84,7 @@ const NeurologicalScreeningPanel: React.FC = () => {
         
         toast({
           title: "Screening Complete",
-          description: "Neurological assessment completed successfully",
-        });
+          description: "Neurological assessment completed successfully"});
       }, 4000);
 
     } catch (error) {

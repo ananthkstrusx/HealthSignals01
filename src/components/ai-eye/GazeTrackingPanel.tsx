@@ -6,70 +6,83 @@ import { Badge } from '@/components/ui/badge';
 import { Eye, Video, Target, Play, Square, Camera, AlertCircle } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
+import { useUnifiedCamera } from '@/camera/useUnifiedCamera';
 
 const GazeTrackingPanel: React.FC = () => {
   const { user } = useAuth();
   const { toast } = useToast();
   const [isTracking, setIsTracking] = useState(false);
-  const [isCameraActive, setIsCameraActive] = useState(false);
   const [gazeData, setGazeData] = useState<any>(null);
   const [cameraError, setCameraError] = useState<string | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const streamRef = useRef<MediaStream | null>(null);
+
+  const {
+    stream,
+    isActive: isCameraActive,
+    startCamera,
+    stopCamera
+  } = useUnifiedCamera();
 
   // Camera initialization
   const initializeCamera = async () => {
     try {
+
       setCameraError(null);
-      const stream = await navigator.mediaDevices.getUserMedia({ 
-        video: { 
-          width: { ideal: 1280 },
-          height: { ideal: 720 },
-          facingMode: 'user'
-        },
-        audio: false
+
+      await startCamera('user');
+
+      toast({
+        title: "Camera Initialized",
+        description: "Eye tracking camera is ready"
       });
-      
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-        streamRef.current = stream;
-        setIsCameraActive(true);
-        
-        toast({
-          title: "Camera Initialized",
-          description: "Eye tracking camera is ready",
-        });
-      }
+
     } catch (error) {
-      console.error('Camera initialization failed:', error);
-      setCameraError('Failed to access camera. Please ensure camera permissions are granted.');
+
+      console.error(
+        'Camera initialization failed:',
+        error
+      );
+
+      setCameraError(
+        'Failed to access camera. Please ensure camera permissions are granted.'
+      );
+
       toast({
         title: "Camera Error",
         description: "Failed to access camera. Please check permissions.",
         variant: "destructive"
       });
+
     }
   };
 
   // Stop camera
-  const stopCamera = () => {
-    if (streamRef.current) {
-      streamRef.current.getTracks().forEach(track => track.stop());
-      streamRef.current = null;
-    }
+  const handleStopCamera = () => {
+
+    stopCamera();
+
     if (videoRef.current) {
       videoRef.current.srcObject = null;
     }
-    setIsCameraActive(false);
+
     setIsTracking(false);
+
   };
 
   // Cleanup on unmount
   useEffect(() => {
     return () => {
-      stopCamera();
+      handleStopCamera();
     };
   }, []);
+
+  useEffect(() => {
+
+    if (videoRef.current) {
+      videoRef.current.srcObject = stream;
+    }
+
+  }, [stream]);
 
   const startGazeTracking = async () => {
     if (!user) return;
@@ -149,8 +162,7 @@ const GazeTrackingPanel: React.FC = () => {
           
           toast({
             title: "Gaze Tracking Complete",
-            description: `Analyzed ${mockGazeData.gaze_points.length} gaze points over ${mockGazeData.duration_seconds} seconds`,
-          });
+            description: `Analyzed ${mockGazeData.gaze_points.length} gaze points over ${mockGazeData.duration_seconds} seconds`});
         }
       }, 300);
 
@@ -169,8 +181,7 @@ const GazeTrackingPanel: React.FC = () => {
     setIsTracking(false);
     toast({
       title: "Tracking Stopped",
-      description: "Gaze tracking session terminated",
-    });
+      description: "Gaze tracking session terminated"});
   };
 
   return (
@@ -261,7 +272,7 @@ const GazeTrackingPanel: React.FC = () => {
                     )}
                     
                     <Button 
-                      onClick={stopCamera}
+                      onClick={handleStopCamera}
                       variant="outline"
                       className="w-full"
                     >

@@ -24,8 +24,7 @@ export {
   CIRCADIAN_MINIMUM_SESSIONS,
   CROSS_TIME_MINIMUM_BINS,
   CIRCADIAN_MODULATION_BOUNDS,
-  CIRCADIAN_FORBIDDEN_TERMS,
-} from './types';
+  CIRCADIAN_FORBIDDEN_TERMS} from './types';
 
 // Engine
 export { CircadianConsistencyEngine, circadianConsistencyEngine } from './CircadianConsistencyEngine';

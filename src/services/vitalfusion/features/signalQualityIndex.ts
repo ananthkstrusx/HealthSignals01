@@ -10,8 +10,7 @@ const SQI_THRESHOLDS = {
   insufficient: { max: 0.3 },
   marginal: { min: 0.3, max: 0.5 },
   acceptable: { min: 0.5, max: 0.7 },
-  high: { min: 0.7 },
-};
+  high: { min: 0.7 }};
 
 // Component weights
 const SQI_WEIGHTS = {
@@ -19,8 +18,7 @@ const SQI_WEIGHTS = {
   lightingAdequacy: 0.20,
   facialCoverage: 0.20,
   rppgSNR: 0.25,
-  frameContinuity: 0.10,
-};
+  frameContinuity: 0.10};
 
 // Inference blocking threshold
 const INFERENCE_BLOCK_THRESHOLD = 0.35;
@@ -69,12 +67,10 @@ export function computeSignalQualityIndex(inputs: SQIInputs): VitalLynxSQI {
       lightingAdequacy,
       facialCoverage,
       rppgSNR,
-      frameContinuity,
-    },
+      frameContinuity},
     threshold: INFERENCE_BLOCK_THRESHOLD,
     shouldBlockInference,
-    qualityLevel,
-  };
+    qualityLevel};
 }
 
 /**

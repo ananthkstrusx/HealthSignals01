@@ -197,8 +197,7 @@ export class TemporalSmoothingEngine {
         size: windowSize,
         value: smoothedValue,
         variance: var_,
-        confidence,
-      });
+        confidence});
     }
     
     // Determine convergence status
@@ -241,8 +240,7 @@ export class TemporalSmoothingEngine {
       windowsUsed: windowResults.length,
       spikesCorrected: totalSpikesRejected,
       varianceCollapsed,
-      convergenceStatus: varianceCollapsed ? 'failed' : convergenceStatus,
-    };
+      convergenceStatus: varianceCollapsed ? 'failed' : convergenceStatus};
   }
   
   /**
@@ -263,8 +261,7 @@ export class TemporalSmoothingEngine {
       const maxSize = windowSize * this.config.sampleRate;
       status.push({
         windowSize,
-        fillPercent: (buffer.length / maxSize) * 100,
-      });
+        fillPercent: (buffer.length / maxSize) * 100});
     }
     return status;
   }

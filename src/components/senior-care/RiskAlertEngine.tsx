@@ -13,8 +13,7 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-  DialogDescription,
-} from '@/components/ui/dialog';
+  DialogDescription} from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
@@ -33,20 +32,17 @@ const alertTemplates: AlertTemplate[] = [
     id: 'critical_bp',
     title: 'Critical Blood Pressure Alert',
     description: 'Blood pressure is in a critical range. Immediate medical review is recommended.',
-    severity: 'critical',
-  },
+    severity: 'critical'},
   {
     id: 'fall_risk',
     title: 'High Fall Risk Alert',
     description: 'Recent readings and activity patterns suggest an increased risk of falls.',
-    severity: 'warning',
-  },
+    severity: 'warning'},
   {
     id: 'medication_followup',
     title: 'Medication Follow-up Alert',
     description: 'Please review your medication schedule and confirm that all doses have been taken.',
-    severity: 'info',
-  },
+    severity: 'info'},
 ];
 
 interface SeniorProfile {
@@ -74,8 +70,7 @@ export function RiskAlertEngine() {
 
       if (error) throw error;
       return data as SeniorHealthUpdate[];
-    },
-  });
+    }});
 
   // Fetch senior profiles for name resolution
   const { data: seniors = [] } = useQuery<SeniorProfile[]>({
@@ -88,8 +83,7 @@ export function RiskAlertEngine() {
 
       if (error) throw error;
       return data as SeniorProfile[];
-    },
-  });
+    }});
 
   const seniorNameMap = useMemo(() => {
     const map: Record<string, string> = {};
@@ -121,8 +115,7 @@ export function RiskAlertEngine() {
         .update({
           acknowledged_by: acknowledgedBy,
           resolved_at: new Date().toISOString(),
-          resolved_by: user.id,
-        })
+          resolved_by: user.id})
         .eq('id', alert.id);
 
       if (error) throw error;
@@ -133,8 +126,7 @@ export function RiskAlertEngine() {
     },
     onError: (error: Error) => {
       toast.error(`Failed to resolve alert: ${error.message}`);
-    },
-  });
+    }});
 
   const startOfToday = useMemo(() => {
     const d = new Date();
@@ -198,8 +190,7 @@ export function RiskAlertEngine() {
       id: `custom_${Date.now()}`,
       title: newTemplateTitle.trim(),
       description: newTemplateDescription.trim(),
-      severity: newTemplateSeverity,
-    };
+      severity: newTemplateSeverity};
 
     setCustomTemplates((prev) => [...prev, newTemplate]);
     toast.success('Template created successfully');
@@ -230,8 +221,7 @@ export function RiskAlertEngine() {
         acknowledged_by: [],
         resolved_at: null,
         resolved_by: null,
-        metadata: { template_id: selectedTemplate.id },
-      });
+        metadata: { template_id: selectedTemplate.id }});
 
       if (error) throw error;
     },
@@ -244,8 +234,7 @@ export function RiskAlertEngine() {
     },
     onError: (error: Error) => {
       toast.error(`Failed to send alert: ${error.message}`);
-    },
-  });
+    }});
 
   // Compute seniors in the selected category
   const seniorsInCategory = useMemo(() => {
@@ -277,8 +266,7 @@ export function RiskAlertEngine() {
           id: alert.senior_id,
           name: seniorNameMap[alert.senior_id] || 'Unknown Senior',
           alertCount: 0,
-          latestAlert: alert,
-        });
+          latestAlert: alert});
       }
       const senior = seniorMap.get(alert.senior_id)!;
       senior.alertCount++;

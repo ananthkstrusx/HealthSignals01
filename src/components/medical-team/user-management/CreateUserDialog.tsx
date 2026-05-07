@@ -26,8 +26,7 @@ export const CreateUserDialog: React.FC<CreateUserDialogProps> = ({
   formData,
   onFormDataChange,
   onCreateUser,
-  loading = false,
-}) => {
+  loading = false}) => {
   const [showPassword, setShowPassword] = useState(false);
   
   return (

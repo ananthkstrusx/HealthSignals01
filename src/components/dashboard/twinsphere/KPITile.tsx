@@ -56,16 +56,14 @@ const RISK_CONFIG = {
     border: 'border-red-300 dark:border-red-800',
     text: 'text-red-700 dark:text-red-400',
     badge: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300'
-  },
-};
+  }};
 
 const SOURCE_LABELS = {
   vitalfusion: 'AcuVital One',
   digitaltwin: 'TwinSphere™',
   hdm: 'Health Data',
   biomarkers: 'AcuVital One Core',
-  emr: 'EMR',
-};
+  emr: 'EMR'};
 
 export function KPITile({
   title,
@@ -79,8 +77,7 @@ export function KPITile({
   onClick,
   className,
   source,
-  isAIEstimated = false,
-}: KPITileProps) {
+  isAIEstimated = false}: KPITileProps) {
   const config = RISK_CONFIG[riskLevel];
   
   const TrendIcon = trend === 'up' ? TrendingUp : trend === 'down' ? TrendingDown : Minus;

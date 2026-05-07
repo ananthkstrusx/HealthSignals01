@@ -61,8 +61,7 @@ export const runBiomarkerEngine = (
     return {
       vfsqi,
       biomarkers: {},
-      timestamp: new Date().toISOString(),
-    };
+      timestamp: new Date().toISOString()};
   }
 
   // Stage 3-8: Process each biomarker
@@ -102,8 +101,7 @@ export const runBiomarkerEngine = (
       confidence,
       calibrated,
       smoothed,
-      guardrail,
-    };
+      guardrail};
 
     // Log diagnostics
     logDiagnostics({
@@ -112,15 +110,13 @@ export const runBiomarkerEngine = (
       rawPredictions: { rppg: prediction.rppg_raw, facial: prediction.facial_raw },
       calibrated,
       smoothed,
-      guardrail,
-    });
+      guardrail});
   }
 
   return {
     vfsqi,
     biomarkers,
-    timestamp: new Date().toISOString(),
-  };
+    timestamp: new Date().toISOString()};
 };
 
 /**

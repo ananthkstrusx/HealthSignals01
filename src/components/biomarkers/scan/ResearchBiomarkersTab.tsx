@@ -8,8 +8,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+  TooltipTrigger} from "@/components/ui/tooltip";
 import { getMetricExplanation } from '@/utils/metricExplanations';
 
 interface ResearchBiomarkersTabProps {

@@ -30,8 +30,7 @@ export const nodeConfidenceThresholds = {
 export const defaultCircadianDampening = {
   stress: 1.0,
   cognitive: 1.0,
-  cardiometabolic: 1.0,
-};
+  cardiometabolic: 1.0};
 
 // Hydration gate threshold (LOWERED for better data flow)
 export const hydrationGateThreshold = 0.3;
@@ -59,30 +58,26 @@ export const uiValueRanges = {
   stressRecoveryScore: { min: 0, max: 100, decimals: 0 },
   vascularAge: { min: 18, max: 100, decimals: 0 },
   cognitiveHealthScore: { min: 0, max: 100, decimals: 0 },
-  electrolyteBalance: { min: 0, max: 100, decimals: 0 },
-};
+  electrolyteBalance: { min: 0, max: 100, decimals: 0 }};
 
 // Reference ranges for physiological consistency checks
 export const physiologicalReferenceRanges = {
   hrHrvRatio: { min: 0.3, max: 1.5 },
   hrRrRatio: { min: 3, max: 8 },
   sbpHrRatio: { min: 1.2, max: 3.0 },
-  perfusionIndex: { min: 0.2, max: 2.0 },
-};
+  perfusionIndex: { min: 0.2, max: 2.0 }};
 
 // EWMA alpha for trend-based proxies
 export const ewmaConfig = {
   hba1c: { alpha: 0.1 },
   glucoseTrend: { alpha: 0.3 },
-  circadianPhase: { alpha: 0.05 },
-};
+  circadianPhase: { alpha: 0.05 }};
 
 // ROI configuration
 export const roiConfig = {
   forehead: { weight: 0.35, minArea: 1000 },
   cheeks: { weight: 0.40, minArea: 1500 },
-  periorbital: { weight: 0.25, minArea: 500 },
-};
+  periorbital: { weight: 0.25, minArea: 500 }};
 
 // Video capture requirements
 export const captureRequirements = {
@@ -90,8 +85,7 @@ export const captureRequirements = {
   maxDuration: 60,
   minFps: 30,
   preferredFps: 30,
-  minResolution: { width: 640, height: 480 },
-};
+  minResolution: { width: 640, height: 480 }};
 
 // Risk band thresholds for electrolytes
 export const electrolyteBands = {
@@ -99,11 +93,9 @@ export const electrolyteBands = {
   potassium: { low: 3.5, normal: [3.5, 5.0], high: 5.1 },
   chloride: { low: 96, normal: [97, 106], high: 107 },
   calcium: { low: 8.5, normal: [8.5, 10.5], high: 10.6 },
-  magnesium: { low: 1.7, normal: [1.7, 2.2], high: 2.3 },
-};
+  magnesium: { low: 1.7, normal: [1.7, 2.2], high: 2.3 }};
 
 // Renal risk band thresholds
 export const renalBands = {
   creatinine: { normal: 1.2, elevated: 1.5 },
-  urea: { normal: 20, elevated: 25 },
-};
+  urea: { normal: 20, elevated: 25 }};

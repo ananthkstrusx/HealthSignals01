@@ -113,8 +113,7 @@ export const EnhancedFitzpatrickBiomarkerGenerator: React.FC = () => {
       
       toast({
         title: "Synthetic Data Generated",
-        description: `Generated ${selectedRange} range biomarkers for Fitzpatrick Type ${selectedScale}`,
-      });
+        description: `Generated ${selectedRange} range biomarkers for Fitzpatrick Type ${selectedScale}`});
 
     } catch (error) {
       console.error('Error generating synthetic data:', error);
@@ -170,8 +169,7 @@ export const EnhancedFitzpatrickBiomarkerGenerator: React.FC = () => {
 
       toast({
         title: "Data Saved",
-        description: "Synthetic biomarker data saved to database successfully.",
-      });
+        description: "Synthetic biomarker data saved to database successfully."});
 
     } catch (error) {
       console.error('Error saving synthetic data:', error);
@@ -199,8 +197,7 @@ export const EnhancedFitzpatrickBiomarkerGenerator: React.FC = () => {
     
     toast({
       title: "Data Exported",
-      description: "Synthetic data exported as JSON file.",
-    });
+      description: "Synthetic data exported as JSON file."});
   };
 
   return (

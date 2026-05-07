@@ -51,8 +51,7 @@ const TicketDetailsDialog: React.FC<TicketDetailsDialogProps> = ({ ticket, open,
       title: ticket.title, description: ticket.description,
       category: ticket.category, priority: ticket.priority,
       lovable_module: ticket.lovable_module || undefined,
-      environment: ticket.environment,
-    });
+      environment: ticket.environment});
     setTriageResult(result);
   };
 

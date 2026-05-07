@@ -42,8 +42,7 @@ const WEIGHTS = {
   // Neuro risk weights
   neuro_alzheimers: [0.40, 0.35, 0.25],
   neuro_parkinsons: [0.45, 0.30, 0.25],
-  neuro_dementia: [0.35, 0.35, 0.30],
-};
+  neuro_dementia: [0.35, 0.35, 0.30]};
 
 interface RPPGData {
   heartRate: number;
@@ -378,8 +377,7 @@ export function normalize(params: {
     cholNorm: params.chol ? normalizeValue(params.chol, 120, 240) : 0.5,
     hba1cNorm: params.hba1c ? normalizeValue(params.hba1c, 4, 10) : 0.5,
     glucoseNorm: params.glucose ? normalizeValue(params.glucose, 70, 140) : 0.5,
-    hrvNorm: params.hrv ? normalizeValue(params.hrv, 20, 100) : 0.5,
-  };
+    hrvNorm: params.hrv ? normalizeValue(params.hrv, 20, 100) : 0.5};
 }
 
 // === COMPUTE WRAPPERS FOR ML TRAINING ===

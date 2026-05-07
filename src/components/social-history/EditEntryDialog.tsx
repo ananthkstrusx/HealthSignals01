@@ -4,8 +4,7 @@ import {
   Dialog,
   DialogContent,
   DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
+  DialogTitle} from '@/components/ui/dialog';
 import SocialHistoryForm from './SocialHistoryForm';
 import { SocialHistoryEntry } from '@/hooks/useSocialHistory';
 

@@ -23,8 +23,7 @@ export const ConfidenceUncertaintyTile: React.FC<ConfidenceUncertaintyTileProps>
     hardRulePassed,
     hardRuleViolations,
     sqiDistributionM0,
-    sqiDistributionM1,
-  } = data;
+    sqiDistributionM1} = data;
 
   // Calculate SQI distribution stats
   const sqiM0Mean = sqiDistributionM0.reduce((a, b) => a + b, 0) / sqiDistributionM0.length;

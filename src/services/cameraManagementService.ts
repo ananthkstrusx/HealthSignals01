@@ -53,8 +53,7 @@ export class CameraManagementService {
         .from('cameras')
         .insert([{
           user_id: userId,
-          ...camera,
-        }])
+          ...camera}])
         .select()
         .single();
 

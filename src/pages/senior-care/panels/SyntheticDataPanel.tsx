@@ -155,8 +155,7 @@ function ConfidenceBreakdownPanel() {
     signalQuality: { snr: 18, motionArtifact: 0.15, illuminationStability: 0.88 },
     stability: { temporalConsistency: 0.91, baselineDeviation: 0.08 },
     modelOutputs: [0.84, 0.86, 0.82, 0.85, 0.83],
-    demographicFit: { fitzpatrickType: 3, ageGroup: '31-45', representationScore: 0.9 },
-  });
+    demographicFit: { fitzpatrickType: 3, ageGroup: '31-45', representationScore: 0.9 }});
 
   return (
     <Card>

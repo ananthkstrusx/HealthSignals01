@@ -11,8 +11,7 @@ function band(value: number): BandedValue {
   return {
     value: clamped,
     low: Math.max(0, clamped * 0.9),
-    high: Math.min(1, clamped * 1.1),
-  };
+    high: Math.min(1, clamped * 1.1)};
 }
 
 export function computeTrust(
@@ -65,6 +64,5 @@ export function computeTrust(
   return {
     confidence: band(confidence),
     modality_agreement: band(modalityAgreement),
-    signal_quality: band(signalQuality),
-  };
+    signal_quality: band(signalQuality)};
 }

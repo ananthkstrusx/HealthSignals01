@@ -42,8 +42,7 @@ export const FamilyMemberApprovalBanner: React.FC = () => {
     can_view_medical_records: false,
     can_book_appointments: false,
     can_receive_updates: true,
-    emergency_contact: false,
-  });
+    emergency_contact: false});
   const { user } = useAuth();
   const { toast } = useToast();
 
@@ -88,8 +87,7 @@ export const FamilyMemberApprovalBanner: React.FC = () => {
         ...item,
         requester_name: item.profiles 
           ? `${item.profiles.first_name || ''} ${item.profiles.last_name || ''}`.trim() 
-          : 'Care Team Member',
-      }));
+          : 'Care Team Member'}));
 
       setRequests(formattedData);
     } catch (error) {
@@ -114,8 +112,7 @@ export const FamilyMemberApprovalBanner: React.FC = () => {
             contact_email: request.requested_permissions.email,
             contact_phone: null,
             is_primary_contact: false,
-            can_receive_alerts: approvedPermissions.can_receive_updates,
-          });
+            can_receive_alerts: approvedPermissions.can_receive_updates});
 
         if (insertError) throw insertError;
 
@@ -125,32 +122,28 @@ export const FamilyMemberApprovalBanner: React.FC = () => {
           .update({
             approval_status: 'approved',
             approved_at: new Date().toISOString(),
-            approved_permissions: approvedPermissions,
-          })
+            approved_permissions: approvedPermissions})
           .eq('id', requestId);
 
         if (updateError) throw updateError;
 
         toast({
           title: '✅ Family Member Approved',
-          description: `${request.requested_permissions.name} has been added to your family circle.`,
-        });
+          description: `${request.requested_permissions.name} has been added to your family circle.`});
       } else {
         // Decline the request
         const { error } = await supabase
           .from('senior_family_approvals')
           .update({
             approval_status: 'rejected',
-            approved_at: new Date().toISOString(),
-          })
+            approved_at: new Date().toISOString()})
           .eq('id', requestId);
 
         if (error) throw error;
 
         toast({
           title: '❌ Request Declined',
-          description: 'Family member request has been declined.',
-        });
+          description: 'Family member request has been declined.'});
       }
 
       setSelectedRequest(null);
@@ -159,8 +152,7 @@ export const FamilyMemberApprovalBanner: React.FC = () => {
       toast({
         title: 'Error',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }
@@ -173,8 +165,7 @@ export const FamilyMemberApprovalBanner: React.FC = () => {
       can_view_medical_records: request.requested_permissions.can_view_medical_records || false,
       can_book_appointments: request.requested_permissions.can_book_appointments || false,
       can_receive_updates: request.requested_permissions.can_receive_updates ?? true,
-      emergency_contact: request.requested_permissions.emergency_contact || false,
-    });
+      emergency_contact: request.requested_permissions.emergency_contact || false});
   };
 
   if (requests.length === 0) return null;

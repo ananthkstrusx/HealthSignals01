@@ -36,8 +36,7 @@ import {
   estimateInjectionTimeRemaining,
   registerInjectedPhenotypes,
   clearFairnessCacheForRun,
-  PhenotypeInjectionJobStatus,
-} from '@/services/acuvital/syntheticPipeline/PhenotypeInjectionService';
+  PhenotypeInjectionJobStatus} from '@/services/acuvital/syntheticPipeline/PhenotypeInjectionService';
 import {
   SyntheticIndividual, 
   ECGDerivedLabels,
@@ -47,12 +46,10 @@ import {
   FAIRNESS_THRESHOLDS,
   FairnessEmergencyState,
   RemediationProgress,
-  RemediationResult,
-} from '@/types/syntheticPipelineTypes';
+  RemediationResult} from '@/types/syntheticPipelineTypes';
 import {
   SyntheticFairnessVerdict,
-  DataProvenanceFlags,
-} from '@/types/syntheticFairnessTypes';
+  DataProvenanceFlags} from '@/types/syntheticFairnessTypes';
 
 interface FairnessAuditPanelProps {
   individuals: SyntheticIndividual[];
@@ -91,8 +88,7 @@ export function FairnessAuditPanel({
   loadRPPGBatch,
   getECGBatchCount,
   loadECGBatch,
-  runId,
-}: FairnessAuditPanelProps) {
+  runId}: FairnessAuditPanelProps) {
   const [progress, setProgress] = useState(0);
   const [report, setReport] = useState<FairnessReport | null>(null);
   const [isStreaming, setIsStreaming] = useState(false);
@@ -214,8 +210,7 @@ export function FairnessAuditPanel({
                 validationData.push({
                   individual,
                   rppg,
-                  labels: label,
-                });
+                  labels: label});
                 matchedCount++;
               }
             }
@@ -227,8 +222,7 @@ export function FairnessAuditPanel({
                   validationData.push({
                     individual: batchIndividuals[i],
                     rppg: batchRPPG[i],
-                    labels: batchLabels[i],
-                  });
+                    labels: batchLabels[i]});
                 }
               }
             }
@@ -259,8 +253,7 @@ export function FairnessAuditPanel({
             validationData.push({
               individual: individuals[i],
               rppg: rppgData[i],
-              labels: labels[i],
-            });
+              labels: labels[i]});
           }
         }
         setProgress(50);
@@ -281,8 +274,7 @@ export function FairnessAuditPanel({
         isBootstrapped: false,
         hasRealAnchors: false,
         hasConsentedScans: false,
-        realDataRatio: 0,
-      };
+        realDataRatio: 0};
       
       const syntheticVerdictResult = await syntheticService.generateSyntheticFairnessReport(
         fairnessReport,
@@ -290,8 +282,7 @@ export function FairnessAuditPanel({
         {
           dataProvenance,
           runPerturbationTests: true,
-          checkPriorFailures: true,
-        }
+          checkPriorFailures: true}
       );
       setSyntheticVerdict(syntheticVerdictResult);
       console.log(`🛡️ Synthetic Fairness Verdict: ${syntheticVerdictResult.verdict}`);
@@ -488,8 +479,7 @@ export function FairnessAuditPanel({
       hrError: 'hrErrorDelta',
       sqi: 'sqiDelta',
       sbpError: 'sbpErrorDelta',
-      dbpError: 'dbpErrorDelta',
-    }[metricName] as keyof typeof FAIRNESS_THRESHOLDS.required;
+      dbpError: 'dbpErrorDelta'}[metricName] as keyof typeof FAIRNESS_THRESHOLDS.required;
     
     const requiredThreshold = FAIRNESS_THRESHOLDS.required[thresholdKey] * 100;
     const preferredThreshold = (FAIRNESS_THRESHOLDS.preferred[thresholdKey as keyof typeof FAIRNESS_THRESHOLDS.preferred] || FAIRNESS_THRESHOLDS.preferred.hrErrorDelta) * 100;

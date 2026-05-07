@@ -90,13 +90,10 @@ export async function computePTV(input: TechniqueInput): Promise<PTVResult> {
         computedAt: new Date(),
         inputsUsed,
         version: VERSION,
-        computeTimeMs,
-      },
+        computeTimeMs},
       internal: {
         variabilityIndex: clampedVariability,
-        directionalStabilityFlag,
-      },
-    };
+        directionalStabilityFlag}};
   } catch (error) {
     console.error('[PTV] Computation error:', error);
     return createFailedResult('PTV', error instanceof Error ? error.message : 'Unknown error') as PTVResult;
@@ -132,8 +129,7 @@ function calculateModifiers(variabilityIndex: number, stable: boolean): Techniqu
     scanGateWeight: 1, // PTV doesn't gate scans
     riskBandInfluence: {
       vitals: ebraAmplification > 0.1 ? 0.1 : 0, // Influence BP trend
-    },
-  };
+    }};
 }
 
 export default computePTV;

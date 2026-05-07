@@ -28,8 +28,7 @@ const ComplianceMetrics: React.FC = () => {
         toast({
           variant: "destructive",
           title: "Error fetching compliance data",
-          description: error.message,
-        });
+          description: error.message});
         return [];
       }
       
@@ -41,8 +40,7 @@ const ComplianceMetrics: React.FC = () => {
     refetch();
     toast({
       title: "Data refreshed",
-      description: "Compliance metrics have been updated",
-    });
+      description: "Compliance metrics have been updated"});
   };
 
   if (isLoading) {

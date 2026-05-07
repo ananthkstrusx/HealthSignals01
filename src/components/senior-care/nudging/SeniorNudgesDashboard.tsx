@@ -46,8 +46,7 @@ const SeniorNudgesDashboard: React.FC = () => {
         toast({
           variant: "destructive",
           title: "Error fetching care team",
-          description: teamError.message,
-        });
+          description: teamError.message});
         return [];
       }
 
@@ -69,8 +68,7 @@ const SeniorNudgesDashboard: React.FC = () => {
         toast({
           variant: "destructive",
           title: "Error fetching nudges",
-          description: nudgesError.message,
-        });
+          description: nudgesError.message});
         return [];
       }
 

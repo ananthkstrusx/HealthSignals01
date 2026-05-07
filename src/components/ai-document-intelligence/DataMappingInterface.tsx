@@ -205,8 +205,7 @@ const DataMappingInterface: React.FC<DataMappingInterfaceProps> = ({ extractedDa
     
     toast({
       title: "Auto-mapping completed",
-      description: `AI has automatically mapped ${Object.keys(autoMappings).length} extracted fields to application fields.`,
-    });
+      description: `AI has automatically mapped ${Object.keys(autoMappings).length} extracted fields to application fields.`});
   };
 
   const handleApplyMappings = async () => {
@@ -242,8 +241,7 @@ const DataMappingInterface: React.FC<DataMappingInterfaceProps> = ({ extractedDa
     
     toast({
       title: "Mappings applied successfully",
-      description: `${mappedCount} fields have been mapped and saved to your health records.`,
-    });
+      description: `${mappedCount} fields have been mapped and saved to your health records.`});
   };
 
   const saveDocumentToClinicalData = async () => {
@@ -273,8 +271,7 @@ const DataMappingInterface: React.FC<DataMappingInterfaceProps> = ({ extractedDa
 
       toast({
         title: "Document saved to Clinical Data",
-        description: "No extractable fields found. Document has been saved to your clinical documents.",
-      });
+        description: "No extractable fields found. Document has been saved to your clinical documents."});
     } catch (error) {
       console.error('Error saving to clinical documents:', error);
       throw error;

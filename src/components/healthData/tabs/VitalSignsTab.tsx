@@ -53,8 +53,7 @@ const VitalSignsTab: React.FC<VitalSignsTabProps> = ({ userId: propUserId, readO
       if (success) {
         toast({
           title: 'Success',
-          description: 'AcuVital One scan data imported successfully',
-        });
+          description: 'AcuVital One scan data imported successfully'});
       }
     } catch (error) {
       console.error('Error importing AcuVital One scan data:', error);

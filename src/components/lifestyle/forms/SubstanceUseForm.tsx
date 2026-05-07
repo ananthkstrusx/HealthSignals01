@@ -10,16 +10,14 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+  SelectValue} from '@/components/ui/select';
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
+  DialogTitle} from '@/components/ui/dialog';
 import { SubstanceUseEntry } from '../data-models';
 
 interface SubstanceUseFormProps {
@@ -48,8 +46,7 @@ const statusOptions = [
 const SubstanceUseForm: React.FC<SubstanceUseFormProps> = ({
   open,
   onOpenChange,
-  onSubmit,
-}) => {
+  onSubmit}) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [selectedType, setSelectedType] = useState('');
   const [selectedStatus, setSelectedStatus] = useState('');
@@ -58,8 +55,7 @@ const SubstanceUseForm: React.FC<SubstanceUseFormProps> = ({
     register,
     handleSubmit,
     reset,
-    formState: { errors },
-  } = useForm();
+    formState: { errors }} = useForm();
 
   const handleFormSubmit = async (data: any) => {
     if (!selectedType || !selectedStatus) return;
@@ -75,8 +71,7 @@ const SubstanceUseForm: React.FC<SubstanceUseFormProps> = ({
         started_on: data.started_on || null,
         quit_on: data.quit_on || null,
         status: selectedStatus,
-        notes: data.notes || '',
-      };
+        notes: data.notes || ''};
 
       const success = await onSubmit(entry);
       if (success) {

@@ -52,8 +52,7 @@ function calculateTrend(
       direction: "stable",
       significance: "stable",
       humanLabel: "No data available",
-      baselineSource: null,
-    };
+      baselineSource: null};
   }
 
   // If no baseline for comparison, return current value without trend
@@ -67,8 +66,7 @@ function calculateTrend(
       direction: "stable",
       significance: "stable",
       humanLabel: "No historical data for comparison",
-      baselineSource: null,
-    };
+      baselineSource: null};
   }
 
   const delta = current - baseline;
@@ -104,8 +102,7 @@ function calculateTrend(
     direction,
     significance,
     humanLabel,
-    baselineSource,
-  };
+    baselineSource};
 }
 
 export function useTwinTrends(): TwinTrends {
@@ -212,7 +209,6 @@ export function useTwinTrends(): TwinTrends {
       overallTrend,
       trendsAvailable: hasTrendData && validTrends.length >= 1,
       scanCount,
-      sourceCounts,
-    };
+      sourceCounts};
   }, [twinState, longitudinal]);
 }

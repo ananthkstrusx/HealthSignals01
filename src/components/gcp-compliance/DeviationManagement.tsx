@@ -46,8 +46,7 @@ const DeviationManagement: React.FC = () => {
       toast({
         title: 'Error loading deviations',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }
@@ -61,15 +60,13 @@ const DeviationManagement: React.FC = () => {
       const { error } = await supabase.from('deviation_reports').insert({
         ...formData,
         identified_by: user.id,
-        identified_date: new Date().toISOString(),
-      });
+        identified_date: new Date().toISOString()});
 
       if (error) throw error;
 
       toast({
         title: 'Deviation reported',
-        description: 'Deviation has been documented successfully',
-      });
+        description: 'Deviation has been documented successfully'});
 
       await loadDeviations();
       setIsCreateDialogOpen(false);
@@ -77,8 +74,7 @@ const DeviationManagement: React.FC = () => {
       toast({
         title: 'Error creating deviation',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 
@@ -240,8 +236,7 @@ const DeviationCreateForm: React.FC<DeviationCreateFormProps> = ({ onSubmit, onC
     description: '',
     corrective_action: '',
     preventive_action: '',
-    status: 'open',
-  });
+    status: 'open'});
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

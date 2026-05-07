@@ -17,8 +17,7 @@ interface BulkUploadTeamsProps {
 
 export const BulkUploadTeams: React.FC<BulkUploadTeamsProps> = ({
   onUpload,
-  loading = false,
-}) => {
+  loading = false}) => {
   const [csvData, setCsvData] = useState('');
   const [parsedData, setParsedData] = useState<CreateMedicalTeamMember[]>([]);
   const [errors, setErrors] = useState<string[]>([]);
@@ -98,8 +97,7 @@ export const BulkUploadTeams: React.FC<BulkUploadTeamsProps> = ({
         city: row.city?.trim() || undefined,
         availability: row.availability?.trim() || undefined,
         image_url: row.image_url?.trim() || undefined,
-        is_online: row.is_online === 'true' || row.is_online === '1',
-      });
+        is_online: row.is_online === 'true' || row.is_online === '1'});
     });
 
     return { validData, errors };

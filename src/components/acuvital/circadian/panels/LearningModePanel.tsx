@@ -66,8 +66,7 @@ export function LearningModePanel() {
       title: enabled ? "Adaptive Learning Enabled" : "Adaptive Learning Disabled",
       description: enabled 
         ? "The model will now learn from daily discrepancies" 
-        : "Automatic model updates have been paused",
-    });
+        : "Automatic model updates have been paused"});
   };
 
   const handleManualRefit = async () => {
@@ -80,8 +79,7 @@ export function LearningModePanel() {
     
     toast({
       title: "Model Refitted",
-      description: "RAI model has been updated with recent feedback data",
-    });
+      description: "RAI model has been updated with recent feedback data"});
   };
 
   return (

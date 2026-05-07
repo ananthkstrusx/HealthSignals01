@@ -51,8 +51,7 @@ const statusConfig: Record<CircadianStatusLabel, { bg: string; text: string; bor
     bg: 'bg-gray-100 dark:bg-gray-800', 
     text: 'text-gray-600 dark:text-gray-400',
     border: 'border-gray-300 dark:border-gray-600'
-  },
-};
+  }};
 
 const sizeClasses = {
   sm: 'text-xs px-2 py-0.5',

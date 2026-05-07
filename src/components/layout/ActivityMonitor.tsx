@@ -66,13 +66,11 @@ export const ActivityMonitor: React.FC = () => {
                     console.log('Session extended successfully');
                     toast.success('Session extended', {
                       description: 'Your session has been extended by 10 minutes',
-                      duration: 2000,
-                    });
+                      duration: 2000});
                   } else {
                     console.warn('extendSession function is not available');
                     toast.error('Unable to extend session', {
-                      description: 'Session extension is not available at this time',
-                    });
+                      description: 'Session extension is not available at this time'});
                   }
                 }}
                 className="ml-2"

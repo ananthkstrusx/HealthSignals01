@@ -5,8 +5,7 @@ import {
   CardContent, 
   CardDescription, 
   CardHeader, 
-  CardTitle,
-} from "@/components/ui/card";
+  CardTitle} from "@/components/ui/card";
 import FilterBar from "@/components/clinical-data/FilterBar";
 
 interface ClinicalHeaderProps {

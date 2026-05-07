@@ -25,8 +25,7 @@ export const RoleBasedConsentManager: React.FC = () => {
     hasConsent,
     getRoleDefault,
     getConsentStatus,
-    groupPagesByCategory,
-  } = useRoleBasedConsents();
+    groupPagesByCategory} = useRoleBasedConsents();
 
   const [activeTab, setActiveTab] = useState('patient-view');
   const isAdmin = hasPermission(['super_user', 'org_admin']);

@@ -50,13 +50,11 @@ const METABOLIC_VARIATION_NOTES: Record<string, string> = {
   hemoglobin: 'May vary ±0.5 g/dL between scans',
   hba1c: 'ML-weighted with anchor - may vary ±0.2%',
   glucose: 'Varies with meals, stress, activity',
-  cholesterol: 'May vary ±5% between scans',
-};
+  cholesterol: 'May vary ±5% between scans'};
 
 // Map pipeline metric IDs to anchor table IDs (for cholesterol mismatch)
 const ANCHOR_KEY_MAP: Record<string, string> = {
-  cholesterol: 'cholesterol_total',
-};
+  cholesterol: 'cholesterol_total'};
 
 // ============================================================================
 // RISK BAND CALCULATION
@@ -99,8 +97,7 @@ export function AcuMetabolicPanel() {
   const { 
     getAnchor, 
     isReconciling, 
-    reconcile,
-  } = useUnifiedAnchors();
+    reconcile} = useUnifiedAnchors();
   const { user } = useAuth();
   
   const { lastScanTimestamp, isSuppressed, hasValidResults, latestResults } = useAcuVitalScanResults();
@@ -174,8 +171,7 @@ export function AcuMetabolicPanel() {
         riskBand,
         approxValue: value,
         dataSource,
-        variationNote,
-      };
+        variationNote};
     });
   }, [storeBiomarkers, dbBiomarkers, getAnchor, hasValidResults, latestResults, isSuppressed]);
 

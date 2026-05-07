@@ -22,16 +22,14 @@ const CATEGORY_ICONS: Record<string, React.ElementType> = {
   metabolic: Droplets,
   electrolyte: Zap,
   renal: FlaskConical,
-  composite: Target,
-};
+  composite: Target};
 
 const CATEGORY_LABELS: Record<string, string> = {
   vital: 'Vital Signs',
   metabolic: 'Metabolic',
   electrolyte: 'Electrolytes',
   renal: 'Renal',
-  composite: 'Composite',
-};
+  composite: 'Composite'};
 
 export function CalibrationSyncPanel() {
   const { 
@@ -40,8 +38,7 @@ export function CalibrationSyncPanel() {
     isReconciling, 
     reconcile, 
     lastReconciled,
-    error,
-  } = useUnifiedAnchors();
+    error} = useUnifiedAnchors();
 
   // Group anchors by category
   const anchorsByCategory = React.useMemo(() => {

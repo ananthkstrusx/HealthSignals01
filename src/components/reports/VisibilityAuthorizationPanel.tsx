@@ -32,14 +32,12 @@ export const VisibilityAuthorizationPanel = ({
       setVisibility(!visibility);
       toast({
         title: "Visibility Updated",
-        description: `Report is now ${!visibility ? 'visible' : 'hidden'} to patient.`,
-      });
+        description: `Report is now ${!visibility ? 'visible' : 'hidden'} to patient.`});
     } catch (error) {
       toast({
         title: "Error",
         description: "Failed to update visibility",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     } finally {
       setLoading(false);
     }

@@ -89,8 +89,7 @@ export function governDisplay(
     uiCardType,
     badgeVariant,
     advisory,
-    warning,
-  };
+    warning};
 }
 
 /**
@@ -152,8 +151,7 @@ export function getParameterDisplayName(parameter: LabAnchoredParameter): string
     MG: 'Magnesium',
     CREATININE: 'Creatinine',
     BUN: 'Blood Urea Nitrogen',
-    EGFR: 'eGFR',
-  };
+    EGFR: 'eGFR'};
   return names[parameter];
 }
 
@@ -173,8 +171,7 @@ export function getParameterUnit(parameter: LabAnchoredParameter): string {
     MG: 'mEq/L',
     CREATININE: 'mg/dL',
     BUN: 'mg/dL',
-    EGFR: 'mL/min/1.73m²',
-  };
+    EGFR: 'mL/min/1.73m²'};
   return units[parameter];
 }
 
@@ -194,7 +191,6 @@ export function getParameterNormalRange(parameter: LabAnchoredParameter): string
     MG: '1.7-2.2 mEq/L',
     CREATININE: '0.7-1.2 mg/dL',
     BUN: '7-20 mg/dL',
-    EGFR: '> 90 mL/min',
-  };
+    EGFR: '> 90 mL/min'};
   return ranges[parameter];
 }

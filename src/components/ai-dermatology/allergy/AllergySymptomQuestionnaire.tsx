@@ -117,8 +117,7 @@ export const AllergySymptomQuestionnaire: React.FC<AllergySymptomQuestionnairePr
     
     toast({
       title: "Symptoms Recorded",
-      description: "Your symptom data has been saved successfully.",
-    });
+      description: "Your symptom data has been saved successfully."});
   };
 
   const getSeverityColor = (value: number) => {

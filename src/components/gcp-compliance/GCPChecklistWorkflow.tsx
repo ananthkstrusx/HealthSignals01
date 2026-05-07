@@ -61,8 +61,7 @@ const GCPChecklistWorkflow: React.FC = () => {
       toast({
         title: 'Error loading checklist',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 
@@ -86,8 +85,7 @@ const GCPChecklistWorkflow: React.FC = () => {
       toast({
         title: 'Error loading responses',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 
@@ -106,8 +104,7 @@ const GCPChecklistWorkflow: React.FC = () => {
       toast({
         title: 'No study site selected',
         description: 'Please select a study site first',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -130,10 +127,8 @@ const GCPChecklistWorkflow: React.FC = () => {
             role,
             timestamp: new Date().toISOString(),
             action: 'status_update',
-            notes,
-          },
-        ],
-      };
+            notes},
+        ]};
 
       const { error } = await supabase
         .from('gcp_checklist_responses')
@@ -143,16 +138,14 @@ const GCPChecklistWorkflow: React.FC = () => {
 
       toast({
         title: 'Checklist updated',
-        description: 'Item status updated successfully',
-      });
+        description: 'Item status updated successfully'});
 
       await loadChecklistResponses();
     } catch (error: any) {
       toast({
         title: 'Error updating checklist',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }
@@ -161,8 +154,7 @@ const GCPChecklistWorkflow: React.FC = () => {
   const exportChecklistPDF = () => {
     toast({
       title: 'Export initiated',
-      description: 'Generating PDF with digital signature fields...',
-    });
+      description: 'Generating PDF with digital signature fields...'});
     // PDF generation logic would be implemented here
   };
 

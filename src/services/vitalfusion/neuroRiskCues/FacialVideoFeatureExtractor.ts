@@ -65,8 +65,7 @@ export class FacialVideoFeatureExtractor {
       faceDetectionConfidence: videoData?.faceConfidence || 0.7,
       illuminationQuality: this.estimateIlluminationQuality(odSignals!, videoData),
       
-      dataSource: 'real_video',
-    };
+      dataSource: 'real_video'};
   }
   
   private createInsufficientDataResult(): FacialVideoFeatures {
@@ -83,8 +82,7 @@ export class FacialVideoFeatureExtractor {
       motorFluidity: 0,
       faceDetectionConfidence: 0,
       illuminationQuality: 0,
-      dataSource: 'insufficient_data',
-    };
+      dataSource: 'insufficient_data'};
   }
   
   // ═══════════════════════════════════════════════════════════════════════

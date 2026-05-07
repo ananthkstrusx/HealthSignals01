@@ -29,8 +29,7 @@ export const usePrescriptions = () => {
       toast({
         title: "Error",
         description: "Failed to load prescriptions",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     } finally {
       setIsLoading(false);
     }
@@ -45,8 +44,7 @@ export const usePrescriptions = () => {
       if (result) {
         toast({
           title: "Success",
-          description: "Prescription added successfully",
-        });
+          description: "Prescription added successfully"});
         await loadPrescriptions();
         return result;
       }
@@ -56,8 +54,7 @@ export const usePrescriptions = () => {
       toast({
         title: "Error",
         description: "Could not add prescription",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return null;
     }
   };
@@ -69,8 +66,7 @@ export const usePrescriptions = () => {
       if (result) {
         toast({
           title: "Success",
-          description: "Prescription updated successfully",
-        });
+          description: "Prescription updated successfully"});
         await loadPrescriptions();
         return result;
       }
@@ -80,8 +76,7 @@ export const usePrescriptions = () => {
       toast({
         title: "Error",
         description: "Could not update prescription",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return null;
     }
   };
@@ -93,8 +88,7 @@ export const usePrescriptions = () => {
       if (success) {
         toast({
           title: "Success",
-          description: "Prescription deleted successfully",
-        });
+          description: "Prescription deleted successfully"});
         await loadPrescriptions();
         return true;
       }
@@ -104,8 +98,7 @@ export const usePrescriptions = () => {
       toast({
         title: "Error",
         description: "Could not delete prescription",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return false;
     }
   };

@@ -94,8 +94,7 @@ export class FusionNode implements ProcessingNode<FusionInput, FusionOutput> {
     metabolic: ['hemoglobin', 'bilirubin', 'cholesterol', 'glucose', 'hbA1c'],
     cognitive: ['fatigue', 'attention', 'stressCognitiveLoad'],
     electrolyte: ['hydrationIndex', 'sodium', 'potassium', 'creatinineRisk'],
-    inflammatory: ['inflammationProxy', 'crpEstimate'],
-  };
+    inflammatory: ['inflammationProxy', 'crpEstimate']};
 
   // Circadian type mappings
   private readonly circadianTypes: Record<string, 'stress' | 'cognitive' | 'cardiometabolic' | 'other'> = {
@@ -106,8 +105,7 @@ export class FusionNode implements ProcessingNode<FusionInput, FusionOutput> {
     dbp: 'cardiometabolic',
     glucose: 'cardiometabolic',
     hbA1c: 'cardiometabolic',
-    cholesterol: 'cardiometabolic',
-  };
+    cholesterol: 'cardiometabolic'};
 
   async process(input: FusionInput, context: NodeContext): Promise<NodeResult<FusionOutput>> {
     const startTime = performance.now();
@@ -167,16 +165,13 @@ export class FusionNode implements ProcessingNode<FusionInput, FusionOutput> {
         fusedVector,
         overallSignalQuality,
         circadianAdjusted: hasCircadian,
-        featureCategories,
-      },
+        featureCategories},
       confidence: avgConfidence,
       uncertainty: 1 - avgConfidence,
       metadata: {
         processingTimeMs,
         signalQuality: input.sqiGlobal,
-        suppressed: false,
-      },
-    };
+        suppressed: false}};
   }
 
   getRequiredInputs(): string[] {
@@ -219,8 +214,7 @@ export class FusionNode implements ProcessingNode<FusionInput, FusionOutput> {
       weight,
       rawConfidence: feature.confidence,
       adjustedConfidence,
-      circadianAdjusted,
-    };
+      circadianAdjusted};
   }
 
   private computeCategorySummaries(fusedVector: Record<string, FusedFeature>): FusionOutput['featureCategories'] {
@@ -247,7 +241,6 @@ export class FusionNode implements ProcessingNode<FusionInput, FusionOutput> {
       metabolic: computeCategory(this.featureCategories.metabolic),
       cognitive: computeCategory(this.featureCategories.cognitive),
       electrolyte: computeCategory(this.featureCategories.electrolyte),
-      inflammatory: computeCategory(this.featureCategories.inflammatory),
-    };
+      inflammatory: computeCategory(this.featureCategories.inflammatory)};
   }
 }

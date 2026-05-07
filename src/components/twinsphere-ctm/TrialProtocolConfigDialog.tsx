@@ -15,8 +15,7 @@ import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
+  DialogTitle} from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -27,15 +26,13 @@ import {
   FormField,
   FormItem,
   FormLabel,
-  FormMessage,
-} from '@/components/ui/form';
+  FormMessage} from '@/components/ui/form';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+  SelectValue} from '@/components/ui/select';
 import { TrialProtocol } from '@/hooks/useCTMData';
 
 const protocolFormSchema = z.object({
@@ -54,8 +51,7 @@ const protocolFormSchema = z.object({
   sponsor_name: z.string().optional(),
   principal_investigator: z.string().optional(),
   irb_approval_number: z.string().optional(),
-  description: z.string().optional(),
-}).refine(
+  description: z.string().optional()}).refine(
   (data) => {
     if (data.trial_end_date && data.trial_start_date) {
       return new Date(data.trial_end_date) > new Date(data.trial_start_date);
@@ -64,8 +60,7 @@ const protocolFormSchema = z.object({
   },
   {
     message: 'End date must be after start date',
-    path: ['trial_end_date'],
-  }
+    path: ['trial_end_date']}
 );
 
 type ProtocolFormValues = z.infer<typeof protocolFormSchema>;
@@ -83,8 +78,7 @@ export const TrialProtocolConfigDialog = ({
   onOpenChange,
   protocol,
   onSave,
-  isSaving = false,
-}: TrialProtocolConfigDialogProps) => {
+  isSaving = false}: TrialProtocolConfigDialogProps) => {
   const isEditMode = !!protocol;
   
   const form = useForm<ProtocolFormValues>({
@@ -98,9 +92,7 @@ export const TrialProtocolConfigDialog = ({
       sponsor_name: '',
       principal_investigator: '',
       irb_approval_number: '',
-      description: '',
-    },
-  });
+      description: ''}});
 
   useEffect(() => {
     if (protocol) {
@@ -113,8 +105,7 @@ export const TrialProtocolConfigDialog = ({
         sponsor_name: protocol.sponsor_name || '',
         principal_investigator: protocol.principal_investigator || '',
         irb_approval_number: protocol.irb_approval_number || '',
-        description: protocol.description || '',
-      });
+        description: protocol.description || ''});
     } else {
       form.reset({
         protocol_id: '',
@@ -125,8 +116,7 @@ export const TrialProtocolConfigDialog = ({
         sponsor_name: '',
         principal_investigator: '',
         irb_approval_number: '',
-        description: '',
-      });
+        description: ''});
     }
   }, [protocol, open, form]);
 

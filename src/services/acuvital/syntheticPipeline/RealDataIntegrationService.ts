@@ -64,8 +64,7 @@ class RealDataIntegrationService {
     prioritizeCalibrated: true,
     minSQI: 0.7,
     requireLabAnchor: false,
-    consentRequired: true,
-  };
+    consentRequired: true};
 
   /**
    * Update service configuration
@@ -111,8 +110,7 @@ class RealDataIntegrationService {
           eligibleCount: 0,
           fitzpatrickDistribution: {} as Record<FitzpatrickType, number>,
           hasMinimumDiversity: false,
-          warnings: ['Database query failed'],
-        };
+          warnings: ['Database query failed']};
       }
 
       const eligibleCount = count || 0;
@@ -133,8 +131,7 @@ class RealDataIntegrationService {
         eligibleCount,
         fitzpatrickDistribution,
         hasMinimumDiversity: false, // Need actual data to assess
-        warnings,
-      };
+        warnings};
     } catch (err) {
       console.error('Real data availability check error:', err);
       return {
@@ -142,8 +139,7 @@ class RealDataIntegrationService {
         eligibleCount: 0,
         fitzpatrickDistribution: {} as Record<FitzpatrickType, number>,
         hasMinimumDiversity: false,
-        warnings: ['Failed to check real data availability'],
-      };
+        warnings: ['Failed to check real data availability']};
     }
   }
 
@@ -160,8 +156,7 @@ class RealDataIntegrationService {
       return {
         records: [],
         composition: { realRecords: 0 },
-        warnings: ['Real data integration is disabled'],
-      };
+        warnings: ['Real data integration is disabled']};
     }
 
     try {
@@ -184,16 +179,14 @@ class RealDataIntegrationService {
           records: [],
           composition: { realRecords: 0 },
           warnings: [],
-          error: `Failed to load scans: ${error.message}`,
-        };
+          error: `Failed to load scans: ${error.message}`};
       }
 
       if (!scans || scans.length === 0) {
         return {
           records: [],
           composition: { realRecords: 0 },
-          warnings: ['No eligible scans found'],
-        };
+          warnings: ['No eligible scans found']};
       }
 
       // Fetch outputs for these scans
@@ -238,8 +231,7 @@ class RealDataIntegrationService {
           // Consent tracking
           hasLabAnchor: false,
           consentForTraining: true, // Assumed for now
-          consentTimestamp: scan.scan_timestamp,
-        };
+          consentTimestamp: scan.scan_timestamp};
 
         records.push(record);
       }
@@ -279,17 +271,14 @@ class RealDataIntegrationService {
           realDataAgeDistribution: ageDist,
           realDataBMIDistribution: bmiDist,
           realDataSufficientlyDiverse: minSubgroupSize >= 50,
-          minimumSubgroupSize: minSubgroupSize,
-        },
-        warnings,
-      };
+          minimumSubgroupSize: minSubgroupSize},
+        warnings};
     } catch (err) {
       return {
         records: [],
         composition: { realRecords: 0 },
         warnings: [],
-        error: err instanceof Error ? err.message : 'Unknown error',
-      };
+        error: err instanceof Error ? err.message : 'Unknown error'};
     }
   }
 
@@ -337,14 +326,12 @@ class RealDataIntegrationService {
         ecg: { synthetic: syntheticCount, real: 0 }, // ECG is synthetic only
         rppg: { synthetic: syntheticCount, real: realCount },
         bp: { synthetic: syntheticCount, real: realCount },
-        bmi: { synthetic: syntheticCount, real: realCount },
-      },
+        bmi: { synthetic: syntheticCount, real: realCount }},
       realDataFitzpatrickDistribution: fitzpatrickDist,
       realDataAgeDistribution: ageDist,
       realDataBMIDistribution: bmiDist,
       realDataSufficientlyDiverse: minSubgroupSize >= 50,
-      minimumSubgroupSize: minSubgroupSize === Infinity ? 0 : minSubgroupSize,
-    };
+      minimumSubgroupSize: minSubgroupSize === Infinity ? 0 : minSubgroupSize};
   }
 
   /**
@@ -366,8 +353,7 @@ class RealDataIntegrationService {
       maxAllowed: this.config.maxRatio,
       recommendation: !valid 
         ? `Reduce real data from ${realCount} to ${Math.floor(syntheticCount * this.config.maxRatio / (1 - this.config.maxRatio))} records`
-        : undefined,
-    };
+        : undefined};
   }
 }
 

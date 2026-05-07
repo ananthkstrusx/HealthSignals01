@@ -28,8 +28,7 @@ interface AppointmentPaymentProcessorProps {
 const AppointmentPaymentProcessor: React.FC<AppointmentPaymentProcessorProps> = ({
   appointmentId,
   consultationFee,
-  onPaymentComplete,
-}) => {
+  onPaymentComplete}) => {
   const { user } = useAuth();
   const { toast } = useToast();
   const [paymentProvider, setPaymentProvider] = useState<'stripe' | 'razorpay' | 'paypal'>('stripe');
@@ -52,8 +51,7 @@ const AppointmentPaymentProcessor: React.FC<AppointmentPaymentProcessorProps> = 
           currency: 'USD',
           payment_status: 'pending',
           insurance_claim_id: useInsurance ? insuranceClaimId : null,
-          insurance_approved: false,
-        })
+          insurance_approved: false})
         .select()
         .single();
 
@@ -80,8 +78,7 @@ const AppointmentPaymentProcessor: React.FC<AppointmentPaymentProcessorProps> = 
           payment_status: paymentResult.success ? 'completed' : 'failed',
           transaction_id: paymentResult.transactionId,
           payment_intent_id: paymentResult.paymentIntentId,
-          receipt_url: paymentResult.receiptUrl,
-        })
+          receipt_url: paymentResult.receiptUrl})
         .eq('id', paymentData.id);
 
       if (updateError) throw updateError;
@@ -89,8 +86,7 @@ const AppointmentPaymentProcessor: React.FC<AppointmentPaymentProcessorProps> = 
       if (paymentResult.success) {
         toast({
           title: 'Payment Successful',
-          description: 'Your consultation fee has been processed successfully.',
-        });
+          description: 'Your consultation fee has been processed successfully.'});
         onPaymentComplete(paymentData.id);
       } else {
         throw new Error('Payment processing failed');
@@ -100,8 +96,7 @@ const AppointmentPaymentProcessor: React.FC<AppointmentPaymentProcessorProps> = 
       toast({
         title: 'Payment Failed',
         description: 'There was an error processing your payment. Please try again.',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setProcessing(false);
     }
@@ -116,8 +111,7 @@ const AppointmentPaymentProcessor: React.FC<AppointmentPaymentProcessorProps> = 
           success: true,
           transactionId: `stripe_${Date.now()}`,
           paymentIntentId: `pi_${Date.now()}`,
-          receiptUrl: `https://stripe.com/receipt/${Date.now()}`,
-        });
+          receiptUrl: `https://stripe.com/receipt/${Date.now()}`});
       }, 2000);
     });
   };
@@ -130,8 +124,7 @@ const AppointmentPaymentProcessor: React.FC<AppointmentPaymentProcessorProps> = 
           success: true,
           transactionId: `rzp_${Date.now()}`,
           paymentIntentId: `pay_${Date.now()}`,
-          receiptUrl: `https://razorpay.com/receipt/${Date.now()}`,
-        });
+          receiptUrl: `https://razorpay.com/receipt/${Date.now()}`});
       }, 2000);
     });
   };
@@ -144,8 +137,7 @@ const AppointmentPaymentProcessor: React.FC<AppointmentPaymentProcessorProps> = 
           success: true,
           transactionId: `pp_${Date.now()}`,
           paymentIntentId: `PAYID-${Date.now()}`,
-          receiptUrl: `https://paypal.com/receipt/${Date.now()}`,
-        });
+          receiptUrl: `https://paypal.com/receipt/${Date.now()}`});
       }, 2000);
     });
   };

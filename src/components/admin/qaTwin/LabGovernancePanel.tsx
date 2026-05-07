@@ -47,8 +47,7 @@ export function LabGovernancePanel() {
         userId: user?.id || 'qa-twin-test',
         calibrationState: { hasLabCalibration: true },
         isDiabetic: false,
-        timestamp: new Date().toISOString(),
-      };
+        timestamp: new Date().toISOString()};
       
       const testSignals = {
         perfusionIndex: 0.8,
@@ -57,8 +56,7 @@ export function LabGovernancePanel() {
         hydrationIndex: 0.85,
         spo2: 98,
         spo2Variability: 0.5,
-        sqiGlobal: 0.9,
-      };
+        sqiGlobal: 0.9};
       
       const results = new Map<LabAnchoredParameter, LabGovernanceResult>();
       for (const param of ALL_LAB_PARAMETERS) {

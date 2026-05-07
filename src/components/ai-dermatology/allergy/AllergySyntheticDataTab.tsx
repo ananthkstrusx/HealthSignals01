@@ -200,8 +200,7 @@ export const AllergySyntheticDataTab: React.FC = () => {
 
       toast({
         title: "Generation Complete",
-        description: `Successfully generated ${batchSize} synthetic allergy samples with global demographic representation`,
-      });
+        description: `Successfully generated ${batchSize} synthetic allergy samples with global demographic representation`});
 
       await loadSyntheticData();
     } catch (error) {

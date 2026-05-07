@@ -22,13 +22,11 @@ export const TwinPulseIndicator = ({ isFresh, className }: TwinPulseIndicatorPro
           className="absolute w-3 h-3 rounded-full bg-success/30"
           animate={{
             scale: [1, 1.8, 1],
-            opacity: [0.6, 0, 0.6],
-          }}
+            opacity: [0.6, 0, 0.6]}}
           transition={{
             duration: 2,
             repeat: Infinity,
-            ease: "easeInOut",
-          }}
+            ease: "easeInOut"}}
         />
       )}
       
@@ -39,13 +37,11 @@ export const TwinPulseIndicator = ({ isFresh, className }: TwinPulseIndicatorPro
           isFresh ? "bg-success" : "bg-muted-foreground/40"
         )}
         animate={isFresh ? {
-          scale: [1, 1.1, 1],
-        } : {}}
+          scale: [1, 1.1, 1]} : {}}
         transition={{
           duration: 2,
           repeat: Infinity,
-          ease: "easeInOut",
-        }}
+          ease: "easeInOut"}}
       />
     </div>
   );

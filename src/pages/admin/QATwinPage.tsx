@@ -80,8 +80,7 @@ const EnvBadge = ({ env }: { env: string }) => {
   const colors: Record<string, string> = {
     dev: 'bg-blue-500/20 text-blue-400 border-blue-500/30',
     test: 'bg-amber-500/20 text-amber-400 border-amber-500/30',
-    prod: 'bg-green-500/20 text-green-400 border-green-500/30',
-  };
+    prod: 'bg-green-500/20 text-green-400 border-green-500/30'};
   return <Badge variant="outline" className={`text-[9px] ${colors[env] || colors.dev}`}>{env.toUpperCase()}</Badge>;
 };
 

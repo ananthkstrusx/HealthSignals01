@@ -88,6 +88,5 @@ export const useUserPermissions = () => {
     checkFeatureAccess,
     setUserPermissions,
     hasMenuAccess,
-    menuPermissionsLoaded,
-  };
+    menuPermissionsLoaded};
 };

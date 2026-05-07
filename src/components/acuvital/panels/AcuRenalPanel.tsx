@@ -108,8 +108,7 @@ export function AcuRenalPanel() {
         isCalibrated,
         riskBand,
         displayValueRange: `${valueRange} ${metric.unit}`,
-        approxValue: value,
-      };
+        approxValue: value};
     });
   }, [getAnchor, hasValidResults, isSuppressed]);
 

@@ -22,8 +22,7 @@ const PHYSIOLOGICAL_BOUNDS = {
   HbA1C: { min: 3.5, max: 15, maxChangePerSecond: 0.1 },
   Cholesterol: { min: 80, max: 400, maxChangePerSecond: 10 },
   Bilirubin: { min: 0.1, max: 15, maxChangePerSecond: 0.5 },
-  Hydration: { min: 30, max: 100, maxChangePerSecond: 5 },
-};
+  Hydration: { min: 30, max: 100, maxChangePerSecond: 5 }};
 
 // Physiological coupling rules
 const COUPLING_RULES = [

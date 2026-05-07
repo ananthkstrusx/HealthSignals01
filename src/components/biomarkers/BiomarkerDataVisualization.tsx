@@ -39,24 +39,21 @@ const BiomarkerDataVisualization: React.FC = () => {
     heart_rate: reading.vitals?.heart_rate || 0,
     systolic_bp: reading.vitals?.blood_pressure_systolic || reading.vitals?.systolic_bp || 0,
     diastolic_bp: reading.vitals?.blood_pressure_diastolic || reading.vitals?.diastolic_bp || 0,
-    oxygen_saturation: reading.vitals?.oxygen_saturation || 0,
-  }));
+    oxygen_saturation: reading.vitals?.oxygen_saturation || 0}));
 
   const biomarkersChartData = readings.map((reading) => ({
     date: new Date(reading.scan_date).toLocaleDateString(),
     hemoglobin: reading.biomarkers?.hemoglobin || 0,
     hba1c: reading.biomarkers?.hba1c || reading.biomarkers?.hbA1c || 0,
     cholesterol: reading.biomarkers?.total_cholesterol || reading.biomarkers?.cholesterol || 0,
-    glucose: reading.biomarkers?.blood_glucose || reading.biomarkers?.glucose || 0,
-  }));
+    glucose: reading.biomarkers?.blood_glucose || reading.biomarkers?.glucose || 0}));
 
   const riskScoresChartData = readings.map((reading) => ({
     date: new Date(reading.scan_date).toLocaleDateString(),
     cardiovascular: reading.risk_scores?.cardiovascular_risk || 0,
     cardiac: reading.risk_scores?.cardiac_risk || 0,
     diabetes: reading.risk_scores?.diabetes_risk || 0,
-    metabolic: reading.risk_scores?.metabolic_risk || 0,
-  }));
+    metabolic: reading.risk_scores?.metabolic_risk || 0}));
 
   // Latest risk scores for pie chart
   const latestReading = readings[readings.length - 1];

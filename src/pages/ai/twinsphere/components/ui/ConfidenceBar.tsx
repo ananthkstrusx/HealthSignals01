@@ -27,8 +27,7 @@ export function ConfidenceBar({
   const heights = {
     sm: "h-1",
     md: "h-1.5",
-    lg: "h-2",
-  };
+    lg: "h-2"};
 
   return (
     <div className={cn("w-full", className)}>

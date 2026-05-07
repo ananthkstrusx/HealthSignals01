@@ -80,8 +80,7 @@ export const CrossServiceValidator: React.FC = () => {
       
       toast({
         title: "Cross-Service Validation Complete",
-        description: `Overall confidence: ${(report.overall_confidence * 100).toFixed(0)}%`,
-      });
+        description: `Overall confidence: ${(report.overall_confidence * 100).toFixed(0)}%`});
     }, 2000);
   };
 

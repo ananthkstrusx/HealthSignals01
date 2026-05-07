@@ -49,8 +49,7 @@ interface TwinSphereNonCTMDashboardProps {
 
 export const TwinSphereNonCTMDashboard = ({
   lastUpdated,
-  className,
-}: TwinSphereNonCTMDashboardProps) => {
+  className}: TwinSphereNonCTMDashboardProps) => {
   const freshness = useTwinFreshness(lastUpdated);
   const { twinState, patientId } = useTwinContext();
   const healthData = useTwinSphereHealthData(patientId || undefined);

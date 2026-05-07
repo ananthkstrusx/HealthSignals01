@@ -41,8 +41,7 @@ export const useRegionalSettings = () => {
         
         try {
           await updateSettings({ 
-            region: detectedRegion,
-          });
+            region: detectedRegion});
         } catch (error) {
           console.error('Error during auto-detect region update:', error);
         }

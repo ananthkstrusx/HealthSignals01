@@ -23,8 +23,7 @@ export const useEnvironmentalData = (autoFetch: boolean = false) => {
   const [state, setState] = useState<EnvironmentalState>({
     data: null,
     loading: false,
-    error: null,
-  });
+    error: null});
 
   const { latitude, longitude, error: locationError } = useGeolocation();
 
@@ -36,8 +35,7 @@ export const useEnvironmentalData = (autoFetch: boolean = false) => {
       setState(prev => ({
         ...prev,
         error: 'Location coordinates are required',
-        loading: false,
-      }));
+        loading: false}));
       return;
     }
 
@@ -47,17 +45,14 @@ export const useEnvironmentalData = (autoFetch: boolean = false) => {
       const { data, error } = await supabase.functions.invoke('get-environmental-data', {
         body: {
           latitude: targetLat,
-          longitude: targetLng,
-        },
-      });
+          longitude: targetLng}});
 
       if (error) {
         console.warn('Environmental data service unavailable:', error.message);
         setState({
           data: null,
           loading: false,
-          error: 'Environmental data service is currently unavailable',
-        });
+          error: 'Environmental data service is currently unavailable'});
         return null;
       }
 
@@ -66,16 +61,14 @@ export const useEnvironmentalData = (autoFetch: boolean = false) => {
         setState({
           data: null,
           loading: false,
-          error: 'Environmental data service is currently unavailable',
-        });
+          error: 'Environmental data service is currently unavailable'});
         return null;
       }
 
       setState({
         data: data.data,
         loading: false,
-        error: null,
-      });
+        error: null});
 
       return data.data;
     } catch (err) {
@@ -83,8 +76,7 @@ export const useEnvironmentalData = (autoFetch: boolean = false) => {
       setState({
         data: null,
         loading: false,
-        error: 'Environmental data service is currently unavailable',
-      });
+        error: 'Environmental data service is currently unavailable'});
       return null;
     }
   };
@@ -100,6 +92,5 @@ export const useEnvironmentalData = (autoFetch: boolean = false) => {
     ...state,
     coordinates: { latitude, longitude },
     locationError,
-    fetchEnvironmentalData,
-  };
+    fetchEnvironmentalData};
 };

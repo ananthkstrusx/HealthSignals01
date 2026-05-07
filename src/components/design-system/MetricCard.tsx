@@ -6,8 +6,7 @@ import { TrendingUp, TrendingDown, Minus, LucideIcon, Sparkles } from 'lucide-re
 import {
   Tooltip,
   TooltipContent,
-  TooltipTrigger,
-} from '@/components/ui/tooltip';
+  TooltipTrigger} from '@/components/ui/tooltip';
 
 export type TrendDirection = 'up' | 'down' | 'stable';
 
@@ -30,14 +29,12 @@ export interface MetricCardProps {
 const trendIcons: Record<TrendDirection, LucideIcon> = {
   up: TrendingUp,
   down: TrendingDown,
-  stable: Minus,
-};
+  stable: Minus};
 
 const trendColors: Record<TrendDirection, string> = {
   up: 'text-success',
   down: 'text-destructive',
-  stable: 'text-muted-foreground',
-};
+  stable: 'text-muted-foreground'};
 
 export function MetricCard({
   icon: Icon,
@@ -52,8 +49,7 @@ export function MetricCard({
   onClick,
   className,
   compact = false,
-  loading = false,
-}: MetricCardProps) {
+  loading = false}: MetricCardProps) {
   const TrendIcon = trend ? trendIcons[trend] : null;
 
   const content = (

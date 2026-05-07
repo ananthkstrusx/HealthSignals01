@@ -81,8 +81,7 @@ export const usePhysicianRatings = (physicianId?: string) => {
       toast({
         title: 'Error',
         description: 'Failed to load ratings',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }
@@ -97,8 +96,7 @@ export const usePhysicianRatings = (physicianId?: string) => {
       toast({
         title: 'Error',
         description: 'You must be logged in to rate physicians',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -107,8 +105,7 @@ export const usePhysicianRatings = (physicianId?: string) => {
         patient_id: user.id,
         physician_id: physicianId,
         rating,
-        comment: comment || null,
-      };
+        comment: comment || null};
 
       const { data, error } = await supabase
         .from('physician_ratings')
@@ -123,8 +120,7 @@ export const usePhysicianRatings = (physicianId?: string) => {
 
       toast({
         title: 'Success',
-        description: 'Your rating has been submitted',
-      });
+        description: 'Your rating has been submitted'});
 
       return data;
     } catch (err) {
@@ -132,8 +128,7 @@ export const usePhysicianRatings = (physicianId?: string) => {
       toast({
         title: 'Error',
         description: 'Failed to submit rating',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       throw err;
     }
   }, [user, toast, fetchRatings]);
@@ -152,15 +147,13 @@ export const usePhysicianRatings = (physicianId?: string) => {
 
       toast({
         title: 'Success',
-        description: 'Your rating has been removed',
-      });
+        description: 'Your rating has been removed'});
     } catch (err) {
       console.error('Error deleting rating:', err);
       toast({
         title: 'Error',
         description: 'Failed to delete rating',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       throw err;
     }
   }, [toast, fetchRatings]);
@@ -176,6 +169,5 @@ export const usePhysicianRatings = (physicianId?: string) => {
     loading,
     createOrUpdateRating,
     deleteRating,
-    refetch: fetchRatings,
-  };
+    refetch: fetchRatings};
 };

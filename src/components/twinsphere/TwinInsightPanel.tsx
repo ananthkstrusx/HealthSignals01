@@ -40,8 +40,7 @@ interface TwinInsightPanelProps {
 export const TwinInsightPanel = ({
   stabilityState,
   confidence,
-  className,
-}: TwinInsightPanelProps) => {
+  className}: TwinInsightPanelProps) => {
   // Select insight based on state and add temporal variation
   const insight = useMemo(() => {
     // Use hour and day to create deterministic but varying selection

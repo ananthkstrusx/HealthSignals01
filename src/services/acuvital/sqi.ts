@@ -61,8 +61,7 @@ export interface SQIPenalty {
 export const SQI_PERCENTILE_CONFIG = {
   rollingWindowSize: 30,        // Last 30 scans per user
   acceptablePercentile: 40,     // >= 40th percentile = ACCEPTABLE
-  storageKey: 'acuvital_sqi_history',
-} as const;
+  storageKey: 'acuvital_sqi_history'} as const;
 
 // Absolute thresholds (ONLY used as hard floor, NOT for gating)
 const SQI_THRESHOLD_PASS = 0.50;      // Soft floor for legacy compatibility
@@ -94,8 +93,7 @@ const WEIGHTS: Record<keyof SQIInput, number> = {
   lightingStability: 0.08,
   lightingAdequacy: 0.08,
   windowConvergence: 0.10,
-  signalContinuity: 0.07,
-};
+  signalContinuity: 0.07};
 
 /**
  * Normalize SNR to 0-1 range
@@ -122,8 +120,7 @@ function invertScore(score: number): number {
 // ============================================================================
 const BALANCED_REFERENCE = {
   luminance: { mean: 0.50, std: 0.15 },
-  chromatic: { mean: 0.50, std: 0.15 },
-} as const;
+  chromatic: { mean: 0.50, std: 0.15 }} as const;
 
 /**
  * Normalize with sigmoid(-1.2x) for LSS/CCS
@@ -248,15 +245,13 @@ function detectPenalties(input: SQIInput): SQIPenalty[] {
       component: 'motionScore',
       severity: 'severe',
       message: 'Excessive motion detected',
-      impact: 0.3,
-    });
+      impact: 0.3});
   } else if (input.motionScore > 0.3) {
     penalties.push({
       component: 'motionScore',
       severity: 'moderate',
       message: 'Motion artifacts present',
-      impact: 0.15,
-    });
+      impact: 0.15});
   }
   
   // ROI stability penalties
@@ -265,15 +260,13 @@ function detectPenalties(input: SQIInput): SQIPenalty[] {
       component: 'roiStability',
       severity: 'severe',
       message: 'ROI tracking lost',
-      impact: 0.25,
-    });
+      impact: 0.25});
   } else if (input.roiStability < 0.7) {
     penalties.push({
       component: 'roiStability',
       severity: 'moderate',
       message: 'ROI tracking unstable',
-      impact: 0.10,
-    });
+      impact: 0.10});
   }
   
   // SNR penalties
@@ -283,15 +276,13 @@ function detectPenalties(input: SQIInput): SQIPenalty[] {
       component: 'signalToNoiseRatio',
       severity: 'severe',
       message: 'Poor signal-to-noise ratio',
-      impact: 0.35,
-    });
+      impact: 0.35});
   } else if (normalizedSNR < 0.6) {
     penalties.push({
       component: 'signalToNoiseRatio',
       severity: 'moderate',
       message: 'Low signal quality',
-      impact: 0.15,
-    });
+      impact: 0.15});
   }
   
   // Signal amplitude penalties
@@ -300,15 +291,13 @@ function detectPenalties(input: SQIInput): SQIPenalty[] {
       component: 'signalAmplitude',
       severity: 'severe',
       message: 'Weak signal amplitude',
-      impact: 0.20,
-    });
+      impact: 0.20});
   } else if (input.signalAmplitude < 0.5) {
     penalties.push({
       component: 'signalAmplitude',
       severity: 'minor',
       message: 'Signal amplitude below optimal',
-      impact: 0.08,
-    });
+      impact: 0.08});
   }
   
   // Frequency purity
@@ -317,8 +306,7 @@ function detectPenalties(input: SQIInput): SQIPenalty[] {
       component: 'frequencyPurity',
       severity: 'moderate',
       message: 'No clear cardiac frequency detected',
-      impact: 0.15,
-    });
+      impact: 0.15});
   }
   
   // Lighting penalties
@@ -327,8 +315,7 @@ function detectPenalties(input: SQIInput): SQIPenalty[] {
       component: 'lightingAdequacy',
       severity: 'moderate',
       message: 'Insufficient lighting',
-      impact: 0.12,
-    });
+      impact: 0.12});
   }
   
   if (input.lightingStability < 0.5) {
@@ -336,8 +323,7 @@ function detectPenalties(input: SQIInput): SQIPenalty[] {
       component: 'lightingStability',
       severity: 'minor',
       message: 'Flickering or unstable lighting',
-      impact: 0.08,
-    });
+      impact: 0.08});
   }
   
   // Temporal window
@@ -346,8 +332,7 @@ function detectPenalties(input: SQIInput): SQIPenalty[] {
       component: 'windowConvergence',
       severity: 'moderate',
       message: 'Insufficient data for temporal window',
-      impact: 0.15,
-    });
+      impact: 0.15});
   }
   
   // Signal continuity
@@ -356,8 +341,7 @@ function detectPenalties(input: SQIInput): SQIPenalty[] {
       component: 'signalContinuity',
       severity: 'minor',
       message: 'Signal gaps detected',
-      impact: 0.08,
-    });
+      impact: 0.08});
   }
   
   return penalties;
@@ -395,8 +379,7 @@ export function computeSQI(input: SQIInput): SQIResult {
     LSS_norm: lss.toFixed(3),
     CCS_norm: ccs.toFixed(3),
     baseScore: baseScore.toFixed(3),
-    formula: '0.40*TCS + 0.25*MSS + 0.20*LSS + 0.15*CCS',
-  });
+    formula: '0.40*TCS + 0.25*MSS + 0.20*LSS + 0.15*CCS'});
   
   // Detect penalties (for user feedback only, not scoring)
   const penalties = detectPenalties(input);
@@ -456,8 +439,7 @@ export function computeSQI(input: SQIInput): SQIResult {
     components: input,
     penalties,
     recommendation,
-    suppressionReason,
-  };
+    suppressionReason};
 }
 
 /**
@@ -517,8 +499,7 @@ export function computeSQIWithPercentile(
     historySize: history.length,
     percentilePassed,
     absolutePassed: baseSQI.passed,
-    finalPassed: updatedPassed,
-  });
+    finalPassed: updatedPassed});
   
   return {
     ...baseSQI,
@@ -526,8 +507,7 @@ export function computeSQIWithPercentile(
     confidenceLevel,
     suppressionReason,
     percentileRank,
-    percentilePassed,
-  };
+    percentilePassed};
 }
 
 /**
@@ -565,30 +545,26 @@ export function getSQIGatingDecision(sqiResult: SQIResult): {
     return {
       allowEstimation: false,
       outputVisibility: 'hide',
-      message: sqiResult.suppressionReason || 'Signal quality too low',
-    };
+      message: sqiResult.suppressionReason || 'Signal quality too low'};
   }
   
   if (sqiResult.confidenceLevel === 'High') {
     return {
       allowEstimation: true,
       outputVisibility: 'numeric_range',
-      message: 'High confidence estimation',
-    };
+      message: 'High confidence estimation'};
   }
   
   if (sqiResult.confidenceLevel === 'Medium') {
     return {
       allowEstimation: true,
       outputVisibility: 'numeric_range',
-      message: 'Medium confidence estimation',
-    };
+      message: 'Medium confidence estimation'};
   }
   
   // Low confidence - trend only
   return {
     allowEstimation: true,
     outputVisibility: 'trend_only',
-    message: 'Low confidence - showing trends only',
-  };
+    message: 'Low confidence - showing trends only'};
 }

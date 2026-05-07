@@ -60,8 +60,7 @@ export const useProfileUpdate = (profileData: any, setProfileData: (data: any) =
         
         toast({
           title: "Success",
-          description: "Avatar updated successfully",
-        });
+          description: "Avatar updated successfully"});
         return; // Exit early since avatar update is complete
       }
       
@@ -128,8 +127,7 @@ export const useProfileUpdate = (profileData: any, setProfileData: (data: any) =
       
       toast({
         title: "Success",
-        description: "Profile updated successfully",
-      });
+        description: "Profile updated successfully"});
     } catch (error: any) {
       console.error("Error updating profile:", error);
       toast({

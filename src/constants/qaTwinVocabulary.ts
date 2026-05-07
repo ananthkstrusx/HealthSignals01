@@ -276,8 +276,7 @@ export const MODULE_KEYWORDS: Record<string, string[]> = {
   'Terms & Conditions': ['terms', 'conditions', 'legal', 'tos'],
   'Payment Services': ['payment', 'billing', 'pay'],
   'Payment Settings': ['payment settings', 'billing settings'],
-  'Subscriptions': ['subscription', 'plan', 'pricing'],
-};
+  'Subscriptions': ['subscription', 'plan', 'pricing']};
 
 export const PARAMETER_KEYWORDS: Record<string, string[]> = {
   'HR': ['heart rate', 'pulse', 'bpm', 'heartbeat'],
@@ -370,8 +369,7 @@ export const AI_TEST_SUGGESTIONS: Record<ModuleCategory, string[]> = {
     'Test regional settings locale change updates all date/time formats',
     'Verify payment integration processes test transaction correctly',
     'Test subscription plan change takes effect immediately',
-  ],
-};
+  ]};
 
 // Validation functions
 export function isKnownModule(term: string): boolean {

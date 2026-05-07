@@ -461,8 +461,7 @@ export class ForecuraHRVService {
           signal_quality_score: analysis.signalQuality * 100,
           convergence_status: 'converged',
           processing_duration_ms: analysis.scanDuration * 1000,
-          sqi_threshold_passed: true,
-        })
+          sqi_threshold_passed: true})
         .select('id')
         .single();
 
@@ -541,14 +540,12 @@ export class ForecuraHRVService {
             pnn50: getMetric('hrv_pnn50'),
             lfPower: getMetric('hrv_lf_power') || undefined,
             hfPower: getMetric('hrv_hf_power') || undefined,
-            lfHfRatio: getMetric('hrv_lf_hf_ratio') || undefined,
-          },
+            lfHfRatio: getMetric('hrv_lf_hf_ratio') || undefined},
           classification: {
             sdnnStatus: 'Normal',
             rmssdStatus: 'Normal',
             lfHfStatus: 'Balanced',
-            overallStatus: 'Normal',
-          },
+            overallStatus: 'Normal'},
           confidenceScore: getConfidence(),
           signalQuality: (scan.signal_quality_score || 80) / 100,
           clinicalRecommendations: [],
@@ -557,9 +554,7 @@ export class ForecuraHRVService {
             algorithmVersion: 'acuvital-v1',
             processedAt: scan.scan_timestamp || new Date().toISOString(),
             peakDetectionMethod: 'adaptive_threshold',
-            artifactCorrectionApplied: true,
-          },
-        };
+            artifactCorrectionApplied: true}};
       });
     } catch (error) {
       console.error('Error fetching HRV analyses:', error);
@@ -672,14 +667,12 @@ export class ForecuraHRVService {
             pnn50: getMetric('hrv_pnn50'),
             lfPower: getMetric('hrv_lf_power') || undefined,
             hfPower: getMetric('hrv_hf_power') || undefined,
-            lfHfRatio: getMetric('hrv_lf_hf_ratio') || undefined,
-          },
+            lfHfRatio: getMetric('hrv_lf_hf_ratio') || undefined},
           classification: {
             sdnnStatus: 'Normal',
             rmssdStatus: 'Normal',
             lfHfStatus: 'Balanced',
-            overallStatus: 'Normal',
-          },
+            overallStatus: 'Normal'},
           confidenceScore: getConfidence(),
           signalQuality: (scan.signal_quality_score || 80) / 100,
           clinicalRecommendations: [],
@@ -688,9 +681,7 @@ export class ForecuraHRVService {
             algorithmVersion: 'acuvital-v1',
             processedAt: scan.scan_timestamp || new Date().toISOString(),
             peakDetectionMethod: 'adaptive_threshold',
-            artifactCorrectionApplied: true,
-          },
-        };
+            artifactCorrectionApplied: true}};
       });
     } catch (error) {
       console.error('Error in getHRVTrendData:', error);
@@ -718,14 +709,12 @@ export class ForecuraHRVService {
           metrics: {
             sdnn: hrv,
             rmssd: hrv * 0.8,
-            pnn50: Math.min(50, hrv * 0.4),
-          },
+            pnn50: Math.min(50, hrv * 0.4)},
           classification: {
             sdnnStatus: 'Normal',
             rmssdStatus: 'Normal',
             lfHfStatus: 'Balanced',
-            overallStatus: 'Normal',
-          },
+            overallStatus: 'Normal'},
           confidenceScore: r.confidence_score || 0.8,
           signalQuality: 0.8,
           clinicalRecommendations: [],
@@ -734,9 +723,7 @@ export class ForecuraHRVService {
             algorithmVersion: '2.0-v2',
             processedAt: new Date().toISOString(),
             peakDetectionMethod: 'derived',
-            artifactCorrectionApplied: false,
-          },
-        };
+            artifactCorrectionApplied: false}};
       });
   }
 

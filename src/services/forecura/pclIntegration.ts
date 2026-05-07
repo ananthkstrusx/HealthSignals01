@@ -43,8 +43,7 @@ export function buildPCLContext(
     'caucasian': 'Caucasian',
     'hispanic': 'Hispanic',
     'latin': 'Latin',
-    'middle_eastern': 'Middle Eastern',
-  };
+    'middle_eastern': 'Middle Eastern'};
   
   const ethnicity = userProfile?.ethnicity 
     ? ethnicityMap[userProfile.ethnicity.toLowerCase()] || 'Other'
@@ -88,8 +87,7 @@ export function applyPCLCorrections(
   const rawBiomarkers: Partial<Record<BiomarkerType, number>> = {
     HR: reading.vitals?.heart_rate || reading.biomarkers?.heart_rate,
     HbA1c: reading.biomarkers?.hbA1c,
-    Bilirubin: reading.biomarkers?.bilirubin,
-  };
+    Bilirubin: reading.biomarkers?.bilirubin};
 
   // Apply corrections
   const correctedBiomarkers = correctBiomarkers(rawBiomarkers, context);
@@ -99,15 +97,12 @@ export function applyPCLCorrections(
     ...reading,
     vitals: {
       ...reading.vitals,
-      heart_rate: correctedBiomarkers.HR || reading.vitals?.heart_rate,
-    },
+      heart_rate: correctedBiomarkers.HR || reading.vitals?.heart_rate},
     biomarkers: {
       ...reading.biomarkers,
       heart_rate: correctedBiomarkers.HR || reading.biomarkers?.heart_rate,
       hbA1c: correctedBiomarkers.HbA1c || reading.biomarkers?.hbA1c,
-      bilirubin: correctedBiomarkers.Bilirubin || reading.biomarkers?.bilirubin,
-    },
-  };
+      bilirubin: correctedBiomarkers.Bilirubin || reading.biomarkers?.bilirubin}};
 
   // Generate metadata for transparency
   const metadata = generateCorrectionMetadata(rawBiomarkers, correctedBiomarkers, context);
@@ -140,15 +135,13 @@ export function applyPCLToVitalFusion(
     temperature: vitalData.vital_biomarkers?.temperature,
     motionIndex: vitalData.metadata?.motion_detected ? 0.7 : 0.2,
     hydration: vitalData.metabolic_biomarkers?.hydration_status,
-    vascularPulsatilityQuality: vitalData.metadata?.signal_quality || 0.8,
-  };
+    vascularPulsatilityQuality: vitalData.metadata?.signal_quality || 0.8};
 
   // Extract and correct biomarkers
   const rawBiomarkers: Partial<Record<BiomarkerType, number>> = {
     HR: vitalData.vital_biomarkers?.heart_rate,
     HbA1c: vitalData.metabolic_biomarkers?.hba1c,
-    Bilirubin: vitalData.metabolic_biomarkers?.bilirubin,
-  };
+    Bilirubin: vitalData.metabolic_biomarkers?.bilirubin};
 
   const correctedBiomarkers = correctBiomarkers(rawBiomarkers, context);
 
@@ -157,13 +150,10 @@ export function applyPCLToVitalFusion(
     ...vitalData,
     vital_biomarkers: {
       ...vitalData.vital_biomarkers,
-      heart_rate: correctedBiomarkers.HR || vitalData.vital_biomarkers?.heart_rate,
-    },
+      heart_rate: correctedBiomarkers.HR || vitalData.vital_biomarkers?.heart_rate},
     metabolic_biomarkers: {
       ...vitalData.metabolic_biomarkers,
       hba1c: correctedBiomarkers.HbA1c || vitalData.metabolic_biomarkers?.hba1c,
-      bilirubin: correctedBiomarkers.Bilirubin || vitalData.metabolic_biomarkers?.bilirubin,
-    },
-    pcl_metadata: generateCorrectionMetadata(rawBiomarkers, correctedBiomarkers, context),
-  };
+      bilirubin: correctedBiomarkers.Bilirubin || vitalData.metabolic_biomarkers?.bilirubin},
+    pcl_metadata: generateCorrectionMetadata(rawBiomarkers, correctedBiomarkers, context)};
 }

@@ -18,8 +18,7 @@ import type {
   RespiratoryRiskCueOutput,
   RespiratoryRiskCueExplanation,
   RespiratoryFeatureContribution,
-  RespiratoryLongitudinalState,
-} from './types';
+  RespiratoryLongitudinalState} from './types';
 import { RESPIRATORY_CONFIDENCE_RULES } from './types';
 import type { RespiratoryDynamicsResult } from '../respiratory/types';
 
@@ -91,8 +90,7 @@ export class RespiratoryRiskCueEngine {
       respiratoryStressLoadRiskCue,
       physiologicalResilienceRiskCue,
       globalRespiratoryRiskCue,
-      overallConfidence,
-    };
+      overallConfidence};
   }
   
   /**
@@ -108,11 +106,9 @@ export class RespiratoryRiskCueEngine {
         topContributors: [],
         confidenceRationale: 'STEP0_FROZEN: Respiratory Risk Cues frozen during VitalFusion fix',
         longitudinalStrengthening: false,
-        signalQualityContext: 'System temporarily frozen',
-      },
+        signalQualityContext: 'System temporarily frozen'},
       computedAt: now,
-      sessionCount: 0,
-    };
+      sessionCount: 0};
     
     return {
       respiratoryStabilityRiskCue: frozenCue,
@@ -120,8 +116,7 @@ export class RespiratoryRiskCueEngine {
       respiratoryStressLoadRiskCue: frozenCue,
       physiologicalResilienceRiskCue: frozenCue,
       globalRespiratoryRiskCue: frozenCue,
-      overallConfidence: 0,
-    };
+      overallConfidence: 0};
   }
   
   // ═══════════════════════════════════════════════════════════════════════
@@ -143,8 +138,7 @@ export class RespiratoryRiskCueEngine {
         feature: 'Breath Variability',
         direction: 'increase',
         magnitude: resp.breathVariability,
-        source: 'respiratory',
-      });
+        source: 'respiratory'});
     }
     
     // Rhythm instability
@@ -154,8 +148,7 @@ export class RespiratoryRiskCueEngine {
         feature: 'Rhythm Regularity',
         direction: 'decrease',
         magnitude: 1 - resp.rhythmStability,
-        source: 'respiratory',
-      });
+        source: 'respiratory'});
     }
     
     // Temporal instability
@@ -165,8 +158,7 @@ export class RespiratoryRiskCueEngine {
         feature: 'Temporal Consistency',
         direction: 'decrease',
         magnitude: 1 - resp.temporalStability,
-        source: 'respiratory',
-      });
+        source: 'respiratory'});
     }
     
     score = Math.min(100, Math.max(0, score));
@@ -196,8 +188,7 @@ export class RespiratoryRiskCueEngine {
         feature: 'Cardiopulmonary Coherence',
         direction: 'decrease',
         magnitude: 1 - resp.cardiopulmonaryCoherence,
-        source: 'cardiopulmonary',
-      });
+        source: 'cardiopulmonary'});
     }
     
     // Poor circadian alignment
@@ -207,8 +198,7 @@ export class RespiratoryRiskCueEngine {
         feature: 'Circadian Adaptation',
         direction: 'decrease',
         magnitude: 1 - resp.circadianAlignment,
-        source: 'autonomic',
-      });
+        source: 'autonomic'});
     }
     
     score = Math.min(100, Math.max(0, score));
@@ -238,8 +228,7 @@ export class RespiratoryRiskCueEngine {
         feature: 'Breathing Effort',
         direction: 'increase',
         magnitude: resp.effortIndex,
-        source: 'respiratory',
-      });
+        source: 'respiratory'});
     }
     
     // Effort classification
@@ -249,16 +238,14 @@ export class RespiratoryRiskCueEngine {
         feature: 'Effort Level',
         direction: 'increase',
         magnitude: 0.8,
-        source: 'respiratory',
-      });
+        source: 'respiratory'});
     } else if (resp.effortClassification === 'shallow') {
       score += 10;
       contributors.push({
         feature: 'Effort Level',
         direction: 'decrease',
         magnitude: 0.4,
-        source: 'respiratory',
-      });
+        source: 'respiratory'});
     }
     
     // High breath variability under stress
@@ -293,8 +280,7 @@ export class RespiratoryRiskCueEngine {
         feature: 'Recovery Pattern',
         direction: 'decrease',
         magnitude: 1 - resp.temporalStability,
-        source: 'respiratory',
-      });
+        source: 'respiratory'});
     }
     
     // Poor circadian alignment affects resilience
@@ -304,8 +290,7 @@ export class RespiratoryRiskCueEngine {
         feature: 'Circadian Recovery',
         direction: 'decrease',
         magnitude: 1 - resp.circadianAlignment,
-        source: 'autonomic',
-      });
+        source: 'autonomic'});
     }
     
     // Cardiopulmonary coherence supports resilience
@@ -315,8 +300,7 @@ export class RespiratoryRiskCueEngine {
         feature: 'System Coherence',
         direction: 'decrease',
         magnitude: 1 - resp.cardiopulmonaryCoherence,
-        source: 'cardiopulmonary',
-      });
+        source: 'cardiopulmonary'});
     }
     
     score = Math.min(100, Math.max(0, score));
@@ -368,11 +352,9 @@ export class RespiratoryRiskCueEngine {
         topContributors: allContributors,
         confidenceRationale: `Composite of stability, flexibility, stress, and resilience cues. ${sessionCount} session(s) analyzed.`,
         longitudinalStrengthening: sessionCount >= RESPIRATORY_CONFIDENCE_RULES.sessionsForBaseline,
-        signalQualityContext: 'Aggregated from multiple respiratory risk cue domains.',
-      },
+        signalQualityContext: 'Aggregated from multiple respiratory risk cue domains.'},
       computedAt: new Date().toISOString(),
-      sessionCount,
-    };
+      sessionCount};
   }
   
   // ═══════════════════════════════════════════════════════════════════════
@@ -437,11 +419,9 @@ export class RespiratoryRiskCueEngine {
         confidenceRationale,
         longitudinalStrengthening: cueType === 'longitudinal',
         baselineDeviation: longitudinal.respiratoryBaseline ? undefined : undefined,
-        signalQualityContext: qualityContext,
-      },
+        signalQualityContext: qualityContext},
       computedAt: new Date().toISOString(),
-      sessionCount,
-    };
+      sessionCount};
   }
   
   private createSuppressedOutput(reason: string): RespiratoryRiskCueOutput {
@@ -453,11 +433,9 @@ export class RespiratoryRiskCueEngine {
         topContributors: [],
         confidenceRationale: reason,
         longitudinalStrengthening: false,
-        signalQualityContext: 'Insufficient data',
-      },
+        signalQualityContext: 'Insufficient data'},
       computedAt: new Date().toISOString(),
-      sessionCount: 0,
-    };
+      sessionCount: 0};
     
     return {
       respiratoryStabilityRiskCue: emptyCue,
@@ -466,8 +444,7 @@ export class RespiratoryRiskCueEngine {
       physiologicalResilienceRiskCue: emptyCue,
       globalRespiratoryRiskCue: emptyCue,
       overallConfidence: 0,
-      suppressionReason: reason,
-    };
+      suppressionReason: reason};
   }
   
   /**

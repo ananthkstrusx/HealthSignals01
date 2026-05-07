@@ -41,6 +41,5 @@ export const useMLAccess = () => {
     // SECURITY: Calibration source provenance is super-user only
     canAccessCalibrationProvenance: isSuperUser,
     canViewCalibrationSources: isSuperUser,
-    canExportCalibrationData: isSuperUser,
-  };
+    canExportCalibrationData: isSuperUser};
 };

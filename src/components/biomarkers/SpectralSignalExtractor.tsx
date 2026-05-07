@@ -1,3 +1,4 @@
+// @deprecated UnifiedCameraProvider migration
 
 import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -9,6 +10,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/components/ui/use-toast';
 import FaceOvalOverlay from './FaceOvalOverlay';
 import FaceAdjustmentHelper from './FaceAdjustmentHelper';
+import { useUnifiedCamera } from '@/camera/useUnifiedCamera';
 
 interface LiveODValues {
   R: number[];
@@ -45,6 +47,8 @@ interface LiveRiskScores {
 }
 
 const SpectralSignalExtractor: React.FC = () => {
+  const { acquireCameraStream } = useUnifiedCamera();
+
   const { user } = useAuth();
   const { toast } = useToast();
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -72,7 +76,7 @@ const SpectralSignalExtractor: React.FC = () => {
   const initializeCamera = async () => {
     try {
       setCameraError(null);
-      const stream = await navigator.mediaDevices.getUserMedia({
+      const stream = await acquireCameraStream({
         video: { 
           width: { ideal: 640 },
           height: { ideal: 480 },
@@ -269,8 +273,7 @@ const SpectralSignalExtractor: React.FC = () => {
     
     toast({
       title: 'Scan Complete',
-      description: `Analysis completed with ${confidenceScore.toFixed(1)}% confidence`,
-    });
+      description: `Analysis completed with ${confidenceScore.toFixed(1)}% confidence`});
   };
 
   const stopScan = () => {
@@ -316,15 +319,13 @@ const SpectralSignalExtractor: React.FC = () => {
       setIsSaved(true);
       toast({
         title: 'Success',
-        description: 'Scan results saved successfully',
-      });
+        description: 'Scan results saved successfully'});
     } catch (error) {
       console.error('Error saving results:', error);
       toast({
         title: 'Error',
         description: 'Failed to save scan results',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 

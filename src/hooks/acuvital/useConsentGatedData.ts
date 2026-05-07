@@ -74,8 +74,7 @@ export function useConsentGatedData<T>(
           accessGranted: consentResult.allowed,
           denialReason: consentResult.denialReason,
           isEmergency: !!consentResult.emergencyAccess,
-          emergencyJustification: consentResult.emergencyAccess?.justification,
-        });
+          emergencyJustification: consentResult.emergencyAccess?.justification});
       }
 
       // Only fetch data if access is granted
@@ -105,8 +104,7 @@ export function useConsentGatedData<T>(
     denialReason: accessResult?.denialReason,
     accessType: accessResult?.accessType || 'denied',
     allowedCategories: accessResult?.allowedCategories || [],
-    refetch: fetchData,
-  };
+    refetch: fetchData};
 }
 
 /**
@@ -134,8 +132,7 @@ export function usePatientConsent(patientId: string | undefined) {
           accessType: 'owner',
           allowedCategories: ['vitals', 'metabolic', 'electrolytes', 'renal', 'neuro', 'respiratory'],
           allowedMetrics: [],
-          requiresAudit: false,
-        });
+          requiresAudit: false});
         setLoading(false);
         return;
       }
@@ -166,8 +163,7 @@ export function usePatientConsent(patientId: string | undefined) {
     loading,
     isOwner: user?.id === patientId,
     allowedCategories: consent?.allowedCategories || [],
-    accessType: consent?.accessType || 'denied',
-  };
+    accessType: consent?.accessType || 'denied'};
 }
 
 /**
@@ -198,8 +194,7 @@ export function useConsentedPatients() {
           consentType: c.consent_type,
           categories: c.vital_categories,
           grantedAt: c.granted_at,
-          expiresAt: c.expires_at,
-        })));
+          expiresAt: c.expires_at})));
       } catch (error) {
         console.error('Error fetching consented patients:', error);
       } finally {

@@ -78,8 +78,7 @@ export const PhysicianRating: React.FC<PhysicianRatingProps> = ({ physicianId, p
       toast({
         title: 'Error',
         description: 'You must be logged in to rate a physician',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -87,8 +86,7 @@ export const PhysicianRating: React.FC<PhysicianRatingProps> = ({ physicianId, p
       toast({
         title: 'Error',
         description: 'Please select a rating',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -101,16 +99,14 @@ export const PhysicianRating: React.FC<PhysicianRatingProps> = ({ physicianId, p
           .from('physician_ratings')
           .update({
             rating,
-            comment: comment || null,
-          })
+            comment: comment || null})
           .eq('id', existingRating.id);
 
         if (error) throw error;
 
         toast({
           title: 'Success',
-          description: 'Your rating has been updated',
-        });
+          description: 'Your rating has been updated'});
       } else {
         // Create new rating
         const { error } = await supabase
@@ -119,15 +115,13 @@ export const PhysicianRating: React.FC<PhysicianRatingProps> = ({ physicianId, p
             physician_id: physicianId,
             patient_id: user.id,
             rating,
-            comment: comment || null,
-          });
+            comment: comment || null});
 
         if (error) throw error;
 
         toast({
           title: 'Success',
-          description: 'Thank you for rating this physician',
-        });
+          description: 'Thank you for rating this physician'});
       }
 
       await fetchExistingRating();
@@ -136,8 +130,7 @@ export const PhysicianRating: React.FC<PhysicianRatingProps> = ({ physicianId, p
       toast({
         title: 'Error',
         description: `Failed to submit rating: ${error.message}`,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }

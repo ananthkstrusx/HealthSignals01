@@ -86,8 +86,7 @@ export const GCOBICalculator: React.FC = () => {
       
       toast({
         title: "GCOBI Calculation Complete",
-        description: `Correction applied: ${correctionDelta >= 0 ? '+' : ''}${correctionDelta.toFixed(2)}`,
-      });
+        description: `Correction applied: ${correctionDelta >= 0 ? '+' : ''}${correctionDelta.toFixed(2)}`});
     }, 1000);
   };
 

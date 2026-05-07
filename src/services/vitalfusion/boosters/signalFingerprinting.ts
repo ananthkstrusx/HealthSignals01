@@ -146,8 +146,7 @@ export class SignalFingerprintingEngine {
           rb: existing.fingerprint.colorChannelRatios.rb * (1 - alpha) + 
             newFeatures.colorChannelRatios.rb * alpha,
           gb: existing.fingerprint.colorChannelRatios.gb * (1 - alpha) + 
-            newFeatures.colorChannelRatios.gb * alpha,
-        },
+            newFeatures.colorChannelRatios.gb * alpha},
         spectralSignature: existing.fingerprint.spectralSignature.map((v, i) => 
           v * (1 - alpha) + (newFeatures.spectralSignature[i] || 0) * alpha
         )

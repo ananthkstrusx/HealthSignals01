@@ -54,8 +54,7 @@ export class InflammationNode implements ProcessingNode<InflammationInput, Infla
       sqiRppg: input.sqiGlobal,
       temporalStability: perfusionStability,
       physiologicConsistency: this.checkInflammatoryConsistency(input, inflammationProxy),
-      crossRoiAgreement: hrvReliability,
-    });
+      crossRoiAgreement: hrvReliability});
     
     // Boost confidence if lab anchors available
     const hasLabAnchors = !!context.calibrationState?.labAnchors?.crp;
@@ -70,8 +69,7 @@ export class InflammationNode implements ProcessingNode<InflammationInput, Infla
         inflammationProxy: { value: inflammationProxy, confidence: Math.max(0.35, confidence * 0.85) },
         crpEstimate: { value: crpEstimate, confidence: Math.max(0.35, confidence * 0.75) },
         inflammatoryState,
-        autonomicInflammationIndex: { value: autonomicIndex, confidence: Math.max(0.35, confidence * 0.8) },
-      },
+        autonomicInflammationIndex: { value: autonomicIndex, confidence: Math.max(0.35, confidence * 0.8) }},
       confidence,
       uncertainty: 1 - confidence,
       metadata: {
@@ -80,9 +78,7 @@ export class InflammationNode implements ProcessingNode<InflammationInput, Infla
         suppressed: confidence < nodeConfidenceThresholds.inflammation,
         suppressionReason: confidence < nodeConfidenceThresholds.inflammation 
           ? 'Insufficient signal quality for inflammation estimation' 
-          : undefined,
-      },
-    };
+          : undefined}};
   }
 
   getRequiredInputs(): string[] {

@@ -81,9 +81,7 @@ export function runHardSignalGate(input: HardSignalGateInput): HardSignalGateRes
       psnr: { passed: psnrPassed, value: input.psnr, threshold: THRESHOLDS.PSNR_MIN },
       motion: { passed: motionPassed, value: input.motionScore, threshold: THRESHOLDS.MOTION_MAX },
       illumination: { passed: illuminationPassed, value: input.illuminationStability, threshold: THRESHOLDS.ILLUMINATION_MIN },
-      roi: { passed: roiPassed, value: input.roiConfidence, threshold: THRESHOLDS.ROI_CONFIDENCE_MIN },
-    },
-  };
+      roi: { passed: roiPassed, value: input.roiConfidence, threshold: THRESHOLDS.ROI_CONFIDENCE_MIN }}};
 }
 
 export { THRESHOLDS as HARD_SIGNAL_GATE_THRESHOLDS };

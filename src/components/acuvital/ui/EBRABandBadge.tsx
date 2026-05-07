@@ -42,64 +42,53 @@ const BAND_CONFIG: Record<EBRABand, {
     bgColor: 'bg-green-100 dark:bg-green-900/30',
     textColor: 'text-green-700 dark:text-green-400',
     borderColor: 'border-green-300 dark:border-green-700',
-    description: 'Normal variability',
-  },
+    description: 'Normal variability'},
   'Shallow Drift': {
     icon: TrendingUp,
     label: 'Shallow Drift',
     bgColor: 'bg-yellow-100 dark:bg-yellow-900/30',
     textColor: 'text-yellow-700 dark:text-yellow-400',
     borderColor: 'border-yellow-300 dark:border-yellow-700',
-    description: 'Mild, transient',
-  },
+    description: 'Mild, transient'},
   'Moderate': {
     icon: AlertCircle,
     label: 'Moderate',
     bgColor: 'bg-orange-100 dark:bg-orange-900/30',
     textColor: 'text-orange-700 dark:text-orange-400',
     borderColor: 'border-orange-300 dark:border-orange-700',
-    description: 'Sustained deviation',
-  },
+    description: 'Sustained deviation'},
   'Deep': {
     icon: AlertTriangle,
     label: 'Deep',
     bgColor: 'bg-red-100 dark:bg-red-900/30',
     textColor: 'text-red-600 dark:text-red-400',
     borderColor: 'border-red-300 dark:border-red-700',
-    description: 'Multi-system stress',
-  },
+    description: 'Multi-system stress'},
   'Critical': {
     icon: XCircle,
     label: 'Critical',
     bgColor: 'bg-red-200 dark:bg-red-900/50',
     textColor: 'text-red-700 dark:text-red-300',
     borderColor: 'border-red-400 dark:border-red-600',
-    description: 'Severe, persistent',
-  },
+    description: 'Severe, persistent'},
   'Indeterminate': {
     icon: HelpCircle,
     label: 'Indeterminate',
     bgColor: 'bg-gray-100 dark:bg-gray-800',
     textColor: 'text-gray-500 dark:text-gray-400',
     borderColor: 'border-gray-300 dark:border-gray-600',
-    description: 'Insufficient data',
-  },
-};
+    description: 'Insufficient data'}};
 
 const SIZE_CLASSES = {
   sm: {
     container: 'px-2 py-1 text-xs gap-1',
-    icon: 'h-3 w-3',
-  },
+    icon: 'h-3 w-3'},
   md: {
     container: 'px-3 py-1.5 text-sm gap-1.5',
-    icon: 'h-4 w-4',
-  },
+    icon: 'h-4 w-4'},
   lg: {
     container: 'px-4 py-2 text-base gap-2',
-    icon: 'h-5 w-5',
-  },
-};
+    icon: 'h-5 w-5'}};
 
 export function EBRABandBadge({ band, size = 'md', showLabel = true, className }: EBRABandBadgeProps) {
   const config = BAND_CONFIG[band];
@@ -138,19 +127,15 @@ export function EBRATrendArrow({ trend, size = 'md', className }: EBRATrendArrow
     improving: {
       icon: ArrowDown,
       color: 'text-green-600 dark:text-green-400',
-      label: 'Improving',
-    },
+      label: 'Improving'},
     stable: {
       icon: Minus,
       color: 'text-gray-500 dark:text-gray-400',
-      label: 'Stable',
-    },
+      label: 'Stable'},
     worsening: {
       icon: ArrowUp,
       color: 'text-red-600 dark:text-red-400',
-      label: 'Worsening',
-    },
-  };
+      label: 'Worsening'}};
 
   const config = trendConfig[trend];
   const Icon = config.icon;
@@ -173,8 +158,7 @@ export function EBRAConfidenceBadge({ confidence, className }: EBRAConfidenceBad
     'High': { bg: 'bg-green-100 dark:bg-green-900/30', text: 'text-green-700 dark:text-green-400' },
     'Medium': { bg: 'bg-yellow-100 dark:bg-yellow-900/30', text: 'text-yellow-700 dark:text-yellow-400' },
     'Low': { bg: 'bg-orange-100 dark:bg-orange-900/30', text: 'text-orange-700 dark:text-orange-400' },
-    'Insufficient': { bg: 'bg-gray-100 dark:bg-gray-800', text: 'text-gray-500 dark:text-gray-400' },
-  };
+    'Insufficient': { bg: 'bg-gray-100 dark:bg-gray-800', text: 'text-gray-500 dark:text-gray-400' }};
 
   const colors = config[confidence];
 

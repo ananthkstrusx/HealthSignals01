@@ -131,8 +131,7 @@ export const AllergyLabIntegration: React.FC<AllergyLabIntegrationProps> = ({
       setUploadedFile(file);
       toast({
         title: "File Uploaded",
-        description: `${file.name} uploaded. OCR processing will extract lab values.`,
-      });
+        description: `${file.name} uploaded. OCR processing will extract lab values.`});
     }
   };
 
@@ -175,8 +174,7 @@ export const AllergyLabIntegration: React.FC<AllergyLabIntegrationProps> = ({
     
     toast({
       title: "Lab Data Saved",
-      description: "Allergy lab data has been successfully recorded.",
-    });
+      description: "Allergy lab data has been successfully recorded."});
   };
 
   const generateInterpretation = () => {

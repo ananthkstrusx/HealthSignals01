@@ -44,8 +44,7 @@ export const PHYSIOLOGICAL_BOUNDS = {
     dbp: { min: 30, max: 150, unit: 'mmHg', criticalLow: 50, criticalHigh: 120 },
     map: { min: 40, max: 180, unit: 'mmHg' },
     pulse_pressure: { min: 20, max: 100, unit: 'mmHg' },
-    hydration: { min: 0, max: 100, unit: '%' },
-  },
+    hydration: { min: 0, max: 100, unit: '%' }},
   metabolic: {
     glucose: { min: 30, max: 500, unit: 'mg/dL', criticalLow: 50, criticalHigh: 400 },
     hba1c: { min: 3.5, max: 15, unit: '%', criticalHigh: 12 },
@@ -53,8 +52,7 @@ export const PHYSIOLOGICAL_BOUNDS = {
     total_cholesterol: { min: 100, max: 400, unit: 'mg/dL' },
     hdl: { min: 15, max: 100, unit: 'mg/dL' },
     ldl: { min: 40, max: 300, unit: 'mg/dL', criticalHigh: 190 },
-    metabolic_age: { min: 15, max: 120, unit: 'years' },
-  },
+    metabolic_age: { min: 15, max: 120, unit: 'years' }},
   electrolytes: {
     sodium: { min: 120, max: 160, unit: 'mEq/L', criticalLow: 125, criticalHigh: 155 },
     potassium: { min: 2.5, max: 7.0, unit: 'mEq/L', criticalLow: 3.0, criticalHigh: 6.0 },
@@ -62,8 +60,7 @@ export const PHYSIOLOGICAL_BOUNDS = {
     calcium: { min: 7.0, max: 12.0, unit: 'mg/dL', criticalLow: 7.5, criticalHigh: 11.5 },
     magnesium: { min: 1.0, max: 3.0, unit: 'mEq/L', criticalLow: 1.3, criticalHigh: 2.5 },
     phosphate: { min: 2.0, max: 6.0, unit: 'mg/dL' },
-    bicarbonate: { min: 18, max: 32, unit: 'mEq/L' },
-  },
+    bicarbonate: { min: 18, max: 32, unit: 'mEq/L' }},
   renal: {
     creatinine: { min: 0.3, max: 15, unit: 'mg/dL', criticalHigh: 10 },
     urea: { min: 5, max: 100, unit: 'mg/dL', criticalHigh: 80 },
@@ -71,8 +68,7 @@ export const PHYSIOLOGICAL_BOUNDS = {
     egfr: { min: 5, max: 150, unit: 'mL/min/1.73m²', criticalLow: 15 },
     uric_acid: { min: 2, max: 12, unit: 'mg/dL', criticalHigh: 10 },
     albumin: { min: 2, max: 6, unit: 'g/dL', criticalLow: 2.5 },
-    protein: { min: 4, max: 10, unit: 'g/dL' },
-  },
+    protein: { min: 4, max: 10, unit: 'g/dL' }},
   neuro: {
     fatigue_score: { min: 0, max: 100, unit: 'score' },
     attention_score: { min: 0, max: 100, unit: 'score' },
@@ -80,17 +76,14 @@ export const PHYSIOLOGICAL_BOUNDS = {
     cognitive_load: { min: 0, max: 100, unit: 'score' },
     mental_clarity: { min: 0, max: 100, unit: 'score' },
     anxiety_index: { min: 0, max: 100, unit: 'score' },
-    depression_risk: { min: 0, max: 100, unit: 'score' },
-  },
+    depression_risk: { min: 0, max: 100, unit: 'score' }},
   circadian: {
     stability_index: { min: 0, max: 100, unit: 'score' },
     sleep_debt: { min: 0, max: 100, unit: 'score' },
     phase_shift: { min: -12, max: 12, unit: 'hours' },
     amplitude: { min: 0, max: 100, unit: 'score' },
     mesor: { min: 0, max: 100, unit: 'score' },
-    acrophase_offset: { min: -6, max: 6, unit: 'hours' },
-  },
-} as const;
+    acrophase_offset: { min: -6, max: 6, unit: 'hours' }}} as const;
 
 // ============================================================================
 // BOUND VALIDATION FUNCTIONS

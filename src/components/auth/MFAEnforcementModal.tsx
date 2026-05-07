@@ -5,8 +5,7 @@ import {
   DialogContent,
   DialogDescription,
   DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
+  DialogTitle} from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -22,8 +21,7 @@ interface MFAEnforcementModalProps {
 
 export const MFAEnforcementModal: React.FC<MFAEnforcementModalProps> = ({
   isOpen,
-  onMFAEnabled,
-}) => {
+  onMFAEnabled}) => {
   const [totpUri, setTotpUri] = useState<string>('');
   const [totpCode, setTotpCode] = useState('');
   const [factorId, setFactorId] = useState<string>('');
@@ -43,8 +41,7 @@ export const MFAEnforcementModal: React.FC<MFAEnforcementModalProps> = ({
     try {
       const { data, error } = await supabase.auth.mfa.enroll({
         factorType: 'totp',
-        friendlyName: 'Authenticator App',
-      });
+        friendlyName: 'Authenticator App'});
 
       if (error) throw error;
 
@@ -55,8 +52,7 @@ export const MFAEnforcementModal: React.FC<MFAEnforcementModalProps> = ({
       toast({
         title: 'Error',
         description: error.message || 'Failed to generate QR code',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setIsEnrolling(false);
     }
@@ -70,23 +66,20 @@ export const MFAEnforcementModal: React.FC<MFAEnforcementModalProps> = ({
       
       const { error } = await supabase.auth.mfa.challengeAndVerify({
         factorId: factorId,
-        code: cleanCode,
-      });
+        code: cleanCode});
 
       if (error) throw error;
 
       toast({
         title: 'MFA Enabled',
-        description: 'Two-factor authentication has been successfully enabled.',
-      });
+        description: 'Two-factor authentication has been successfully enabled.'});
       
       onMFAEnabled();
     } catch (error: any) {
       toast({
         title: 'Invalid Code',
         description: error.message || 'The verification code is incorrect. Please try again.',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 

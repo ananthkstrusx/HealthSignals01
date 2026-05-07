@@ -74,8 +74,7 @@ export const EditUserDialog: React.FC<EditUserDialogProps> = ({
 
       toast({
         title: 'Profile Updated',
-        description: `Successfully updated profile for ${formData.contact_email || user.email}`,
-      });
+        description: `Successfully updated profile for ${formData.contact_email || user.email}`});
 
       onUserUpdated();
       onOpenChange(false);

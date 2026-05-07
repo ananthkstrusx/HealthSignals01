@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { memo,  useState  } from 'react';
 import { EEGUploadSection } from './eeg/EEGUploadSection';
 import { EEGVisualization } from './eeg/EEGVisualization';
 import { EEGFeatureDisplay } from './eeg/EEGFeatureDisplay';

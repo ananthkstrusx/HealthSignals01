@@ -47,9 +47,7 @@ export async function submitEMRObservation(payload: EMRObservationPayload): Prom
       summary: payload.summary,
       provenance: payload.provenanceMetadata,
       clinician_approved: payload.clinicianApproved,
-      approval_timestamp: payload.approvalTimestamp,
-    } as unknown as Json,
-  };
+      approval_timestamp: payload.approvalTimestamp} as unknown as Json};
 
   const { data: audit, error } = await supabase
     .from('monitoring_audit_trail')
@@ -82,9 +80,7 @@ export async function submitEMRReport(payload: EMRObservationPayload): Promise<E
       summary: payload.summary,
       provenance: payload.provenanceMetadata,
       clinician_approved: payload.clinicianApproved,
-      approval_timestamp: payload.approvalTimestamp,
-    } as unknown as Json,
-  };
+      approval_timestamp: payload.approvalTimestamp} as unknown as Json};
 
   const { data: audit, error } = await supabase
     .from('monitoring_audit_trail')

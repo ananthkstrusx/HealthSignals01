@@ -43,9 +43,7 @@ const ConsentManager: React.FC = () => {
         medications: true,
         labResults: true,
         vitals: true,
-        documents: true,
-      },
-    },
+        documents: true}},
     {
       id: '2',
       name: 'City Hospital',
@@ -59,9 +57,7 @@ const ConsentManager: React.FC = () => {
         medications: true,
         labResults: true,
         vitals: false,
-        documents: false,
-      },
-    },
+        documents: false}},
     {
       id: '3',
       name: 'Dr. Michael Roberts',
@@ -75,9 +71,7 @@ const ConsentManager: React.FC = () => {
         medications: false,
         labResults: true,
         vitals: true,
-        documents: false,
-      },
-    },
+        documents: false}},
   ]);
 
   const [editingProvider, setEditingProvider] = useState<ConsentProvider | null>(null);
@@ -87,8 +81,7 @@ const ConsentManager: React.FC = () => {
     medications: false,
     labResults: false,
     vitals: false,
-    documents: false,
-  });
+    documents: false});
 
   const handleRevokeConsent = (id: string) => {
     const updatedProviders = providers.map(provider => 
@@ -99,8 +92,7 @@ const ConsentManager: React.FC = () => {
     
     toast({
       title: "Consent revoked",
-      description: "Your data access has been revoked for this provider.",
-    });
+      description: "Your data access has been revoked for this provider."});
   };
 
   const handleEditConsent = (provider: ConsentProvider) => {
@@ -122,15 +114,13 @@ const ConsentManager: React.FC = () => {
     
     toast({
       title: "Consent updated",
-      description: "Your data sharing preferences have been updated.",
-    });
+      description: "Your data sharing preferences have been updated."});
   };
 
   const handleAccessChange = (field: keyof typeof accessLevels) => {
     setAccessLevels(prev => ({
       ...prev,
-      [field]: !prev[field],
-    }));
+      [field]: !prev[field]}));
   };
 
   return (

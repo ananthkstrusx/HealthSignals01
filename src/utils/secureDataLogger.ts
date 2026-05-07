@@ -18,11 +18,11 @@ interface SecureLogOptions {
 
 // Patterns for PII detection
 const PII_PATTERNS = {
-  email: /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b/gi,
+  email: /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2}\b/gi,
   phone: /(\+?1[-.\s]?)?\(?([0-9]{3})\)?[-.\s]?([0-9]{3})[-.\s]?([0-9]{4})/g,
   ssn: /\b\d{3}-?\d{2}-?\d{4}\b/g,
   creditCard: /\b\d{4}[\s-]?\d{4}[\s-]?\d{4}[\s-]?\d{4}\b/g,
-  medicalId: /\b[A-Z]{2}\d{6,}\b/g,
+  medicalId: /\b[A-Z]{2}\d{6}\b/g,
   password: /password|passwd|pwd|token|secret|key|auth/gi,
   address: /\d+\s+[A-Za-z\s]+(?:street|st|avenue|ave|road|rd|drive|dr|lane|ln|boulevard|blvd)/gi
 };

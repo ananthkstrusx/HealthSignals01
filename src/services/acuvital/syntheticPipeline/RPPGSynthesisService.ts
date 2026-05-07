@@ -39,8 +39,7 @@ import {
   VideoDomainMetadata,
   FitzpatrickType,
   VascularComplianceLevel,
-  BMICategory,
-} from '@/types/syntheticPipelineTypes';
+  BMICategory} from '@/types/syntheticPipelineTypes';
 
 // ============= PROMPT A: CAUSAL PHENOTYPE INFLUENCE CONSTANTS =============
 
@@ -82,8 +81,7 @@ const FITZPATRICK_CAUSAL_EFFECTS: Record<FitzpatrickType, {
   III: { snrBaseline: 14,  snrVariance: 2.2, opticalAbsorption: 1.55, amplitudeScale: 0.82,  noiseVarianceScale: 1.8 },
   IV:  { snrBaseline: 10,  snrVariance: 3.0, opticalAbsorption: 1.85, amplitudeScale: 0.70,  noiseVarianceScale: 2.3 },
   V:   { snrBaseline: 6,   snrVariance: 4.0, opticalAbsorption: 2.2,  amplitudeScale: 0.55,  noiseVarianceScale: 2.9 },
-  VI:  { snrBaseline: 3,   snrVariance: 5.0, opticalAbsorption: 2.6,  amplitudeScale: 0.40,  noiseVarianceScale: 3.6 },
-};
+  VI:  { snrBaseline: 3,   snrVariance: 5.0, opticalAbsorption: 2.6,  amplitudeScale: 0.40,  noiseVarianceScale: 3.6 }};
 
 // Noise compensation: Inverse scaling for fairness (HR accuracy independent of skin tone)
 const NOISE_COMPENSATION: Record<FitzpatrickType, number> = {
@@ -112,8 +110,7 @@ const BMI_CAUSAL_EFFECTS: Record<BMICategory, {
   normal:        { amplitudeAttenuation: 1.0,  motionNoiseBase: 0.02, motionNoiseVariance: 0.01,  pttSensitivity: 1.0,  residualDistributionWidth: 1.0 },
   overweight:    { amplitudeAttenuation: 0.82, motionNoiseBase: 0.04, motionNoiseVariance: 0.02,  pttSensitivity: 1.15, residualDistributionWidth: 1.3 },
   obese_i:       { amplitudeAttenuation: 0.65, motionNoiseBase: 0.07, motionNoiseVariance: 0.035, pttSensitivity: 1.35, residualDistributionWidth: 1.7 },
-  obese_ii_plus: { amplitudeAttenuation: 0.48, motionNoiseBase: 0.12, motionNoiseVariance: 0.06,  pttSensitivity: 1.7,  residualDistributionWidth: 2.2 },
-};
+  obese_ii_plus: { amplitudeAttenuation: 0.48, motionNoiseBase: 0.12, motionNoiseVariance: 0.06,  pttSensitivity: 1.7,  residualDistributionWidth: 2.2 }};
 
 /**
  * PROMPT B: Age → Signal Coupling (CAUSAL, NON-LINEAR)
@@ -132,8 +129,7 @@ const AGE_CAUSAL_EFFECTS: Record<string, {
   '45-54': { hrvReduction: 0.70, bpStiffnessResponse: 1.22, recoveryLatencyMs: 32,  varianceScaling: 1.45 },
   '55-64': { hrvReduction: 0.58, bpStiffnessResponse: 1.35, recoveryLatencyMs: 50,  varianceScaling: 1.7 },
   '65-74': { hrvReduction: 0.45, bpStiffnessResponse: 1.5,  recoveryLatencyMs: 72,  varianceScaling: 2.0 },
-  '75+':   { hrvReduction: 0.32, bpStiffnessResponse: 1.7,  recoveryLatencyMs: 100, varianceScaling: 2.4 },
-};
+  '75+':   { hrvReduction: 0.32, bpStiffnessResponse: 1.7,  recoveryLatencyMs: 100, varianceScaling: 2.4 }};
 
 /**
  * PROMPT B: Vascular Compliance → Signal Coupling (CAUSAL, NON-LINEAR)
@@ -149,8 +145,7 @@ const VASCULAR_CAUSAL_EFFECTS: Record<VascularComplianceLevel, {
 }> = {
   low:    { waveformSlopeMultiplier: 1.45, systolicDiastolicSeparation: 0.7, errorSensitivityUnderPerturbation: 1.6, dicroticNotchDepth: 0.35, varianceScaling: 1.8 },
   medium: { waveformSlopeMultiplier: 1.0,  systolicDiastolicSeparation: 1.0, errorSensitivityUnderPerturbation: 1.0, dicroticNotchDepth: 0.2,  varianceScaling: 1.0 },
-  high:   { waveformSlopeMultiplier: 0.65, systolicDiastolicSeparation: 1.4, errorSensitivityUnderPerturbation: 0.7, dicroticNotchDepth: 0.08, varianceScaling: 0.75 },
-};
+  high:   { waveformSlopeMultiplier: 0.65, systolicDiastolicSeparation: 1.4, errorSensitivityUnderPerturbation: 0.7, dicroticNotchDepth: 0.08, varianceScaling: 0.75 }};
 
 export class RPPGSynthesisService {
   private seed: number;
@@ -357,8 +352,7 @@ export class RPPGSynthesisService {
       makeupNoise,
       snr,
       sqi,
-      hrAccuracyIndependentOfSkinTone,
-    };
+      hrAccuracyIndependentOfSkinTone};
   }
 
   // ============= PROMPT B: CAUSAL FITZPATRICK NOISE =============
@@ -538,8 +532,7 @@ export class RPPGSynthesisService {
       speechArtifact,
       totalMotionScore,
       signalRecoverable,
-      recoverySNRThreshold: 3.0,
-    };
+      recoverySNRThreshold: 3.0};
   }
 
   private calculateVascularDelay(individual: SyntheticIndividual, rng: SeededRandom): number {

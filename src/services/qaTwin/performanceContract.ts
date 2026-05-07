@@ -37,8 +37,7 @@ export const PERFORMANCE_CONTRACT: readonly PerformanceContractEntry[] = Object.
     specificity: [0.98, 0.99],
     auc: null,
     minScans: 1,
-    autoCorrection: { tighten_gating: true, increase_min_scans: false, increase_suppression_delay: false, down_weight_low_confidence: true },
-  },
+    autoCorrection: { tighten_gating: true, increase_min_scans: false, increase_suppression_delay: false, down_weight_low_confidence: true }},
   {
     parameter: 'spo2',
     engine: 'AcuVital',
@@ -46,8 +45,7 @@ export const PERFORMANCE_CONTRACT: readonly PerformanceContractEntry[] = Object.
     specificity: [0.95, 0.98],
     auc: null,
     minScans: 1,
-    autoCorrection: { tighten_gating: true, increase_min_scans: false, increase_suppression_delay: false, down_weight_low_confidence: true },
-  },
+    autoCorrection: { tighten_gating: true, increase_min_scans: false, increase_suppression_delay: false, down_weight_low_confidence: true }},
   {
     parameter: 'rr',
     engine: 'AcuVital',
@@ -55,8 +53,7 @@ export const PERFORMANCE_CONTRACT: readonly PerformanceContractEntry[] = Object.
     specificity: [0.93, 0.96],
     auc: null,
     minScans: 1,
-    autoCorrection: { tighten_gating: true, increase_min_scans: false, increase_suppression_delay: false, down_weight_low_confidence: true },
-  },
+    autoCorrection: { tighten_gating: true, increase_min_scans: false, increase_suppression_delay: false, down_weight_low_confidence: true }},
   {
     parameter: 'autonomic_balance',
     engine: 'AcuVital',
@@ -64,8 +61,7 @@ export const PERFORMANCE_CONTRACT: readonly PerformanceContractEntry[] = Object.
     specificity: [0.90, 0.95],
     auc: null,
     minScans: 1,
-    autoCorrection: { tighten_gating: true, increase_min_scans: false, increase_suppression_delay: false, down_weight_low_confidence: true },
-  },
+    autoCorrection: { tighten_gating: true, increase_min_scans: false, increase_suppression_delay: false, down_weight_low_confidence: true }},
 
   // ── PhysioTrace: Trajectory ──
   {
@@ -75,8 +71,7 @@ export const PERFORMANCE_CONTRACT: readonly PerformanceContractEntry[] = Object.
     specificity: null,
     auc: [0.82, 0.88],
     minScans: 5,
-    autoCorrection: { tighten_gating: false, increase_min_scans: true, increase_suppression_delay: true, down_weight_low_confidence: true },
-  },
+    autoCorrection: { tighten_gating: false, increase_min_scans: true, increase_suppression_delay: true, down_weight_low_confidence: true }},
   {
     parameter: 'hba1c_physiology',
     engine: 'PhysioTrace',
@@ -84,8 +79,7 @@ export const PERFORMANCE_CONTRACT: readonly PerformanceContractEntry[] = Object.
     specificity: null,
     auc: [0.78, 0.85],
     minScans: 7,
-    autoCorrection: { tighten_gating: false, increase_min_scans: true, increase_suppression_delay: true, down_weight_low_confidence: true },
-  },
+    autoCorrection: { tighten_gating: false, increase_min_scans: true, increase_suppression_delay: true, down_weight_low_confidence: true }},
   {
     parameter: 'glucose_instability',
     engine: 'PhysioTrace',
@@ -93,8 +87,7 @@ export const PERFORMANCE_CONTRACT: readonly PerformanceContractEntry[] = Object.
     specificity: null,
     auc: [0.78, 0.84],
     minScans: 7,
-    autoCorrection: { tighten_gating: false, increase_min_scans: true, increase_suppression_delay: true, down_weight_low_confidence: true },
-  },
+    autoCorrection: { tighten_gating: false, increase_min_scans: true, increase_suppression_delay: true, down_weight_low_confidence: true }},
   {
     parameter: 'cholesterol_pattern',
     engine: 'PhysioTrace',
@@ -102,8 +95,7 @@ export const PERFORMANCE_CONTRACT: readonly PerformanceContractEntry[] = Object.
     specificity: null,
     auc: [0.75, 0.82],
     minScans: 14,
-    autoCorrection: { tighten_gating: false, increase_min_scans: true, increase_suppression_delay: true, down_weight_low_confidence: true },
-  },
+    autoCorrection: { tighten_gating: false, increase_min_scans: true, increase_suppression_delay: true, down_weight_low_confidence: true }},
   {
     parameter: 'renal_stress',
     engine: 'PhysioTrace',
@@ -111,8 +103,7 @@ export const PERFORMANCE_CONTRACT: readonly PerformanceContractEntry[] = Object.
     specificity: null,
     auc: [0.82, 0.88],
     minScans: 7,
-    autoCorrection: { tighten_gating: false, increase_min_scans: true, increase_suppression_delay: true, down_weight_low_confidence: true },
-  },
+    autoCorrection: { tighten_gating: false, increase_min_scans: true, increase_suppression_delay: true, down_weight_low_confidence: true }},
 
   // ── EBRA: Clinical Meaning ──
   {
@@ -122,8 +113,7 @@ export const PERFORMANCE_CONTRACT: readonly PerformanceContractEntry[] = Object.
     specificity: null,
     auc: [0.88, 0.93],
     minScans: 3,
-    autoCorrection: { tighten_gating: true, increase_min_scans: true, increase_suppression_delay: true, down_weight_low_confidence: false },
-  },
+    autoCorrection: { tighten_gating: true, increase_min_scans: true, increase_suppression_delay: true, down_weight_low_confidence: false }},
   {
     parameter: 'ebra_false_alert',
     engine: 'EBRA',
@@ -131,8 +121,7 @@ export const PERFORMANCE_CONTRACT: readonly PerformanceContractEntry[] = Object.
     specificity: [0.92, 1.0],
     auc: null,
     minScans: 3,
-    autoCorrection: { tighten_gating: true, increase_min_scans: true, increase_suppression_delay: true, down_weight_low_confidence: false },
-  },
+    autoCorrection: { tighten_gating: true, increase_min_scans: true, increase_suppression_delay: true, down_weight_low_confidence: false }},
 ]) as readonly PerformanceContractEntry[];
 
 /**

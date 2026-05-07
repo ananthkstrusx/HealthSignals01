@@ -29,8 +29,7 @@ interface HealthTileNavigatorProps {
 
 export const HealthTileNavigator: React.FC<HealthTileNavigatorProps> = ({
   selectedTile,
-  onTileSelect,
-}) => {
+  onTileSelect}) => {
   const handleTileClick = (tileId: HealthTileId) => {
     onTileSelect(selectedTile === tileId ? null : tileId);
   };

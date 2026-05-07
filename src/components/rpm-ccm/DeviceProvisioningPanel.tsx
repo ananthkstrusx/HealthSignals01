@@ -57,8 +57,7 @@ export const DeviceProvisioningPanel: React.FC = () => {
       toast({
         title: 'Error',
         description: 'Please fill all required fields',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -90,8 +89,7 @@ export const DeviceProvisioningPanel: React.FC = () => {
 
       toast({
         title: 'Success',
-        description: 'Device provision request created successfully',
-      });
+        description: 'Device provision request created successfully'});
 
       setSelectedVendor('');
       setSelectedDevices([]);
@@ -102,8 +100,7 @@ export const DeviceProvisioningPanel: React.FC = () => {
       toast({
         title: 'Error',
         description: 'Failed to create provision request',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setIsCreating(false);
     }
@@ -133,8 +130,7 @@ export const DeviceProvisioningPanel: React.FC = () => {
 
       toast({
         title: 'Success',
-        description: `Provision status updated to ${status}`,
-      });
+        description: `Provision status updated to ${status}`});
 
       loadProvisions();
     } catch (error) {
@@ -142,8 +138,7 @@ export const DeviceProvisioningPanel: React.FC = () => {
       toast({
         title: 'Error',
         description: 'Failed to update provision status',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 

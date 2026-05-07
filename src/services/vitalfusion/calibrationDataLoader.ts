@@ -29,11 +29,9 @@ export async function loadCalibrationData(userId: string): Promise<CalibrationDa
       value: a.anchorValue,
       unit: a.anchorUnit,
       source: a.sourceType,
-      date: a.sourceDate,
-    })),
+      date: a.sourceDate})),
     isCalibrated: unified.isCalibrated,
-    calibrationDepth: unified.calibrationDepth,
-  };
+    calibrationDepth: unified.calibrationDepth};
 }
 
 export async function getSyntheticTrainingData(userId: string): Promise<{
@@ -139,6 +137,5 @@ export async function loadAllPlatformCalibrations(): Promise<PlatformCalibration
     fitzpatrickDistribution: { I: 0.1, II: 0.2, III: 0.3, IV: 0.2, V: 0.15, VI: 0.05 },
     labCalibrations: [],
     vbseBaselines: [],
-    abseBaselines: [],
-  };
+    abseBaselines: []};
 }

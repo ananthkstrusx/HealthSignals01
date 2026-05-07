@@ -72,8 +72,7 @@ const ProfileInsurance: React.FC<ProfileInsuranceProps> = ({
       
       toast({
         title: "Success",
-        description: "Insurance information updated successfully",
-      });
+        description: "Insurance information updated successfully"});
     } catch (error) {
       console.error("Error updating insurance info:", error);
       toast({

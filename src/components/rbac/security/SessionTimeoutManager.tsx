@@ -101,8 +101,7 @@ export const SessionTimeoutManager: React.FC = () => {
       toast({
         title: 'Session Expired',
         description: 'You have been logged out due to inactivity.',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
 
       await signOut();
     } catch (error) {
@@ -117,8 +116,7 @@ export const SessionTimeoutManager: React.FC = () => {
     setShowWarning(false);
     toast({
       title: 'Session Extended',
-      description: 'Your session has been extended.',
-    });
+      description: 'Your session has been extended.'});
   };
 
   const formatTime = (seconds: number): string => {

@@ -21,8 +21,7 @@ import type {
   CircadianRecoveryTiming,
   CircadianAmplitudeRatio,
   CircadianBalanceIndex,
-  CircadianDataQuality,
-} from '@/types/circadian';
+  CircadianDataQuality} from '@/types/circadian';
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // DATA SUFFICIENCY GATES
@@ -43,8 +42,7 @@ export function calculateDataQuality(sessions: CircadianRhythmSession[]): Circad
       daysWithData: 0,
       amSessionCount: 0,
       pmSessionCount: 0,
-      hasMinimumData: false,
-    };
+      hasMinimumData: false};
   }
 
   const uniqueDays = new Set<string>();
@@ -75,8 +73,7 @@ export function calculateDataQuality(sessions: CircadianRhythmSession[]): Circad
     daysWithData: uniqueDays.size,
     amSessionCount: amCount,
     pmSessionCount: pmCount,
-    hasMinimumData,
-  };
+    hasMinimumData};
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -91,8 +88,7 @@ export function calculateNRS(sessions: CircadianRhythmSession[]): NighttimeRecov
       status: 'Insufficient Data',
       recoveryCompletenessInternal: 0,
       dippingDetected: false,
-      confidence: 0,
-    };
+      confidence: 0};
   }
 
   // Get AM and PM sessions for comparison
@@ -142,8 +138,7 @@ export function calculateNRS(sessions: CircadianRhythmSession[]): NighttimeRecov
     status,
     recoveryCompletenessInternal: recoveryScore,
     dippingDetected,
-    confidence: Math.min(0.9, 0.5 + dataQuality.totalSessions * 0.04),
-  };
+    confidence: Math.min(0.9, 0.5 + dataQuality.totalSessions * 0.04)};
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -155,15 +150,13 @@ export function calculateNDA(nrs: NighttimeRecoveryScore): NonDippingAwareness {
     return {
       status: 'Insufficient Data',
       dippingRatioInternal: 0,
-      confidence: 0,
-    };
+      confidence: 0};
   }
 
   return {
     status: nrs.dippingDetected ? 'Dipping' : 'Non-Dipping',
     dippingRatioInternal: nrs.recoveryCompletenessInternal,
-    confidence: nrs.confidence,
-  };
+    confidence: nrs.confidence};
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -177,8 +170,7 @@ export function calculateCRC(sessions: CircadianRhythmSession[]): CircadianRhyth
     return {
       status: 'Insufficient Data',
       entropyInternal: 0.5,
-      confidence: 0,
-    };
+      confidence: 0};
   }
 
   // Calculate time-of-day entropy (Shannon entropy of session hours)
@@ -209,8 +201,7 @@ export function calculateCRC(sessions: CircadianRhythmSession[]): CircadianRhyth
   return {
     status,
     entropyInternal: normalizedEntropy,
-    confidence: Math.min(0.9, 0.5 + dataQuality.totalSessions * 0.04),
-  };
+    confidence: Math.min(0.9, 0.5 + dataQuality.totalSessions * 0.04)};
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -224,8 +215,7 @@ export function calculateCDS(sessions: CircadianRhythmSession[]): CircadianDisru
     return {
       status: 'Insufficient Data',
       phaseDriftDaysInternal: 0,
-      confidence: 0,
-    };
+      confidence: 0};
   }
 
   // Group sessions by day and calculate average timing per day
@@ -247,8 +237,7 @@ export function calculateCDS(sessions: CircadianRhythmSession[]): CircadianDisru
     return {
       status: 'Insufficient Data',
       phaseDriftDaysInternal: 0,
-      confidence: 0,
-    };
+      confidence: 0};
   }
 
   // Calculate day-to-day phase drift (variance in timing)
@@ -267,8 +256,7 @@ export function calculateCDS(sessions: CircadianRhythmSession[]): CircadianDisru
   return {
     status,
     phaseDriftDaysInternal: driftScore,
-    confidence: Math.min(0.9, 0.5 + dataQuality.daysWithData * 0.1),
-  };
+    confidence: Math.min(0.9, 0.5 + dataQuality.daysWithData * 0.1)};
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -282,8 +270,7 @@ export function calculateCRT(sessions: CircadianRhythmSession[]): CircadianRecov
     return {
       status: 'Insufficient Data',
       typicalOnsetHourInternal: 0,
-      confidence: 0,
-    };
+      confidence: 0};
   }
 
   // Filter evening sessions (17:00-21:00) to detect recovery onset
@@ -296,8 +283,7 @@ export function calculateCRT(sessions: CircadianRhythmSession[]): CircadianRecov
     return {
       status: 'Insufficient Data',
       typicalOnsetHourInternal: 0,
-      confidence: 0.3,
-    };
+      confidence: 0.3};
   }
 
   // Calculate average evening session timing
@@ -314,8 +300,7 @@ export function calculateCRT(sessions: CircadianRhythmSession[]): CircadianRecov
     return {
       status: 'Variable',
       typicalOnsetHourInternal: avgOnsetHour,
-      confidence: 0.4,
-    };
+      confidence: 0.4};
   }
 
   // Classify recovery timing
@@ -329,8 +314,7 @@ export function calculateCRT(sessions: CircadianRhythmSession[]): CircadianRecov
   return {
     status,
     typicalOnsetHourInternal: avgOnsetHour,
-    confidence: Math.min(0.85, 0.5 + eveningSessions.length * 0.05),
-  };
+    confidence: Math.min(0.85, 0.5 + eveningSessions.length * 0.05)};
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -345,8 +329,7 @@ export function calculateCAR(sessions: CircadianRhythmSession[]): CircadianAmpli
       status: 'Insufficient Data',
       hrAmplitudeRatioInternal: 0,
       bpAmplitudeRatioInternal: 0,
-      confidence: 0,
-    };
+      confidence: 0};
   }
 
   // Group by AM (6-12) and PM (18-24)
@@ -365,8 +348,7 @@ export function calculateCAR(sessions: CircadianRhythmSession[]): CircadianAmpli
       status: 'Insufficient Data',
       hrAmplitudeRatioInternal: 0,
       bpAmplitudeRatioInternal: 0,
-      confidence: 0.3,
-    };
+      confidence: 0.3};
   }
 
   // Extract HR values
@@ -383,8 +365,7 @@ export function calculateCAR(sessions: CircadianRhythmSession[]): CircadianAmpli
       status: 'Insufficient Data',
       hrAmplitudeRatioInternal: 0,
       bpAmplitudeRatioInternal: 0,
-      confidence: 0.3,
-    };
+      confidence: 0.3};
   }
 
   // Calculate peak-trough amplitude
@@ -410,8 +391,7 @@ export function calculateCAR(sessions: CircadianRhythmSession[]): CircadianAmpli
     status,
     hrAmplitudeRatioInternal: hrAmplitudeRatio,
     bpAmplitudeRatioInternal: bpAmplitudeRatio,
-    confidence: Math.min(0.85, 0.5 + dataQuality.totalSessions * 0.03),
-  };
+    confidence: Math.min(0.85, 0.5 + dataQuality.totalSessions * 0.03)};
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -423,8 +403,7 @@ const CBI_WEIGHTS = {
   nda: 0.15,
   cds: 0.20,
   crc: 0.20,
-  car: 0.20,
-};
+  car: 0.20};
 
 function getStatusScore(status: string): number {
   const scores: Record<string, number> = {
@@ -452,8 +431,7 @@ function getStatusScore(status: string): number {
     Strong: 1.0,
     Flattened: 0.3,
     // Default
-    'Insufficient Data': 0,
-  };
+    'Insufficient Data': 0};
   return scores[status] ?? 0.5;
 }
 
@@ -473,8 +451,7 @@ export function calculateCBI(
     return {
       status: 'Insufficient Data',
       componentWeights: CBI_WEIGHTS,
-      confidence: 0,
-    };
+      confidence: 0};
   }
 
   // Calculate weighted composite score
@@ -503,8 +480,7 @@ export function calculateCBI(
   return {
     status,
     componentWeights: CBI_WEIGHTS,
-    confidence: avgConfidence,
-  };
+    confidence: avgConfidence};
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -534,6 +510,5 @@ export function calculateCircadianIntelligence(
     car,
     cbi,
     dataQuality,
-    lastUpdated: new Date().toISOString(),
-  };
+    lastUpdated: new Date().toISOString()};
 }

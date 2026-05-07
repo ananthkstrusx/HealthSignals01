@@ -95,9 +95,7 @@ export const useOnboardingStatus = (userId?: string) => {
         ...currentConsent,
         onboarding: {
           ...(currentOnboarding as any),
-          ...updates,
-        },
-      };
+          ...updates}};
 
       const { error: updateError } = await supabase
         .from('profiles')
@@ -149,6 +147,5 @@ export const useOnboardingStatus = (userId?: string) => {
     loading,
     checkOnboardingComplete,
     saveOnboardingAcceptance,
-    getOnboardingHistory,
-  };
+    getOnboardingHistory};
 };

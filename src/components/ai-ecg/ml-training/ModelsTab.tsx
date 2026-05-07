@@ -36,8 +36,7 @@ export function ModelsTab() {
       toast({
         title: 'Error',
         description: 'Failed to load PyTorch ECG models',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }
@@ -48,8 +47,7 @@ export function ModelsTab() {
       toast({
         title: 'No Model Selected',
         description: 'Please select a model to evaluate',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -61,15 +59,13 @@ export function ModelsTab() {
       
       toast({
         title: 'Evaluation Complete',
-        description: `Model ${selectedModel} evaluated successfully on MIT-BIH test set`,
-      });
+        description: `Model ${selectedModel} evaluated successfully on MIT-BIH test set`});
     } catch (error) {
       console.error('Error evaluating model:', error);
       toast({
         title: 'Evaluation Failed',
         description: 'Failed to evaluate the selected model',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setEvaluating(false);
     }

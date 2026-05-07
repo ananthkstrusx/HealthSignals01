@@ -16,8 +16,7 @@ import type {
   TechniqueResultMap, 
   TechniqueName,
   AdvancedTechniquesConfig,
-  AggregatedModifiers,
-} from './types';
+  AggregatedModifiers} from './types';
 import { DEFAULT_TECHNIQUES_CONFIG, createFailedResult } from './types';
 import { aggregateModifiers, createEmptyModifiers } from './modifiersRegistry';
 
@@ -50,8 +49,7 @@ const TECHNIQUE_REGISTRY: Record<TechniqueName, (input: TechniqueInput) => Promi
   VRS: computeVRS,
   NRI: computeNRI,
   RDT: computeRDT,
-  PAI: computePAI,
-};
+  PAI: computePAI};
 
 export interface OrchestratorResult {
   results: TechniqueResultMap;
@@ -79,8 +77,7 @@ export async function executeAllTechniques(
       aggregated: createEmptyModifiers(),
       executionTimeMs: performance.now() - startTime,
       success: true,
-      errors: [],
-    };
+      errors: []};
   }
 
   // Get enabled techniques
@@ -93,8 +90,7 @@ export async function executeAllTechniques(
       aggregated: createEmptyModifiers(),
       executionTimeMs: performance.now() - startTime,
       success: true,
-      errors: [],
-    };
+      errors: []};
   }
 
   // Execute all techniques in parallel
@@ -133,8 +129,7 @@ export async function executeAllTechniques(
       aggregated: createEmptyModifiers(),
       executionTimeMs: performance.now() - startTime,
       success: false,
-      errors,
-    };
+      errors};
   }
 
   // Aggregate all results
@@ -145,8 +140,7 @@ export async function executeAllTechniques(
     aggregated,
     executionTimeMs: performance.now() - startTime,
     success: true,
-    errors,
-  };
+    errors};
 }
 
 /**
@@ -160,14 +154,12 @@ export async function executeSelectedTechniques(
   // Create a modified config with only selected techniques enabled
   const modifiedConfig: AdvancedTechniquesConfig = {
     ...config,
-    techniques: { ...config.techniques },
-  };
+    techniques: { ...config.techniques }};
 
   (Object.keys(modifiedConfig.techniques) as TechniqueName[]).forEach(name => {
     modifiedConfig.techniques[name] = {
       ...modifiedConfig.techniques[name],
-      enabled: techniqueNames.includes(name),
-    };
+      enabled: techniqueNames.includes(name)};
   });
 
   return executeAllTechniques(input, modifiedConfig);
@@ -248,5 +240,4 @@ export default {
   executeSelectedTechniques,
   executeSingleTechnique,
   getAvailableTechniques,
-  checkTechniqueInputs,
-};
+  checkTechniqueInputs};

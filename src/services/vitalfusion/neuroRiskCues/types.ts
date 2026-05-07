@@ -233,8 +233,7 @@ export const CONFIDENCE_RULES: ConfidenceRules = {
   maxSingleSessionConfidence: 0.35,
   sessionsForBaseline: 5,
   maxWithBaseline: 0.70,
-  maxWithLongitudinal: 0.85,
-};
+  maxWithLongitudinal: 0.85};
 
 // ═══════════════════════════════════════════════════════════════════════════
 // CIRCADIAN CONTEXT INTEGRATION (Re-exported for convenience)

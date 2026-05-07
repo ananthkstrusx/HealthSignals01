@@ -98,13 +98,10 @@ export async function computeOBVV(input: TechniqueInput): Promise<OBVVResult> {
         computedAt: new Date(),
         inputsUsed,
         version: VERSION,
-        computeTimeMs,
-      },
+        computeTimeMs},
       internal: {
         variabilityIndex,
-        volumeStabilityTrend,
-      },
-    };
+        volumeStabilityTrend}};
   } catch (error) {
     console.error('[OBVV] Computation error:', error);
     return createFailedResult('OBVV', error instanceof Error ? error.message : 'Unknown error') as OBVVResult;
@@ -222,9 +219,7 @@ function calculateModifiers(
     scanGateWeight: 1, // OBVV doesn't gate scans
     riskBandInfluence: {
       electrolyte: electrolyteStress,
-      renal: renalStress,
-    },
-  };
+      renal: renalStress}};
 }
 
 export default computeOBVV;

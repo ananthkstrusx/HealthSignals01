@@ -28,32 +28,27 @@ const STATUS_BANNER = {
     subtext: 'All dimensions evaluated and consistent with clinical context.',
     containerClass: 'bg-emerald-50 border-emerald-200 dark:bg-emerald-950/30 dark:border-emerald-800',
     iconClass: 'text-emerald-600 dark:text-emerald-400',
-    textClass: 'text-emerald-800 dark:text-emerald-200',
-  },
+    textClass: 'text-emerald-800 dark:text-emerald-200'},
   reduced_confidence: {
     icon: AlertTriangle,
     text: 'Review Recommended',
     subtext: 'One or more dimensions require clinical attention.',
     containerClass: 'bg-amber-50 border-amber-200 dark:bg-amber-950/30 dark:border-amber-800',
     iconClass: 'text-amber-600 dark:text-amber-400',
-    textClass: 'text-amber-800 dark:text-amber-200',
-  },
+    textClass: 'text-amber-800 dark:text-amber-200'},
   not_validated: {
     icon: XCircle,
     text: 'Insufficient Confidence',
     subtext: 'Estimation could not be fully validated. A follow-up assessment is advisable.',
     containerClass: 'bg-red-50 border-red-200 dark:bg-red-950/30 dark:border-red-800',
     iconClass: 'text-red-600 dark:text-red-400',
-    textClass: 'text-red-800 dark:text-red-200',
-  },
-} as const;
+    textClass: 'text-red-800 dark:text-red-200'}} as const;
 
 const PHASE_CONFIG = {
   Stable: { chipClass: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300' },
   Adapting: { chipClass: 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300' },
   Recovering: { chipClass: 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300' },
-  Drifting: { chipClass: 'bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300' },
-} as const;
+  Drifting: { chipClass: 'bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300' }} as const;
 
 function SkeletonPulse() {
   return (
@@ -86,8 +81,7 @@ export function ValidationDashboard({
   medications = [],
   calibrationHistory = [],
   error,
-  hasNoScanData = false,
-}: ValidationDashboardProps) {
+  hasNoScanData = false}: ValidationDashboardProps) {
   const navigate = useNavigate();
 
   if (isValidating) {

@@ -33,8 +33,7 @@ import {
   SyntheticAuditAnnotation,
   PhenotypeValidationResult,
   CoverageGateResult,
-  FailureClassificationType,
-} from '@/types/syntheticFairnessTypes';
+  FailureClassificationType} from '@/types/syntheticFairnessTypes';
 import { FairnessReport, FitzpatrickType, SubgroupMetrics } from '@/types/syntheticPipelineTypes';
 import { FairnessValidationInput } from './FairnessValidationService';
 import { ModeCollapseDetector, getModeCollapseDetector, SubgroupSeparabilityResult } from './ModeCollapseDetector';
@@ -215,8 +214,7 @@ export class SyntheticFairnessValidationService {
       perturbationRobustness: perturbation,
       populationCoverage: coverage,
       priorLearning,
-      overallRiskLevel: this.calculateOverallRiskLevel(modeCollapse, perturbation, coverage, priorLearning),
-    };
+      overallRiskLevel: this.calculateOverallRiskLevel(modeCollapse, perturbation, coverage, priorLearning)};
 
     // Prompt 8: Verdict Logic
     const { verdict, reasons } = this.determineVerdict(baseReport, dataType, syntheticRiskChecks);
@@ -231,8 +229,7 @@ export class SyntheticFairnessValidationService {
       dataType,
       syntheticRiskChecks,
       deploymentConstraints,
-      reasons,
-    });
+      reasons});
 
     // Record failure if applicable (for Prompt 6 learning)
     if (verdict === 'FAIL' && options.checkPriorFailures !== false) {
@@ -247,8 +244,7 @@ export class SyntheticFairnessValidationService {
       priorFailureRecurrence: priorLearning?.recurrenceDetected ?? false,
       verdictReason: reasons,
       annotationForAudit,
-      generatedAt: new Date().toISOString(),
-    };
+      generatedAt: new Date().toISOString()};
   }
 
 // ============= FIX B: PHENOTYPE FIELD ALIAS RESOLUTION =============
@@ -319,8 +315,7 @@ export class SyntheticFairnessValidationService {
       'arterial_compliance',
       'vascCompliance',
       'vasc_compliance',
-    ],
-  };
+    ]};
 
   /**
    * Resolve a phenotype value considering all aliases
@@ -367,8 +362,7 @@ export class SyntheticFairnessValidationService {
         missingFields: ['ALL'],
         nullFields: [],
         uniformFields: [],
-        failureReason: 'DATA_INSUFFICIENT_FOR_FAIRNESS',
-      };
+        failureReason: 'DATA_INSUFFICIENT_FOR_FAIRNESS'};
     }
 
     // Check Fitzpatrick (required, must be I-VI, non-uniform) WITH ALIAS RESOLUTION
@@ -435,8 +429,7 @@ export class SyntheticFairnessValidationService {
       missingFields,
       nullFields,
       uniformFields,
-      failureReason: isValid ? null : 'DATA_INSUFFICIENT_FOR_FAIRNESS',
-    };
+      failureReason: isValid ? null : 'DATA_INSUFFICIENT_FOR_FAIRNESS'};
   }
 
   // ============= PROMPT 4: COVERAGE GATE (HARD STOP) =============
@@ -486,8 +479,7 @@ export class SyntheticFairnessValidationService {
     return {
       passed: failures.length === 0,
       failures,
-      riskLevel: failures.length === 0 ? 'LOW' : 'CRITICAL',
-    };
+      riskLevel: failures.length === 0 ? 'LOW' : 'CRITICAL'};
   }
 
   /**
@@ -512,8 +504,7 @@ export class SyntheticFairnessValidationService {
           flatlinedResiduals: false,
           perfectSymmetry: false,
           affectedMetrics: [],
-          details: 'Not evaluated due to data insufficiency',
-        },
+          details: 'Not evaluated due to data insufficiency'},
         perturbationRobustness: null,
         populationCoverage: {
           fitzpatrickDistribution: { present: false, diverse: false, variance: 0, minCount: 0, maxCount: 0, uniformityScore: 0, byType: {} },
@@ -524,22 +515,18 @@ export class SyntheticFairnessValidationService {
           modeCollapseDetected: false,
           coveragePassed: false,
           missingSubgroups: reasons.filter(r => r.includes('Missing')),
-          warningSubgroups: [],
-        },
+          warningSubgroups: []},
         priorLearning: null,
-        overallRiskLevel: 'CRITICAL',
-      },
+        overallRiskLevel: 'CRITICAL'},
       deploymentConstraints: [{
         type: 'REAL_DATA_VALIDATION_PENDING',
         severity: 'CRITICAL',
         description: `${failureType}: ${reasons[0]}`,
-        mitigationRequired: true,
-      }],
+        mitigationRequired: true}],
       priorFailureRecurrence: false,
       verdictReason: reasons,
       annotationForAudit: annotation,
-      generatedAt: new Date().toISOString(),
-    };
+      generatedAt: new Date().toISOString()};
   }
 
   // ============= PROMPT 2: DATA PROVENANCE =============
@@ -619,8 +606,7 @@ export class SyntheticFairnessValidationService {
       modeCollapseDetected: modeCollapseResult.collapsed,
       coveragePassed: missingSubgroups.length === 0 && !modeCollapseResult.collapsed,
       missingSubgroups,
-      warningSubgroups,
-    };
+      warningSubgroups};
   }
 
   private checkFitzpatrickDistribution(
@@ -647,8 +633,7 @@ export class SyntheticFairnessValidationService {
       minCount,
       maxCount,
       uniformityScore: Math.min(1, uniformityScore),
-      byType,
-    };
+      byType};
   }
 
   private checkBMIVariance(data: FairnessValidationInput[]): DistributionCheck & { byCategory: Record<string, number> } {
@@ -669,8 +654,7 @@ export class SyntheticFairnessValidationService {
       minCount: counts.length > 0 ? Math.min(...counts) : 0,
       maxCount: counts.length > 0 ? Math.max(...counts) : 0,
       uniformityScore: 0,
-      byCategory,
-    };
+      byCategory};
   }
 
   private checkAgePatterns(data: FairnessValidationInput[]): DistributionCheck & { byBand: Record<string, number>; physiologicallyDistinct: boolean } {
@@ -692,8 +676,7 @@ export class SyntheticFairnessValidationService {
       maxCount: counts.length > 0 ? Math.max(...counts) : 0,
       uniformityScore: 0,
       byBand,
-      physiologicallyDistinct: Object.keys(byBand).length >= 4,
-    };
+      physiologicallyDistinct: Object.keys(byBand).length >= 4};
   }
 
   private checkVascularCompliance(data: FairnessValidationInput[]): DistributionCheck {
@@ -707,8 +690,7 @@ export class SyntheticFairnessValidationService {
       variance: 0,
       minCount: 0,
       maxCount: data.length,
-      uniformityScore: 0,
-    };
+      uniformityScore: 0};
   }
 
   private checkNoiseDistribution(data: FairnessValidationInput[]): DistributionCheck & { variesBySubgroup: boolean } {
@@ -737,8 +719,7 @@ export class SyntheticFairnessValidationService {
       minCount: 0,
       maxCount: data.length,
       uniformityScore: 0,
-      variesBySubgroup,
-    };
+      variesBySubgroup};
   }
 
   // ============= PROMPT 6: VERDICT LOGIC =============
@@ -812,16 +793,14 @@ export class SyntheticFairnessValidationService {
         type: 'LIMITED_CLINICAL_INFERENCE',
         severity: 'WARNING',
         description: 'Synthetic-only training limits clinical inference scope.',
-        mitigationRequired: false,
-      });
+        mitigationRequired: false});
 
       constraints.push({
         type: 'SHADOW_VALIDATION_REQUIRED',
         severity: 'WARNING',
         description: 'Shadow validation required upon real data availability.',
         mitigationRequired: true,
-        mitigationSteps: ['Collect real consented scans', 'Run parallel validation', 'Compare synthetic vs real performance'],
-      });
+        mitigationSteps: ['Collect real consented scans', 'Run parallel validation', 'Compare synthetic vs real performance']});
     }
 
     if (riskChecks.perturbationRobustness?.robustnessLevel === 'PARTIAL') {
@@ -829,8 +808,7 @@ export class SyntheticFairnessValidationService {
         type: 'MONITORING_REQUIRED',
         severity: 'INFO',
         description: 'Partial robustness detected. Enhanced monitoring recommended.',
-        mitigationRequired: false,
-      });
+        mitigationRequired: false});
     }
 
     if (riskChecks.populationCoverage.warningSubgroups.length > 0) {
@@ -838,8 +816,7 @@ export class SyntheticFairnessValidationService {
         type: 'SUBGROUP_WARNING',
         severity: 'WARNING',
         description: `Subgroup warnings: ${riskChecks.populationCoverage.warningSubgroups.join(', ')}`,
-        mitigationRequired: false,
-      });
+        mitigationRequired: false});
     }
 
     return constraints;

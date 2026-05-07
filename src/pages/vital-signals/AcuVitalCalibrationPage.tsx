@@ -25,8 +25,7 @@ import {
   Palette,
   Camera,
   TrendingUp,
-  RefreshCw,
-} from 'lucide-react';
+  RefreshCw} from 'lucide-react';
 import { UnifiedAnchorsTable } from '@/components/acuvital/calibration/UnifiedAnchorsTable';
 import { ClinicalCalibrationForm } from '@/components/acuvital/calibration/ClinicalCalibrationForm';
 import { FitzpatrickTypeSelector } from '@/components/acuvital/calibration/FitzpatrickTypeSelector';
@@ -41,32 +40,28 @@ const CALIBRATION_TYPES = [
     description: 'Enter clinical reference values from lab tests',
     icon: Beaker,
     status: 'active',
-    tab: 'clinical',
-  },
+    tab: 'clinical'},
   { 
     id: 'fitzpatrick',
     title: 'Fitzpatrick Type', 
     description: 'Skin tone calibration for optical accuracy',
     icon: Palette,
     status: 'active',
-    tab: 'fitzpatrick',
-  },
+    tab: 'fitzpatrick'},
   { 
     id: 'device',
     title: 'Device Calibration', 
     description: 'Camera and sensor optimization',
     icon: Camera,
     status: 'coming_soon',
-    tab: 'device',
-  },
+    tab: 'device'},
   { 
     id: 'passive',
     title: 'Passive Learning', 
     description: 'Automatic calibration from scan history',
     icon: TrendingUp,
     status: 'coming_soon',
-    tab: 'passive',
-  },
+    tab: 'passive'},
 ];
 
 export function AcuVitalCalibrationPage() {

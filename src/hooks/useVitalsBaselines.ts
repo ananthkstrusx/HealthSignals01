@@ -34,8 +34,7 @@ const DEFAULT_UNITS: Record<VitalsParameter, string> = {
   'SYSTOLIC_BP': 'mmHg',
   'DIASTOLIC_BP': 'mmHg',
   'SPO2': '%',
-  'TEMPERATURE': '°F',
-};
+  'TEMPERATURE': '°F'};
 
 // Parameters that are inferred (no direct clinical baseline available)
 const INFERRED_PARAMETERS: VitalsParameter[] = ['HRV', 'RR'];
@@ -76,8 +75,7 @@ export function useVitalsBaselines(userId: string | undefined): VitalsBaselinesR
             testDate,
             sourceTable: 'vital_signs',
             isValid: true,
-            isInferred: false,
-          });
+            isInferred: false});
         }
 
         // Systolic BP
@@ -89,8 +87,7 @@ export function useVitalsBaselines(userId: string | undefined): VitalsBaselinesR
             testDate,
             sourceTable: 'vital_signs',
             isValid: true,
-            isInferred: false,
-          });
+            isInferred: false});
         }
 
         // Diastolic BP
@@ -102,8 +99,7 @@ export function useVitalsBaselines(userId: string | undefined): VitalsBaselinesR
             testDate,
             sourceTable: 'vital_signs',
             isValid: true,
-            isInferred: false,
-          });
+            isInferred: false});
         }
 
         // SpO2
@@ -115,8 +111,7 @@ export function useVitalsBaselines(userId: string | undefined): VitalsBaselinesR
             testDate,
             sourceTable: 'vital_signs',
             isValid: true,
-            isInferred: false,
-          });
+            isInferred: false});
         }
 
         // Respiratory Rate (if available)
@@ -141,8 +136,7 @@ export function useVitalsBaselines(userId: string | undefined): VitalsBaselinesR
             testDate,
             sourceTable: 'vital_signs',
             isValid: true,
-            isInferred: false,
-          });
+            isInferred: false});
         }
       }
 
@@ -157,8 +151,7 @@ export function useVitalsBaselines(userId: string | undefined): VitalsBaselinesR
     baselines: data || new Map(),
     isLoading,
     error: error as Error | null,
-    refetch,
-  };
+    refetch};
 }
 
 /**
@@ -266,8 +259,7 @@ export function getVitalsLabel(parameter: VitalsParameter): string {
     'SYSTOLIC_BP': 'Systolic BP',
     'DIASTOLIC_BP': 'Diastolic BP',
     'SPO2': 'SpO₂',
-    'TEMPERATURE': 'Temperature',
-  };
+    'TEMPERATURE': 'Temperature'};
   return labels[parameter];
 }
 

@@ -7,14 +7,12 @@ import {
   UserCircle, FlaskConical, Shield, ChevronRight, ChevronDown, ChevronUp,
   Users, CalendarDays, Video, FileText, Pill, ClipboardList,
   Volume2, Lock, Bell, ShieldCheck, HelpCircle, MessageSquare, AlertCircle, Phone,
-  UserPlus, Clock, Loader2,
-} from 'lucide-react';
+  UserPlus, Clock, Loader2} from 'lucide-react';
 import { ProfileStep } from './steps/ProfileStep';
 import { CalibrationStep } from './steps/CalibrationStep';
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
-  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
-} from '@/components/ui/alert-dialog';
+  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger} from '@/components/ui/alert-dialog';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
@@ -108,8 +106,7 @@ function RequestCareTeamSection() {
       if (data) {
         setPhysicians(data.map(p => ({
           id: p.id,
-          name: [p.first_name, p.last_name].filter(Boolean).join(' ') || 'Unknown',
-        })));
+          name: [p.first_name, p.last_name].filter(Boolean).join(' ') || 'Unknown'})));
       }
 
       // Fetch existing requests
@@ -205,8 +202,7 @@ function RequestCareTeamSection() {
 
 export function HealthLensOthersPanel({
   profileComplete, isCalibrated, calibrationAgeDays, hasConsent,
-  onProfileComplete, onCalibrationComplete, onBack,
-}: Props) {
+  onProfileComplete, onCalibrationComplete, onBack}: Props) {
   const [activeSection, setActiveSection] = useState<Section>(null);
   const [consentRevoked, setConsentRevoked] = useState(false);
   const navigate = useNavigate();

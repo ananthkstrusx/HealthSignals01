@@ -19,8 +19,7 @@ const ComorbiditiesTab: React.FC<ComorbiditiesTabProps> = ({ userId }) => {
   const {
     isLoading,
     comorbidities,
-    addComorbidity,
-  } = useDiagnosticData();
+    addComorbidity} = useDiagnosticData();
 
   // Filter comorbidities based on status
   const filteredComorbidities = comorbidities.filter(item => 

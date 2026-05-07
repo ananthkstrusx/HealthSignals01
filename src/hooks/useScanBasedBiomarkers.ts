@@ -58,22 +58,19 @@ const DEFAULT_UNITS: Record<string, string> = {
   'CL': 'mEq/L',
   'CREATININE': 'mg/dL',
   'BUN': 'mg/dL',
-  'EGFR': 'mL/min/1.73m²',
-};
+  'EGFR': 'mL/min/1.73m²'};
 
 // Map domain to category
 const DOMAIN_TO_CATEGORY: Record<BiomarkerCategory, string> = {
   'metabolic': 'metabolic',
   'electrolyte': 'electrolytes',
-  'renal': 'renal',
-};
+  'renal': 'renal'};
 
 // Map metric types to category
 const CATEGORY_PARAMS: Record<BiomarkerCategory, string[]> = {
   'metabolic': ['HB', 'GLUCOSE', 'HBA1C', 'CHOLESTEROL', 'hemoglobin', 'glucose', 'hba1c', 'cholesterol'],
   'electrolyte': ['NA', 'K', 'CA', 'MG', 'CL', 'sodium', 'potassium', 'calcium', 'magnesium', 'chloride'],
-  'renal': ['CREATININE', 'BUN', 'EGFR', 'creatinine', 'bun', 'egfr'],
-};
+  'renal': ['CREATININE', 'BUN', 'EGFR', 'creatinine', 'bun', 'egfr']};
 
 export function useScanBasedBiomarkers(
   userId: string | undefined, 
@@ -89,9 +86,7 @@ export function useScanBasedBiomarkers(
             scanCount: 0,
             requiredScans: DEFAULT_REQUIRED_SCANS,
             isCalibrated: false,
-            calibrationProgress: 0,
-          },
-        };
+            calibrationProgress: 0}};
       }
 
       const biomarkers = new Map<string, ScanBiomarkerValue>();
@@ -160,14 +155,11 @@ export function useScanBasedBiomarkers(
           requiredScans,
           isCalibrated,
           calibrationProgress,
-          lastScanDate: latestScan?.scan_timestamp,
-        },
-      };
+          lastScanDate: latestScan?.scan_timestamp}};
     },
     enabled: !!userId,
     staleTime: 2 * 60 * 1000,
-    gcTime: 5 * 60 * 1000,
-  });
+    gcTime: 5 * 60 * 1000});
   
   return {
     biomarkers: data?.biomarkers || new Map(),
@@ -175,12 +167,10 @@ export function useScanBasedBiomarkers(
       scanCount: 0,
       requiredScans: DEFAULT_REQUIRED_SCANS,
       isCalibrated: false,
-      calibrationProgress: 0,
-    },
+      calibrationProgress: 0},
     isLoading,
     error: error as Error | null,
-    refetch,
-  };
+    refetch};
 }
 
 /**

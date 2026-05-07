@@ -47,24 +47,15 @@ export function getChartOptions() {
     responsive: true,
     plugins: {
       legend: {
-        position: 'top' as const,
-      },
+        position: 'top' as const},
       title: {
-        display: false,
-      },
-    },
+        display: false}},
     scales: {
       y: {
         beginAtZero: false,
         grid: {
-          color: 'rgba(0, 0, 0, 0.1)',
-        },
-      },
+          color: 'rgba(0, 0, 0, 0.1)'}},
       x: {
         grid: {
-          color: 'rgba(0, 0, 0, 0.1)',
-        },
-      },
-    },
-  };
+          color: 'rgba(0, 0, 0, 0.1)'}}}};
 }

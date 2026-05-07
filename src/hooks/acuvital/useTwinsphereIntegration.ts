@@ -23,14 +23,12 @@ import {
   type TwinsphereConsent,
   type TwinsphereInsight,
   type LongitudinalState,
-  type ParameterData,
-} from '@/services/acuvital/twinsphereIntegration';
+  type ParameterData} from '@/services/acuvital/twinsphereIntegration';
 import {
   getPatientAuditSummaries,
   getAuditStatistics,
   type PatientAuditSummary,
-  type AuditStatistics,
-} from '@/services/acuvital/twinsphereAudit';
+  type AuditStatistics} from '@/services/acuvital/twinsphereAudit';
 
 // =====================================================
 // CONSENT HOOK
@@ -46,8 +44,7 @@ export function useTwinsphereConsent(userId: string | undefined) {
       if (!userId) return null;
       return getTwinsphereConsent(userId);
     },
-    enabled: !!userId,
-  });
+    enabled: !!userId});
   
   const grantMutation = useMutation({
     mutationFn: async (options: {
@@ -63,18 +60,15 @@ export function useTwinsphereConsent(userId: string | undefined) {
     onSuccess: () => {
       toast({
         title: 'Digital Twin Enabled',
-        description: 'Your Twinsphere Digital Twin is now active.',
-      });
+        description: 'Your Twinsphere Digital Twin is now active.'});
       queryClient.invalidateQueries({ queryKey: ['twinsphere-consent', userId] });
     },
     onError: (error: any) => {
       toast({
         title: 'Failed to Enable',
         description: error.message,
-        variant: 'destructive',
-      });
-    },
-  });
+        variant: 'destructive'});
+    }});
   
   const revokeMutation = useMutation({
     mutationFn: async (reason: string) => {
@@ -84,18 +78,15 @@ export function useTwinsphereConsent(userId: string | undefined) {
     onSuccess: () => {
       toast({
         title: 'Digital Twin Disabled',
-        description: 'Data sync to Twinsphere has been stopped.',
-      });
+        description: 'Data sync to Twinsphere has been stopped.'});
       queryClient.invalidateQueries({ queryKey: ['twinsphere-consent', userId] });
     },
     onError: (error: any) => {
       toast({
         title: 'Failed to Disable',
         description: error.message,
-        variant: 'destructive',
-      });
-    },
-  });
+        variant: 'destructive'});
+    }});
   
   const deleteMutation = useMutation({
     mutationFn: async () => {
@@ -105,18 +96,15 @@ export function useTwinsphereConsent(userId: string | undefined) {
     onSuccess: () => {
       toast({
         title: 'Digital Twin Deleted',
-        description: 'All Twinsphere data has been permanently removed.',
-      });
+        description: 'All Twinsphere data has been permanently removed.'});
       queryClient.invalidateQueries({ queryKey: ['twinsphere-consent', userId] });
     },
     onError: (error: any) => {
       toast({
         title: 'Failed to Delete',
         description: error.message,
-        variant: 'destructive',
-      });
-    },
-  });
+        variant: 'destructive'});
+    }});
   
   return {
     consent,
@@ -128,8 +116,7 @@ export function useTwinsphereConsent(userId: string | undefined) {
     delete: deleteMutation.mutate,
     isGranting: grantMutation.isPending,
     isRevoking: revokeMutation.isPending,
-    isDeleting: deleteMutation.isPending,
-  };
+    isDeleting: deleteMutation.isPending};
 }
 
 // =====================================================
@@ -154,35 +141,29 @@ export function useTwinsphereSync(userId: string | undefined) {
     onSuccess: (result) => {
       setLastSyncResult({
         ...result,
-        timestamp: new Date().toISOString(),
-      });
+        timestamp: new Date().toISOString()});
       if (result.success) {
         toast({
           title: 'Synced to Digital Twin',
-          description: 'Calibrated data sent to Twinsphere.',
-        });
+          description: 'Calibrated data sent to Twinsphere.'});
         queryClient.invalidateQueries({ queryKey: ['twinsphere-insights', userId] });
       } else {
         toast({
           title: 'Sync Issue',
           description: result.error,
-          variant: 'destructive',
-        });
+          variant: 'destructive'});
       }
     },
     onError: (error: any) => {
       setLastSyncResult({
         success: false,
         error: error.message,
-        timestamp: new Date().toISOString(),
-      });
+        timestamp: new Date().toISOString()});
       toast({
         title: 'Sync Failed',
         description: error.message,
-        variant: 'destructive',
-      });
-    },
-  });
+        variant: 'destructive'});
+    }});
   
   const validateParameters = useCallback(async (parameters: ParameterData[]) => {
     if (!userId) return { validParameters: [], excludedParameters: [], validationErrors: ['No user'] };
@@ -193,8 +174,7 @@ export function useTwinsphereSync(userId: string | undefined) {
     sync: syncMutation.mutate,
     isSyncing: syncMutation.isPending,
     lastSyncResult,
-    validateParameters,
-  };
+    validateParameters};
 }
 
 // =====================================================
@@ -219,8 +199,7 @@ export function useTwinsphereInsights(
     insights: insights || [],
     isLoading,
     refetch,
-    hasInsights: (insights?.length ?? 0) > 0,
-  };
+    hasInsights: (insights?.length ?? 0) > 0};
 }
 
 // =====================================================
@@ -243,8 +222,7 @@ export function useLongitudinalState(userId: string | undefined) {
     isLoading,
     refetch,
     hasLongitudinalData: state !== null,
-    maturityLevel: state?.baselineMaturity ?? 0,
-  };
+    maturityLevel: state?.baselineMaturity ?? 0};
 }
 
 // =====================================================
@@ -258,8 +236,7 @@ export function useTwinsphereAudit(userId: string | undefined) {
       if (!userId) return [];
       return getPatientAuditSummaries(userId);
     },
-    enabled: !!userId,
-  });
+    enabled: !!userId});
   
   const { data: statistics, isLoading: loadingStats } = useQuery({
     queryKey: ['twinsphere-audit-stats', userId],
@@ -267,14 +244,12 @@ export function useTwinsphereAudit(userId: string | undefined) {
       if (!userId) return null;
       return getAuditStatistics(userId);
     },
-    enabled: !!userId,
-  });
+    enabled: !!userId});
   
   return {
     summaries: summaries || [],
     statistics,
-    isLoading: loadingSummaries || loadingStats,
-  };
+    isLoading: loadingSummaries || loadingStats};
 }
 
 // =====================================================
@@ -319,6 +294,5 @@ export function useTwinsphereIntegration(userId: string | undefined) {
     
     // Audit
     auditSummaries: audit.summaries,
-    auditStats: audit.statistics,
-  };
+    auditStats: audit.statistics};
 }

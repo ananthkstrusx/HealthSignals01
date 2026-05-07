@@ -29,8 +29,7 @@ const ForgotPassword: React.FC = () => {
       toast({
         title: 'Invalid Email',
         description: validation.error.errors[0].message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
     
@@ -39,8 +38,7 @@ const ForgotPassword: React.FC = () => {
     try {
       // Use Supabase's built-in password reset
       const { error } = await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
-        redirectTo: `${window.location.origin}/reset-password`,
-      });
+        redirectTo: `${window.location.origin}/reset-password`});
 
       if (error) {
         throw error;
@@ -49,8 +47,7 @@ const ForgotPassword: React.FC = () => {
       setEmailSent(true);
       toast({
         title: 'Email Sent',
-        description: 'Check your inbox for the password reset link',
-      });
+        description: 'Check your inbox for the password reset link'});
     } catch (error: any) {
       console.error('Password reset error:', error);
       
@@ -63,8 +60,7 @@ const ForgotPassword: React.FC = () => {
       toast({
         title: 'Error',
         description: errorMessage,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setIsSubmitting(false);
     }

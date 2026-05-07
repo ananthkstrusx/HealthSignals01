@@ -179,8 +179,7 @@ const AadharCardScanner: React.FC<AadharCardScannerProps> = ({
       // Set OCR parameters for better accuracy with Aadhar cards
       await worker.setParameters({
         tessedit_char_whitelist: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789./,-: ',
-        tessedit_pageseg_mode: Tesseract.PSM.AUTO,
-      });
+        tessedit_pageseg_mode: Tesseract.PSM.AUTO});
 
       const { data: { text } } = await worker.recognize(imageData);
       await worker.terminate();
@@ -221,8 +220,7 @@ const AadharCardScanner: React.FC<AadharCardScannerProps> = ({
       gender: /(?:Gender|Sex|लिंग)\s*:?\s*(Male|Female|Other|M|F|O|पुरुष|महिला|अन्य)/gi,
       
       // Name patterns (usually appears after specific keywords)
-      name: /(?:Name|नाम)\s*:?\s*([A-Za-z\s]{2,50})/gi,
-    };
+      name: /(?:Name|नाम)\s*:?\s*([A-Za-z\s]{2,50})/gi};
 
     // Extract Aadhar number
     let aadharNumber = '';

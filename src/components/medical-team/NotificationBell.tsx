@@ -6,8 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import {
   Popover,
   PopoverContent,
-  PopoverTrigger,
-} from '@/components/ui/popover';
+  PopoverTrigger} from '@/components/ui/popover';
 import {
   getMedicalTeamNotifications,
   markNotificationAsRead,

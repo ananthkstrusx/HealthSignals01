@@ -68,8 +68,7 @@ export function computePercentile(
       metric,
       value,
       percentile: Math.max(0, Math.min(100, interpolatePercentile(value, dist))),
-      method: 'interpolation',
-    };
+      method: 'interpolation'};
   }
 
   // Fallback: z-score → CDF
@@ -79,8 +78,7 @@ export function computePercentile(
       metric,
       value,
       percentile: Math.max(0, Math.min(100, normalCdf(z) * 100)),
-      method: 'z_score',
-    };
+      method: 'z_score'};
   }
 
   // No distribution data — return 50th percentile (neutral)

@@ -41,8 +41,7 @@ export const useNurseShiftHandovers = () => {
       toast({
         title: 'Error',
         description: 'Failed to load shift handovers',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }
@@ -53,8 +52,7 @@ export const useNurseShiftHandovers = () => {
       toast({
         title: 'Error',
         description: 'You must be logged in to submit a handover',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return null;
     }
 
@@ -79,8 +77,7 @@ export const useNurseShiftHandovers = () => {
         .insert({
           ...handover,
           handed_over_by: user.id,
-          handed_over_by_name: handoverByName,
-        })
+          handed_over_by_name: handoverByName})
         .select()
         .maybeSingle();
 
@@ -91,8 +88,7 @@ export const useNurseShiftHandovers = () => {
 
       toast({
         title: 'Success',
-        description: 'Shift handover submitted successfully',
-      });
+        description: 'Shift handover submitted successfully'});
 
       await fetchHandovers();
       return data;
@@ -101,8 +97,7 @@ export const useNurseShiftHandovers = () => {
       toast({
         title: 'Error',
         description: error.message || 'Failed to submit shift handover',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return null;
     }
   };
@@ -156,6 +151,5 @@ export const useNurseShiftHandovers = () => {
     loading,
     addHandover,
     getNurseList,
-    refetch: fetchHandovers,
-  };
+    refetch: fetchHandovers};
 };

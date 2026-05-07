@@ -14,8 +14,7 @@ import {
   CalibrationMode,
   CalibrationState,
   getCalibrationModeLabel,
-  getCalibrationModeBadgeClass,
-} from '@/services/acuvital/populationBaselineFallback';
+  getCalibrationModeBadgeClass} from '@/services/acuvital/populationBaselineFallback';
 
 interface CalibrationModeBadgeProps {
   mode: CalibrationMode;

@@ -34,32 +34,28 @@ const getMaturityConfig = (state: MaturityState) => {
         color: 'text-emerald-600 dark:text-emerald-400',
         bgColor: 'bg-emerald-500/10',
         borderColor: 'border-emerald-500/30',
-        description: 'Context depth is mature',
-      };
+        description: 'Context depth is mature'};
     case 'building':
       return {
         label: 'Building',
         color: 'text-blue-600 dark:text-blue-400',
         bgColor: 'bg-blue-500/10',
         borderColor: 'border-blue-500/30',
-        description: 'Context accumulating steadily',
-      };
+        description: 'Context accumulating steadily'};
     case 'accumulating':
       return {
         label: 'Accumulating',
         color: 'text-amber-600 dark:text-amber-400',
         bgColor: 'bg-amber-500/10',
         borderColor: 'border-amber-500/30',
-        description: 'Early data accumulation',
-      };
+        description: 'Early data accumulation'};
     default:
       return {
         label: 'Initializing',
         color: 'text-muted-foreground',
         bgColor: 'bg-muted/30',
         borderColor: 'border-muted',
-        description: 'Awaiting initial observations',
-      };
+        description: 'Awaiting initial observations'};
   }
 };
 
@@ -80,8 +76,7 @@ export const TwinSphereMaturityPanel = ({
   timeCoverage = 'moderate',
   consistency = 'strong',
   stability = 'moderate',
-  className,
-}: TwinSphereMaturityPanelProps) => {
+  className}: TwinSphereMaturityPanelProps) => {
   const config = getMaturityConfig(maturityState);
 
   const factors: ContributingFactor[] = [

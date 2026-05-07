@@ -102,8 +102,7 @@ export async function fetchDevices(filters?: {
 }): Promise<MonitoringDevice[]> {
   const { data } = await supabase.functions.invoke('monitoring-devices', {
     body: {},
-    method: 'GET',
-  });
+    method: 'GET'});
   
   // For GET requests, use direct query
   let query = supabase
@@ -122,8 +121,7 @@ export async function fetchDevices(filters?: {
 
 export async function registerDevice(device: Partial<MonitoringDevice>): Promise<MonitoringDevice> {
   const { data, error } = await supabase.functions.invoke('monitoring-devices', {
-    body: device,
-  });
+    body: device});
   if (error) throw error;
   return data.device;
 }
@@ -131,8 +129,7 @@ export async function registerDevice(device: Partial<MonitoringDevice>): Promise
 export async function updateDevice(id: string, updates: Partial<MonitoringDevice>): Promise<MonitoringDevice> {
   const { data, error } = await supabase.functions.invoke('monitoring-devices', {
     body: { id, ...updates },
-    method: 'PATCH',
-  });
+    method: 'PATCH'});
   if (error) throw error;
   return data.device;
 }
@@ -163,8 +160,7 @@ export async function fetchObservations(filters: {
 
 export async function ingestObservation(observation: Partial<DeviceObservation>): Promise<DeviceObservation> {
   const { data, error } = await supabase.functions.invoke('monitoring-observations', {
-    body: observation,
-  });
+    body: observation});
   if (error) throw error;
   return data.observation;
 }
@@ -202,8 +198,7 @@ export async function fetchValidations(filters: {
 
 export async function createValidation(validation: Partial<ValidationRecord>): Promise<ValidationRecord> {
   const { data, error } = await supabase.functions.invoke('monitoring-validations', {
-    body: validation,
-  });
+    body: validation});
   if (error) throw error;
   return data.validation;
 }
@@ -217,8 +212,7 @@ export async function submitClinicianEvent(event: {
   quality_issue_type?: string;
 }): Promise<ClinicianEvent> {
   const { data, error } = await supabase.functions.invoke('monitoring-events', {
-    body: event,
-  });
+    body: event});
   if (error) throw error;
   return data.event;
 }
@@ -272,8 +266,7 @@ export async function updateThreshold(id: string, updates: Partial<ValidationThr
 export function computeBlandAltmanStats(validations: ValidationRecord[]): BlandAltmanStats {
   const pairs = validations.map(v => ({
     device_value: v.device_value,
-    screening_value: v.screening_value,
-  }));
+    screening_value: v.screening_value}));
 
   const differences = pairs.map(p => p.device_value - p.screening_value);
   const meanDiff = differences.reduce((a, b) => a + b, 0) / differences.length;
@@ -307,6 +300,5 @@ export function computeBlandAltmanStats(validations: ValidationRecord[]): BlandA
     lower_loa: meanDiff - 1.96 * stdDiff,
     correlation_coefficient: correlation,
     n_pairs: pairs.length,
-    mean_absolute_error: differences.reduce((a, d) => a + Math.abs(d), 0) / differences.length,
-  };
+    mean_absolute_error: differences.reduce((a, d) => a + Math.abs(d), 0) / differences.length};
 }

@@ -46,8 +46,7 @@ export const CsvImport: React.FC<CsvImportProps> = ({ onUsersImported }) => {
           setCsvData(validRows);
           toast({
             title: 'CSV Parsed',
-            description: `Found ${validRows.length} valid records in CSV file.`,
-          });
+            description: `Found ${validRows.length} valid records in CSV file.`});
         },
         error: (error) => {
           toast({
@@ -139,8 +138,7 @@ export const CsvImport: React.FC<CsvImportProps> = ({ onUsersImported }) => {
       
       toast({
         title: 'Import Complete',
-        description: `Successfully imported ${successCount} users with ${errorCount} errors.`,
-      });
+        description: `Successfully imported ${successCount} users with ${errorCount} errors.`});
       
       onUsersImported(); // Refresh the user list
       setCsvData([]); // Clear CSV data

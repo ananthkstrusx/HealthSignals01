@@ -1,8 +1,12 @@
+// @deprecated UnifiedCameraProvider migration
 import { useRef, useState, useCallback, useEffect } from 'react';
 import { useMobileDetection } from './useMobileDetection';
 import { Camera } from '@capacitor/camera';
+import { useUnifiedCamera } from '@/camera/useUnifiedCamera';
 
 export const useAndroidCamera = () => {
+  const { acquireCameraStream } = useUnifiedCamera();
+
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -104,7 +108,7 @@ export const useAndroidCamera = () => {
       console.log('📱 Using Android camera constraints:', constraints);
 
       // Try to get camera stream with Android-specific handling
-      const stream = await navigator.mediaDevices.getUserMedia(constraints);
+      const stream = await acquireCameraStream(constraints);
       
       streamRef.current = stream;
       

@@ -57,8 +57,7 @@ const SyntheticDataTraining: React.FC = () => {
     
     toast({
       title: "Generating Synthetic Data",
-      description: "Creating diverse multimodal neuropsychiatric datasets...",
-    });
+      description: "Creating diverse multimodal neuropsychiatric datasets..."});
 
     // Simulate data generation progress
     const interval = setInterval(() => {
@@ -68,8 +67,7 @@ const SyntheticDataTraining: React.FC = () => {
           setIsGenerating(false);
           toast({
             title: "Data Generation Complete",
-            description: "Successfully generated 2,500 new synthetic samples",
-          });
+            description: "Successfully generated 2,500 new synthetic samples"});
           return 100;
         }
         return prev + 10;
@@ -83,8 +81,7 @@ const SyntheticDataTraining: React.FC = () => {
     
     toast({
       title: "Training Started",
-      description: "Training PyTorch models on multimodal data...",
-    });
+      description: "Training PyTorch models on multimodal data..."});
 
     // Simulate training progress
     const interval = setInterval(() => {
@@ -104,8 +101,7 @@ const SyntheticDataTraining: React.FC = () => {
           
           toast({
             title: "Training Complete",
-            description: "Model achieved 93.2% accuracy with excellent fairness metrics",
-          });
+            description: "Model achieved 93.2% accuracy with excellent fairness metrics"});
           return 100;
         }
         return prev + 2;

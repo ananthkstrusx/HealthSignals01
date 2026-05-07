@@ -121,8 +121,7 @@ export async function validateLicense(forceRefresh = false): Promise<LicenseVali
       result = {
         ...DEFAULT_DEV_LICENSE,
         organizationId: 'dev',
-        expiresAt: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString(),
-      } as LicenseValidationResult;
+        expiresAt: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString()} as LicenseValidationResult;
     } else {
       result = {
         valid: false,
@@ -136,8 +135,7 @@ export async function validateLicense(forceRefresh = false): Promise<LicenseVali
         daysRemaining: 0,
         inGracePeriod: false,
         errors: ['License validation failed: ' + String(error)],
-        warnings: [],
-      };
+        warnings: []};
     }
   }
   
@@ -184,16 +182,13 @@ export async function getEffectiveConfig(): Promise<DeploymentConfig> {
       localFusionEngine: mode === 'offline' || mode === 'hybrid',
       localLLM: mode === 'offline' || mode === 'hybrid',
       localStorage: true,
-      syncWhenOnline: mode === 'hybrid',
-    },
+      syncWhenOnline: mode === 'hybrid'},
     licenseInfo: {
       type: validation.licenseType,
       validUntil: validation.expiresAt,
-      enabledModules: validation.enabledModules,
-    },
+      enabledModules: validation.enabledModules},
     organizationId: validation.organizationId,
-    organizationName: validation.organizationName,
-  };
+    organizationName: validation.organizationName};
 }
 
 /**
@@ -214,8 +209,7 @@ export async function enforceLicense(
   if (requiredModule && !validation.enabledModules.includes(requiredModule)) {
     await recordLicenseUsage('module_access_denied', {
       requestedModule: requiredModule,
-      enabledModules: validation.enabledModules,
-    });
+      enabledModules: validation.enabledModules});
     return { 
       allowed: false, 
       reason: `Module "${requiredModule}" is not included in your license` 
@@ -238,8 +232,7 @@ export async function recordLicenseUsage(
     await recordLocalAudit({
       eventType: 'compliance_check',
       details: { action, ...details },
-      severity: 'info',
-    });
+      severity: 'info'});
   } else {
     await recordUsage(action, details);
   }
@@ -274,8 +267,7 @@ export async function syncOfflineAuditLogs(): Promise<{
         event_details: log.details,
         device_fingerprint: log.deviceFingerprint,
         severity: log.severity,
-        created_at: log.timestamp,
-      }))
+        created_at: log.timestamp}))
     );
     
     if (error) {
@@ -317,9 +309,7 @@ export async function getLicenseStatusSummary(): Promise<{
     securityProfile: validation.securityProfile,
     quotaStatus: validation.quotaStatus ? {
       dailyPercent: Math.round((validation.quotaStatus.dailyUsed / validation.quotaStatus.dailyLimit) * 100),
-      monthlyPercent: Math.round((validation.quotaStatus.monthlyUsed / validation.quotaStatus.monthlyLimit) * 100),
-    } : undefined,
-  };
+      monthlyPercent: Math.round((validation.quotaStatus.monthlyUsed / validation.quotaStatus.monthlyLimit) * 100)} : undefined};
 }
 
 /**

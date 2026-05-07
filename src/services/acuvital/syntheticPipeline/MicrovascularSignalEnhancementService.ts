@@ -65,8 +65,7 @@ const LIGHTING_CONDITIONS = [
 const CAMERA_PROFILES = {
   low: { noiseFloor: 0.08, compressionRange: [0.3, 0.6] as const, fpsVariance: 0.15 },
   medium: { noiseFloor: 0.04, compressionRange: [0.1, 0.3] as const, fpsVariance: 0.08 },
-  high: { noiseFloor: 0.01, compressionRange: [0.0, 0.1] as const, fpsVariance: 0.03 },
-} as const;
+  high: { noiseFloor: 0.01, compressionRange: [0.0, 0.1] as const, fpsVariance: 0.03 }} as const;
 
 // ============= SERVICE =============
 
@@ -121,22 +120,18 @@ export class MicrovascularSignalEnhancementService {
             motionScenario: motion,
             cameraQuality: camera,
             noiseInjectedDb: Math.round(noiseDb * 100) / 100,
-            compressionArtifact: Math.round(compression * 100) / 100,
-          },
+            compressionArtifact: Math.round(compression * 100) / 100},
           phenotype: {
             fitzpatrick: individual.fitzpatrick,
             melaninIndex: individual.melaninIndex,
             bmi: individual.bmi,
-            age: individual.ageExact,
-          },
+            age: individual.ageExact},
           confidenceFlags: {
             signalRecoverable: estimatedOutputSNR > 3,
             phasePreserved: motionNoiseFactor < 0.25,
             temporalMicroVariationsIntact: totalNoise < 0.12,
-            estimatedOutputSNR: Math.round(estimatedOutputSNR * 100) / 100,
-          },
-          generatedAt: new Date().toISOString(),
-        });
+            estimatedOutputSNR: Math.round(estimatedOutputSNR * 100) / 100},
+          generatedAt: new Date().toISOString()});
       }
     }
     
@@ -148,8 +143,7 @@ export class MicrovascularSignalEnhancementService {
    */
   private static getFitzpatrickNoiseFactor(fitz: FitzpatrickType): number {
     const factors: Record<FitzpatrickType, number> = {
-      'I': 0.1, 'II': 0.15, 'III': 0.25, 'IV': 0.4, 'V': 0.6, 'VI': 0.8,
-    };
+      'I': 0.1, 'II': 0.15, 'III': 0.25, 'IV': 0.4, 'V': 0.6, 'VI': 0.8};
     return factors[fitz];
   }
   

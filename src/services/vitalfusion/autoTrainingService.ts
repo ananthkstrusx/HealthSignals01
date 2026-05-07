@@ -38,8 +38,7 @@ const DEFAULT_CONFIG: AutoTrainingConfig = {
   targetSpecificity: 90,
   targetConfidence: 90,
   batchSize: 5000,
-  maxIterations: 50,
-};
+  maxIterations: 50};
 
 class AutoTrainingServiceClass {
   private config: AutoTrainingConfig = DEFAULT_CONFIG;
@@ -56,8 +55,7 @@ class AutoTrainingServiceClass {
       targetsMet: false,
       phase: 'idle',
       message: 'Ready to start auto-training',
-      session: null,
-    };
+      session: null};
   }
 
   /**
@@ -86,8 +84,7 @@ class AutoTrainingServiceClass {
       targetsMet: false,
       phase: 'training',
       message: 'Starting auto-training...',
-      session: existingSession,
-    };
+      session: existingSession};
 
     this.notifyProgress();
 
@@ -109,8 +106,7 @@ class AutoTrainingServiceClass {
       ...this.state,
       isRunning: false,
       phase: 'stopped',
-      message: 'Auto-training stopped by user',
-    };
+      message: 'Auto-training stopped by user'};
     this.notifyProgress();
   }
 
@@ -250,8 +246,7 @@ class AutoTrainingServiceClass {
       accuracy: totalAcc / count,
       sensitivity: totalSens / count,
       specificity: totalSpec / count,
-      confidence: Math.min(99, confidence),
-    } : { accuracy: 0, sensitivity: 0, specificity: 0, confidence: 0 };
+      confidence: Math.min(99, confidence)} : { accuracy: 0, sensitivity: 0, specificity: 0, confidence: 0 };
   }
 
   /**

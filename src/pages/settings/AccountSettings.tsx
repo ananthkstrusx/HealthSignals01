@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { useAuth } from '@/hooks/useAuth';
 import { DataDeletionRequest } from '@/components/settings/DataDeletionRequest';
 import { DataExport } from '@/components/settings/DataExport';

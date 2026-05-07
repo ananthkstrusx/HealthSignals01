@@ -76,16 +76,13 @@ export class CompositeScoreNode implements ProcessingNode<CompositeScoreInput, C
         vascularAge,
         cognitiveHealthScore,
         electrolyteBalanceScore,
-        overallWellnessScore,
-      },
+        overallWellnessScore},
       confidence: avgConfidence,
       uncertainty: 1 - avgConfidence,
       metadata: {
         processingTimeMs,
         signalQuality: input.sqiGlobal,
-        suppressed: false,
-      },
-    };
+        suppressed: false}};
   }
 
   getRequiredInputs(): string[] {
@@ -176,8 +173,7 @@ export class CompositeScoreNode implements ProcessingNode<CompositeScoreInput, C
       value: clamp(0, 100, Math.round(score)),
       grade: this.getGrade(score),
       confidence: avgConfidence,
-      contributors,
-    };
+      contributors};
   }
 
   private computeStressRecoveryScore(input: CompositeScoreInput): CompositeScore {
@@ -246,8 +242,7 @@ export class CompositeScoreNode implements ProcessingNode<CompositeScoreInput, C
       value: clamp(0, 100, Math.round(score)),
       grade: this.getGrade(score),
       confidence: avgConfidence,
-      contributors,
-    };
+      contributors};
   }
 
   private computeVascularAge(input: CompositeScoreInput, context: NodeContext): CompositeScore {
@@ -305,8 +300,7 @@ export class CompositeScoreNode implements ProcessingNode<CompositeScoreInput, C
       value: finalAge,
       grade: delta <= -5 ? 'Excellent' : delta <= 0 ? 'Good' : delta <= 5 ? 'Fair' : delta <= 10 ? 'Poor' : 'Critical',
       confidence: avgConfidence,
-      contributors,
-    };
+      contributors};
   }
 
   private computeCognitiveHealthScore(input: CompositeScoreInput): CompositeScore {
@@ -371,8 +365,7 @@ export class CompositeScoreNode implements ProcessingNode<CompositeScoreInput, C
       value: clamp(0, 100, Math.round(score)),
       grade: this.getGrade(score),
       confidence: avgConfidence,
-      contributors,
-    };
+      contributors};
   }
 
   private computeElectrolyteBalanceScore(input: CompositeScoreInput): CompositeScore {
@@ -429,8 +422,7 @@ export class CompositeScoreNode implements ProcessingNode<CompositeScoreInput, C
       value: clamp(0, 100, Math.round(score)),
       grade: this.getGrade(score),
       confidence: avgConfidence,
-      contributors,
-    };
+      contributors};
   }
 
   private computeOverallWellness(scores: CompositeScore[]): CompositeScore {
@@ -441,8 +433,7 @@ export class CompositeScoreNode implements ProcessingNode<CompositeScoreInput, C
         value: 70,
         grade: 'Fair',
         confidence: 0.3,
-        contributors: [],
-      };
+        contributors: []};
     }
     
     // Weighted average by confidence
@@ -456,8 +447,7 @@ export class CompositeScoreNode implements ProcessingNode<CompositeScoreInput, C
       totalWeight += weight;
       contributors.push({
         feature: `composite_${index}`,
-        contribution: (score.value - 70) * weight,
-      });
+        contribution: (score.value - 70) * weight});
     });
     
     const overall = totalWeight > 0 ? weightedSum / totalWeight : 70;
@@ -467,8 +457,7 @@ export class CompositeScoreNode implements ProcessingNode<CompositeScoreInput, C
       value: clamp(0, 100, Math.round(overall)),
       grade: this.getGrade(overall),
       confidence: avgConfidence,
-      contributors,
-    };
+      contributors};
   }
 
   private getGrade(score: number): 'Excellent' | 'Good' | 'Fair' | 'Poor' | 'Critical' {

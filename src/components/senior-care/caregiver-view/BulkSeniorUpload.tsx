@@ -5,8 +5,7 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
-} from '@/components/ui/dialog';
+  DialogTrigger} from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Upload, Download, FileSpreadsheet, AlertCircle } from 'lucide-react';
@@ -50,8 +49,7 @@ export const BulkSeniorUpload: React.FC = () => {
             const seniorsData = results.data
               .map((row: any) => ({
                 email: row.email?.trim(),
-                relationshipType: row.relationshipType?.trim() || 'professional',
-              }))
+                relationshipType: row.relationshipType?.trim() || 'professional'}))
               .filter((item) => item.email); // Filter out empty rows
 
             if (seniorsData.length === 0) {
@@ -70,8 +68,7 @@ export const BulkSeniorUpload: React.FC = () => {
         },
         error: (err) => {
           setError(`Failed to parse CSV: ${err.message}`);
-        },
-      });
+        }});
     },
     [bulkAddSeniors]
   );
@@ -80,11 +77,9 @@ export const BulkSeniorUpload: React.FC = () => {
     onDrop,
     accept: {
       'text/csv': ['.csv'],
-      'application/vnd.ms-excel': ['.csv'],
-    },
+      'application/vnd.ms-excel': ['.csv']},
     maxFiles: 1,
-    disabled: uploading,
-  });
+    disabled: uploading});
 
   const downloadTemplate = () => {
     const csvContent = 'email,relationshipType\nsenior1@example.com,professional\nsenior2@example.com,family';

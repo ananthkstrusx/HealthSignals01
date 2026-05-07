@@ -1,3 +1,4 @@
+// @deprecated UnifiedCameraProvider migration
 import React, { useState, useRef } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -6,6 +7,7 @@ import { VideoIcon, Mic, Activity, Eye, Play, Square, Upload, CheckCircle } from
 import { MultimodalFileUpload } from '@/components/asd/MultimodalFileUpload';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
+import { useUnifiedCamera } from '@/camera/useUnifiedCamera';
 
 interface MultimodalCaptureProps {
   sessionId: string | null;
@@ -18,6 +20,8 @@ const MultimodalCapture: React.FC<MultimodalCaptureProps> = ({
   onCaptureCompleted,
   disabled = false
 }) => {
+  const { acquireCameraStream } = useUnifiedCamera();
+
   const [isRecording, setIsRecording] = useState(false);
   const [recordingType, setRecordingType] = useState<'video' | 'audio' | null>(null);
   const [capturedFiles, setCapturedFiles] = useState<{ audio?: File; video?: File; gaze?: File }>({});
@@ -28,7 +32,7 @@ const MultimodalCapture: React.FC<MultimodalCaptureProps> = ({
 
   const startVideoRecording = async () => {
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ 
+      const stream = await acquireCameraStream({ 
         video: { 
           width: { ideal: 1280 }, 
           height: { ideal: 720 },
@@ -77,7 +81,7 @@ const MultimodalCapture: React.FC<MultimodalCaptureProps> = ({
 
   const startAudioRecording = async () => {
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const stream = await acquireCameraStream({ audio: true });
       streamRef.current = stream;
       
       const mediaRecorder = new MediaRecorder(stream, {

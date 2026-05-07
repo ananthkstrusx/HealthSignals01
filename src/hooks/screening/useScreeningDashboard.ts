@@ -61,8 +61,7 @@ export function useScreeningDashboard(filters?: DashboardFilters) {
     criticalAlerts: 0,
     highAlerts: 0,
     mediumAlerts: 0,
-    avgConfidence: 0,
-  });
+    avgConfidence: 0});
   const [loading, setLoading] = useState(true);
   const { toast } = useToast();
 
@@ -97,8 +96,7 @@ export function useScreeningDashboard(filters?: DashboardFilters) {
         daclContext: (d.dacl_context as Record<string, any>) ?? {},
         status: d.status,
         suppressed: d.suppressed ?? false,
-        createdAt: d.created_at ?? '',
-      }));
+        createdAt: d.created_at ?? ''}));
 
       setAlerts(mapped);
     } catch (e) {
@@ -132,8 +130,7 @@ export function useScreeningDashboard(filters?: DashboardFilters) {
         finalReason: d.final_reason,
         actionRecommendation: d.action_recommendation,
         daclContext: (d.dacl_context as Record<string, any>) ?? {},
-        createdAt: d.created_at ?? '',
-      }));
+        createdAt: d.created_at ?? ''}));
 
       setResults(mapped);
 
@@ -148,8 +145,7 @@ export function useScreeningDashboard(filters?: DashboardFilters) {
         criticalAlerts: alerts.filter(a => a.priority === 'critical').length,
         highAlerts: alerts.filter(a => a.priority === 'high').length,
         mediumAlerts: alerts.filter(a => a.priority === 'elevated').length,
-        avgConfidence: avgConf,
-      });
+        avgConfidence: avgConf});
     } catch (e) {
       console.warn('Dashboard: Failed to fetch results:', e);
     }
@@ -197,8 +193,7 @@ export function useScreeningDashboard(filters?: DashboardFilters) {
       .on('postgres_changes', {
         event: 'INSERT',
         schema: 'public',
-        table: 'screening_alerts',
-      }, (payload) => {
+        table: 'screening_alerts'}, (payload) => {
         const d = payload.new as any;
         if (d.suppressed) return;
 
@@ -214,8 +209,7 @@ export function useScreeningDashboard(filters?: DashboardFilters) {
           daclContext: d.dacl_context ?? {},
           status: d.status,
           suppressed: false,
-          createdAt: d.created_at ?? '',
-        };
+          createdAt: d.created_at ?? ''};
 
         setAlerts(prev => [newAlert, ...prev]);
 
@@ -223,8 +217,7 @@ export function useScreeningDashboard(filters?: DashboardFilters) {
           toast({
             title: `🚨 ${d.priority.toUpperCase()} Alert`,
             description: d.message?.slice(0, 100),
-            variant: 'destructive',
-          });
+            variant: 'destructive'});
         }
       })
       .subscribe();
@@ -239,6 +232,5 @@ export function useScreeningDashboard(filters?: DashboardFilters) {
     loading,
     dismissAlert,
     markViewed,
-    refetch: () => Promise.all([fetchAlerts(), fetchResults()]),
-  };
+    refetch: () => Promise.all([fetchAlerts(), fetchResults()])};
 }

@@ -35,8 +35,7 @@ export function MedicationDialog({
   onOpenChange,
   admissionId,
   userId,
-  onSuccess,
-}: MedicationDialogProps) {
+  onSuccess}: MedicationDialogProps) {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -53,8 +52,7 @@ export function MedicationDialog({
   }>({
     dose: '',
     route: '',
-    notes: '',
-  });
+    notes: ''});
 
   // Load upcoming medications
   useEffect(() => {
@@ -106,8 +104,7 @@ export function MedicationDialog({
       toast({
         title: 'No Medications Selected',
         description: 'Please select scheduled medications or add a PRN medication.',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -120,8 +117,7 @@ export function MedicationDialog({
           await updateMedicationAdministration(medId, {
             status: 'given',
             administered_time: new Date().toISOString(),
-            administered_by: userId,
-          });
+            administered_by: userId});
 
           // Log action
           await logAction({
@@ -133,8 +129,7 @@ export function MedicationDialog({
             priority: 'normal',
             status: 'completed',
             performed_by: userId,
-            medication_id: med.medication_id,
-          });
+            medication_id: med.medication_id});
         }
       }
 
@@ -152,14 +147,12 @@ export function MedicationDialog({
           medication_id: prnMed.medication.id,
           medication_dose: prnMed.dose,
           medication_route: prnMed.route,
-          notes: prnMed.notes,
-        });
+          notes: prnMed.notes});
       }
 
       toast({
         title: 'Medications Administered',
-        description: 'Medication administration has been recorded.',
-      });
+        description: 'Medication administration has been recorded.'});
 
       onOpenChange(false);
       onSuccess?.();
@@ -174,8 +167,7 @@ export function MedicationDialog({
       toast({
         title: 'Error',
         description: 'Failed to record medication administration.',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setIsSubmitting(false);
     }
@@ -268,8 +260,7 @@ export function MedicationDialog({
                           setPrnMed(prev => ({
                             ...prev,
                             medication: med,
-                            route: med.route,
-                          }));
+                            route: med.route}));
                           setSearchQuery('');
                           setSearchResults([]);
                         }}

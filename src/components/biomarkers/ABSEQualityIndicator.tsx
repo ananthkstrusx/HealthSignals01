@@ -5,7 +5,7 @@
  * Shows confidence, stability, coherence, and environment scores.
  */
 
-import React from 'react';
+import React, { memo } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
@@ -14,8 +14,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
-  TooltipTrigger,
-} from '@/components/ui/tooltip';
+  TooltipTrigger} from '@/components/ui/tooltip';
 import {
   Shield,
   Activity,
@@ -24,8 +23,7 @@ import {
   TrendingUp,
   AlertTriangle,
   CheckCircle2,
-  Info,
-} from 'lucide-react';
+  Info} from 'lucide-react';
 import type { StabilizedBiomarkerOutput } from '@/hooks/biomarkers/useABSE';
 
 interface ABSEQualityIndicatorProps {
@@ -37,8 +35,7 @@ interface ABSEQualityIndicatorProps {
 export const ABSEQualityIndicator: React.FC<ABSEQualityIndicatorProps> = ({
   result,
   showDetailed = false,
-  className = '',
-}) => {
+  className = ''}) => {
   if (!result) {
     return (
       <div className={`text-center text-muted-foreground p-4 ${className}`}>
@@ -79,8 +76,7 @@ export const ABSEQualityIndicator: React.FC<ABSEQualityIndicatorProps> = ({
     label,
     value,
     icon: Icon,
-    tooltip,
-  }: {
+    tooltip}: {
     label: string;
     value: number;
     icon: React.ElementType;
@@ -103,8 +99,7 @@ export const ABSEQualityIndicator: React.FC<ABSEQualityIndicatorProps> = ({
               value={value * 100}
               className="h-1.5"
               style={{
-                '--progress-foreground': getScoreProgressColor(value),
-              } as React.CSSProperties}
+                '--progress-foreground': getScoreProgressColor(value)} as React.CSSProperties}
             />
           </div>
         </TooltipTrigger>

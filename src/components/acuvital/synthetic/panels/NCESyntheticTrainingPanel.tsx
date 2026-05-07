@@ -21,12 +21,10 @@ import {
   Zap,
   BarChart3,
   Clock,
-  Loader2,
-} from 'lucide-react';
+  Loader2} from 'lucide-react';
 import {
   generateNCESyntheticBatch,
-  computeBatchValidation,
-} from '@/services/vitalfusion/governed/nceEEGSyntheticEngine';
+  computeBatchValidation} from '@/services/vitalfusion/governed/nceEEGSyntheticEngine';
 import type { SyntheticIndividual } from '@/types/syntheticPipelineTypes';
 import type { NCESyntheticRecord } from '@/types/syntheticPipelineTypes';
 
@@ -55,8 +53,7 @@ export function NCESyntheticTrainingPanel({
   loadPopulationBatch,
   saveNCEBatch,
   getNCEBatchCount,
-  loadNCEBatch,
-}: NCESyntheticTrainingPanelProps) {
+  loadNCEBatch}: NCESyntheticTrainingPanelProps) {
   const [progress, setProgress] = useState(0);
   const [recordsGenerated, setRecordsGenerated] = useState(0);
   const [status, setStatus] = useState<'idle' | 'generating' | 'validating' | 'complete' | 'error'>('idle');

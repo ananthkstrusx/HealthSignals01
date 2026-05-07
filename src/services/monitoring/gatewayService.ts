@@ -39,8 +39,7 @@ export async function fetchDeviceStatus(deviceId: string): Promise<DeviceStatus 
     serialNumber: data.serial_number || '',
     status: (data.status as DeviceStatus['status']) || 'offline',
     lastSeen: data.last_seen,
-    signalQuality: data.status === 'online' ? 85 : 0,
-  };
+    signalQuality: data.status === 'online' ? 85 : 0};
 }
 
 export async function fetchPatientRealtime(patientId: string): Promise<PatientVital[]> {
@@ -67,8 +66,7 @@ export async function fetchPatientRealtime(patientId: string): Promise<PatientVi
       value: obs.value ?? 0,
       unit: obs.unit || '',
       timestamp: obs.device_timestamp || '',
-      confidence: obs.device_confidence ?? undefined,
-    }));
+      confidence: obs.device_confidence ?? undefined}));
 }
 
 export async function fetchPatientTimeseries(
@@ -92,6 +90,5 @@ export async function fetchPatientTimeseries(
     value: obs.value ?? 0,
     unit: obs.unit || '',
     timestamp: obs.device_timestamp || '',
-    confidence: obs.device_confidence ?? undefined,
-  }));
+    confidence: obs.device_confidence ?? undefined}));
 }

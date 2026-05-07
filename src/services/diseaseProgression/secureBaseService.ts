@@ -28,8 +28,7 @@ export class SecureBaseService {
       // Create the update payload with proper structure for database
       const updatePayload: any = {
         user_id: userId,
-        updated_at: new Date().toISOString(),
-      };
+        updated_at: new Date().toISOString()};
 
       // For each disease type in updates, set both JSON column and individual columns
       Object.keys(updates).forEach(diseaseType => {

@@ -19,8 +19,7 @@ export const MedicalTeamUserManagement: React.FC<MedicalTeamUserManagementProps>
     formData,
     updateFormData,
     handleCreateUser,
-    loading,
-  } = useUserManagement();
+    loading} = useUserManagement();
 
   return (
     <div className="space-y-6">

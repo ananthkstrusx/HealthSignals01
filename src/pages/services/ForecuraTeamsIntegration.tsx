@@ -138,8 +138,7 @@ const ForecuraTeamsIntegration: React.FC = () => {
             </CardContent>
           </Card>
         </div>
-      ),
-    },
+      )},
     ...(isProvider
       ? [
           {
@@ -148,8 +147,7 @@ const ForecuraTeamsIntegration: React.FC = () => {
             description: 'Generate and manage appointment slots',
             icon: Calendar,
             badge: 'Provider',
-            content: <ProviderAvailabilityCalendar />,
-          },
+            content: <ProviderAvailabilityCalendar />},
         ]
       : [
           {
@@ -158,16 +156,14 @@ const ForecuraTeamsIntegration: React.FC = () => {
             description: 'Browse available slots and book consultations',
             icon: Calendar,
             badge: 'Patient',
-            content: <PatientAvailabilityBrowser />,
-          },
+            content: <PatientAvailabilityBrowser />},
         ]),
     {
       id: 'teams',
       title: 'Teams Settings',
       description: 'Configure Microsoft Teams integration',
       icon: Settings,
-      content: <TeamsIntegration />,
-    },
+      content: <TeamsIntegration />},
   ];
 
   const handleTileClick = (tileId: string) => {

@@ -54,8 +54,7 @@ export function LLMReportsPanel({ patientId, isClinician = false }: LLMReportsPa
       if (error) throw error;
       return data;
     },
-    enabled: !!patientId,
-  });
+    enabled: !!patientId});
 
   const generateMutation = useMutation({
     mutationFn: async () => {
@@ -63,17 +62,14 @@ export function LLMReportsPanel({ patientId, isClinician = false }: LLMReportsPa
         body: {
           action: "generate_report",
           patient_id: patientId,
-          report_type: selectedType,
-        },
-      });
+          report_type: selectedType}});
       if (error) throw error;
       return data;
     },
     onSuccess: (data) => {
       toast({
         title: "Report Generated",
-        description: "AI health report is ready.",
-      });
+        description: "AI health report is ready."});
       queryClient.invalidateQueries({ queryKey: ["twinsphere-reports", patientId] });
       setViewingReport(data.report);
     },
@@ -81,18 +77,15 @@ export function LLMReportsPanel({ patientId, isClinician = false }: LLMReportsPa
       toast({
         title: "Generation Failed",
         description: error.message,
-        variant: "destructive",
-      });
-    },
-  });
+        variant: "destructive"});
+    }});
 
   const getReportTypeBadge = (type: string) => {
     const colors: Record<string, string> = {
       daily_summary: 'bg-blue-500/10 text-blue-500',
       weekly_trend: 'bg-purple-500/10 text-purple-500',
       risk_alert: 'bg-red-500/10 text-red-500',
-      intervention_recommendation: 'bg-green-500/10 text-green-500',
-    };
+      intervention_recommendation: 'bg-green-500/10 text-green-500'};
     return colors[type] || 'bg-gray-500/10 text-gray-500';
   };
 

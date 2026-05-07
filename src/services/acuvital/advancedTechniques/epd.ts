@@ -45,19 +45,15 @@ export async function computeEPD(input: TechniqueInput): Promise<EPDResult> {
           confidenceAdjustment: 0,
           ebraAmplification: 0,
           scanGateWeight: 1,
-          riskBandInfluence: {},
-        },
+          riskBandInfluence: {}},
         metadata: {
           computedAt: new Date(),
           inputsUsed: [],
           version: VERSION,
-          computeTimeMs: performance.now() - startTime,
-        },
+          computeTimeMs: performance.now() - startTime},
         internal: {
           decouplingScore: 0.6,
-          artifactSuppressionFlag: false,
-        },
-      };
+          artifactSuppressionFlag: false}};
     }
 
     inputsUsed.push('exposureMetadata');
@@ -100,13 +96,10 @@ export async function computeEPD(input: TechniqueInput): Promise<EPDResult> {
         computedAt: new Date(),
         inputsUsed,
         version: VERSION,
-        computeTimeMs,
-      },
+        computeTimeMs},
       internal: {
         decouplingScore,
-        artifactSuppressionFlag,
-      },
-    };
+        artifactSuppressionFlag}};
   } catch (error) {
     console.error('[EPD] Computation error:', error);
     return createFailedResult('EPD', error instanceof Error ? error.message : 'Unknown error') as EPDResult;

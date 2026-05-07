@@ -14,8 +14,7 @@ interface ForecuraAvatarPresentationProps {
 
 export const ForecuraAvatarPresentation: React.FC<ForecuraAvatarPresentationProps> = ({
   avatarId,
-  biomarkerReadingId,
-}) => {
+  biomarkerReadingId}) => {
   const { isLoading, currentSession, generateBiomarkerSummary, generateSpeech, avatarProfile } = useForecuraAvatar();
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isMuted, setIsMuted] = useState(false);

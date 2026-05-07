@@ -16,8 +16,7 @@ export function evaluatePhysioTraceAlignment(
   const base: Omit<ChecklistItem, 'status' | 'explanation'> = {
     dimension: 'PhysioTrace Trajectory Alignment',
     timestamp: ts,
-    agentVersion: AGENT_VERSION,
-  };
+    agentVersion: AGENT_VERSION};
 
   // Load thresholds from DB
   const thresholds = coefficientLoaderService.getTrajectoryThresholds();
@@ -37,8 +36,7 @@ export function evaluatePhysioTraceAlignment(
     return {
       ...base,
       status: 'validated',
-      explanation: 'No PhysioTrace trajectory data available; alignment check bypassed. Longitudinal data will improve this dimension.',
-    };
+      explanation: 'No PhysioTrace trajectory data available; alignment check bypassed. Longitudinal data will improve this dimension.'};
   }
 
   // If PhysioTrace is unstable, downgrade conservatively (IT-03)
@@ -46,8 +44,7 @@ export function evaluatePhysioTraceAlignment(
     return {
       ...base,
       status: 'reduced_confidence',
-      explanation: 'PhysioTrace reports an unstable physiological trajectory; estimation is accepted with reduced confidence pending trend stabilization.',
-    };
+      explanation: 'PhysioTrace reports an unstable physiological trajectory; estimation is accepted with reduced confidence pending trend stabilization.'};
   }
 
   const violations: string[] = [];
@@ -99,21 +96,18 @@ export function evaluatePhysioTraceAlignment(
     return {
       ...base,
       status: 'not_validated',
-      explanation: `Trajectory violation detected: ${hardViolations[0]}. This estimation cannot be confirmed against longitudinal trend.`,
-    };
+      explanation: `Trajectory violation detected: ${hardViolations[0]}. This estimation cannot be confirmed against longitudinal trend.`};
   }
 
   if (violations.length > 0) {
     return {
       ...base,
       status: 'reduced_confidence',
-      explanation: `Estimation deviates from PhysioTrace trajectory: ${violations[0]}. Accepted with reduced confidence.`,
-    };
+      explanation: `Estimation deviates from PhysioTrace trajectory: ${violations[0]}. Accepted with reduced confidence.`};
   }
 
   return {
     ...base,
     status: 'validated',
-    explanation: 'Estimation is consistent with the PhysioTrace longitudinal trajectory for all measured parameters.',
-  };
+    explanation: 'Estimation is consistent with the PhysioTrace longitudinal trajectory for all measured parameters.'};
 }

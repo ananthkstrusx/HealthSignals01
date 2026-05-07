@@ -25,8 +25,7 @@ export function useAutomatedCVDFetch(enabled: boolean) {
           
           toast({
             title: "CVD Risk Updated",
-            description: `Risk score: ${Math.round(apiResponse.risk_score)}% (${apiResponse.risk_level})`,
-          });
+            description: `Risk score: ${Math.round(apiResponse.risk_score)}% (${apiResponse.risk_level})`});
         }
       } catch (error) {
         console.error('Error in automated CVD fetch:', error);

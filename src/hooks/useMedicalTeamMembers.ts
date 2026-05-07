@@ -51,17 +51,14 @@ export const useMedicalTeamMembers = () => {
           first_name: profile.first_name,
           last_name: profile.last_name,
           full_name: fullName,
-          contact_phone: profile.contact_phone,
-        };
+          contact_phone: profile.contact_phone};
       });
 
       return members;
-    },
-  });
+    }});
 
   return {
     teamMembers: teamMembers || [],
     isLoading,
-    error,
-  };
+    error};
 };

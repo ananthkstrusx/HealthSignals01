@@ -78,8 +78,7 @@ export const AadharScanner: React.FC<AadharScannerProps> = ({ onDataExtracted, o
     try {
       toast({
         title: 'Processing Aadhar Card',
-        description: 'Extracting text using OCR...',
-      });
+        description: 'Extracting text using OCR...'});
 
       const { data: { text } } = await Tesseract.recognize(file, 'eng');
 
@@ -92,8 +91,7 @@ export const AadharScanner: React.FC<AadharScannerProps> = ({ onDataExtracted, o
         setStatus('success');
         toast({
           title: 'Aadhar Scan Successful',
-          description: 'Data extracted successfully. Please verify and edit if needed.',
-        });
+          description: 'Data extracted successfully. Please verify and edit if needed.'});
         onDataExtracted(parsedData);
       } else {
         setStatus('error');

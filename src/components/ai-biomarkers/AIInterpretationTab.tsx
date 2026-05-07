@@ -94,8 +94,7 @@ export const AIInterpretationTab: React.FC = () => {
       
       toast({
         title: "AI Insights Generated",
-        description: "Your personalized health analysis is ready",
-      });
+        description: "Your personalized health analysis is ready"});
     } catch (error) {
       console.error('Error generating insights:', error);
       toast({

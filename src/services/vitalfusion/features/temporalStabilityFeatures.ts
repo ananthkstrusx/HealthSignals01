@@ -47,8 +47,7 @@ export function extractTemporalStabilityFeatures(
     beatMorphologySimilarity,
     crossChannelAgreement,
     morphologyShiftPenalty,
-    noiseSuppressionModifier,
-  };
+    noiseSuppressionModifier};
 }
 
 function computeWindowCoherence(waveform: number[], windowSize: number): number {
@@ -266,6 +265,5 @@ function createEmptyTemporalStability(): TemporalStabilityFeatures {
     beatMorphologySimilarity: 0,
     crossChannelAgreement: 0,
     morphologyShiftPenalty: 1,
-    noiseSuppressionModifier: 0.5,
-  };
+    noiseSuppressionModifier: 0.5};
 }

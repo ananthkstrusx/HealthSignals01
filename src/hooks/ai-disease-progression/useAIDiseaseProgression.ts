@@ -53,6 +53,5 @@ export const useAIDiseaseProgression = () => {
     availableVitalSigns,
     availableBiometrics,
     hasMinimumDataForProgression: hasMinimumDataForProgression(),
-    loading: loading || dataLoading,
-  };
+    loading: loading || dataLoading};
 };

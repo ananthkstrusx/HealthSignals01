@@ -16,8 +16,7 @@ function band(value: number): BandedValue {
     value: clamped,
     low: Math.max(0, clamped * 0.9),
     high: Math.min(1, clamped * 1.1),
-    label: clamped > 0.7 ? 'High' : clamped > 0.4 ? 'Moderate' : 'Low',
-  };
+    label: clamped > 0.7 ? 'High' : clamped > 0.4 ? 'Moderate' : 'Low'};
 }
 
 /** State dimension indices: 0=cognitive_load, 1=fatigue, 2=attention, 3=emotional_stability, 4=neuro_risk, 5=seizure_risk, 6=decline_risk */
@@ -53,6 +52,5 @@ export function computeCognitiveState(zNeuro: ZVector): CognitiveState {
     emotional_stability: band(decodeStateDimension(zNeuro, 3)),
     neuro_risk: band(decodeStateDimension(zNeuro, 4, -0.1)),
     seizure_risk: band(decodeStateDimension(zNeuro, 5, -0.2)),
-    decline_risk: band(decodeStateDimension(zNeuro, 6, -0.1)),
-  };
+    decline_risk: band(decodeStateDimension(zNeuro, 6, -0.1))};
 }

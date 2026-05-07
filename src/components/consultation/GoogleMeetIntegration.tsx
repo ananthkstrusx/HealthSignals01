@@ -19,8 +19,7 @@ export const GoogleMeetIntegration: React.FC<GoogleMeetIntegrationProps> = ({
   appointmentId,
   meetingUrl,
   autoRecord = true,
-  autoTranscribe = true,
-}) => {
+  autoTranscribe = true}) => {
   const {
     meetingStatus,
     recordingEnabled,
@@ -28,8 +27,7 @@ export const GoogleMeetIntegration: React.FC<GoogleMeetIntegrationProps> = ({
     meetingStartTime,
     generateGoogleMeet,
     startMeeting,
-    endMeeting,
-  } = useGoogleMeetState(appointmentId, autoRecord, autoTranscribe);
+    endMeeting} = useGoogleMeetState(appointmentId, autoRecord, autoTranscribe);
 
   return (
     <Card>

@@ -53,8 +53,7 @@ export function makeDecision(
       priority,
       reason: `Anomaly detected: ${spikeSummary}${patternInfo} [${anomaly.temporal.type}]`,
       actionRecommendation: action,
-      anomalyOverride: true,
-    };
+      anomalyOverride: true};
   }
 
   // No anomaly — use population risk (DACL-adjusted if available)
@@ -84,8 +83,7 @@ export function makeDecision(
     priority,
     reason: `Population risk: ${effectiveRisk}${daclInfo}`,
     actionRecommendation: action,
-    anomalyOverride: false,
-  };
+    anomalyOverride: false};
 }
 
 /**
@@ -112,8 +110,7 @@ export async function makeDecisionWithAgent(
       rr: vitals?.rr ?? null,
       bpSys: vitals?.systolicBP ?? null,
       bpDia: vitals?.diastolicBP ?? null,
-      trajectoryBreached: baseDecision.priority === 'high' || baseDecision.priority === 'critical',
-    };
+      trajectoryBreached: baseDecision.priority === 'high' || baseDecision.priority === 'critical'};
 
     const agentDecision = await clinicalAgentService.evaluateRisk(context, signals);
 
@@ -122,20 +119,17 @@ export async function makeDecisionWithAgent(
       'critical': 'critical',
       'high': 'high',
       'medium': 'elevated',
-      'low': 'normal',
-    };
+      'low': 'normal'};
     const agentPriority = agentSeverityMap[agentDecision.riskLevel] || 'normal';
     const priorityRank: Record<FinalPriority, number> = {
-      'normal': 0, 'elevated': 1, 'high': 2, 'critical': 3,
-    };
+      'normal': 0, 'elevated': 1, 'high': 2, 'critical': 3};
 
     if (priorityRank[agentPriority] > priorityRank[baseDecision.priority]) {
       return {
         ...baseDecision,
         priority: agentPriority,
         reason: `${baseDecision.reason} | Agent escalation: ${agentDecision.triggers.join(', ')}`,
-        actionRecommendation: agentDecision.actions[0]?.message || baseDecision.actionRecommendation,
-      };
+        actionRecommendation: agentDecision.actions[0]?.message || baseDecision.actionRecommendation};
     }
   } catch (err) {
     console.warn('[DecisionEngine] Agent escalation failed (non-blocking):', err);

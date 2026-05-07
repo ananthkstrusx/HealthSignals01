@@ -15,8 +15,7 @@ import {
   CartesianGrid,
   Tooltip,
   ResponsiveContainer,
-  ReferenceLine,
-} from 'recharts';
+  ReferenceLine} from 'recharts';
 import { format, subDays, subMonths, subYears } from 'date-fns';
 import { TrendingUp, TrendingDown, Minus } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -48,8 +47,7 @@ export function VitalsTrendChart({
   normalRange,
   color = 'hsl(var(--united-gold))',
   period,
-  className,
-}: VitalsTrendChartProps) {
+  className}: VitalsTrendChartProps) {
   // Filter data by selected time period
   const filteredData = useMemo(() => {
     if (!data || data.length === 0) return [];
@@ -80,8 +78,7 @@ export function VitalsTrendChart({
           new Date(d.timestamp),
           period === 'week' ? 'EEE' : period === 'month' ? 'MMM d' : 'MMM d, yy'
         ),
-        displayValue: d.value,
-      }))
+        displayValue: d.value}))
       .sort((a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime());
   }, [data, period]);
 
@@ -204,8 +201,7 @@ export function VitalsTrendChart({
                   fontSize: 11,
                   backgroundColor: 'hsl(var(--background))',
                   border: '1px solid hsl(var(--border))',
-                  borderRadius: 6,
-                }}
+                  borderRadius: 6}}
                 formatter={(value: number) => [`~${metricId === 'temperature' ? value?.toFixed(1) : Math.round(value)} ${unit}`, label]}
                 labelFormatter={(labelText) => `Date: ${labelText}`}
               />

@@ -12,8 +12,7 @@ import type {
   HbA1cIntelligenceResult,
   CholesterolIntelligenceResult,
   MetabolicCompensationState,
-  MetabolicTrendResult,
-} from './metabolicTypes';
+  MetabolicTrendResult} from './metabolicTypes';
 
 export function generateMetabolicAlerts(
   glucose: GlucoseIntelligenceResult,
@@ -33,12 +32,10 @@ export function generateMetabolicAlerts(
       reasoning: 'Sharp HRV/perfusion shifts suggest a significant glycemic event.',
       triggeringBands: {
         glucoseTrend: glucose.trend,
-        variability: glucose.variability,
-      },
+        variability: glucose.variability},
       suggestedActions: ['Review recent meal timing', 'Consider nutrition review'],
       parameter: 'glucose',
-      timestamp: now,
-    });
+      timestamp: now});
   }
 
   // HbA1c risk escalation
@@ -49,12 +46,10 @@ export function generateMetabolicAlerts(
       reasoning: 'Multiple metabolic signals indicate sustained glycemic load.',
       triggeringBands: {
         hba1cRisk: hba1c.riskLevel,
-        ...(hba1c.valueBand ? { hba1cRange: hba1c.valueBand.displayRange } : {}),
-      },
+        ...(hba1c.valueBand ? { hba1cRange: hba1c.valueBand.displayRange } : {})},
       suggestedActions: ['Recommend clinical HbA1c lab test', 'Consult healthcare provider'],
       parameter: 'hba1c',
-      timestamp: now,
-    });
+      timestamp: now});
   } else if (hba1c.riskLevel === 'Prediabetic') {
     alerts.push({
       severity: 'warning',
@@ -63,8 +58,7 @@ export function generateMetabolicAlerts(
       triggeringBands: { hba1cRisk: hba1c.riskLevel },
       suggestedActions: ['Monitor glucose trends closely', 'Consider dietary adjustments'],
       parameter: 'hba1c',
-      timestamp: now,
-    });
+      timestamp: now});
   }
 
   // Lipid risk high + declining recovery
@@ -75,12 +69,10 @@ export function generateMetabolicAlerts(
       reasoning: 'Chronic fatigue, poor recovery, and low HRV pattern suggests metabolic stress.',
       triggeringBands: {
         lipidRisk: cholesterol.riskLevel,
-        ...(cholesterol.valueBand ? { cholesterolRange: cholesterol.valueBand.displayRange } : {}),
-      },
+        ...(cholesterol.valueBand ? { cholesterolRange: cholesterol.valueBand.displayRange } : {})},
       suggestedActions: ['Consider lipid panel lab test', 'Lifestyle intervention review'],
       parameter: 'cholesterol',
-      timestamp: now,
-    });
+      timestamp: now});
   }
 
   // Cross-metabolic compensation
@@ -91,12 +83,10 @@ export function generateMetabolicAlerts(
       reasoning: `Physiological signals suggest internal strain despite normal surface metrics. Contributing: ${compensation.contributingSignals.join(', ')}.`,
       triggeringBands: {
         hiddenRisk: compensation.hiddenRiskScore.displayRange,
-        riskCase: compensation.riskCase,
-      },
+        riskCase: compensation.riskCase},
       suggestedActions: ['Comprehensive metabolic panel recommended', 'Monitor recovery patterns'],
       parameter: 'cross-metabolic',
-      timestamp: now,
-    });
+      timestamp: now});
   }
 
   // Rising glucose trend sustained
@@ -108,8 +98,7 @@ export function generateMetabolicAlerts(
       triggeringBands: { glucoseDelta: trends.glucose.deltaDisplay },
       suggestedActions: ['Review dietary patterns', 'Monitor activity levels'],
       parameter: 'glucose',
-      timestamp: now,
-    });
+      timestamp: now});
   }
 
   return alerts;

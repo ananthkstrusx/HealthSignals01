@@ -71,8 +71,7 @@ const LuxEstimationPanel: React.FC<LuxEstimationPanelProps> = ({
       setCameraInitialized(true);
       toast({
         title: "Camera Ready",
-        description: "Camera initialized for ambient light estimation",
-      });
+        description: "Camera initialized for ambient light estimation"});
     } catch (error) {
       console.error('Camera initialization failed:', error);
       toast({
@@ -131,8 +130,7 @@ const LuxEstimationPanel: React.FC<LuxEstimationPanelProps> = ({
         estimatedLux: currentLux,
         averageBrightness: currentLux / 4,
         calibrationFactor: 1.0,
-        deviceInfo: { deviceModel: deviceInfo.model },
-      };
+        deviceInfo: { deviceModel: deviceInfo.model }};
 
       setLuxReading(reading);
 
@@ -144,8 +142,7 @@ const LuxEstimationPanel: React.FC<LuxEstimationPanelProps> = ({
 
       toast({
         title: "Lux Estimation Complete",
-        description: `Estimated ambient light: ${currentLux.toFixed(0)} lux (${lightQuality.quality})`,
-      });
+        description: `Estimated ambient light: ${currentLux.toFixed(0)} lux (${lightQuality.quality})`});
 
     } catch (error) {
       console.error('Lux estimation failed:', error);
@@ -195,8 +192,7 @@ const LuxEstimationPanel: React.FC<LuxEstimationPanelProps> = ({
 
       toast({
         title: "Calibration Complete",
-        description: `New calibration factor: ${result.factor.toFixed(4)}`,
-      });
+        description: `New calibration factor: ${result.factor.toFixed(4)}`});
 
       setReferenceLux('');
 

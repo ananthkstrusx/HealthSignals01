@@ -21,13 +21,11 @@ export const createPersonalizationEngine = (): PersonalizationEngine => {
         biomarker,
         goldValue: actual,
         predictedValue: predicted,
-        timestamp: new Date().toISOString(),
-      });
+        timestamp: new Date().toISOString()});
     },
     
     applyPersonalization: (userId: string, biomarker: string, value: number): number => {
       // Synchronous wrapper (actual implementation is async, but we simplify here)
       return value; // Placeholder - would need async handling in production
-    },
-  };
+    }};
 };

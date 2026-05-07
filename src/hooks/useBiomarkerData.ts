@@ -48,8 +48,7 @@ export const useBiomarkerData = () => {
           odValues: readingData.od_values || readingData.odValues || null,
           confidenceScore: readingData.confidence_score ?? readingData.confidenceScore ?? 95,
           scanDate: readingData.scan_date || new Date().toISOString(),
-          scanDuration: readingData.scan_duration ?? readingData.scanDuration ?? 60,
-        };
+          scanDuration: readingData.scan_duration ?? readingData.scanDuration ?? 60};
         result = await persistScanResultsToSupabase(userId, payload);
       } else {
         result = await persistBiomarkerResultsToSupabase(userId, readingData);

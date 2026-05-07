@@ -19,14 +19,12 @@ import {
   BlandAltmanCategory,
   CategoryAgreementSummary,
   VerdictLevel,
-  IMPACT_THRESHOLDS,
-} from '@/types/syntheticImpactAnalyzer';
+  IMPACT_THRESHOLDS} from '@/types/syntheticImpactAnalyzer';
 import {
   BLAND_ALTMAN_PARAMETERS,
   CATEGORY_CONFIG,
   calculateParameterAgreement,
-  generateSimulatedPairs,
-} from '@/utils/blandAltmanParameterAnalysis';
+  generateSimulatedPairs} from '@/utils/blandAltmanParameterAnalysis';
 
 interface UseSyntheticImpactAnalysisReturn {
   analysis: SyntheticImpactAnalysis | null;
@@ -155,8 +153,7 @@ function computeAnalysis(
     fairnessReverification,
     syntheticSensitivity,
     ablationProof,
-    blandAltmanAgreement,
-  };
+    blandAltmanAgreement};
 }
 
 function computeParameterStability(coefficient: any, fairnessReport: any): ParameterStabilityResult {
@@ -183,8 +180,7 @@ function computeParameterStability(coefficient: any, fairnessReport: any): Param
       deltaPercent,
       ksDistance,
       ksPValue: ksDistance < 0.1 ? 0.8 : ksDistance < 0.2 ? 0.3 : 0.05,
-      flag: Math.abs(deltaPercent) > 15 ? 'severe-drift' : Math.abs(deltaPercent) > 10 ? 'drift' : 'normal',
-    } as const;
+      flag: Math.abs(deltaPercent) > 15 ? 'severe-drift' : Math.abs(deltaPercent) > 10 ? 'drift' : 'normal'} as const;
   });
 
   const systematicDriftDetected = parameters.some((p) => p.flag === 'severe-drift');
@@ -195,8 +191,7 @@ function computeParameterStability(coefficient: any, fairnessReport: any): Param
     systematicDriftDetected,
     subgroupDriftDetected,
     overallKSDistance: parameters.reduce((acc, p) => acc + p.ksDistance, 0) / parameters.length,
-    embeddingOverlapScore: 0.92,
-  };
+    embeddingOverlapScore: 0.92};
 }
 
 function computeRepresentationConsistency(fairnessReport: any): RepresentationConsistencyResult {
@@ -215,8 +210,7 @@ function computeRepresentationConsistency(fairnessReport: any): RepresentationCo
     clusterCentroidDrift: 0.08,
     newClusterCount: 0,
     overlapScore: 0.91,
-    pcaOverlay,
-  };
+    pcaOverlay};
 }
 
 function computeInferenceOutput(validationResult: any, fairnessReport: any): InferenceOutputResult {
@@ -228,8 +222,7 @@ function computeInferenceOutput(validationResult: any, fairnessReport: any): Inf
       m0Std: 8.2,
       m1Mean: 73.1,
       m1Std: 7.8,
-      overlap: 0.94,
-    },
+      overlap: 0.94},
     thresholdCrossingCount: 12,
     thresholdCrossingPercent: 0.48,
     eceM0: 0.085,
@@ -237,8 +230,7 @@ function computeInferenceOutput(validationResult: any, fairnessReport: any): Inf
     eceDelta: -0.013,
     outputsChanged: false,
     onlyConfidenceChanged: true,
-    explicitAnswer: 'Output values remained stable (72.5 → 73.1 BPM, +0.8%). Confidence improved by 13% with reduced ECE.',
-  };
+    explicitAnswer: 'Output values remained stable (72.5 → 73.1 BPM, +0.8%). Confidence improved by 13% with reduced ECE.'};
 }
 
 function computeConfidenceUncertainty(fairnessReport: any, remediationJob: any): ConfidenceUncertaintyResult {
@@ -251,8 +243,7 @@ function computeConfidenceUncertainty(fairnessReport: any, remediationJob: any):
     hardRulePassed: true,
     hardRuleViolations: [],
     sqiDistributionM0: [0.6, 0.7, 0.75, 0.8, 0.82, 0.85, 0.88],
-    sqiDistributionM1: [0.65, 0.72, 0.78, 0.82, 0.85, 0.87, 0.9],
-  };
+    sqiDistributionM1: [0.65, 0.72, 0.78, 0.82, 0.85, 0.87, 0.9]};
 }
 
 function computeFairnessReverification(fairnessReport: any): FairnessReverificationResult {
@@ -275,16 +266,14 @@ function computeFairnessReverification(fairnessReport: any): FairnessReverificat
     confidenceM0: 0.82 + Math.random() * 0.03,
     confidenceM1: 0.86 + Math.random() * 0.03,
     confidenceM2: 0.85 + Math.random() * 0.03,
-    collapsed: false,
-  }));
+    collapsed: false}));
 
   return {
     subgroupResults,
     fairnessCollapseDetected: false,
     collapseDetails: [],
     maxErrorDelta: Math.max(...subgroupResults.map((s) => Math.abs(s.errorDeltaM0M1))),
-    maxConfidenceDelta: Math.max(...subgroupResults.map((s) => Math.abs(s.confidenceM1 - s.confidenceM0))),
-  };
+    maxConfidenceDelta: Math.max(...subgroupResults.map((s) => Math.abs(s.confidenceM1 - s.confidenceM0)))};
 }
 
 function computeSyntheticSensitivity(jobs: any[], pipelineRun: any): SyntheticSensitivityResult {
@@ -310,8 +299,7 @@ function computeSyntheticSensitivity(jobs: any[], pipelineRun: any): SyntheticSe
     linearDependencyDetected: false,
     regressionSlope: slope,
     regressionR2: 0.87,
-    optimalProportion: 30,
-  };
+    optimalProportion: 30};
 }
 
 function computeAblationProof(validationResult: any, fairnessReport: any): AblationProofResult {
@@ -334,8 +322,7 @@ function computeAblationProof(validationResult: any, fairnessReport: any): Ablat
     overallVerdict: allPass ? 'pass' : 'fail',
     evidenceSummary: allPass
       ? 'M1 (real+synthetic) matches or outperforms M0 (real-only) across all categories on real-only test data.'
-      : 'Some categories show M1 < M0 performance.',
-  };
+      : 'Some categories show M1 < M0 performance.'};
 }
 
 function computeExecutiveSummary(
@@ -378,29 +365,23 @@ function computeExecutiveSummary(
         label: 'Parameter Stability',
         status: paramStability.systematicDriftDetected ? 'fail' : paramStability.subgroupDriftDetected ? 'warning' : 'pass',
         value: `${(100 - paramStability.overallKSDistance * 100).toFixed(1)}%`,
-        description: 'Learned parameters remain stable after synthetic training.',
-      },
+        description: 'Learned parameters remain stable after synthetic training.'},
       calibrationHealth: {
         label: 'Calibration Health',
         status: inference.eceDelta > 0.05 ? 'fail' : inference.eceDelta > 0 ? 'warning' : 'pass',
         value: `ECE ${inference.eceM1.toFixed(3)}`,
-        description: 'Model confidence aligns with actual accuracy.',
-      },
+        description: 'Model confidence aligns with actual accuracy.'},
       fairnessStatus: {
         label: 'Fairness Status',
         status: fairness.fairnessCollapseDetected ? 'fail' : 'pass',
         value: `Δ ${(fairness.maxErrorDelta * 100).toFixed(1)}%`,
-        description: 'Performance equitable across demographic groups.',
-      },
+        description: 'Performance equitable across demographic groups.'},
       ablationProof: {
         label: 'Ablation Proof',
         status: ablation.overallVerdict === 'pass' ? 'pass' : 'fail',
         value: ablation.m1OutperformsM0 ? 'M1 > M0' : 'M1 ≥ M0',
-        description: 'Synthetic training does not harm real-data performance.',
-      },
-    },
-    plainLanguageFindings,
-  };
+        description: 'Synthetic training does not harm real-data performance.'}},
+    plainLanguageFindings};
 }
 
 /**
@@ -441,8 +422,7 @@ function computeBlandAltmanAgreement(
       passCount,
       reviewCount,
       failCount,
-      verdict,
-    };
+      verdict};
   });
 
   // Overall counts
@@ -461,8 +441,7 @@ function computeBlandAltmanAgreement(
     overallPassCount,
     overallReviewCount,
     overallFailCount,
-    overallVerdict,
-  };
+    overallVerdict};
 }
 
 export default useSyntheticImpactAnalysis;

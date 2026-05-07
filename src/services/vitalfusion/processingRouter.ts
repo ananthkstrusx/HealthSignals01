@@ -11,8 +11,7 @@ import {
   FusionResult,
   FusedState,
   StabilityData,
-  InsightMoment,
-} from './localFusionEngine';
+  InsightMoment} from './localFusionEngine';
 
 export type { FusionInput, FusionResult, FusedState, StabilityData, InsightMoment };
 
@@ -29,9 +28,7 @@ async function processServerFusion(input: FusionInput): Promise<FusionResult> {
       deviceObservations: input.deviceObservations,
       vitalfusionScreening: input.vitalfusionScreening,
       computeStabilityIndex: input.computeStabilityIndex ?? true,
-      generateInsights: input.generateInsights ?? true,
-    },
-  });
+      generateInsights: input.generateInsights ?? true}});
 
   if (error) {
     console.error('Server fusion error:', error);
@@ -45,8 +42,7 @@ async function processServerFusion(input: FusionInput): Promise<FusionResult> {
     concordanceScores: data.concordanceScores || {},
     stabilityData: data.stabilityData,
     insights: data.insights || [],
-    processingTimeMs,
-  };
+    processingTimeMs};
 }
 
 /**
@@ -109,8 +105,7 @@ export async function quickFusion(
       deviceObservations: [],
       vitalfusionScreening: { vitals },
       computeStabilityIndex: false,
-      generateInsights: false,
-    };
+      generateInsights: false};
 
     const result = await processLocalFusion(input);
     return result.fusedState;
@@ -131,6 +126,5 @@ export function isProcessingAvailable(): {
   return {
     local: true, // Local is always available
     server: isOnline,
-    recommended: useLocal ? 'local' : 'server',
-  };
+    recommended: useLocal ? 'local' : 'server'};
 }

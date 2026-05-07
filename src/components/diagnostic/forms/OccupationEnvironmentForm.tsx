@@ -9,16 +9,14 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+  SelectValue} from '@/components/ui/select';
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
+  DialogTitle} from '@/components/ui/dialog';
 import { Checkbox } from '@/components/ui/checkbox';
 import { OccupationEnvironmentEntry } from '@/hooks/useOccupationEnvironment';
 
@@ -93,8 +91,7 @@ const OccupationEnvironmentForm: React.FC<OccupationEnvironmentFormProps> = ({
     reset,
     setValue,
     watch,
-    formState: { errors },
-  } = useForm({
+    formState: { errors }} = useForm({
     defaultValues: {
       occupation_title: initialData?.occupation_title || '',
       work_environment_description: initialData?.work_environment_description || '',

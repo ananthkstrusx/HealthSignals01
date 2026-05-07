@@ -29,8 +29,7 @@ export const HR_VALIDATION_RULES = {
   aggregation_window_minutes: { min: 5, max: 15 },
   confidence_threshold: 0.7,
   // CRITICAL: Maximum HR allowed without activity context
-  max_hr_without_activity_context: 110,
-};
+  max_hr_without_activity_context: 110};
 
 // SpO2 Validation Rules per specification
 export const SPO2_VALIDATION_RULES = {
@@ -39,8 +38,7 @@ export const SPO2_VALIDATION_RULES = {
   // CRITICAL: Explicitly prohibited fallback values
   prohibited_defaults: [85, 0.85, 0, 85.0],
   confidence_threshold: 0.7,
-  unavailable_message: "SpO₂ reading unavailable due to insufficient signal quality",
-};
+  unavailable_message: "SpO₂ reading unavailable due to insufficient signal quality"};
 
 /**
  * Validate heart rate value
@@ -61,8 +59,7 @@ export function validateHeartRate(
       source: 'unavailable',
       motionContext,
       suppressionReason: 'Heart rate value is missing',
-      displayValue: null,
-    };
+      displayValue: null};
   }
 
   // Check physiological plausibility
@@ -74,8 +71,7 @@ export function validateHeartRate(
       source: 'unavailable',
       motionContext,
       suppressionReason: `Heart rate ${hr} bpm is outside valid range (${HR_VALIDATION_RULES.valid_range.min}-${HR_VALIDATION_RULES.valid_range.max})`,
-      displayValue: null,
-    };
+      displayValue: null};
   }
 
   // CRITICAL: High HR without activity context is suspect
@@ -91,8 +87,7 @@ export function validateHeartRate(
         source: 'estimated',
         motionContext,
         suppressionReason: `Heart rate ${hr} bpm is elevated without activity context`,
-        displayValue: null,
-      };
+        displayValue: null};
     }
   }
 
@@ -105,8 +100,7 @@ export function validateHeartRate(
       source: 'estimated',
       motionContext,
       suppressionReason: `Heart rate confidence (${(confidence * 100).toFixed(0)}%) is below threshold`,
-      displayValue: null,
-    };
+      displayValue: null};
   }
 
   // Valid HR
@@ -116,8 +110,7 @@ export function validateHeartRate(
     confidence,
     source: signalQuality && signalQuality > 0.7 ? 'sensor' : 'derived',
     motionContext,
-    displayValue: `${Math.round(hr)}`,
-  };
+    displayValue: `${Math.round(hr)}`};
 }
 
 /**
@@ -138,8 +131,7 @@ export function validateSpO2(
       source: 'unavailable',
       motionContext: 'unknown',
       suppressionReason: SPO2_VALIDATION_RULES.unavailable_message,
-      displayValue: null,
-    };
+      displayValue: null};
   }
 
   // CRITICAL: Check for prohibited default values (85% artifact)
@@ -152,8 +144,7 @@ export function validateSpO2(
       source: 'unavailable',
       motionContext: 'unknown',
       suppressionReason: `SpO₂ value ${spo2}% appears to be a default/artifact - ${SPO2_VALIDATION_RULES.unavailable_message}`,
-      displayValue: null,
-    };
+      displayValue: null};
   }
 
   // Check physiological plausibility
@@ -167,8 +158,7 @@ export function validateSpO2(
         source: 'unavailable',
         motionContext: 'unknown',
         suppressionReason: `SpO₂ ${spo2}% is critically low and requires verified sensor source`,
-        displayValue: null,
-      };
+        displayValue: null};
     }
     // Even with sensor, values below 88% need verification
     if (spo2 < SPO2_VALIDATION_RULES.requires_sensor_verification_below) {
@@ -190,8 +180,7 @@ export function validateSpO2(
       source: 'estimated',
       motionContext: 'unknown',
       suppressionReason: `SpO₂ confidence (${(confidence * 100).toFixed(0)}%) is below threshold`,
-      displayValue: null,
-    };
+      displayValue: null};
   }
 
   // Valid SpO2
@@ -201,8 +190,7 @@ export function validateSpO2(
     confidence,
     source: hasSensorSource ? 'sensor' : 'derived',
     motionContext: 'unknown',
-    displayValue: `${Math.round(spo2)}%`,
-  };
+    displayValue: `${Math.round(spo2)}%`};
 }
 
 /**
@@ -239,8 +227,7 @@ export function validateRestingHR(
       source: 'unavailable',
       motionContext: 'unknown',
       suppressionReason: `Resting HR requires ${HR_VALIDATION_RULES.resting_requires_minutes} minutes of low-motion data (only ${lowMotionDurationMinutes.toFixed(1)} minutes available)`,
-      displayValue: null,
-    };
+      displayValue: null};
   }
 
   // Must be in resting range
@@ -252,8 +239,7 @@ export function validateRestingHR(
       source: 'derived',
       motionContext: 'resting',
       suppressionReason: `Resting HR ${hr} bpm is outside normal resting range (${HR_VALIDATION_RULES.resting_range.min}-${HR_VALIDATION_RULES.resting_range.max})`,
-      displayValue: null,
-    };
+      displayValue: null};
   }
 
   return {
@@ -262,8 +248,7 @@ export function validateRestingHR(
     confidence: isMedianCalculation ? 0.9 : 0.7,
     source: 'derived',
     motionContext: 'resting',
-    displayValue: `${Math.round(hr)}`,
-  };
+    displayValue: `${Math.round(hr)}`};
 }
 
 /**
@@ -294,6 +279,5 @@ export function validateVitalForDisplay(
     source: 'unavailable',
     motionContext: 'unknown',
     suppressionReason: `Unknown vital type: ${vitalType}`,
-    displayValue: null,
-  };
+    displayValue: null};
 }

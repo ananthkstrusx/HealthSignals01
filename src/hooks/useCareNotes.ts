@@ -24,8 +24,7 @@ const careNoteSchema = z.object({
   category: z.enum(['observation', 'incident', 'general'], {
     errorMap: () => ({ message: "Invalid category" })
   }),
-  senior_id: z.string().uuid({ message: "Invalid patient ID" }),
-});
+  senior_id: z.string().uuid({ message: "Invalid patient ID" })});
 
 export function useCareNotes(seniorId?: string) {
   const { user } = useAuth();
@@ -88,8 +87,7 @@ export function useCareNotes(seniorId?: string) {
           author_id: user.id,
           author_name: authorName,
           note_text: noteData.note_text.trim(),
-          category: noteData.category,
-        })
+          category: noteData.category})
         .select()
         .single();
 
@@ -177,6 +175,5 @@ export function useCareNotes(seniorId?: string) {
     deleteNote: deleteNote.mutate,
     isAddingNote: addNote.isPending,
     isUpdatingNote: updateNote.isPending,
-    isDeletingNote: deleteNote.isPending,
-  };
+    isDeletingNote: deleteNote.isPending};
 }

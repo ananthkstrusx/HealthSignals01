@@ -30,8 +30,7 @@ export const useMedications = () => {
       toast({
         title: "Error",
         description: "Failed to load medications",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     } finally {
       setIsLoading(false);
     }
@@ -47,8 +46,7 @@ export const useMedications = () => {
       if (result) {
         toast({
           title: "Success",
-          description: "Medication added successfully",
-        });
+          description: "Medication added successfully"});
         
         // Refresh the medications
         await loadMedications();
@@ -61,8 +59,7 @@ export const useMedications = () => {
       toast({
         title: "Error",
         description: "Could not add medication",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return null;
     }
   };

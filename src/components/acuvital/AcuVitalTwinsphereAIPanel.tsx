@@ -30,8 +30,7 @@ import {
   Sparkles,
   Activity,
   ChevronDown,
-  ChevronUp,
-} from 'lucide-react';
+  ChevronUp} from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useTwinsphereInsights, useLongitudinalState } from '@/hooks/acuvital/useTwinsphereIntegration';
 import { useAuth } from '@/contexts/AuthContext';

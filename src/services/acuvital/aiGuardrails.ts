@@ -40,7 +40,7 @@ const PHI_PATTERNS = [
   /\b\d{9}\b/g,                        // SSN without dashes
   /\b[A-Z]{2}\d{6,8}\b/g,             // Driver's license
   /\b\d{10,16}\b/g,                    // Credit card
-  /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b/g, // Email
+  /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2}\b/g, // Email
   /\b\(\d{3}\)\s*\d{3}-\d{4}\b/g,     // Phone
   /\b\d{3}-\d{3}-\d{4}\b/g,           // Phone with dashes
 ];
@@ -58,8 +58,7 @@ export class AcuVitalAIGuardrails {
     if (viewerRole === 'org_admin') {
       return {
         allowed: false,
-        reason: 'Org Admins do not have access to AI interpretations',
-      };
+        reason: 'Org Admins do not have access to AI interpretations'};
     }
 
     // Patients can always view their own AI insights
@@ -69,8 +68,7 @@ export class AcuVitalAIGuardrails {
       if (optedOut) {
         return {
           allowed: false,
-          reason: 'You have opted out of AI interpretations',
-        };
+          reason: 'You have opted out of AI interpretations'};
       }
       return { allowed: true };
     }
@@ -87,16 +85,14 @@ export class AcuVitalAIGuardrails {
     if (error || !consent) {
       return {
         allowed: false,
-        reason: 'No active consent for this patient',
-      };
+        reason: 'No active consent for this patient'};
     }
 
     // Check expiry
     if (consent.expires_at && new Date(consent.expires_at) < new Date()) {
       return {
         allowed: false,
-        reason: 'Consent has expired',
-      };
+        reason: 'Consent has expired'};
     }
 
     // Check AI interpretation flag
@@ -105,15 +101,13 @@ export class AcuVitalAIGuardrails {
         allowed: false,
         reason: 'Patient has not granted AI interpretation access',
         consentId: consent.id,
-        allowsAIInterpretation: false,
-      };
+        allowsAIInterpretation: false};
     }
 
     return {
       allowed: true,
       consentId: consent.id,
-      allowsAIInterpretation: true,
-    };
+      allowsAIInterpretation: true};
   }
 
   /**
@@ -143,8 +137,7 @@ export class AcuVitalAIGuardrails {
 
     return {
       valid: violations.length === 0,
-      violations,
-    };
+      violations};
   }
 
   /**

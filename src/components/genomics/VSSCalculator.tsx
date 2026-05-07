@@ -143,8 +143,7 @@ export const VSSCalculator: React.FC = () => {
       
       toast({
         title: "VSS Calculation Complete",
-        description: `${inputs.virus} susceptibility: ${riskCategory}`,
-      });
+        description: `${inputs.virus} susceptibility: ${riskCategory}`});
     }, 1500);
   };
 

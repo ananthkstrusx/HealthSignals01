@@ -93,8 +93,7 @@ export const useParticipantManagement = (userId?: string) => {
 
       toast({
         title: 'Participant Onboarded',
-        description: `Profile ID: ${data.profile_id}`,
-      });
+        description: `Profile ID: ${data.profile_id}`});
 
       await fetchParticipants();
       return data;
@@ -137,8 +136,7 @@ export const useParticipantManagement = (userId?: string) => {
 
       toast({
         title: 'Participant Updated',
-        description: 'Profile information updated successfully',
-      });
+        description: 'Profile information updated successfully'});
 
       await fetchParticipants();
     } catch (error) {
@@ -165,8 +163,7 @@ export const useParticipantManagement = (userId?: string) => {
 
       toast({
         title: 'Participant Archived',
-        description: 'Participant moved to archive',
-      });
+        description: 'Participant moved to archive'});
 
       await fetchParticipants();
     } catch (error) {

@@ -22,8 +22,7 @@ export const registerApplicationPage = async (pageData: PageRegistrationData): P
         page_description: pageData.pageDescription,
         category: pageData.category,
         route_path: pageData.routePath,
-        requires_consent: pageData.requiresConsent ?? true,
-      })
+        requires_consent: pageData.requiresConsent ?? true})
       .select()
       .single();
 

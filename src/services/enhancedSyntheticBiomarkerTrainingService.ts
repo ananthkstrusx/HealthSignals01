@@ -125,8 +125,7 @@ export class EnhancedSyntheticBiomarkerTrainingService {
           data_quality_score: 0.92 + Math.random() * 0.08, // High quality synthetic data
         },
         is_extreme_case: isExtreme,
-        pathological_context: pathologicalContext,
-      });
+        pathological_context: pathologicalContext});
     }
 
     // Save in optimized batches to handle large datasets
@@ -245,8 +244,7 @@ export class EnhancedSyntheticBiomarkerTrainingService {
       R: Math.max(0.01, baseOdR),
       G: Math.max(0.01, baseOdG),
       B: Math.max(0.01, baseOdB),
-      Y: Math.max(0.01, baseOdY),
-    };
+      Y: Math.max(0.01, baseOdY)};
   }
 
   /**

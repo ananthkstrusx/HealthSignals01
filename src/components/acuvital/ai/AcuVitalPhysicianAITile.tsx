@@ -28,8 +28,7 @@ import {
   Info,
   GitBranch,
   Clock,
-  Stethoscope,
-} from 'lucide-react';
+  Stethoscope} from 'lucide-react';
 import { useAcuVitalAIInterpretation, type PhysicianAIInterpretation } from '@/hooks/acuvital/useAcuVitalAIInterpretation';
 import { cn } from '@/lib/utils';
 
@@ -65,8 +64,7 @@ export function AcuVitalPhysicianAITile({
   vitalsData, 
   className,
   onDismissAnomaly,
-  onAcknowledgeAnomaly,
-}: AcuVitalPhysicianAITileProps) {
+  onAcknowledgeAnomaly}: AcuVitalPhysicianAITileProps) {
   const [isEnabled, setIsEnabled] = useState(true);
   const [showReasoningTrace, setShowReasoningTrace] = useState(false);
   const [dismissedAnomalies, setDismissedAnomalies] = useState<Set<number>>(new Set());
@@ -78,8 +76,7 @@ export function AcuVitalPhysicianAITile({
     accessDenied,
     denialReason,
     fetchInterpretation,
-    clearInterpretation,
-  } = useAcuVitalAIInterpretation(patientId, 'physician');
+    clearInterpretation} = useAcuVitalAIInterpretation(patientId, 'physician');
 
   // Type guard for physician interpretation
   const physicianInterpretation = interpretation as PhysicianAIInterpretation | null;
@@ -100,8 +97,7 @@ export function AcuVitalPhysicianAITile({
         bloodPressure: { systolic: 128, diastolic: 82 },
         hrv: { sdnn: 42, rmssd: 38 },
         respiratoryRate: 18,
-        readingsCount: 14,
-      };
+        readingsCount: 14};
       await fetchInterpretation(demoData);
     } else {
       await fetchInterpretation(vitalsData);

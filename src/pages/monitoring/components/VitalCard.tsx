@@ -26,14 +26,12 @@ export interface VitalCardProps {
 const trendIcons: Record<TrendDirection, React.ElementType> = {
   up: TrendingUp,
   down: TrendingDown,
-  stable: Minus,
-};
+  stable: Minus};
 
 const statusBorder: Record<VitalStatus, string> = {
   normal: 'border-border',
   warning: 'border-warning animate-pulse',
-  critical: 'border-destructive animate-pulse',
-};
+  critical: 'border-destructive animate-pulse'};
 
 export function VitalCard({
   label,
@@ -43,8 +41,7 @@ export function VitalCard({
   timestamp,
   status = 'normal',
   isStale = false,
-  className,
-}: VitalCardProps) {
+  className}: VitalCardProps) {
   const TrendIcon = trendIcons[trend];
   const timeAgo = timestamp ? formatDistanceToNow(new Date(timestamp), { addSuffix: true }) : null;
 

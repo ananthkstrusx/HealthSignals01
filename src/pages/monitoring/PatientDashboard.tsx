@@ -72,8 +72,7 @@ const PatientDashboard = () => {
       toast({
         title: "Error",
         description: "Failed to load patient data",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     } finally {
       setLoading(false);
     }
@@ -229,8 +228,7 @@ const PatientDashboard = () => {
         pendingTasks={tasks.filter(t => t.status === "pending").map(t => ({
           id: t.id,
           title: t.title,
-          priority: t.priority,
-        }))}
+          priority: t.priority}))}
       />
     </div>
   );

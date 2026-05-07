@@ -21,13 +21,11 @@ import type {
   StateDetectionResult,
   ScanHistoryEntry,
   AnchorWeightAdjustment,
-  ExtremeDeviationResult,
-} from '@/types/hemodynamicsTypes';
+  ExtremeDeviationResult} from '@/types/hemodynamicsTypes';
 import { 
   HEMODYNAMICS_THRESHOLDS, 
   STATE_ANCHOR_WEIGHTS,
-  STATE_ANCHOR_CONFIGS,
-} from '@/types/hemodynamicsTypes';
+  STATE_ANCHOR_CONFIGS} from '@/types/hemodynamicsTypes';
 
 export class HemodynamicsStateService {
   private scanHistory: ScanHistoryEntry[] = [];
@@ -93,8 +91,7 @@ export class HemodynamicsStateService {
         anchorUpdateRate: 0,
         smoothing: 'high',
         rawBpMustNotDisplay: true,
-        interpretation: 'Values outside expected range. Using calibrated baseline.',
-      });
+        interpretation: 'Values outside expected range. Using calibrated baseline.'});
     }
     
     // ─────────────────────────────────────────────────────
@@ -122,8 +119,7 @@ export class HemodynamicsStateService {
         anchorUpdateRate: 0,
         smoothing: 'high',
         rawBpMustNotDisplay: true,
-        interpretation: 'Sudden spike detected - treating as artifact.',
-      });
+        interpretation: 'Sudden spike detected - treating as artifact.'});
     }
     
     // ─────────────────────────────────────────────────────
@@ -147,8 +143,7 @@ export class HemodynamicsStateService {
         anchorWeight: HEMODYNAMICS_THRESHOLDS.ANCHOR_WEIGHT_SIGNAL_GATE,
         anchorUpdateRate: 0,
         smoothing: 'high',
-        rawBpMustNotDisplay: false,
-      });
+        rawBpMustNotDisplay: false});
     }
     
     // ─────────────────────────────────────────────────────
@@ -182,8 +177,7 @@ export class HemodynamicsStateService {
         anchorUpdateRate: 0,
         smoothing: 'high',
         rawBpMustNotDisplay: true,
-        interpretation: 'Safety clamp active - significant deviation detected. Monitoring for persistence.',
-      });
+        interpretation: 'Safety clamp active - significant deviation detected. Monitoring for persistence.'});
     }
     
     // ─────────────────────────────────────────────────────
@@ -265,8 +259,7 @@ export class HemodynamicsStateService {
       anchorUpdateRate,
       smoothing,
       rawBpMustNotDisplay: false,
-      interpretation,
-    });
+      interpretation});
   }
   
   /**
@@ -317,8 +310,7 @@ export class HemodynamicsStateService {
         deltaDBP: `${deltaDBP.toFixed(0)}/${absDbpLimit.toFixed(0)}`,
         persistentCount: `${persistentCount}/${HEMODYNAMICS_THRESHOLDS.PERSISTENCE_WINDOW}`,
         isPersistent,
-        action: shouldOverrideState ? 'OVERRIDE TO LOW_CONFIDENCE' : 'ALLOW (persistent)',
-      });
+        action: shouldOverrideState ? 'OVERRIDE TO LOW_CONFIDENCE' : 'ALLOW (persistent)'});
     }
     
     return {
@@ -332,8 +324,7 @@ export class HemodynamicsStateService {
       persistentCount,
       shouldOverrideState,
       enforcedAnchorWeight,
-      rawBpMustNotDisplay,
-    };
+      rawBpMustNotDisplay};
   }
   
   /**
@@ -375,8 +366,7 @@ export class HemodynamicsStateService {
       persistentCount: 0,
       shouldOverrideState: false,
       enforcedAnchorWeight: 0,
-      rawBpMustNotDisplay: false,
-    };
+      rawBpMustNotDisplay: false};
   }
   
   /**
@@ -386,8 +376,7 @@ export class HemodynamicsStateService {
     return {
       HR_STABLE: hrStability.isStable,
       BP_PERSISTENT: this.isBPPersistent(bpDeviation),
-      MEDICATION_ADJUSTMENT: false,
-    };
+      MEDICATION_ADJUSTMENT: false};
   }
   
   /**
@@ -423,8 +412,7 @@ export class HemodynamicsStateService {
       anchorUpdateRate: params.anchorUpdateRate,
       smoothing: params.smoothing,
       rawBpMustNotDisplay: params.rawBpMustNotDisplay,
-      interpretation: params.interpretation,
-    };
+      interpretation: params.interpretation};
   }
   
   /**
@@ -442,8 +430,7 @@ export class HemodynamicsStateService {
       state,
       anchorWeight: adjustedAnchorWeight,
       signalWeight: 1 - adjustedAnchorWeight,
-      confidenceMultiplier: stateConfig.confidenceMultiplier,
-    };
+      confidenceMultiplier: stateConfig.confidenceMultiplier};
   }
   
   /**
@@ -494,8 +481,7 @@ export class HemodynamicsStateService {
       rollingSD: sd,
       isStable: range <= HEMODYNAMICS_THRESHOLDS.HR_STABLE_RANGE_MAX && 
                 sd <= HEMODYNAMICS_THRESHOLDS.HR_STABLE_SD_MAX,
-      hrVariance: range,
-    };
+      hrVariance: range};
   }
   
   private isBPPersistent(currentDeviation: { systolic: number; diastolic: number }): boolean {

@@ -38,8 +38,7 @@ export const MFAManagement: React.FC = () => {
 
       if (totpFactor) {
         const { error } = await supabase.auth.mfa.unenroll({
-          factorId: totpFactor.id,
-        });
+          factorId: totpFactor.id});
 
         if (error) throw error;
 

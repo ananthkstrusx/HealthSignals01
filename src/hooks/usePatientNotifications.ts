@@ -133,8 +133,7 @@ export const usePatientNotifications = () => {
         sms: false,
         whatsapp: false,
         enabled: true,
-        [channel]: value,
-      };
+        [channel]: value};
       const { data, error } = await supabase
         .from('notification_preferences')
         .insert(newPref)
@@ -165,16 +164,14 @@ export const usePatientNotifications = () => {
           event: 'INSERT',
           schema: 'public',
           table: 'patient_notifications',
-          filter: `user_id=eq.${user.id}`,
-        },
+          filter: `user_id=eq.${user.id}`},
         (payload) => {
           const newNotif = payload.new as PatientNotification;
           if (newNotif.channel === 'in_app') {
             setNotifications(prev => [newNotif, ...prev].slice(0, 50));
             toast({
               title: newNotif.title,
-              description: newNotif.body,
-            });
+              description: newNotif.body});
           }
         }
       )
@@ -194,6 +191,5 @@ export const usePatientNotifications = () => {
     markAllRead,
     updatePreference,
     refetch: fetchNotifications,
-    NOTIFICATION_TYPES,
-  };
+    NOTIFICATION_TYPES};
 };

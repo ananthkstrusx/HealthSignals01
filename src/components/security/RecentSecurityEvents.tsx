@@ -8,8 +8,7 @@ import {
   TableCell,
   TableHead,
   TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+  TableRow} from "@/components/ui/table";
 
 interface SecurityEvent {
   id: string;
@@ -30,8 +29,7 @@ interface RecentSecurityEventsProps {
 export default function RecentSecurityEvents({
   limit = 10,
   filterType,
-  filterSeverity,
-}: RecentSecurityEventsProps) {
+  filterSeverity}: RecentSecurityEventsProps) {
   const [events, setEvents] = useState<SecurityEvent[]>([]);
   const [loading, setLoading] = useState(true);
 

@@ -10,16 +10,14 @@ import type {
   RiskProxy,
   QualityMetrics,
   AllCountryCode,
-  AgeBand,
-} from '@/types/globalSyntheticData';
+  AgeBand} from '@/types/globalSyntheticData';
 
 import type {
   PlatformCalibrationData,
   SyntheticTrainingRecord,
   AIBiomarkerReading,
   VBSEBaselineRecord,
-  FitzpatrickCorrectionCurve,
-} from './calibrationDataLoader';
+  FitzpatrickCorrectionCurve} from './calibrationDataLoader';
 
 /**
  * Map ethnicity string to country code
@@ -87,8 +85,7 @@ function applyFitzCorrection(
   const correctionStrength: Record<string, number> = {
     hr: 0.02,
     spo2: 0.005,
-    hrv: 0.03,
-  };
+    hrv: 0.03};
   
   const strength = correctionStrength[metric] || 0.02;
   const correctionFactor = 1 + (curve.gain - 1) * strength;
@@ -164,8 +161,7 @@ export function convertSyntheticRecordsToSamples(
       ageBand: ageToAgeBand(record.age),
       gender: (record.gender?.toLowerCase() === 'female' ? 'female' : 'male') as 'male' | 'female',
       fitzpatrick,
-      countryCode,
-    };
+      countryCode};
     
     const sample: GlobalTrainingSample = {
       id: `synthetic-${record.id}`,
@@ -178,8 +174,7 @@ export function convertSyntheticRecordsToSamples(
         bp_diastolic: (vitals as any).bp_diastolic || 80,
         rr: 14 + (Math.random() * 4 - 2),
         hrv_sdnn: correctedHrv * 0.8,
-        stress_index: 0.4 + Math.random() * 0.3,
-      },
+        stress_index: 0.4 + Math.random() * 0.3},
       demographics,
       riskProxies: [],
       synthetic: false, // Mark as "real" for higher training weight
@@ -191,13 +186,11 @@ export function convertSyntheticRecordsToSamples(
         motion_artifact_score: 0.1 + Math.random() * 0.2,
         spectral_entropy: 0.7 + Math.random() * 0.2,
         hr_peak_ratio: 0.7 + Math.random() * 0.2,
-        overall_quality: 'high',
-      },
+        overall_quality: 'high'},
       vfsqiValidated: true,
       trainingWeight: calculateFitzpatrickWeight(fitzpatrick, calibrationData.fitzpatrickDistribution) * 1.5, // Real data bonus
       countrySpecificWeight: 1.0,
-      createdAt: new Date().toISOString(),
-    };
+      createdAt: new Date().toISOString()};
     
     samples.push(sample);
   }
@@ -248,8 +241,7 @@ export function convertBiomarkerReadingsToSamples(
       ageBand: '31-45',
       gender: 'male',
       fitzpatrick,
-      countryCode,
-    };
+      countryCode};
     
     const sample: GlobalTrainingSample = {
       id: `biomarker-${reading.id}`,
@@ -262,8 +254,7 @@ export function convertBiomarkerReadingsToSamples(
         bp_diastolic: vitals.bp_diastolic || 80,
         rr: 14,
         hrv_sdnn: correctedHrv * 0.8,
-        stress_index: 0.5,
-      },
+        stress_index: 0.5},
       demographics,
       riskProxies: [],
       synthetic: false,
@@ -275,13 +266,11 @@ export function convertBiomarkerReadingsToSamples(
         motion_artifact_score: 0.15,
         spectral_entropy: 0.75,
         hr_peak_ratio: 0.8,
-        overall_quality: (reading.confidence_score || 0.7) > 0.8 ? 'high' : 'medium',
-      },
+        overall_quality: (reading.confidence_score || 0.7) > 0.8 ? 'high' : 'medium'},
       vfsqiValidated: (reading.confidence_score || 0.7) > 0.6,
       trainingWeight: (1.5 + longitudinalBonus) * calculateFitzpatrickWeight(fitzpatrick, calibrationData.fitzpatrickDistribution),
       countrySpecificWeight: 1.0,
-      createdAt: reading.created_at,
-    };
+      createdAt: reading.created_at};
     
     samples.push(sample);
   }

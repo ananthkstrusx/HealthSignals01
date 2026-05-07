@@ -135,8 +135,7 @@ export const useCancerIntelligence = () => {
 
       toast({
         title: 'Analysis Complete',
-        description: 'Cancer intelligence analysis has been successfully completed',
-      });
+        description: 'Cancer intelligence analysis has been successfully completed'});
     } catch (error) {
       console.error('Error running cancer analysis:', error);
       toast({

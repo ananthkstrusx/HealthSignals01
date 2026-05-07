@@ -37,8 +37,7 @@ const METRIC_CONFIG = {
     mildRange: [30, 50],
     moderateRange: [50, 70],
     inverse: false, // Lower is better
-    unit: '%',
-  },
+    unit: '%'},
   respiratory_dynamics_score: {
     label: 'Respiratory Dynamics',
     icon: Wind,
@@ -47,8 +46,7 @@ const METRIC_CONFIG = {
     mildRange: [50, 70],
     moderateRange: [30, 50],
     inverse: true, // Higher is better
-    unit: '%',
-  },
+    unit: '%'},
   motion_fall_likelihood: {
     label: 'Fall Risk',
     icon: Move,
@@ -57,8 +55,7 @@ const METRIC_CONFIG = {
     mildRange: [15, 30],
     moderateRange: [30, 50],
     inverse: false,
-    unit: '%',
-  },
+    unit: '%'},
   anomaly_detection_score: {
     label: 'Anomaly Detection',
     icon: AlertTriangle,
@@ -67,9 +64,7 @@ const METRIC_CONFIG = {
     mildRange: [10, 25],
     moderateRange: [25, 50],
     inverse: false,
-    unit: '%',
-  },
-};
+    unit: '%'}};
 
 // Clinical interpretations for each metric based on value
 const getInterpretation = (key: string, value: number, riskLevel: string): string => {
@@ -180,8 +175,7 @@ const RISK_STYLES = {
   good: { bg: 'bg-green-100 dark:bg-green-900/30', text: 'text-green-700 dark:text-green-400', progress: 'bg-green-500' },
   mild: { bg: 'bg-yellow-100 dark:bg-yellow-900/30', text: 'text-yellow-700 dark:text-yellow-400', progress: 'bg-yellow-500' },
   moderate: { bg: 'bg-orange-100 dark:bg-orange-900/30', text: 'text-orange-700 dark:text-orange-400', progress: 'bg-orange-500' },
-  high: { bg: 'bg-red-100 dark:bg-red-900/30', text: 'text-red-700 dark:text-red-400', progress: 'bg-red-500' },
-};
+  high: { bg: 'bg-red-100 dark:bg-red-900/30', text: 'text-red-700 dark:text-red-400', progress: 'bg-red-500' }};
 
 export function FunctionalHealthPanel({ functionalHealth }: FunctionalHealthPanelProps) {
   if (!functionalHealth) {

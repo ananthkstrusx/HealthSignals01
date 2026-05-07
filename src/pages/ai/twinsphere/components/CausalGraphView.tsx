@@ -47,8 +47,7 @@ export function CausalGraphView({ patientId }: CausalGraphViewProps) {
       if (error) throw error;
       return data;
     },
-    enabled: !!patientId,
-  });
+    enabled: !!patientId});
 
   // Only use data from database - no hardcoded defaults
   const nodes = (causalData?.graph_nodes as unknown as CausalNode[]) || [];

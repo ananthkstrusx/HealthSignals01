@@ -6,8 +6,7 @@ export function useSpectralSignalBuffers({
   videoRef,
   scanState,
   stream,
-  onBufferUpdate,
-}: {
+  onBufferUpdate}: {
   videoRef: React.RefObject<HTMLVideoElement>;
   scanState: string;
   stream: MediaStream | null;

@@ -14,22 +14,19 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+  SelectValue} from '@/components/ui/select';
 import {
   Table,
   TableBody,
   TableCell,
   TableHead,
   TableHeader,
-  TableRow,
-} from '@/components/ui/table';
+  TableRow} from '@/components/ui/table';
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
-  TooltipTrigger,
-} from '@/components/ui/tooltip';
+  TooltipTrigger} from '@/components/ui/tooltip';
 
 interface UserWithRole {
   id: string;
@@ -64,8 +61,7 @@ const roleColorMap: Record<UserRole, string> = {
   senior: 'bg-orange-100 text-orange-800 border-orange-200',
   family_member: 'bg-teal-100 text-teal-800 border-teal-200',
   ml_researcher: 'bg-indigo-100 text-indigo-800 border-indigo-200',
-  trial_user: 'bg-pink-100 text-pink-800 border-pink-200',
-};
+  trial_user: 'bg-pink-100 text-pink-800 border-pink-200'};
 
 export const RoleAssignmentInterface: React.FC = () => {
   const [users, setUsers] = useState<UserWithRole[]>([]);
@@ -134,8 +130,7 @@ export const RoleAssignmentInterface: React.FC = () => {
           last_name: profile.last_name || '',
           role: roleData?.role as UserRole,
           organization_name: orgName || 'No Organization',
-          is_active: profile.is_active ?? true,
-        };
+          is_active: profile.is_active ?? true};
       });
 
       setUsers(usersWithRoles);
@@ -145,8 +140,7 @@ export const RoleAssignmentInterface: React.FC = () => {
       toast({
         title: 'Error',
         description: 'Failed to load users',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }
@@ -215,15 +209,13 @@ export const RoleAssignmentInterface: React.FC = () => {
 
       toast({
         title: 'Role Updated',
-        description: `Role successfully updated to ${newRole}`,
-      });
+        description: `Role successfully updated to ${newRole}`});
     } catch (error) {
       console.error('Error updating role:', error);
       toast({
         title: 'Error',
         description: 'Failed to update user role',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setUpdatingUserId(null);
     }

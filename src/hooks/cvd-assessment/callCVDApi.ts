@@ -51,8 +51,7 @@ export async function callCVDApi(userId: string, payload: CVDRiskPayload) {
   } else {
     cvdSettings = {
       enabled: false,
-      apiUrl: settings.cvd_api_url,
-    };
+      apiUrl: settings.cvd_api_url};
   }
 
   console.log('CVD settings loaded:', { enabled: cvdSettings.enabled, hasApiUrl: !!cvdSettings.apiUrl });

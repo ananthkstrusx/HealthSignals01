@@ -22,8 +22,7 @@ import type {
   HbRiskClassification,
   HbRiskLevel,
   FatigueIndexResult,
-  FatigueLevel,
-} from './hbTypes';
+  FatigueLevel} from './hbTypes';
 
 // ============================================================================
 // FEATURE WEIGHTS (default — overridden by DB coefficients)
@@ -40,8 +39,7 @@ const DEFAULT_WEIGHTS = {
   fatigue_hrv_weight: 0.35,
   fatigue_recovery_weight: 0.25,
   fatigue_perfusion_weight: 0.25,
-  fatigue_respiratory_weight: 0.15,
-};
+  fatigue_respiratory_weight: 0.15};
 
 // ============================================================================
 // Hb PROXY ESTIMATION (Gradient-Boosting-style scoring)
@@ -102,8 +100,7 @@ export function estimateHbProxy(
     displayRange: `${band.display} g/dL`,
     confidence,
     unit: 'g/dL',
-    calibrated: !!hbAnchor,
-  };
+    calibrated: !!hbAnchor};
 }
 
 // ============================================================================
@@ -141,9 +138,7 @@ export function buildRiskClassification(
     boundaryThresholds: {
       normalMin: isMale ? (rawCoeffs.hb_normal_min_male || 13.0) : (rawCoeffs.hb_normal_min_female || 12.0),
       borderlineMin: isMale ? (rawCoeffs.hb_borderline_min_male || 11.0) : (rawCoeffs.hb_borderline_min_female || 10.0),
-      likelyLowMax: isMale ? (rawCoeffs.hb_borderline_min_male || 11.0) : (rawCoeffs.hb_borderline_min_female || 10.0),
-    },
-  };
+      likelyLowMax: isMale ? (rawCoeffs.hb_borderline_min_male || 11.0) : (rawCoeffs.hb_borderline_min_female || 10.0)}};
 }
 
 // ============================================================================
@@ -208,7 +203,5 @@ export function computeFatigueIndex(
       hrvContribution: Math.round(hrvContribution),
       recoveryContribution: Math.round(recoveryContribution),
       perfusionContribution: Math.round(perfusionContribution),
-      respiratoryContribution: Math.round(respiratoryContribution),
-    },
-  };
+      respiratoryContribution: Math.round(respiratoryContribution)}};
 }

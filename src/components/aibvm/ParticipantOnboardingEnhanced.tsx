@@ -82,8 +82,7 @@ const ParticipantOnboardingEnhanced: React.FC = () => {
     
     toast({
       title: "Data Auto-Populated",
-      description: "Form has been filled with scanned Aadhar card data. Please review and complete remaining fields.",
-    });
+      description: "Form has been filled with scanned Aadhar card data. Please review and complete remaining fields."});
   };
 
   /**
@@ -182,8 +181,7 @@ const ParticipantOnboardingEnhanced: React.FC = () => {
       
       toast({
         title: "Registration Complete",
-        description: "Participant has been successfully registered for biomarker validation study.",
-      });
+        description: "Participant has been successfully registered for biomarker validation study."});
 
       // Here you would typically send data to your backend
       // Example: await submitParticipantData(participantData);

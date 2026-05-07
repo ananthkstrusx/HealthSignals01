@@ -36,8 +36,7 @@ export const ShiftHandoverNotes: React.FC = () => {
       handed_over_to_name: handoverToName || undefined,
       handover_notes: newNote,
       highlights: [],
-      shift_date: format(new Date(), 'yyyy-MM-dd'),
-    });
+      shift_date: format(new Date(), 'yyyy-MM-dd')});
 
     setNewNote('');
     setHandoverToId('');

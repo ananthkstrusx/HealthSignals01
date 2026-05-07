@@ -46,8 +46,7 @@ export const ReportsGenerate = () => {
       toast({
         title: "Missing Information",
         description: "Please select report type, template, and patient.",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return;
     }
 
@@ -55,8 +54,7 @@ export const ReportsGenerate = () => {
       await generateReport({
         reportType: selectedReportType,
         patientId: selectedPatient,
-        templateId: selectedTemplate,
-      });
+        templateId: selectedTemplate});
       setActiveTile('result');
     } catch (error) {
       console.error('Generation error:', error);
@@ -74,21 +72,18 @@ export const ReportsGenerate = () => {
       title: 'Generate Report',
       description: 'Create AI-powered clinical reports',
       icon: FilePlus,
-      badge: 'AI',
-    },
+      badge: 'AI'},
     {
       id: 'result',
       title: 'View Result',
       description: 'Review generated report content',
       icon: Eye,
-      badge: report ? 'Ready' : undefined,
-    },
+      badge: report ? 'Ready' : undefined},
     {
       id: 'history',
       title: 'History',
       description: 'Browse previous reports',
-      icon: History,
-    },
+      icon: History},
   ];
 
   if (!permissions) {

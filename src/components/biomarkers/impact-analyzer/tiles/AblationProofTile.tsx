@@ -57,8 +57,7 @@ export const AblationProofTile: React.FC<AblationProofTileProps> = ({ data }) =>
     syntheticOnlyPatternsDetected,
     categoryComparisons,
     overallVerdict,
-    evidenceSummary,
-  } = data;
+    evidenceSummary} = data;
 
   const passCount = categoryComparisons.filter(c => c.verdict === 'pass').length;
   const totalCount = categoryComparisons.length;

@@ -14,8 +14,7 @@ import type { COADecision, COAStatus } from './coaTypes';
 const STATUS_MAP: Record<ValidationStatus, COAStatus> = {
   validated: 'APPROVED',
   reduced_confidence: 'CONDITIONAL',
-  not_validated: 'REJECTED',
-};
+  not_validated: 'REJECTED'};
 
 /**
  * Map a ValidationOutput (or null if pending) to a COADecision.
@@ -31,8 +30,7 @@ export function mapValidationToCOA(
       timestamp: new Date().toISOString(),
       agentVersion: '',
       maskedSystems: [],
-      explanation: 'Validating your physiological insights…',
-    };
+      explanation: 'Validating your physiological insights…'};
   }
 
   const status = STATUS_MAP[output.overallStatus];
@@ -51,8 +49,7 @@ export function mapValidationToCOA(
     timestamp: output.timestamp,
     agentVersion: output.agentVersion,
     maskedSystems,
-    explanation: output.explanation,
-  };
+    explanation: output.explanation};
 }
 
 /** Convenience checks */

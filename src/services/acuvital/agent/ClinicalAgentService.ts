@@ -72,8 +72,7 @@ const SIGNAL_CONDITIONS: Record<string, (signals: SignalSet) => boolean> = {
     const hrvLow = s.hrv != null && s.hrv < 30;
     const hrHigh = s.hr != null && s.hr > 90;
     return hrvLow && hrHigh;
-  },
-};
+  }};
 
 /**
  * Safe expression evaluator for compound conditions.
@@ -107,8 +106,7 @@ const SEVERITY_RANK: Record<string, number> = {
   'low': 1,
   'medium': 2,
   'high': 3,
-  'critical': 4,
-};
+  'critical': 4};
 
 function maxSeverity(a: string, b: string): 'low' | 'medium' | 'high' | 'critical' {
   const rankA = SEVERITY_RANK[a] || 0;
@@ -157,8 +155,7 @@ class ClinicalAgentService {
               type: action.type,
               target: action.target || 'dashboard',
               message: action.message || policy.condition,
-              test: action.test,
-            });
+              test: action.test});
           }
         }
       } catch (err) {
@@ -171,8 +168,7 @@ class ClinicalAgentService {
       triggers,
       actions,
       matchedPolicies,
-      timestamp: new Date().toISOString(),
-    };
+      timestamp: new Date().toISOString()};
   }
 
   /**
@@ -198,14 +194,12 @@ class ClinicalAgentService {
       recommendations.push({
         priority: priority++,
         text,
-        source: `policy:${action.type}`,
-      });
+        source: `policy:${action.type}`});
     }
 
     // Sort by severity (ESCALATE > ALERT > REQUEST_TEST > MONITOR > FLAG)
     const typePriority: Record<string, number> = {
-      ESCALATE: 1, ALERT: 2, REQUEST_TEST: 3, FLAG: 4, MONITOR: 5,
-    };
+      ESCALATE: 1, ALERT: 2, REQUEST_TEST: 3, FLAG: 4, MONITOR: 5};
     recommendations.sort((a, b) => {
       const aType = a.source.split(':')[1] || 'MONITOR';
       const bType = b.source.split(':')[1] || 'MONITOR';
@@ -239,8 +233,7 @@ class ClinicalAgentService {
         id: row.id,
         condition: row.condition,
         action: (row.action as Record<string, unknown>) || {},
-        severity: row.severity,
-      }));
+        severity: row.severity}));
       this.cacheTimestamp = Date.now();
       return this.policiesCache;
     } catch (err) {

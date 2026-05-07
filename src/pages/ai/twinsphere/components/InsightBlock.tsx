@@ -22,22 +22,19 @@ const getPriorityConfig = (priority: string) => {
         icon: <AlertTriangle className="h-4 w-4" />,
         bg: "bg-rose-500/10",
         text: "text-rose-600 dark:text-rose-400",
-        border: "border-rose-200 dark:border-rose-800",
-      };
+        border: "border-rose-200 dark:border-rose-800"};
     case "medium":
       return {
         icon: <Info className="h-4 w-4" />,
         bg: "bg-amber-500/10",
         text: "text-amber-600 dark:text-amber-400",
-        border: "border-amber-200 dark:border-amber-800",
-      };
+        border: "border-amber-200 dark:border-amber-800"};
     default:
       return {
         icon: <CheckCircle className="h-4 w-4" />,
         bg: "bg-teal-500/10",
         text: "text-teal-600 dark:text-teal-400",
-        border: "border-teal-200 dark:border-teal-800",
-      };
+        border: "border-teal-200 dark:border-teal-800"};
   }
 };
 
@@ -96,8 +93,7 @@ export function InsightBlock({
   priority = "low",
   dataSource,
   className,
-  expandedContent,
-}: InsightBlockProps) {
+  expandedContent}: InsightBlockProps) {
   const [expanded, setExpanded] = useState(false);
   const config = getPriorityConfig(priority);
   const hasExpandableContent = disclaimer || expandedContent;

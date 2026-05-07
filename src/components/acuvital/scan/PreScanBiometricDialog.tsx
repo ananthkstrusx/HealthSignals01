@@ -12,8 +12,7 @@ import {
   DialogContent,
   DialogDescription,
   DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
+  DialogTitle} from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
@@ -40,8 +39,7 @@ export const PreScanBiometricDialog: React.FC<PreScanBiometricDialogProps> = ({
   isVerifying,
   biometricAvailable,
   biometricTypeName,
-  verificationFailed = false,
-}) => {
+  verificationFailed = false}) => {
   const [rememberChoice, setRememberChoice] = useState(false);
   const [isSkipping, setIsSkipping] = useState(false);
   const platform = getBiometricPlatform();

@@ -58,8 +58,7 @@ const BAND_CONFIG: Record<MetricType, BandConfig> = {
   potassium:                 { pct: 0.03, decimals: 1 },
   chloride:                  { pct: 0.03, decimals: 0 },
   calcium:                   { pct: 0.03, decimals: 1 },
-  magnesium:                 { pct: 0.03, decimals: 1 },
-};
+  magnesium:                 { pct: 0.03, decimals: 1 }};
 
 // ============================================================================
 // SPIKE THRESHOLDS (deviation % from anchor to flag)
@@ -80,8 +79,7 @@ const SPIKE_THRESHOLDS: Record<MetricType, number> = {
   potassium: 8,
   chloride: 8,
   calcium: 8,
-  magnesium: 8,
-};
+  magnesium: 8};
 
 // ============================================================================
 // FORMAT VALUE AS BAND
@@ -119,8 +117,7 @@ export function formatValueAsBand(
   return {
     bandMin: parseFloat(minStr),
     bandMax: parseFloat(maxStr),
-    display: `${minStr}–${maxStr}`,
-  };
+    display: `${minStr}–${maxStr}`};
 }
 
 // ============================================================================
@@ -159,8 +156,7 @@ export function detectSpike(
     isSpike: true,
     direction,
     deviationPct: Math.round(deviationPct),
-    severity,
-  };
+    severity};
 }
 
 /**
@@ -182,7 +178,6 @@ export function resolveMetricType(id: string): MetricType {
     spo2: 'spo2',
     temperature: 'temperature',
     blood_pressure_systolic: 'blood_pressure_systolic',
-    blood_pressure_diastolic: 'blood_pressure_diastolic',
-  };
+    blood_pressure_diastolic: 'blood_pressure_diastolic'};
   return map[id] || 'heart_rate';
 }

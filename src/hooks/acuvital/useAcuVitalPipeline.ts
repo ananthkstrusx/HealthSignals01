@@ -13,8 +13,7 @@ import {
   ACUVITAL_EVENTS,
   type AcuVitalPipelineInput,
   type AcuVitalPipelineOutput,
-  type PipelineStageProgress,
-} from '@/services/acuvital/rppgPipeline';
+  type PipelineStageProgress} from '@/services/acuvital/rppgPipeline';
 import type { FitzpatrickType } from '@/services/acuvital/opticalNormalization';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
@@ -67,8 +66,7 @@ export function useAcuVitalPipeline({
   fitzpatrickType = 'III',
   onProgress,
   onComplete,
-  onError,
-}: AcuVitalPipelineHookProps): AcuVitalPipelineHookReturn {
+  onError}: AcuVitalPipelineHookProps): AcuVitalPipelineHookReturn {
   const isProcessingRef = useRef(false);
   
   const executePipeline = useCallback(async (
@@ -95,8 +93,7 @@ export function useAcuVitalPipeline({
     console.log('🚀 AcuVital One Pipeline Starting...', {
       samples: odSignals.R.length,
       duration: scanDurationSeconds,
-      mode: scanMode,
-    });
+      mode: scanMode});
     
     try {
       // HOT FIX: Force-refresh coefficient cache to eliminate stale in-memory data
@@ -203,8 +200,7 @@ export function useAcuVitalPipeline({
         demographicBmi: userBmi ?? undefined,
         demographicEthnicity: userEthnicity ?? undefined,
         scanDurationSeconds,
-        scanMode,
-      };
+        scanMode};
       
       // Execute the proprietary AcuVital pipeline
       const output = await executeAcuVitalPipeline(pipelineInput, onProgress);
@@ -214,8 +210,7 @@ export function useAcuVitalPipeline({
         sqiPassed: output.sqiPassed,
         sqiScore: output.sqiResult.score.toFixed(2),
         confidence: output.estimation?.overallConfidence?.toFixed(2) ?? 'N/A',
-        processingTimeMs: output.processingTimeMs.toFixed(0),
-      });
+        processingTimeMs: output.processingTimeMs.toFixed(0)});
       
       // CRITICAL FIX: Always store scan results, even if suppressed
       // Use anchor-derived values as fallback when estimation fails
@@ -276,8 +271,7 @@ export function useAcuVitalPipeline({
           console.log('📊 AcuVital Store: Mapping fresh estimation values', {
             systolic: vitals.systolic_bp,
             diastolic: vitals.diastolic_bp,
-            hr: vitals.heart_rate,
-          });
+            hr: vitals.heart_rate});
         } else if (calibrationAnchors) {
           // Use anchor-derived values - FIX: Map both naming conventions from DB
           // DB uses blood_pressure_systolic/diastolic, but also try systolic_bp/diastolic_bp
@@ -297,8 +291,7 @@ export function useAcuVitalPipeline({
           console.log('📊 AcuVital Store: Using anchor fallback values', {
             systolic: vitals.systolic_bp,
             diastolic: vitals.diastolic_bp,
-            hr: vitals.heart_rate,
-          });
+            hr: vitals.heart_rate});
         }
         
         // Populate the shared store
@@ -331,12 +324,10 @@ export function useAcuVitalPipeline({
               bmiBand: deriveBmiBand(userBmi ?? undefined),
               ageBand: deriveAgeBand(userAge ?? undefined),
               gender: profile?.gender ?? undefined,
-              fitzpatrick: fitzpatrickType,
-            },
+              fitzpatrick: fitzpatrickType},
             signalQuality: output.sqiResult.score,
             motion: output.sqiResult.components.motionScore ?? 0.1,
-            temporalStability: output.temporalConvergence.windowsConverged >= 2 ? 0.8 : 0.5,
-          };
+            temporalStability: output.temporalConvergence.windowsConverged >= 2 ? 0.8 : 0.5};
           const screeningResult = await executeScreeningPipeline(screeningCtx);
           if (screeningResult) {
             console.log('📊 Screening result:', screeningResult.decision.priority, screeningResult.decision.reason);
@@ -370,12 +361,10 @@ export function useAcuVitalPipeline({
       if (output.suppressed) {
         toast.warning('Signal quality was low', {
           description: 'Using your calibration profile for results. Try rescanning with better lighting and staying still.',
-          duration: 5000,
-        });
+          duration: 5000});
       } else {
         toast.success('AcuVital scan complete! 🎉', {
-          description: `Confidence: ${Math.round((output.estimation?.overallConfidence ?? 0) * 100)}%`,
-        });
+          description: `Confidence: ${Math.round((output.estimation?.overallConfidence ?? 0) * 100)}%`});
       }
       
       return output;
@@ -388,8 +377,7 @@ export function useAcuVitalPipeline({
       
       // Emit failure event
       window.dispatchEvent(new CustomEvent(ACUVITAL_EVENTS.SCAN_FAILED, {
-        detail: { reason: message },
-      }));
+        detail: { reason: message }}));
       
       return null;
     } finally {
@@ -399,8 +387,7 @@ export function useAcuVitalPipeline({
   
   return {
     executePipeline,
-    isProcessing: isProcessingRef.current,
-  };
+    isProcessing: isProcessingRef.current};
 }
 
 /**
@@ -428,8 +415,7 @@ async function storeAcuVitalScan(
         sqi_threshold_passed: output.sqiPassed,
         frames_captured: output.estimation ? Math.floor(scanDurationSeconds * 30) : 0,
         fps_achieved: 30,
-        processing_duration_ms: Math.round(output.processingTimeMs),
-      })
+        processing_duration_ms: Math.round(output.processingTimeMs)})
       .select('id')
       .single();
     
@@ -478,8 +464,7 @@ async function storeAcuVitalScan(
         display_eligibility: isSuppressed ? 'hidden' : estimate.confidence >= 0.5 ? 'numeric_trend' : 'trend_only',
         trend_direction: null,
         is_suppressed: isSuppressed,
-        suppression_reason: isSuppressed ? estimate.suppressReason || 'Confidence too low' : null,
-      });
+        suppression_reason: isSuppressed ? estimate.suppressReason || 'Confidence too low' : null});
     };
     
     // Add vitals
@@ -538,8 +523,7 @@ async function storeAnchorDerivedScan(
         signal_quality_score: output.sqiResult.score,
         convergence_status: 'anchor_fallback',
         sqi_threshold_passed: true, // Allow anchor data to be visible
-        processing_duration_ms: Math.round(output.processingTimeMs),
-      })
+        processing_duration_ms: Math.round(output.processingTimeMs)})
       .select('id')
       .single();
     
@@ -574,8 +558,7 @@ async function storeAnchorDerivedScan(
       'hbA1c': { domain: 'metabolic', metricType: 'hba1c' },
       'cholesterol': { domain: 'metabolic', metricType: 'cholesterol' },
       'totalCholesterol': { domain: 'metabolic', metricType: 'cholesterol' },
-      'cholesterol_total': { domain: 'metabolic', metricType: 'cholesterol' },
-    };
+      'cholesterol_total': { domain: 'metabolic', metricType: 'cholesterol' }};
     
     // Track processed metrics to avoid duplicates (same metric from different key formats)
     const processedMetrics = new Set<string>();
@@ -617,8 +600,7 @@ async function storeAnchorDerivedScan(
           value: Math.round(jitteredValue * 10) / 10, // Round to 1 decimal
           confidence_score: 0.55,
           display_eligibility: 'numeric_trend',
-          is_suppressed: false,
-        });
+          is_suppressed: false});
       }
     }
     
@@ -659,63 +641,52 @@ async function injectAnchorForSuppressedMetrics(
       domain: 'vitals',
       metricType: 'systolic_bp',
       anchorKeys: ['blood_pressure_systolic', 'systolic_bp'],
-      getEstimation: () => estimation.vitals?.bloodPressure?.systolic,
-    },
+      getEstimation: () => estimation.vitals?.bloodPressure?.systolic},
     diastolic_bp: {
       domain: 'vitals',
       metricType: 'diastolic_bp',
       anchorKeys: ['blood_pressure_diastolic', 'diastolic_bp'],
-      getEstimation: () => estimation.vitals?.bloodPressure?.diastolic,
-    },
+      getEstimation: () => estimation.vitals?.bloodPressure?.diastolic},
     heart_rate: {
       domain: 'vitals',
       metricType: 'heart_rate',
       anchorKeys: ['heart_rate', 'heartRate'],
-      getEstimation: () => estimation.vitals?.heartRate,
-    },
+      getEstimation: () => estimation.vitals?.heartRate},
     hemoglobin: {
       domain: 'metabolic',
       metricType: 'hemoglobin',
       anchorKeys: ['hemoglobin'],
-      getEstimation: () => estimation.metabolic?.hemoglobin,
-    },
+      getEstimation: () => estimation.metabolic?.hemoglobin},
     glucose: {
       domain: 'metabolic',
       metricType: 'glucose',
       anchorKeys: ['glucose', 'blood_glucose'],
-      getEstimation: () => estimation.metabolic?.glucose,
-    },
+      getEstimation: () => estimation.metabolic?.glucose},
     hba1c: {
       domain: 'metabolic',
       metricType: 'hba1c',
       anchorKeys: ['hba1c', 'hbA1c'],
-      getEstimation: () => estimation.metabolic?.hba1c,
-    },
+      getEstimation: () => estimation.metabolic?.hba1c},
     cholesterol: {
       domain: 'metabolic',
       metricType: 'cholesterol',
       anchorKeys: ['cholesterol', 'cholesterol_total', 'totalCholesterol'],
-      getEstimation: () => estimation.metabolic?.cholesterol,
-    },
+      getEstimation: () => estimation.metabolic?.cholesterol},
     respiratory_rate: {
       domain: 'vitals',
       metricType: 'respiratory_rate',
       anchorKeys: ['respiratory_rate', 'respirationRate'],
-      getEstimation: () => estimation.vitals?.respiratoryRate,
-    },
+      getEstimation: () => estimation.vitals?.respiratoryRate},
     spo2: {
       domain: 'vitals',
       metricType: 'spo2',
       anchorKeys: ['spo2', 'spO2'],
-      getEstimation: () => estimation.vitals?.spo2Proxy,
-    },
+      getEstimation: () => estimation.vitals?.spo2Proxy},
     hrv: {
       domain: 'vitals',
       metricType: 'hrv',
       anchorKeys: ['hrv'],
-      getEstimation: () => estimation.vitals?.hrv,
-    },
-  };
+      getEstimation: () => estimation.vitals?.hrv}};
   
   for (const [metricKey, config] of Object.entries(metricAnchorMapping)) {
     const estimationResult = config.getEstimation();
@@ -800,8 +771,7 @@ async function storeMinimalScan(
         signal_quality_score: output.sqiResult.score,
         convergence_status: output.suppressed ? 'suppressed' : 'pending',
         sqi_threshold_passed: false,
-        processing_duration_ms: Math.round(output.processingTimeMs),
-      })
+        processing_duration_ms: Math.round(output.processingTimeMs)})
       .select('id')
       .single();
     
@@ -855,8 +825,7 @@ function buildTwinsphereParameters(output: AcuVitalPipelineOutput): Array<{
         confidence: estimate.confidence,
         calibrationDepth,
         timestamp,
-        isCalibrated: estimate.calibrated ?? false,
-      });
+        isCalibrated: estimate.calibrated ?? false});
     }
   };
   

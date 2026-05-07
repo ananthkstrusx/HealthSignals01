@@ -11,8 +11,7 @@ import {
   calculateTemperatureFromHR,
   calculateSTPIFromBiomarkers,
   calculateMelaninIndexFromOD,
-  calculateBPVariabilityFromBiomarkers,
-} from './derivedBiomarkerCalculations';
+  calculateBPVariabilityFromBiomarkers} from './derivedBiomarkerCalculations';
 
 export interface EnhancedBiomarkerResults {
   pulse: number | null;
@@ -329,8 +328,7 @@ export function calculateEnhancedBiomarkers(
     hba1c_adjustment: 1.0,
     hemoglobin_adjustment: 1.0,
     cholesterol_adjustment: 1.0,
-    bilirubin_adjustment: 1.0,
-  };
+    bilirubin_adjustment: 1.0};
 
   // Enhanced pulse calculation from OD signals with pre-scan context gamma adjustment
   const pulseFromOD = calculatePulseFromOD(processedOds.G, signalQuality);

@@ -70,8 +70,7 @@ export function SpectralProvider({ children }: SpectralProviderProps) {
         currentODSignals,
         setCurrentODSignals,
         videoRef,
-        setVideoRef,
-      }}
+        setVideoRef}}
     >
       {children}
     </SpectralContext.Provider>

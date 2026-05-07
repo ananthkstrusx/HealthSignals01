@@ -11,8 +11,7 @@ import {
   BORROWED_BEHAVIORAL_PATTERNS,
   isDataSourceAllowed,
   type TrainingDataSource,
-  type TrainingDataProvenanceRecord,
-} from '@/config/acuvitalTrainingData.config';
+  type TrainingDataProvenanceRecord} from '@/config/acuvitalTrainingData.config';
 
 // In-memory provenance log (in production, this would be a database table)
 const provenanceLog: TrainingDataProvenanceRecord[] = [];
@@ -33,8 +32,7 @@ export class TrainingDataProvenance {
     if (!isDataSourceAllowed(sourceName)) {
       return {
         allowed: false,
-        violation: `Data source "${sourceName}" is forbidden. It matches a legacy or restricted data pattern.`,
-      };
+        violation: `Data source "${sourceName}" is forbidden. It matches a legacy or restricted data pattern.`};
     }
 
     // Create provenance record
@@ -46,8 +44,7 @@ export class TrainingDataProvenance {
       usedAt: new Date(),
       recordsSampled,
       consentVerified,
-      approvedBy,
-    };
+      approvedBy};
 
     // Log the usage
     provenanceLog.push(record);
@@ -56,8 +53,7 @@ export class TrainingDataProvenance {
       source: sourceName,
       type: sourceType,
       model: modelName,
-      records: recordsSampled,
-    });
+      records: recordsSampled});
 
     return { allowed: true, record };
   }
@@ -79,14 +75,12 @@ export class TrainingDataProvenance {
         public_dataset: 0,
         synthetic: 0,
         deidentified: 0,
-        opt_in_pilot: 0,
-      },
+        opt_in_pilot: 0},
       totalRecordsSampled: 0,
       consentVerifiedCount: 0,
       forbiddenSourcesBlocked: ACUVITAL_FORBIDDEN_DATA_SOURCES.length,
       borrowedBehaviors: BORROWED_BEHAVIORAL_PATTERNS.length,
-      lastUpdated: new Date(),
-    };
+      lastUpdated: new Date()};
 
     for (const record of provenanceLog) {
       summary.byType[record.sourceType]++;
@@ -140,8 +134,7 @@ export class TrainingDataProvenance {
 
     return {
       valid: issues.length === 0,
-      issues,
-    };
+      issues};
   }
 
   /**

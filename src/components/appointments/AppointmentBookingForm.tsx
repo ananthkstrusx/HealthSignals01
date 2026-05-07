@@ -21,8 +21,7 @@ interface AppointmentBookingFormProps {
 export const AppointmentBookingForm: React.FC<AppointmentBookingFormProps> = ({
   onSubmit,
   loading = false,
-  onCancel,
-}) => {
+  onCancel}) => {
   const { user } = useAuth();
   const { teams } = useMedicalTeams();
   const [formData, setFormData] = useState<AppointmentBookingData>({
@@ -34,8 +33,7 @@ export const AppointmentBookingForm: React.FC<AppointmentBookingFormProps> = ({
     auto_record: true,
     auto_transcribe: true,
     virtual_waiting_room: false,
-    duration_minutes: 30,
-  });
+    duration_minutes: 30});
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

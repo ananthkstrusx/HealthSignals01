@@ -89,8 +89,7 @@ export class BloodPressureNode implements ProcessingNode<BloodPressureInput, Blo
       sqiRppg: context.sqiGlobal,
       temporalStability: waveformConsistency,
       physiologicConsistency: computePhysiologicConsistency(input.hr, input.hrv.rmssd, 15, sbp),
-      crossRoiAgreement,
-    });
+      crossRoiAgreement});
     
     // Apply HRV stability modifier
     const adjustedConfidence = confidence * (0.7 + 0.3 * hrvStability);
@@ -119,17 +118,14 @@ export class BloodPressureNode implements ProcessingNode<BloodPressureInput, Blo
         map: { value: map, confidence: adjustedConfidence * 0.95 },
         pulsePressure: { value: pulsePressure, confidence: adjustedConfidence * 0.95 },
         suppressed,
-        calibrationSource,
-      },
+        calibrationSource},
       confidence: adjustedConfidence,
       uncertainty: 1 - adjustedConfidence,
       metadata: {
         processingTimeMs,
         signalQuality: context.sqiGlobal,
         suppressed,
-        suppressionReason: suppressed ? 'Low BP estimation confidence' : undefined,
-      },
-    };
+        suppressionReason: suppressed ? 'Low BP estimation confidence' : undefined}};
   }
 
   getRequiredInputs(): string[] {
@@ -157,8 +153,7 @@ export class BloodPressureNode implements ProcessingNode<BloodPressureInput, Blo
       fallTime: morphology[1] || 0.7,
       amplitude: morphology[2] || 0.5,
       dicroticNotch: morphology[3] || 0.5,
-      symmetry: morphology[4] || 0.5,
-    };
+      symmetry: morphology[4] || 0.5};
   }
 
   private estimatePTTFeatures(hr: number, perfusionIndex: number): {

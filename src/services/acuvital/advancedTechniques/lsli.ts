@@ -24,8 +24,7 @@ const WEIGHTS = {
   hrDrift: 0.30,
   hrvSuppression: 0.30,
   rrIrregularity: 0.25,
-  facialStrain: 0.15,
-};
+  facialStrain: 0.15};
 
 // Modifier bounds
 const MAX_CONFIDENCE_PENALTY = -0.12;
@@ -135,13 +134,10 @@ export async function computeLSLI(input: TechniqueInput): Promise<LSLIResult> {
         computedAt: new Date(),
         inputsUsed,
         version: VERSION,
-        computeTimeMs,
-      },
+        computeTimeMs},
       internal: {
         stressLoadIndex,
-        directionalTrend,
-      },
-    };
+        directionalTrend}};
   } catch (error) {
     console.error('[LSLI] Computation error:', error);
     return createFailedResult('LSLI', error instanceof Error ? error.message : 'Unknown error') as LSLIResult;
@@ -267,9 +263,7 @@ function calculateModifiers(
     scanGateWeight: 1, // LSLI doesn't gate scans
     riskBandInfluence: {
       metabolic: metabolicWeight,
-      neuro: neuroWeight,
-    },
-  };
+      neuro: neuroWeight}};
 }
 
 export default computeLSLI;

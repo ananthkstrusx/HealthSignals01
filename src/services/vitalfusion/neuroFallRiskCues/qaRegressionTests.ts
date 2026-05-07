@@ -31,8 +31,7 @@ function createSingleDeviation(overrides?: Partial<NeuroMotorDeviations>): Neuro
     cognitiveMotorDecoupling: 0.1,
     source: 'tablet_camera',
     timestamp: new Date().toISOString(),
-    ...overrides,
-  };
+    ...overrides};
 }
 
 /**
@@ -53,8 +52,7 @@ function createPersistentDeviationHistory(count: number = 10): NeuroMotorDeviati
       recoveryDelayAfterImbalance: 0.4 + (i * 0.02), // Slowing recovery
       cognitiveMotorDecoupling: 0.2,
       source: 'wall_mounted_camera',
-      timestamp: timestamp.toISOString(),
-    });
+      timestamp: timestamp.toISOString()});
   }
   
   return history;
@@ -74,28 +72,22 @@ export const QA_REGRESSION_TESTS: QARegressionTest[] = [
         motionDetection: {
           movementIntensity: 0.7,
           direction: 'erratic',
-          confidence: 0.8,
-        },
+          confidence: 0.8},
         presenceDetection: {
           personDetected: true,
           confidence: 0.9,
-          occupants: 1,
-        },
-      },
+          occupants: 1}},
       context: {
         cameraMotionDominant: false,
         intentionalSittingDetected: false,
         staffAssistPresent: false,
-        insufficientVisibility: false,
-      },
-      consentGiven: true,
-    },
+        insufficientVisibility: false},
+      consentGiven: true},
     assert: (result: NeuroFallRiskCue) => {
       // Single event should NEVER trigger HIGH risk
       return result.riskBand !== 'HIGH';
     },
-    failAction: 'block_release',
-  },
+    failAction: 'block_release'},
   
   {
     scenario: 'persistent_gait_instability',
@@ -106,28 +98,22 @@ export const QA_REGRESSION_TESTS: QARegressionTest[] = [
         motionDetection: {
           movementIntensity: 0.6,
           direction: 'variable',
-          confidence: 0.85,
-        },
+          confidence: 0.85},
         presenceDetection: {
           personDetected: true,
           confidence: 0.9,
-          occupants: 1,
-        },
-      },
+          occupants: 1}},
       context: {
         cameraMotionDominant: false,
         intentionalSittingDetected: false,
         staffAssistPresent: false,
-        insufficientVisibility: false,
-      },
-      consentGiven: true,
-    },
+        insufficientVisibility: false},
+      consentGiven: true},
     assert: (result: NeuroFallRiskCue) => {
       // Persistent instability should trigger MODERATE or HIGH
       return result.riskBand === 'MODERATE' || result.riskBand === 'HIGH';
     },
-    failAction: 'block_release',
-  },
+    failAction: 'block_release'},
   
   {
     scenario: 'camera_movement_only',
@@ -143,23 +129,18 @@ export const QA_REGRESSION_TESTS: QARegressionTest[] = [
         presenceDetection: {
           personDetected: true,
           confidence: 0.3, // Low confidence
-          occupants: 1,
-        },
-      },
+          occupants: 1}},
       context: {
         cameraMotionDominant: true, // Camera motion, not patient
         intentionalSittingDetected: false,
         staffAssistPresent: false,
-        insufficientVisibility: false,
-      },
-      consentGiven: true,
-    },
+        insufficientVisibility: false},
+      consentGiven: true},
     assert: (result: NeuroFallRiskCue) => {
       // Camera movement should suppress output
       return result.suppressed === true;
     },
-    failAction: 'block_release',
-  },
+    failAction: 'block_release'},
 ];
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -191,11 +172,9 @@ export function runQARegressionTests(
           cameraMotionDominant: false,
           intentionalSittingDetected: false,
           staffAssistPresent: false,
-          insufficientVisibility: false,
-        },
+          insufficientVisibility: false},
         deviationHistory: test.input.deviationHistory || [],
-        consentGiven: test.input.consentGiven ?? true,
-      };
+        consentGiven: test.input.consentGiven ?? true};
       
       const output = computeFn(fullInput, `qa-test-${test.scenario}`);
       const passed = test.assert(output.fallRiskCue);
@@ -203,8 +182,7 @@ export function runQARegressionTests(
       results.push({
         scenario: test.scenario,
         passed,
-        result: output.fallRiskCue,
-      });
+        result: output.fallRiskCue});
       
       if (!passed) {
         console.error(`❌ QA TEST FAILED: ${test.scenario}`);
@@ -217,8 +195,7 @@ export function runQARegressionTests(
       results.push({
         scenario: test.scenario,
         passed: false,
-        error: error instanceof Error ? error.message : 'Unknown error',
-      });
+        error: error instanceof Error ? error.message : 'Unknown error'});
       console.error(`❌ QA TEST ERROR: ${test.scenario}`, error);
     }
   }

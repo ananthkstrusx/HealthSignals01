@@ -17,9 +17,7 @@ export class MedalpacaService {
           symptoms: request.symptoms,
           additionalInfo: request.additionalInfo,
           analysisType: 'comprehensive',
-          includeGuidance: true,
-        },
-      });
+          includeGuidance: true}});
 
       if (error) {
         secureLog.error('Supabase function error:', error);
@@ -44,8 +42,7 @@ export class MedalpacaService {
           ai_response: data,
           processing_time_ms: processingTime,
           confidence_score: data.confidence_score,
-          guidance_provided: data.self_care_guidance || [],
-        });
+          guidance_provided: data.self_care_guidance || []});
       }
 
       return data as AISymptomAnalysis;
@@ -77,9 +74,7 @@ export class MedalpacaService {
           confidence_score: analysis.confidence_score,
           metadata: {
             guidance_provided: analysis.guidance_provided,
-            enhanced_analysis: true,
-          },
-        });
+            enhanced_analysis: true}});
 
       if (error) throw error;
     } catch (error) {
@@ -94,9 +89,7 @@ export class MedalpacaService {
         body: {
           symptoms,
           userProfile,
-          guidanceType: 'self_care',
-        },
-      });
+          guidanceType: 'self_care'}});
 
       if (error) throw error;
       return data?.guidance || [];

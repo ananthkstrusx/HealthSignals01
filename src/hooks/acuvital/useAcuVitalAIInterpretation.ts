@@ -110,8 +110,7 @@ export function useAcuVitalAIInterpretation(
           aiAllowed: false,
           denialReason: accessResult.reason,
           modelVersion: ACUVITAL_AI_CONFIG.model,
-          interpretationType: viewerRole === 'patient' || viewerRole === 'senior' ? 'patient' : 'physician',
-        });
+          interpretationType: viewerRole === 'patient' || viewerRole === 'senior' ? 'patient' : 'physician'});
 
         setIsLoading(false);
         return;
@@ -123,9 +122,7 @@ export function useAcuVitalAIInterpretation(
           patientId,
           viewerRole,
           vitalsData,
-          interpretationType: viewerRole === 'patient' || viewerRole === 'senior' ? 'patient' : 'physician',
-        },
-      });
+          interpretationType: viewerRole === 'patient' || viewerRole === 'senior' ? 'patient' : 'physician'}});
 
       if (fnError) {
         throw new Error(fnError.message || 'Failed to generate AI interpretation');
@@ -136,8 +133,7 @@ export function useAcuVitalAIInterpretation(
         ...data.interpretation,
         disclaimer: viewerRole === 'patient' || viewerRole === 'senior' 
           ? AI_DISCLAIMERS.patient 
-          : AI_DISCLAIMERS.physician,
-      };
+          : AI_DISCLAIMERS.physician};
 
       setInterpretation(interpretationWithDisclaimer);
 
@@ -154,8 +150,7 @@ export function useAcuVitalAIInterpretation(
           (data.interpretation.overallConfidence ? String(data.interpretation.overallConfidence) : undefined),
         flaggedItems: data.interpretation.flaggedAnomalies?.map((a: { description: string }) => a.description),
         inputVitalsSummary: { vitalsProvided: Object.keys(vitalsData) },
-        readingsCount: data.interpretation.inputMetadata?.readingsCount,
-      });
+        readingsCount: data.interpretation.inputMetadata?.readingsCount});
 
     } catch (err) {
       console.error('AI interpretation error:', err);
@@ -179,8 +174,7 @@ export function useAcuVitalAIInterpretation(
     accessDenied,
     denialReason,
     fetchInterpretation,
-    clearInterpretation,
-  };
+    clearInterpretation};
 }
 
 export default useAcuVitalAIInterpretation;

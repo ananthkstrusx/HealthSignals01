@@ -198,8 +198,7 @@ class RiskGraphService {
     return {
       riskPaths,
       nodeImportance,
-      topRiskNodes: topRiskNodes.slice(0, 10),
-    };
+      topRiskNodes: topRiskNodes.slice(0, 10)};
   }
 
   // ─── BFS ───
@@ -225,8 +224,7 @@ class RiskGraphService {
       labels: [startNode.label],
       relations: [],
       weight: 1.0,
-      depth: 0,
-    }];
+      depth: 0}];
 
     const visited = new Set<string>();
 
@@ -258,8 +256,7 @@ class RiskGraphService {
             labels: newLabels,
             relations: newRelations,
             totalWeight: newWeight,
-            description: arrowPath,
-          });
+            description: arrowPath});
         }
 
         queue.push({
@@ -268,8 +265,7 @@ class RiskGraphService {
           labels: newLabels,
           relations: newRelations,
           weight: newWeight,
-          depth: current.depth + 1,
-        });
+          depth: current.depth + 1});
       }
     }
 
@@ -294,8 +290,7 @@ class RiskGraphService {
         id: row.id,
         type: row.type,
         label: row.label,
-        properties: (row.properties as Record<string, unknown>) || {},
-      }));
+        properties: (row.properties as Record<string, unknown>) || {}}));
       this.cacheTimestamp = Date.now();
       return this.baseNodesCache;
     } catch {
@@ -321,8 +316,7 @@ class RiskGraphService {
         targetId: row.target_id,
         relation: row.relation,
         weight: row.weight || 1.0,
-        properties: (row.properties as Record<string, unknown>) || {},
-      }));
+        properties: (row.properties as Record<string, unknown>) || {}}));
       return this.baseEdgesCache;
     } catch {
       return this.baseEdgesCache || [];

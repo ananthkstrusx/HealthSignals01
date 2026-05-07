@@ -126,8 +126,7 @@ export const BIOMARKER_CATEGORIES: Record<string, BiomarkerCategory> = {
   sodium: 'electrolytes',
   potassium: 'electrolytes',
   chloride: 'electrolytes',
-  bicarbonate: 'electrolytes',
-};
+  bicarbonate: 'electrolytes'};
 
 // Default calibration values (used when no ML-trained values exist)
 export const DEFAULT_CALIBRATION: MLTrainedCalibration = {
@@ -151,5 +150,4 @@ export const DEFAULT_CALIBRATION: MLTrainedCalibration = {
   bicarbonate_adjustment: 1.0,
   source: 'default',
   fetch_timestamp: new Date().toISOString(),
-  confidence_score: 0.5,
-};
+  confidence_score: 0.5};

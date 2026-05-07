@@ -13,7 +13,5 @@ export const healthLensMenu: MenuGroup = {
       label: 'HealthLens (Patient)',
       path: '/healthlens',
       icon: Eye,
-      roles: ['patient', 'super_user'],
-    },
-  ],
-};
+      roles: ['patient', 'super_user']},
+  ]};

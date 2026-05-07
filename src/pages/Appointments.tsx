@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { memo,  useState  } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -104,44 +104,38 @@ const Appointments = () => {
       id: 'dashboard',
       title: 'Patient Dashboard',
       description: 'View appointments and consultation history',
-      icon: Users,
-    },
+      icon: Users},
     {
       id: 'upcoming',
       title: 'Upcoming Appointments',
       description: 'Manage scheduled consultations',
       icon: Calendar,
       badge: upcomingAppointments.length.toString(),
-      badgeVariant: 'default',
-    },
+      badgeVariant: 'default'},
     {
       id: 'past',
       title: 'Past Appointments',
       description: 'View appointment history and recordings',
       icon: Clock,
       badge: pastAppointments.length.toString(),
-      badgeVariant: 'secondary',
-    },
+      badgeVariant: 'secondary'},
     {
       id: 'payments',
       title: 'Payment Management',
       description: 'Process consultation fees',
-      icon: CreditCard,
-    },
+      icon: CreditCard},
     ...(isPhysician ? [{
       id: 'schedule',
       title: 'Manage Schedule',
       description: 'Configure availability and time slots',
       icon: Settings,
-      roleRequired: 'physician' as const,
-    }] : []),
+      roleRequired: 'physician' as const}] : []),
     ...(isAdmin ? [{
       id: 'analytics',
       title: 'Analytics Dashboard',
       description: 'View appointment metrics and insights',
       icon: BarChart3,
-      roleRequired: 'admin' as const,
-    }] : []),
+      roleRequired: 'admin' as const}] : []),
   ];
 
   // Render tile content based on active tile

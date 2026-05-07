@@ -57,8 +57,7 @@ const tileIcons: Record<CircadianTileId, LucideIcon> = {
   'drift': AlertTriangle,
   'fine-tune': Sliders,
   'simulator': FlaskConical,
-  'learning': Brain,
-};
+  'learning': Brain};
 
 interface CircadianTileNavigatorProps {
   selectedTile: CircadianTileId;

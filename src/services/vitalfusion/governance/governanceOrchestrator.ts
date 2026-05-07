@@ -17,8 +17,7 @@ import {
   DomainSQI,
   createFixedTimeWindow,
   createNullOutput,
-  validateContract,
-} from './universalContract';
+  validateContract} from './universalContract';
 
 import { computeDomainSQI, validateDomainSQI, DomainInputs } from './domainSqiRegistry';
 import { validateBounds, PHYSIOLOGICAL_BOUNDS } from './physiologicalBounds';
@@ -118,8 +117,7 @@ export function executeGovernedComputation<TInput, TOutput extends Record<string
     violations.push({
       type: 'sqi',
       severity: 'error',
-      message: `Domain SQI validation failed: ${sqiValidation.failureReasons.join(', ')}`,
-    });
+      message: `Domain SQI validation failed: ${sqiValidation.failureReasons.join(', ')}`});
 
     auditLog.push({
       timestamp: Date.now(),
@@ -129,8 +127,7 @@ export function executeGovernedComputation<TInput, TOutput extends Record<string
       boundsValidation: 'skipped',
       repeatabilityCheck: 'skipped',
       silenceReason,
-      processingTimeMs: performance.now() - startTime,
-    });
+      processingTimeMs: performance.now() - startTime});
 
     // Return all NULL outputs
     const nullOutputs = createDomainNullOutputs(domain, silenceReason, context.timeWindow);
@@ -143,8 +140,7 @@ export function executeGovernedComputation<TInput, TOutput extends Record<string
       auditLog,
       sqiResult: sqiValidation.sqiResult,
       layerResult: { currentLayer: context.layer, requestedOperation: '', allowedOperations: [], violations: [], canProceed: false },
-      confidenceResults: {},
-    };
+      confidenceResults: {}};
   }
 
   // Step 2: Validate time window is fixed
@@ -152,8 +148,7 @@ export function executeGovernedComputation<TInput, TOutput extends Record<string
     violations.push({
       type: 'contract',
       severity: 'error',
-      message: 'Time window must be fixed (no adaptive windows allowed)',
-    });
+      message: 'Time window must be fixed (no adaptive windows allowed)'});
   }
 
   // Step 3: Enforce layer separation
@@ -162,8 +157,7 @@ export function executeGovernedComputation<TInput, TOutput extends Record<string
     violations.push({
       type: 'layer',
       severity: 'error',
-      message: `Layer violation: ${layerResult.violations.map(v => v.message).join(', ')}`,
-    });
+      message: `Layer violation: ${layerResult.violations.map(v => v.message).join(', ')}`});
   }
 
   // Step 4: Validate upstream domain isolation
@@ -175,8 +169,7 @@ export function executeGovernedComputation<TInput, TOutput extends Record<string
         type: 'isolation',
         severity: 'warning',
         message: `Rejected upstream input ${output.domain}.${output.parameter}: ${reason}`,
-        parameter: output.parameter,
-      });
+        parameter: output.parameter});
     }
   }
 
@@ -190,8 +183,7 @@ export function executeGovernedComputation<TInput, TOutput extends Record<string
       sqiScore: sqiValidation.sqiScore,
       boundsValidation: 'skipped',
       repeatabilityCheck: 'skipped',
-      processingTimeMs: performance.now() - startTime,
-    });
+      processingTimeMs: performance.now() - startTime});
 
     const nullOutputs = createDomainNullOutputs(domain, 'domain_gate_failed', context.timeWindow);
     
@@ -203,8 +195,7 @@ export function executeGovernedComputation<TInput, TOutput extends Record<string
       auditLog,
       sqiResult: sqiValidation.sqiResult,
       layerResult,
-      confidenceResults: {},
-    };
+      confidenceResults: {}};
   }
 
   // Step 5: Execute computation
@@ -215,8 +206,7 @@ export function executeGovernedComputation<TInput, TOutput extends Record<string
     violations.push({
       type: 'contract',
       severity: 'error',
-      message: `Computation failed: ${error}`,
-    });
+      message: `Computation failed: ${error}`});
 
     auditLog.push({
       timestamp: Date.now(),
@@ -225,8 +215,7 @@ export function executeGovernedComputation<TInput, TOutput extends Record<string
       sqiScore: sqiValidation.sqiScore,
       boundsValidation: 'skipped',
       repeatabilityCheck: 'skipped',
-      processingTimeMs: performance.now() - startTime,
-    });
+      processingTimeMs: performance.now() - startTime});
 
     const nullOutputs = createDomainNullOutputs(domain, 'domain_gate_failed', context.timeWindow);
     
@@ -238,8 +227,7 @@ export function executeGovernedComputation<TInput, TOutput extends Record<string
       auditLog,
       sqiResult: sqiValidation.sqiResult,
       layerResult,
-      confidenceResults: {},
-    };
+      confidenceResults: {}};
   }
 
   // Step 6: Validate bounds and convert to PhysiologicalOutput format
@@ -268,8 +256,7 @@ export function executeGovernedComputation<TInput, TOutput extends Record<string
         severity: 'error',
         message: `Value out of physiological bounds for ${parameter}`,
         parameter,
-        value,
-      });
+        value});
 
       suppressedOutputs[parameter] = createSilentOutput('out_of_bounds', context.timeWindow);
       logSilenceEvent(domain, parameter, 'out_of_bounds', { originalValue: value });
@@ -282,8 +269,7 @@ export function executeGovernedComputation<TInput, TOutput extends Record<string
         parameter,
         boundsValidation: 'failed',
         repeatabilityCheck: 'skipped',
-        silenceReason: 'out_of_bounds',
-      });
+        silenceReason: 'out_of_bounds'});
 
       continue;
     }
@@ -297,8 +283,7 @@ export function executeGovernedComputation<TInput, TOutput extends Record<string
         type: 'confidence',
         severity: 'warning',
         message: gateResult.message || `Confidence below threshold for ${parameter}`,
-        parameter,
-      });
+        parameter});
 
       suppressedOutputs[parameter] = createSilentOutput('low_confidence', context.timeWindow);
       logSilenceEvent(domain, parameter, 'low_confidence', { confidence, threshold: gateResult.threshold });
@@ -312,8 +297,7 @@ export function executeGovernedComputation<TInput, TOutput extends Record<string
         confidenceScore: confidence,
         boundsValidation: 'passed',
         repeatabilityCheck: 'skipped',
-        silenceReason: 'low_confidence',
-      });
+        silenceReason: 'low_confidence'});
 
       continue;
     }
@@ -327,8 +311,7 @@ export function executeGovernedComputation<TInput, TOutput extends Record<string
           type: 'repeatability',
           severity: 'error',
           message: repeatResult.error || 'Repeatability violation',
-          parameter,
-        });
+          parameter});
 
         suppressedOutputs[parameter] = createSilentOutput('repeatability_violation', context.timeWindow);
         logSilenceEvent(domain, parameter, 'repeatability_violation');
@@ -342,8 +325,7 @@ export function executeGovernedComputation<TInput, TOutput extends Record<string
           confidenceScore: confidence,
           boundsValidation: 'passed',
           repeatabilityCheck: 'failed',
-          silenceReason: 'repeatability_violation',
-        });
+          silenceReason: 'repeatability_violation'});
 
         continue;
       }
@@ -355,8 +337,7 @@ export function executeGovernedComputation<TInput, TOutput extends Record<string
       confidence_score: confidence,
       source_type: boundsResult.source_type,
       time_window: context.timeWindow,
-      quality_flag: 'valid',
-    };
+      quality_flag: 'valid'};
 
     // Validate contract
     const contractValidation = validateContract(validatedOutput);
@@ -365,8 +346,7 @@ export function executeGovernedComputation<TInput, TOutput extends Record<string
         type: 'contract',
         severity: 'error',
         message: `Contract violation: missing ${contractValidation.missingFields.join(', ')}`,
-        parameter,
-      });
+        parameter});
       continue;
     }
 
@@ -380,8 +360,7 @@ export function executeGovernedComputation<TInput, TOutput extends Record<string
       parameter,
       confidenceScore: confidence,
       boundsValidation: 'passed',
-      repeatabilityCheck: context.enableRepeatabilityCheck !== false ? 'passed' : 'skipped',
-    });
+      repeatabilityCheck: context.enableRepeatabilityCheck !== false ? 'passed' : 'skipped'});
   }
 
   const processingTimeMs = performance.now() - startTime;
@@ -394,8 +373,7 @@ export function executeGovernedComputation<TInput, TOutput extends Record<string
     auditLog,
     sqiResult: sqiValidation.sqiResult,
     layerResult,
-    confidenceResults,
-  };
+    confidenceResults};
 }
 
 /**
@@ -457,8 +435,7 @@ export function createGovernanceContext(
     timeWindow: createFixedTimeWindow(Date.now(), scanDurationSeconds),
     sqiResults: sqiResults || {} as Record<DomainType, DomainSQI>,
     confidenceThresholds: {},
-    enableRepeatabilityCheck: true,
-  };
+    enableRepeatabilityCheck: true};
 }
 
 /**
@@ -471,8 +448,7 @@ export function logGovernanceResult(result: GovernanceResult): void {
     suppressedCount: Object.keys(result.suppressedOutputs).length,
     violationCount: result.violations.length,
     sqiScore: result.sqiResult.sqiScore,
-    sqiValid: result.sqiResult.isValid,
-  };
+    sqiValid: result.sqiResult.isValid};
 
   console.info('[GovernanceOrchestrator] Result:', summary);
 

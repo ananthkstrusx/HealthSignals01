@@ -180,8 +180,7 @@ const BAND_THRESHOLDS = {
   stable: 0.20,
   shallowDrift: 0.35,
   moderate: 0.55,
-  deep: 0.75,
-};
+  deep: 0.75};
 
 // ============= Helper Functions =============
 
@@ -343,8 +342,7 @@ export function computeEBRA(
       newBand: band,
       previousBand: gatingContext.previousBand,
       consecutiveRecoveryScans: gatingContext.consecutiveRecoveryScans || 0,
-      confidence: gatingContext.confidenceLevel,
-    });
+      confidence: gatingContext.confidenceLevel});
     effectiveBand = suppression.effectiveBand;
     effectiveConfidence = suppression.effectiveConfidence;
     updatedRecoveryCount = suppression.updatedRecoveryCount;
@@ -362,17 +360,14 @@ export function computeEBRA(
       magnitude,
       persistence,
       coupling,
-      recovery,
-    },
+      recovery},
     amplifiers: {
       neuroApplied: neuroN > 0,
       electrolyteApplied,
       neuroFactor,
       electrolyteFactor,
-      essScore,
-    },
-    gatingReason: null,
-  };
+      essScore},
+    gatingReason: null};
 }
 
 /**
@@ -382,8 +377,7 @@ const DOMAIN_MIN_SCANS: Record<string, { consecutive: number; total: number }> =
   acute: { consecutive: 3, total: 3 },
   metabolic: { consecutive: 3, total: 7 },
   chronic: { consecutive: 3, total: 14 },
-  system: { consecutive: 3, total: 10 },
-};
+  system: { consecutive: 3, total: 10 }};
 
 /**
  * Check hard gating rules with domain-specific minimums
@@ -437,17 +431,14 @@ function createIndeterminateResult(reason: string): EBRAResult {
       magnitude: 0,
       persistence: 0,
       coupling: 0,
-      recovery: 0,
-    },
+      recovery: 0},
     amplifiers: {
       neuroApplied: false,
       electrolyteApplied: false,
       neuroFactor: 1,
       electrolyteFactor: 1,
-      essScore: 0,
-    },
-    gatingReason: reason,
-  };
+      essScore: 0},
+    gatingReason: reason};
 }
 
 /**
@@ -467,8 +458,7 @@ export function calculateEBRATrend(
     'Moderate': 2,
     'Deep': 3,
     'Critical': 4,
-    'Indeterminate': -1,
-  };
+    'Indeterminate': -1};
   
   const currentLevel = bandOrder[currentBand];
   const previousLevel = bandOrder[previousBands[0]];
@@ -482,5 +472,4 @@ export function calculateEBRATrend(
 
 export default {
   computeEBRA,
-  calculateEBRATrend,
-};
+  calculateEBRATrend};

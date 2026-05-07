@@ -18,8 +18,7 @@ import type {
   PatientProfile,
   PhysioTraceState,
   AcuVitalEstimates,
-  PersonalizedEnvelopes,
-} from '@/services/clinical-oversight/agent/types';
+  PersonalizedEnvelopes} from '@/services/clinical-oversight/agent/types';
 import { classifyMedications, hasDrugClass } from '@/services/clinical-oversight/agent/drugClassifier';
 import { classifyPhysiologicalPhase } from '@/services/clinical-oversight/agent/phaseClassifier';
 
@@ -130,8 +129,7 @@ export function useClinicalOversightInput(): UseClinicalOversightInputReturn {
             medication_type: m.medication_type ?? undefined,
             start_date: m.start_date ?? undefined,
             end_date: m.end_date ?? undefined,
-            status: m.status,
-          }));
+            status: m.status}));
 
           const dedupMap = new Map<string, MedicationRecord>();
           for (const med of rawMeds) {
@@ -165,8 +163,7 @@ export function useClinicalOversightInput(): UseClinicalOversightInputReturn {
               id: c.id,
               created_at: c.created_at ?? new Date().toISOString(),
               metric_type: c.metric_type,
-              calibration_type: c.calibration_type,
-            }))
+              calibration_type: c.calibration_type}))
           );
         }
 
@@ -175,8 +172,7 @@ export function useClinicalOversightInput(): UseClinicalOversightInputReturn {
           heart_rate: 'hrHistory',
           systolic_bp: 'systolicHistory',
           diastolic_bp: 'diastolicHistory',
-          spo2: 'spO2History',
-        };
+          spo2: 'spO2History'};
 
         const { data: trendData } = await supabase
           .from('acuvital_outputs')
@@ -231,8 +227,7 @@ export function useClinicalOversightInput(): UseClinicalOversightInputReturn {
       systolicBP: latestScan.vitals.systolicBp ?? undefined,
       diastolicBP: latestScan.vitals.diastolicBp ?? undefined,
       spO2: latestScan.vitals.spo2 ?? undefined,
-      respiratoryRate: latestScan.vitals.respiratoryRate ?? undefined,
-    };
+      respiratoryRate: latestScan.vitals.respiratoryRate ?? undefined};
 
     // Compute personalized envelopes
     const envelopes = computePersonalizedEnvelopes(medications, trendHistory, profile, estimates);
@@ -248,8 +243,7 @@ export function useClinicalOversightInput(): UseClinicalOversightInputReturn {
       trendHistory,
       patientProfile: profile,
       physioTraceState: physioTrace,
-      personalizedEnvelopes: envelopes,
-    };
+      personalizedEnvelopes: envelopes};
   })();
 
   return { validationInput, dataReady, latestScan, medications, calibrationHistory };
@@ -307,6 +301,5 @@ function computePersonalizedEnvelopes(
     bpMultiplier,
     spO2Multiplier: 2, // SpO2 not affected by typical CV meds
     hrBaselineShift,
-    systolicBaselineShift,
-  };
+    systolicBaselineShift};
 }

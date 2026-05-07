@@ -63,8 +63,7 @@ export default function NeuroPsychiatryDataFormTeam({ onSubmit }: { onSubmit?: (
             data.map((u: any) => ({
               id: u.id,
               name: `${u.first_name ?? ""} ${u.last_name ?? ""}`.trim() || u.email || u.id,
-              email: u.email,
-            }))
+              email: u.email}))
           );
         }
         if (error) {
@@ -108,8 +107,7 @@ export default function NeuroPsychiatryDataFormTeam({ onSubmit }: { onSubmit?: (
     const payload = {
       user_id: selectedUser,
       scan_type: "neuropsych_team",
-      biomarkers: form as any,
-    };
+      biomarkers: form as any};
 
     const { error } = await supabase.from("ai_biomarker_readings").insert([payload]);
     setSubmitting(false);

@@ -68,8 +68,7 @@ export function PipelineValidationPanel({
   getRPPGBatchCount,
   loadRPPGBatch,
   getECGBatchCount,
-  loadECGBatch,
-}: PipelineValidationPanelProps) {
+  loadECGBatch}: PipelineValidationPanelProps) {
   const [progress, setProgress] = useState(0);
   const [validationResult, setValidationResult] = useState<PipelineValidationResult | null>(null);
   const [dataSplit, setDataSplit] = useState<DataSplit | null>(null);
@@ -135,8 +134,7 @@ export function PipelineValidationPanel({
                 validationData.push({
                   individual,
                   rppg,
-                  labels: label,
-                });
+                  labels: label});
                 matchedCount++;
               }
             }
@@ -148,8 +146,7 @@ export function PipelineValidationPanel({
                   validationData.push({
                     individual: batchIndividuals[i],
                     rppg: batchRPPG[i],
-                    labels: batchLabels[i],
-                  });
+                    labels: batchLabels[i]});
                 }
               }
             }
@@ -177,8 +174,7 @@ export function PipelineValidationPanel({
             validationData.push({
               individual: individuals[i],
               rppg: rppgData[i],
-              labels: labels[i],
-            });
+              labels: labels[i]});
           }
         }
       }

@@ -18,8 +18,7 @@ export const CONSENT_SCOPES = {
   CONTACT_INFO: 'contact_info',
   PHOTO: 'photo',
   BIOMETRIC_MATCH: 'biometric_match',
-  HEALTH_DATA_ACCESS: 'health_data_access',
-} as const;
+  HEALTH_DATA_ACCESS: 'health_data_access'} as const;
 
 export type ConsentScope = typeof CONSENT_SCOPES[keyof typeof CONSENT_SCOPES];
 

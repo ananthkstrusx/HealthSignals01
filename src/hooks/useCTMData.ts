@@ -125,8 +125,7 @@ export const useCTMConfiguration = () => {
       
       if (error) throw error;
       return data as CTMConfiguration;
-    },
-  });
+    }});
 };
 
 export const useCTMTrialProtocols = () => {
@@ -140,8 +139,7 @@ export const useCTMTrialProtocols = () => {
       
       if (error) throw error;
       return data as TrialProtocol[];
-    },
-  });
+    }});
 };
 
 export const useCTMObservationWindows = (protocolId?: string) => {
@@ -161,8 +159,7 @@ export const useCTMObservationWindows = (protocolId?: string) => {
       if (error) throw error;
       return data as ObservationWindow[];
     },
-    enabled: !!protocolId || true,
-  });
+    enabled: !!protocolId || true});
 };
 
 export const useCTMDataQualityMetrics = (protocolId?: string) => {
@@ -181,8 +178,7 @@ export const useCTMDataQualityMetrics = (protocolId?: string) => {
       const { data, error } = await query;
       if (error) throw error;
       return data as DataQualityMetrics[];
-    },
-  });
+    }});
 };
 
 export const useCTMVersionLockedAnalyses = (protocolId?: string) => {
@@ -201,8 +197,7 @@ export const useCTMVersionLockedAnalyses = (protocolId?: string) => {
       const { data, error } = await query;
       if (error) throw error;
       return data as VersionLockedAnalysis[];
-    },
-  });
+    }});
 };
 
 export const useCTMCohortSummaries = (protocolId?: string) => {
@@ -221,8 +216,7 @@ export const useCTMCohortSummaries = (protocolId?: string) => {
       const { data, error } = await query;
       if (error) throw error;
       return data as CohortSummary[];
-    },
-  });
+    }});
 };
 
 export const useCTMAuditLogs = (limit = 50) => {
@@ -237,8 +231,7 @@ export const useCTMAuditLogs = (limit = 50) => {
       
       if (error) throw error;
       return data as AuditLog[];
-    },
-  });
+    }});
 };
 
 export const useIsAuthorizedController = () => {
@@ -261,8 +254,7 @@ export const useToggleTrialMode = () => {
         .update({
           trial_mode_enabled: enabled,
           last_mode_change_at: new Date().toISOString(),
-          last_mode_change_by: user.id,
-        })
+          last_mode_change_by: user.id})
         .eq('id', '00000000-0000-0000-0000-000000000001')
         .select()
         .single();
@@ -274,8 +266,7 @@ export const useToggleTrialMode = () => {
         p_action_type: enabled ? 'MODE_ENABLED' : 'MODE_DISABLED',
         p_entity_type: 'CTM_CONFIGURATION',
         p_entity_id: '00000000-0000-0000-0000-000000000001',
-        p_action_details: { enabled, changed_by: user.email },
-      });
+        p_action_details: { enabled, changed_by: user.email }});
 
       return data;
     },
@@ -286,8 +277,7 @@ export const useToggleTrialMode = () => {
     },
     onError: (error) => {
       toast.error(`Failed to toggle Trial Mode: ${error.message}`);
-    },
-  });
+    }});
 };
 
 export const useCTMData = () => {
@@ -320,8 +310,7 @@ export const useCTMData = () => {
     auditLogs: auditLogs.data || [],
     isLoading,
     isAuthorizedController,
-    toggleTrialMode,
-  };
+    toggleTrialMode};
 };
 
 export default useCTMData;

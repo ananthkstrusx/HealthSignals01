@@ -32,8 +32,7 @@ export const TeamMemberCard: React.FC<TeamMemberCardProps> = ({
   member,
   onEdit,
   onDelete,
-  showActions = true,
-}) => {
+  showActions = true}) => {
   const { user } = useAuth();
   const { averageRating, createOrUpdateRating } = usePhysicianRatings(member.id);
   const [showRatingDialog, setShowRatingDialog] = useState(false);

@@ -8,8 +8,7 @@ import { z } from 'zod';
 // Value with confidence format (for electrolytes and other advanced biomarkers)
 const valueConfidenceSchema = z.object({
   value: z.number(),
-  confidence: z.number().min(0).max(1).optional(),
-});
+  confidence: z.number().min(0).max(1).optional()});
 
 // Biomarker validation with clinical ranges - supports both direct numbers and {value, confidence} format
 export const biomarkerSchema = z.object({
@@ -64,9 +63,7 @@ export const scanMetadataSchema = z.object({
   deviceInfo: z.object({
     camera: z.string().optional(),
     browser: z.string().optional(),
-    os: z.string().optional(),
-  }).optional(),
-});
+    os: z.string().optional()}).optional()});
 
 // Complete VitalFusion result validation
 export const vitalFusionResultSchema = z.object({
@@ -74,8 +71,7 @@ export const vitalFusionResultSchema = z.object({
   vitals: vitalsSchema.optional(),
   userProfile: userProfileSchema.optional(),
   metadata: scanMetadataSchema.optional(),
-  timestamp: z.string().datetime().optional(),
-});
+  timestamp: z.string().datetime().optional()});
 
 // Validation helper functions
 export const validateBiomarkers = (data: unknown) => {

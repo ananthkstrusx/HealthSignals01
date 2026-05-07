@@ -89,8 +89,7 @@ export function useTwinSphereHealthData(patientId?: string): TwinSphereHealthDat
       if (error) throw error;
       return data;
     },
-    enabled: !!targetUserId,
-  });
+    enabled: !!targetUserId});
 
   // Fetch latest vital signs
   const { data: vitalSignsData, isLoading: vitalSignsLoading, refetch: refetchVitalSigns } = useQuery({
@@ -107,8 +106,7 @@ export function useTwinSphereHealthData(patientId?: string): TwinSphereHealthDat
       if (error) throw error;
       return data;
     },
-    enabled: !!targetUserId,
-  });
+    enabled: !!targetUserId});
 
   // Fetch latest body measurements
   const { data: measurementsData, isLoading: measurementsLoading, refetch: refetchMeasurements } = useQuery({
@@ -125,8 +123,7 @@ export function useTwinSphereHealthData(patientId?: string): TwinSphereHealthDat
       if (error) throw error;
       return data;
     },
-    enabled: !!targetUserId,
-  });
+    enabled: !!targetUserId});
 
   // Fetch observation counts (last 30 days)
   const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
@@ -143,8 +140,7 @@ export function useTwinSphereHealthData(patientId?: string): TwinSphereHealthDat
       if (error) throw error;
       return count || 0;
     },
-    enabled: !!targetUserId,
-  });
+    enabled: !!targetUserId});
 
   const { data: vitalSignsCount } = useQuery({
     queryKey: ["twinsphere-vital-signs-count", targetUserId],
@@ -158,8 +154,7 @@ export function useTwinSphereHealthData(patientId?: string): TwinSphereHealthDat
       if (error) throw error;
       return count || 0;
     },
-    enabled: !!targetUserId,
-  });
+    enabled: !!targetUserId});
 
   const { data: measurementsCount } = useQuery({
     queryKey: ["twinsphere-measurements-count", targetUserId],
@@ -173,8 +168,7 @@ export function useTwinSphereHealthData(patientId?: string): TwinSphereHealthDat
       if (error) throw error;
       return count || 0;
     },
-    enabled: !!targetUserId,
-  });
+    enabled: !!targetUserId});
 
   // Fetch AI scans from NEW v2 schema
   const { data: aiScansData } = useQuery({
@@ -198,8 +192,7 @@ export function useTwinSphereHealthData(patientId?: string): TwinSphereHealthDat
       
       return { count: count || 0, firstDate: firstScan?.created_at || null };
     },
-    enabled: !!targetUserId,
-  });
+    enabled: !!targetUserId});
 
   // Fetch Clinical Notes count
   const { data: clinicalNotesCount } = useQuery({
@@ -213,8 +206,7 @@ export function useTwinSphereHealthData(patientId?: string): TwinSphereHealthDat
       if (error) return 0;
       return count || 0;
     },
-    enabled: !!targetUserId,
-  });
+    enabled: !!targetUserId});
 
   // Fetch Diagnoses count
   const { data: diagnosesCount } = useQuery({
@@ -228,8 +220,7 @@ export function useTwinSphereHealthData(patientId?: string): TwinSphereHealthDat
       if (error) return 0;
       return count || 0;
     },
-    enabled: !!targetUserId,
-  });
+    enabled: !!targetUserId});
 
   // Fetch Laboratory Results count
   const { data: laboratoryResultsCount } = useQuery({
@@ -243,8 +234,7 @@ export function useTwinSphereHealthData(patientId?: string): TwinSphereHealthDat
       if (error) return 0;
       return count || 0;
     },
-    enabled: !!targetUserId,
-  });
+    enabled: !!targetUserId});
 
   // Fetch Health Prescreening count
   const { data: healthPrescreeningCount } = useQuery({
@@ -258,8 +248,7 @@ export function useTwinSphereHealthData(patientId?: string): TwinSphereHealthDat
       if (error) return 0;
       return count || 0;
     },
-    enabled: !!targetUserId,
-  });
+    enabled: !!targetUserId});
 
   // Fetch Clinical Lab Baseline count
   const { data: clinicalLabBaselineCount } = useQuery({
@@ -274,8 +263,7 @@ export function useTwinSphereHealthData(patientId?: string): TwinSphereHealthDat
       if (error) return 0;
       return count || 0;
     },
-    enabled: !!targetUserId,
-  });
+    enabled: !!targetUserId});
 
   // Calculate coverage
   const calculateCoverage = (count: number, expectedPerDay: number = 1): number => {
@@ -290,8 +278,7 @@ export function useTwinSphereHealthData(patientId?: string): TwinSphereHealthDat
     ldl: bloodWorkData?.ldl ?? null,
     triglycerides: bloodWorkData?.triglycerides ?? null,
     a1c: bloodWorkData?.a1c ?? null,
-    lastUpdated: bloodWorkData?.date ?? null,
-  };
+    lastUpdated: bloodWorkData?.date ?? null};
 
   const vitalSigns: ClinicalVitalSigns = {
     heartRate: vitalSignsData?.heart_rate ?? null,
@@ -301,8 +288,7 @@ export function useTwinSphereHealthData(patientId?: string): TwinSphereHealthDat
     oxygenSaturation: vitalSignsData?.oxygen_saturation ?? null,
     temperature: vitalSignsData?.temperature ?? null,
     pulseRhythm: vitalSignsData?.pulse_rhythm ?? null,
-    lastUpdated: vitalSignsData?.date ?? null,
-  };
+    lastUpdated: vitalSignsData?.date ?? null};
 
   const measurements: ClinicalMeasurements = {
     weight: measurementsData?.weight ?? null,
@@ -310,8 +296,7 @@ export function useTwinSphereHealthData(patientId?: string): TwinSphereHealthDat
     bmi: measurementsData?.bmi ?? null,
     bodyFatPercentage: measurementsData?.body_fat_percentage ?? null,
     waistCircumference: measurementsData?.waist_circumference ?? null,
-    lastUpdated: measurementsData?.date ?? null,
-  };
+    lastUpdated: measurementsData?.date ?? null};
 
   const bloodWorkCov = calculateCoverage(bloodWorkCount || 0, 0.1);
   const vitalSignsCov = calculateCoverage(vitalSignsCount || 0, 0.5);
@@ -321,8 +306,7 @@ export function useTwinSphereHealthData(patientId?: string): TwinSphereHealthDat
     bloodWork: bloodWorkCov,
     vitalSigns: vitalSignsCov,
     measurements: measurementsCov,
-    overall: Math.round((bloodWorkCov + vitalSignsCov + measurementsCov) / 3),
-  };
+    overall: Math.round((bloodWorkCov + vitalSignsCov + measurementsCov) / 3)};
 
   const observationCounts: ObservationCounts = {
     bloodWorkCount: bloodWorkCount || 0,
@@ -337,8 +321,7 @@ export function useTwinSphereHealthData(patientId?: string): TwinSphereHealthDat
     total: (bloodWorkCount || 0) + (vitalSignsCount || 0) + (measurementsCount || 0) + 
            (aiScansData?.count || 0) + (clinicalNotesCount || 0) + (diagnosesCount || 0) + 
            (laboratoryResultsCount || 0) + (healthPrescreeningCount || 0) + (clinicalLabBaselineCount || 0),
-    firstScanDate: aiScansData?.firstDate || null,
-  };
+    firstScanDate: aiScansData?.firstDate || null};
 
   const refetch = () => {
     refetchBloodWork();
@@ -354,6 +337,5 @@ export function useTwinSphereHealthData(patientId?: string): TwinSphereHealthDat
     observationCounts,
     isLoading: bloodWorkLoading || vitalSignsLoading || measurementsLoading,
     error: null,
-    refetch,
-  };
+    refetch};
 }

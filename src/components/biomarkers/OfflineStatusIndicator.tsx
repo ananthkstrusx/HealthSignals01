@@ -31,8 +31,7 @@ export const OfflineStatusIndicator: React.FC<OfflineStatusIndicatorProps> = ({
     connectionStatus,
     handleSync,
     syncInProgress,
-    lastSyncAttempt,
-  } = useOfflineBiomarkers();
+    lastSyncAttempt} = useOfflineBiomarkers();
 
   if (compact) {
     return (

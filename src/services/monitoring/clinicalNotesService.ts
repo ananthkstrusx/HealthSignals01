@@ -124,8 +124,7 @@ export async function fetchPatientNotes(
       return {
         ...note,
         author_profile: authorProfile || undefined,
-        cosigner_profile: cosigner_profile || undefined,
-      } as ClinicalNote;
+        cosigner_profile: cosigner_profile || undefined} as ClinicalNote;
     })
   );
 
@@ -141,8 +140,7 @@ export async function updateNote(
     .from('monitoring_clinical_notes')
     .update({
       ...updates,
-      updated_at: new Date().toISOString(),
-    })
+      updated_at: new Date().toISOString()})
     .eq('id', noteId);
 
   if (error) {
@@ -165,8 +163,7 @@ export async function cosignNote(noteId: string, cosignerId: string): Promise<bo
     .update({
       cosigned_by: cosignerId,
       cosigned_at: new Date().toISOString(),
-      updated_at: new Date().toISOString(),
-    })
+      updated_at: new Date().toISOString()})
     .eq('id', noteId);
 
   if (error) {
@@ -210,8 +207,7 @@ export async function searchNotes(
 
       return {
         ...note,
-        author_profile: authorProfile || undefined,
-      } as ClinicalNote;
+        author_profile: authorProfile || undefined} as ClinicalNote;
     })
   );
 
@@ -323,6 +319,5 @@ ${handoffData.pending_tasks.map(t => `- [ ] ${t}`).join('\n')}
     author_id: authorId,
     is_pinned: false,
     is_confidential: false,
-    requires_cosign: false,
-  });
+    requires_cosign: false});
 }

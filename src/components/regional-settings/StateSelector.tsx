@@ -10,8 +10,7 @@ import {
   SelectItem,
   SelectLabel,
   SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+  SelectValue} from '@/components/ui/select';
 import { Skeleton } from "@/components/ui/skeleton";
 
 interface StateSelectorProps {

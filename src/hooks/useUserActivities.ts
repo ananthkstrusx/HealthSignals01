@@ -22,8 +22,7 @@ export const useUserActivities = (limit: number = 10) => {
       toast({
         title: 'Error',
         description: 'Failed to load recent activities',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }

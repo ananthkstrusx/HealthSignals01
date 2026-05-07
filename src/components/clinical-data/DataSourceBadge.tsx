@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { memo } from 'react';
 import { Badge } from "@/components/ui/badge";
 import { UserCircle, Users, Database } from "lucide-react";
 import { DataSource } from '@/components/clinical-data/data-models';

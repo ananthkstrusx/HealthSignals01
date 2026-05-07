@@ -45,8 +45,7 @@ const sectionConfig: Record<OverviewSectionId, { icon: LucideIcon; title: string
   activity: { icon: Footprints, title: "Activity & Lifestyle" },
   symptoms: { icon: MessageSquare, title: "Symptoms & Conditions" },
   care: { icon: HeartHandshake, title: "Care Management" },
-  emr: { icon: FileText, title: "EMR Integration" },
-};
+  emr: { icon: FileText, title: "EMR Integration" }};
 
 export function OverviewPanel() {
   const { twinState, isLoading } = useTwinSphere();
@@ -98,8 +97,7 @@ export function OverviewPanel() {
         priority: "low" as const,
         confidence: twinState.modelConfidence,
         disclaimer: "This assessment is based on AI analysis and should not replace professional medical evaluation.",
-        expandedContent,
-      });
+        expandedContent});
     }
     
     if (needsAttention) {
@@ -117,8 +115,7 @@ export function OverviewPanel() {
         priority: organ.status === 'critical' ? "high" as const : "medium" as const,
         confidence: twinState.modelConfidence,
         disclaimer: "AI estimates are for screening only. Consult a healthcare professional for diagnosis.",
-        expandedContent,
-      });
+        expandedContent});
     }
     
     return insights;

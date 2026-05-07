@@ -110,14 +110,11 @@ export async function computeISSI(input: TechniqueInput): Promise<ISSIResult> {
         computedAt: new Date(),
         inputsUsed,
         version: VERSION,
-        computeTimeMs,
-      },
+        computeTimeMs},
       internal: {
         stabilityScore,
         stabilityClass,
-        scanAcceptanceGate,
-      },
-    };
+        scanAcceptanceGate}};
   } catch (error) {
     console.error('[ISSI] Computation error:', error);
     return createFailedResult('ISSI', error instanceof Error ? error.message : 'Unknown error') as ISSIResult;

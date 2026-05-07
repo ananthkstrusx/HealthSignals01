@@ -17,8 +17,7 @@ import {
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
-  AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
+  AlertDialogTitle} from '@/components/ui/alert-dialog';
 import { supabase } from '@/integrations/supabase/client';
 import { formatDistanceToNow } from 'date-fns';
 
@@ -37,8 +36,7 @@ export const UniversalConsentManagement: React.FC<UniversalConsentManagementProp
   aiServiceName,
   title = 'Data Access Consent',
   description = 'Manage who can access your health data from this service',
-  showGrantButton = true,
-}) => {
+  showGrantButton = true}) => {
   const { 
     consents, 
     eligibleUsers, 
@@ -46,8 +44,7 @@ export const UniversalConsentManagement: React.FC<UniversalConsentManagementProp
     loadingUsers, 
     revokeConsent, 
     getActiveConsents,
-    aiServices,
-  } = useUniversalConsent(aiServiceKey);
+    aiServices} = useUniversalConsent(aiServiceKey);
   
   const [activePanel, setActivePanel] = useState<ConsentPanel>('active');
   const [showGrantDialog, setShowGrantDialog] = useState(false);

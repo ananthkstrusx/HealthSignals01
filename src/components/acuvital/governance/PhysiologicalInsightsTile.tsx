@@ -29,37 +29,31 @@ const STATUS_CONFIG: Record<COAStatus, {
     badgeClass: 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400',
     icon: ShieldCheck,
     subtitle: 'All insights governed and cleared',
-    clickable: true,
-  },
+    clickable: true},
   CONDITIONAL: {
     badge: 'Partial',
     badgeClass: 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400',
     icon: ShieldAlert,
     subtitle: 'Some insights still stabilizing',
-    clickable: true,
-  },
+    clickable: true},
   DEFERRED: {
     badge: 'Validating',
     badgeClass: 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400',
     icon: Loader2,
     subtitle: 'Validating your physiological insights…',
-    clickable: true,
-  },
+    clickable: true},
   REJECTED: {
     badge: 'Unavailable',
     badgeClass: 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400',
     icon: ShieldOff,
     subtitle: 'Insights currently unavailable',
-    clickable: false,
-  },
-};
+    clickable: false}};
 
 export function PhysiologicalInsightsTile({
   coaStatus,
   validationTimestamp,
   isSelected,
-  onClick,
-}: PhysiologicalInsightsTileProps) {
+  onClick}: PhysiologicalInsightsTileProps) {
   const config = STATUS_CONFIG[coaStatus];
   const StatusIcon = config.icon;
 

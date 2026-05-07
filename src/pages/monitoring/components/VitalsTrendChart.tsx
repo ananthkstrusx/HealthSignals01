@@ -23,8 +23,7 @@ const VITAL_CONFIG = {
   blood_pressure_diastolic: { color: "hsl(var(--secondary))", label: "Diastolic BP", unit: "mmHg" },
   respiratory_rate: { color: "hsl(var(--accent))", label: "Resp Rate", unit: "/min" },
   spo2: { color: "hsl(142, 76%, 36%)", label: "SpO2", unit: "%" },
-  temperature: { color: "hsl(38, 92%, 50%)", label: "Temp", unit: "°F" },
-};
+  temperature: { color: "hsl(38, 92%, 50%)", label: "Temp", unit: "°F" }};
 
 const VitalsTrendChart = ({ 
   readings, 
@@ -32,8 +31,7 @@ const VitalsTrendChart = ({
 }: VitalsTrendChartProps) => {
   const chartData = readings.map((reading) => ({
     time: new Date(reading.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-    ...reading,
-  }));
+    ...reading}));
 
   if (readings.length === 0) {
     return (

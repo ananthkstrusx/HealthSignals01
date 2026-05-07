@@ -30,12 +30,10 @@ import {
   calculateSpO2RiskBand,
   calculateGenericRiskBand,
   RiskBandInput,
-  TemporalWindow,
-} from '@/services/acuvital/riskBandService';
+  TemporalWindow} from '@/services/acuvital/riskBandService';
 import { 
   RiskBandLevel, 
-  RISK_BAND_COLORS,
-} from '@/config/acuvitalRiskBands.config';
+  RISK_BAND_COLORS} from '@/config/acuvitalRiskBands.config';
 import { useUnifiedAnchors } from '@/hooks/acuvital/useUnifiedAnchors';
 import { useAcuVitalVitals, useAcuVitalScanResults } from '@/hooks/acuvital/useAcuVitalScanResults';
 import { useAcuVitalDataStore } from '@/stores/acuVitalDataStore';
@@ -87,8 +85,7 @@ const DEFAULT_METRICS: VitalMetricInput[] = [
 
 const DEFAULT_BLOOD_PRESSURE = {
   systolic: { label: 'Systolic', estimatedValue: 0, unit: 'mmHg', confidence: 0.0, icon: Activity, metricType: 'blood_pressure_systolic' as const, temporalWindows: createDefaultWindows() },
-  diastolic: { label: 'Diastolic', estimatedValue: 0, unit: 'mmHg', confidence: 0.0, icon: Activity, metricType: 'blood_pressure_diastolic' as const, temporalWindows: createDefaultWindows() },
-};
+  diastolic: { label: 'Diastolic', estimatedValue: 0, unit: 'mmHg', confidence: 0.0, icon: Activity, metricType: 'blood_pressure_diastolic' as const, temporalWindows: createDefaultWindows() }};
 
 // Risk band configs for local metrics
 const TEMPERATURE_RISK_BANDS = [
@@ -115,8 +112,7 @@ const VITAL_REFERENCE_RANGES: Record<string, { range: string; unit: string }> = 
   spo2: { range: '95-100', unit: '%' },
   temperature: { range: '36.1-37.2', unit: '°C' },
   blood_pressure_systolic: { range: '90-120', unit: 'mmHg' },
-  blood_pressure_diastolic: { range: '60-80', unit: 'mmHg' },
-};
+  blood_pressure_diastolic: { range: '60-80', unit: 'mmHg' }};
 
 // ============================================================================
 // HELPERS
@@ -126,8 +122,7 @@ function calculateMetricRiskBand(metric: VitalMetricInput): RiskBandOutput {
   const input: RiskBandInput = {
     estimatedValue: metric.estimatedValue,
     temporalWindows: metric.temporalWindows || [],
-    confidenceScore: metric.confidence,
-  };
+    confidenceScore: metric.confidence};
 
   switch (metric.metricType) {
     case 'heart_rate':
@@ -144,8 +139,7 @@ function calculateMetricRiskBand(metric: VitalMetricInput): RiskBandOutput {
         valueRange: 'Unknown',
         confidence: 'Insufficient',
         temporalStabilityPassed: false,
-        clinicalAnchorApplied: false,
-      };
+        clinicalAnchorApplied: false};
   }
 }
 
@@ -179,8 +173,7 @@ function getAnchorBasedRiskBand(
 
 export function AcuVitalsPanel({ 
   metrics: propMetrics,
-  bloodPressure: propBloodPressure,
-}: AcuVitalsPanelProps) {
+  bloodPressure: propBloodPressure}: AcuVitalsPanelProps) {
   const { getAnchor } = useUnifiedAnchors();
   const { user } = useAuth();
   
@@ -446,8 +439,7 @@ export function AcuVitalsPanel({
           icon: Activity, 
           metricType: 'blood_pressure_diastolic' as const, 
           temporalWindows: createWindows(storeVitals.diastolicBp ?? 0, 0.7) 
-        },
-      };
+        }};
     }
     
     // PRIORITY 2: Check database fallback BP (persisted data after page refresh)
@@ -476,8 +468,7 @@ export function AcuVitalsPanel({
           icon: Activity, 
           metricType: 'blood_pressure_diastolic' as const, 
           temporalWindows: createWindows(dbVitals.diastolicBp ?? 0, 0.65) 
-        },
-      };
+        }};
     }
     
     // PRIORITY 3: Calculate live BP values from event-based hook
@@ -509,8 +500,7 @@ export function AcuVitalsPanel({
           icon: Activity, 
           metricType: 'blood_pressure_diastolic' as const, 
           temporalWindows: createWindows(diaValue, liveVitals.bloodPressure.diastolic.confidence) 
-        },
-      };
+        }};
     }
     
     // PRIORITY 4: Fallback to calibration anchors
@@ -520,8 +510,7 @@ export function AcuVitalsPanel({
     if (sysAnchor > 0 && diaAnchor > 0) {
       return {
         systolic: { label: 'Systolic', estimatedValue: sysAnchor, unit: 'mmHg', confidence: 0.6, icon: Activity, metricType: 'blood_pressure_systolic' as const, temporalWindows: createWindows(sysAnchor, 0.6) },
-        diastolic: { label: 'Diastolic', estimatedValue: diaAnchor, unit: 'mmHg', confidence: 0.6, icon: Activity, metricType: 'blood_pressure_diastolic' as const, temporalWindows: createWindows(diaAnchor, 0.6) },
-      };
+        diastolic: { label: 'Diastolic', estimatedValue: diaAnchor, unit: 'mmHg', confidence: 0.6, icon: Activity, metricType: 'blood_pressure_diastolic' as const, temporalWindows: createWindows(diaAnchor, 0.6) }};
     }
     
     return propBloodPressure || DEFAULT_BLOOD_PRESSURE;
@@ -544,8 +533,7 @@ export function AcuVitalsPanel({
           metric,
           riskBand: calculatedRisk,
           isCalibrated,
-          isAnchorBased: false,
-        };
+          isAnchorBased: false};
       }
       
       // ANCHOR-FIRST: If calibrated with anchor data, always display anchor-based values
@@ -558,11 +546,9 @@ export function AcuVitalsPanel({
             valueRange: anchor.valueRange || anchorResult.valueRange,
             confidence: 'Medium' as const,
             temporalStabilityPassed: true,
-            clinicalAnchorApplied: true,
-          } as RiskBandOutput,
+            clinicalAnchorApplied: true} as RiskBandOutput,
           isCalibrated: true,
-          isAnchorBased: true,
-        };
+          isAnchorBased: true};
       }
       
       // No scan data, no anchor = Show population baseline reference ranges
@@ -574,8 +560,7 @@ export function AcuVitalsPanel({
           valueRange: ref ? `${ref.range} ${ref.unit}` : 'Awaiting scan',
           confidence: 'Medium' as const,
           temporalStabilityPassed: false,
-          clinicalAnchorApplied: false,
-        } as RiskBandOutput,
+          clinicalAnchorApplied: false} as RiskBandOutput,
         isCalibrated: false,
         isAnchorBased: false,
         isPopulationBaseline: true, // NEW: Flag for UI display
@@ -601,13 +586,11 @@ export function AcuVitalsPanel({
       const systolicInput: RiskBandInput = {
         estimatedValue: bloodPressure.systolic.estimatedValue,
         temporalWindows: bloodPressure.systolic.temporalWindows || [],
-        confidenceScore: bloodPressure.systolic.confidence,
-      };
+        confidenceScore: bloodPressure.systolic.confidence};
       const diastolicInput: RiskBandInput = {
         estimatedValue: bloodPressure.diastolic.estimatedValue,
         temporalWindows: bloodPressure.diastolic.temporalWindows || [],
-        confidenceScore: bloodPressure.diastolic.confidence,
-      };
+        confidenceScore: bloodPressure.diastolic.confidence};
       
       const riskBand = calculateBloodPressureRiskBand(systolicInput, diastolicInput);
       return { riskBand, isCalibrated, isAnchorBased: false };
@@ -642,12 +625,9 @@ export function AcuVitalsPanel({
           combined: {
             riskBand: anchorRisk,
             valueRange: displayRange,
-            confidence: 'Medium' as const,
-          },
-        },
+            confidence: 'Medium' as const}},
         isCalibrated: true,
-        isAnchorBased: true,
-      };
+        isAnchorBased: true};
     }
     
     // No scan data, no anchor = Show population baseline for BP
@@ -658,13 +638,10 @@ export function AcuVitalsPanel({
         combined: {
           riskBand: 'Low' as RiskBandLevel, // Population normal = Low risk
           valueRange: `${sysRef.range} / ${diaRef.range} mmHg`,
-          confidence: 'Medium' as const,
-        },
-      },
+          confidence: 'Medium' as const}},
       isCalibrated: false,
       isAnchorBased: false,
-      isPopulationBaseline: true,
-    };
+      isPopulationBaseline: true};
   }, [bloodPressure, getAnchor]);
 
   return (
@@ -824,8 +801,7 @@ function BPTileWithIntelligence({ bpData, bloodPressure, heartRate }: BPTileWith
     changeExplanation,
     headline,
     warnings,
-    scanCount,
-  } = usePhysiologicalIntelligence();
+    scanCount} = usePhysiologicalIntelligence();
   
   // Analyze whenever BP/HR changes
   useEffect(() => {

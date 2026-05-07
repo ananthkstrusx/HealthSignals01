@@ -12,8 +12,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
-  TooltipTrigger,
-} from '@/components/ui/tooltip';
+  TooltipTrigger} from '@/components/ui/tooltip';
 import { Info } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -51,8 +50,7 @@ export const AcuVitalAIEstimateTooltip: React.FC<AcuVitalAIEstimateTooltipProps>
   category = 'default',
   showIndicator = true,
   showIcon = false,
-  className = '',
-}) => {
+  className = ''}) => {
   const message = ACUVITAL_DISCLAIMER_MESSAGES[category];
   
   return (

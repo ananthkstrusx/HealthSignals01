@@ -31,8 +31,7 @@ export const spacing = {
   'safe-top': 'env(safe-area-inset-top)',
   'safe-bottom': 'env(safe-area-inset-bottom)',
   'safe-left': 'env(safe-area-inset-left)',
-  'safe-right': 'env(safe-area-inset-right)',
-} as const;
+  'safe-right': 'env(safe-area-inset-right)'} as const;
 
 export const borderRadius = {
   none: '0',
@@ -42,8 +41,7 @@ export const borderRadius = {
   lg: 'var(--radius)',
   xl: 'calc(var(--radius) + 4px)',
   '2xl': 'calc(var(--radius) + 8px)',
-  full: '9999px',
-} as const;
+  full: '9999px'} as const;
 
 export const shadows = {
   // Elevation system
@@ -65,16 +63,14 @@ export const shadows = {
   // Status shadows
   'success-glow': '0 0 12px -3px hsl(142 76% 36% / 0.4)',
   'warning-glow': '0 0 12px -3px hsl(38 92% 50% / 0.4)',
-  'danger-glow': '0 0 12px -3px hsl(0 60% 55% / 0.3)',
-} as const;
+  'danger-glow': '0 0 12px -3px hsl(0 60% 55% / 0.3)'} as const;
 
 export const transitions = {
   // Duration
   duration: {
     fast: '150ms',
     normal: '200ms',
-    slow: '300ms',
-  },
+    slow: '300ms'},
   
   // Easing
   easing: {
@@ -82,12 +78,10 @@ export const transitions = {
     in: 'cubic-bezier(0.4, 0, 1, 1)',
     out: 'cubic-bezier(0, 0, 0.2, 1)',
     'in-out': 'cubic-bezier(0.4, 0, 0.2, 1)',
-    bounce: 'cubic-bezier(0.68, -0.55, 0.265, 1.55)',
-  },
+    bounce: 'cubic-bezier(0.68, -0.55, 0.265, 1.55)'},
   
   // Common presets
   all: 'all 200ms cubic-bezier(0.4, 0, 0.2, 1)',
   colors: 'color 200ms cubic-bezier(0.4, 0, 0.2, 1), background-color 200ms cubic-bezier(0.4, 0, 0.2, 1), border-color 200ms cubic-bezier(0.4, 0, 0.2, 1)',
   transform: 'transform 200ms cubic-bezier(0.4, 0, 0.2, 1)',
-  opacity: 'opacity 200ms cubic-bezier(0.4, 0, 0.2, 1)',
-} as const;
+  opacity: 'opacity 200ms cubic-bezier(0.4, 0, 0.2, 1)'} as const;

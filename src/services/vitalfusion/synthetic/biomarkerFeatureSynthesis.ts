@@ -10,45 +10,36 @@ const DEFAULT_CONFIG: BiomarkerFeatureConfig = {
   rppgSpectralRatios: true,
   perfusionStabilityIndices: true,
   signalQualityScores: true,
-  riskBandLabels: ['low', 'moderate', 'high'],
-};
+  riskBandLabels: ['low', 'moderate', 'high']};
 
 // Feature distribution parameters
 const FEATURE_DISTRIBUTIONS = {
   spectralRatios: {
     redGreen: { mean: 0.85, std: 0.15 },
     greenBlue: { mean: 1.1, std: 0.2 },
-    redBlue: { mean: 0.95, std: 0.18 },
-  },
+    redBlue: { mean: 0.95, std: 0.18 }},
   perfusion: {
     index: { mean: 2.5, std: 1.0 },
-    variance: { mean: 0.3, std: 0.15 },
-  },
+    variance: { mean: 0.3, std: 0.15 }},
   signalQuality: {
     snr: { mean: 15, std: 5 },
     motionArtifact: { mean: 0.2, std: 0.15 },
-    illuminationStability: { mean: 0.85, std: 0.1 },
-  },
-};
+    illuminationStability: { mean: 0.85, std: 0.1 }}};
 
 // Risk band feature correlations
 const RISK_BAND_PROFILES = {
   low: {
     snrMultiplier: 1.2,
     stabilityMultiplier: 1.1,
-    spectralConsistency: 0.9,
-  },
+    spectralConsistency: 0.9},
   moderate: {
     snrMultiplier: 1.0,
     stabilityMultiplier: 1.0,
-    spectralConsistency: 0.7,
-  },
+    spectralConsistency: 0.7},
   high: {
     snrMultiplier: 0.8,
     stabilityMultiplier: 0.85,
-    spectralConsistency: 0.5,
-  },
-};
+    spectralConsistency: 0.5}};
 
 export class BiomarkerFeatureSynthesizer {
   private config: BiomarkerFeatureConfig;
@@ -66,12 +57,10 @@ export class BiomarkerFeatureSynthesizer {
       features: {
         rppgSpectralRatios: this.generateSpectralRatios(profile),
         perfusionStability: this.generatePerfusionStability(profile),
-        signalQuality: this.generateSignalQuality(profile),
-      },
+        signalQuality: this.generateSignalQuality(profile)},
       riskBand,
       numericBiomarkersBlocked: true, // Explicit flag - NO numeric values
-      generatedAt: new Date().toISOString(),
-    };
+      generatedAt: new Date().toISOString()};
   }
 
   private selectRandomRiskBand(): 'low' | 'moderate' | 'high' {
@@ -105,8 +94,7 @@ export class BiomarkerFeatureSynthesizer {
       redBlue: this.sampleGaussian(
         spectralRatios.redBlue.mean,
         spectralRatios.redBlue.std * (1 + noise)
-      ),
-    };
+      )};
   }
 
   private generatePerfusionStability(profile: typeof RISK_BAND_PROFILES.low): {
@@ -139,8 +127,7 @@ export class BiomarkerFeatureSynthesizer {
     return {
       index: Math.max(0, index),
       variance: Math.max(0, Math.min(1, variance)),
-      trend,
-    };
+      trend};
   }
 
   private generateSignalQuality(profile: typeof RISK_BAND_PROFILES.low): {
@@ -162,8 +149,7 @@ export class BiomarkerFeatureSynthesizer {
       illuminationStability: Math.max(0, Math.min(1, this.sampleGaussian(
         signalQuality.illuminationStability.mean * profile.stabilityMultiplier,
         signalQuality.illuminationStability.std
-      ))),
-    };
+      )))};
   }
 
   private sampleGaussian(mean: number, std: number): number {

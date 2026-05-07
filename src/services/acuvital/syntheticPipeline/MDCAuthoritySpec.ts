@@ -26,8 +26,7 @@ export const MDC_TRAINING_AUTHORITY: SystemAuthority = {
         'Metabolic Dysregulation Context (MDC) describes how well the body absorbs, adapts to, and recovers from metabolic load over time.',
         '⛔ It is NOT glucose measurement',
         '⛔ It is NOT diabetes detection',
-      ],
-    },
+      ]},
     {
       id: 'mdc_training_data',
       title: 'Training Data',
@@ -40,8 +39,7 @@ export const MDC_TRAINING_AUTHORITY: SystemAuthority = {
         '• Autonomic imbalance indicators',
         '• Vascular reactivity trends',
         '• User-declared context (meals, stress, activity)',
-      ],
-    },
+      ]},
     {
       id: 'mdc_exclusions',
       title: 'Explicit Exclusions (Mandatory)',
@@ -53,8 +51,7 @@ export const MDC_TRAINING_AUTHORITY: SystemAuthority = {
         '⛔ Infer diabetes or prediabetes — FORBIDDEN',
         '⛔ Use diagnostic labels — FORBIDDEN',
         'Missing inputs MUST reduce confidence rather than infer values',
-      ],
-    },
+      ]},
     {
       id: 'mdc_good_flexibility',
       title: 'Patterns of Good Metabolic Flexibility',
@@ -62,8 +59,7 @@ export const MDC_TRAINING_AUTHORITY: SystemAuthority = {
         'Fast recovery after metabolic load',
         'Stable circadian rhythm',
         'Minimal post-load volatility',
-      ],
-    },
+      ]},
     {
       id: 'mdc_reduced_flexibility',
       title: 'Patterns of Reduced Metabolic Flexibility',
@@ -72,8 +68,7 @@ export const MDC_TRAINING_AUTHORITY: SystemAuthority = {
         'Repeated post-load instability',
         'Circadian flattening',
         'Persistent nighttime stress signals',
-      ],
-    },
+      ]},
     {
       id: 'mdc_internal_states',
       title: 'Allowed Internal States (Not Diagnostic)',
@@ -83,11 +78,9 @@ export const MDC_TRAINING_AUTHORITY: SystemAuthority = {
         'REDUCED_FLEXIBILITY',
         'PERSISTENT_DYSREGULATION',
         '⚠️ These states are INTERNAL — never exposed as clinical diagnoses',
-      ],
-    },
+      ]},
   ],
-  finalRule: 'You are learning BEHAVIORAL PATTERNS, not metabolic disease.',
-};
+  finalRule: 'You are learning BEHAVIORAL PATTERNS, not metabolic disease.'};
 
 // ============= MDC CALIBRATION AUTHORITY =============
 
@@ -105,8 +98,7 @@ export const MDC_CALIBRATION_AUTHORITY: SystemAuthority = {
         '✓ Persistence window lengths',
         '✓ Confidence decay when context is missing',
         '✓ Influence strength on EBRA prioritization',
-      ],
-    },
+      ]},
     {
       id: 'mdc_calibration_prohibitions',
       title: 'You Must NOT',
@@ -116,8 +108,7 @@ export const MDC_CALIBRATION_AUTHORITY: SystemAuthority = {
         '⛔ Output probabilities or percentages',
         '⛔ Escalate EBRA states alone',
         '⛔ Introduce subgroup-specific thresholds',
-      ],
-    },
+      ]},
     {
       id: 'mdc_longitudinal_rule',
       title: 'Longitudinal Rule (Critical)',
@@ -125,8 +116,7 @@ export const MDC_CALIBRATION_AUTHORITY: SystemAuthority = {
       content: [
         'Single events MUST NOT influence MDC state',
         'Patterns must persist across multiple contexts or days',
-      ],
-    },
+      ]},
     {
       id: 'mdc_confidence_calibration',
       title: 'Confidence Calibration',
@@ -134,8 +124,7 @@ export const MDC_CALIBRATION_AUTHORITY: SystemAuthority = {
         'User-declared meal context increases confidence',
         'Missing context reduces confidence',
         'Conflicting signals lower confidence',
-      ],
-    },
+      ]},
     {
       id: 'mdc_fairness_rule',
       title: 'Fairness Rule',
@@ -144,8 +133,7 @@ export const MDC_CALIBRATION_AUTHORITY: SystemAuthority = {
         'MDC interpretation must rely on fairness-validated vitals and recovery patterns only',
         'Optical amplitude bias MUST NOT influence MDC',
         '⚠️ Fairness violations invalidate calibration gains',
-      ],
-    },
+      ]},
     {
       id: 'mdc_output_constraint',
       title: 'Output Constraint',
@@ -157,11 +145,9 @@ export const MDC_CALIBRATION_AUTHORITY: SystemAuthority = {
         'MDC may NOT:',
         '• Trigger alerts alone',
         '• Override EBRA risk states',
-      ],
-    },
+      ]},
   ],
-  finalRule: 'MDC informs interpretation, it does not declare risk.',
-};
+  finalRule: 'MDC informs interpretation, it does not declare risk.'};
 
 // ============= MDC RUN AUTHORITY =============
 
@@ -177,8 +163,7 @@ export const MDC_RUN_AUTHORITY: SystemAuthority = {
         'Only with sufficient longitudinal data (≥5 scans over ≥3 days)',
         'Only when signal quality and fairness gates pass',
         'Only when post-load or circadian patterns are observable',
-      ],
-    },
+      ]},
     {
       id: 'mdc_run_inputs',
       title: 'Inputs',
@@ -189,8 +174,7 @@ export const MDC_RUN_AUTHORITY: SystemAuthority = {
         'Nighttime recovery behavior',
         'User-declared context (meals, stress, activity)',
         'EBRA state',
-      ],
-    },
+      ]},
     {
       id: 'mdc_run_classification',
       title: 'Classification Output',
@@ -198,8 +182,7 @@ export const MDC_RUN_AUTHORITY: SystemAuthority = {
         'MDC State: Well regulated | Mild dysregulation | Reduced flexibility | Persistent dysregulation',
         'Direction: Improving | Stable | Worsening',
         'Confidence: High only with consistent longitudinal patterns',
-      ],
-    },
+      ]},
     {
       id: 'mdc_approved_language',
       title: 'Approved UI Language',
@@ -207,8 +190,7 @@ export const MDC_RUN_AUTHORITY: SystemAuthority = {
         '"Your body appears to recover efficiently after metabolic load."',
         '"Recent patterns suggest recovery is slower than usual after meals."',
         '"This may indicate reduced metabolic flexibility over time."',
-      ],
-    },
+      ]},
     {
       id: 'mdc_mandatory_disclaimer',
       title: 'Mandatory Disclaimer',
@@ -217,8 +199,7 @@ export const MDC_RUN_AUTHORITY: SystemAuthority = {
         '⛔ No glucose measurement',
         '⛔ No diabetes diagnosis',
         '⚠️ Awareness only',
-      ],
-    },
+      ]},
     {
       id: 'mdc_ebra_interaction',
       title: 'Interaction with EBRA',
@@ -227,11 +208,9 @@ export const MDC_RUN_AUTHORITY: SystemAuthority = {
         'MDC may NEVER escalate EBRA alone',
         'EBRA remains the primary early risk engine',
         '⚠️ MDC is additive to EBRA, not a replacement',
-      ],
-    },
+      ]},
   ],
-  finalRule: 'MDC provides metabolic context, not metabolic conclusions.',
-};
+  finalRule: 'MDC provides metabolic context, not metabolic conclusions.'};
 
 // ============= COMBINED EXPORT =============
 

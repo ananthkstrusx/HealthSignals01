@@ -15,8 +15,7 @@ export const PatientJoinCallCard: React.FC<PatientJoinCallCardProps> = ({
   meetingUrl,
   physicianName,
   scheduledTime,
-  isRecordingEnabled,
-}) => {
+  isRecordingEnabled}) => {
   return (
     <Card className="border-primary/20">
       <CardHeader>

@@ -31,8 +31,7 @@ const getVRSData = (): {
   confidence: 0.68,
   contextMessage: 'Vascular responsiveness within expected range • Adequate adaptability',
   ebraContribution: 'Contextualizes BP variability for EBRA - separates functional variability from structural changes',
-  volatilityEvent: null,
-});
+  volatilityEvent: null});
 
 type StatusType = 'Flexible' | 'Normal' | 'Reduced' | 'Hyper-reactive' | 'Awaiting Data';
 
@@ -61,8 +60,7 @@ const STATUS_CONFIG: Record<StatusType, { color: string; bgColor: string; border
     color: 'text-gray-600 dark:text-gray-400', 
     bgColor: 'bg-gray-50 dark:bg-gray-800/50', 
     borderColor: 'border-gray-200 dark:border-gray-700' 
-  },
-};
+  }};
 
 export function VascularReactivityPanel({ className }: VascularReactivityPanelProps) {
   const data = getVRSData();

@@ -11,8 +11,7 @@ const BAR_COLORS: Record<string, string> = {
   "HbA1c": "bg-indigo-500",
   "Glucose": "bg-teal-500",
   "Cholesterol": "bg-yellow-500",
-  "Bilirubin": "bg-amber-500",
-};
+  "Bilirubin": "bg-amber-500"};
 
 interface Card {
   label: string;

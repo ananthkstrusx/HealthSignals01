@@ -42,8 +42,7 @@ const NudgesDashboard: React.FC = () => {
         toast({
           variant: "destructive",
           title: "Error fetching nudges",
-          description: nudgesError.message,
-        });
+          description: nudgesError.message});
         return [];
       }
 

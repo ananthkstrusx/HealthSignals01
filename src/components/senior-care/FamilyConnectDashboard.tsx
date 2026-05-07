@@ -21,8 +21,7 @@ export function FamilyConnectDashboard() {
     meetingUrl: 'https://teams.microsoft.com/l/meetup-join/example',
     physicianName: 'Dr. Smith',
     scheduledTime: new Date(Date.now() + 3600000).toISOString(), // 1 hour from now
-    isRecordingEnabled: true,
-  };
+    isRecordingEnabled: true};
   
   const [appointments, setAppointments] = useState([
     { id: 1, type: 'Doctor Visit', date: '2025-01-25 10:00 AM', provider: 'Dr. Smith', status: 'upcoming' },

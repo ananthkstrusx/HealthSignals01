@@ -67,8 +67,7 @@ export const EMERGENCY_THRESHOLDS = {
   HYDRATION_PROHIBITED_VALUES: [55, 0.55, 55.0],  // Known artifact values
   
   // Signal Requirements
-  MIN_SIGNAL_DURATION_SECONDS: 30,
-} as const;
+  MIN_SIGNAL_DURATION_SECONDS: 30} as const;
 
 // ============================================================================
 // CORE EMERGENCY GATE FUNCTIONS
@@ -266,9 +265,7 @@ export function runEmergencyPPGStabilization(input: EmergencyGateInput): Emergen
         hr: null,
         hrv: null,
         spo2: null,
-        hydration: null,
-      },
-    };
+        hydration: null}};
   }
 
   // ========================================
@@ -284,9 +281,7 @@ export function runEmergencyPPGStabilization(input: EmergencyGateInput): Emergen
         hr: null,
         hrv: null,
         spo2: null,
-        hydration: null,
-      },
-    };
+        hydration: null}};
   }
 
   // ========================================
@@ -356,9 +351,7 @@ export function runEmergencyPPGStabilization(input: EmergencyGateInput): Emergen
       hr: stabilizedHR,
       hrv: stabilizedHRV,
       spo2: stabilizedSpO2,
-      hydration: stabilizedHydration,
-    },
-  };
+      hydration: stabilizedHydration}};
 }
 
 // ============================================================================

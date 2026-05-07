@@ -1,0 +1,3 @@
+total
+src/hooks/useStreamPersistentScanLogic.ts
+src/hooks/useBiometricAuth.ts

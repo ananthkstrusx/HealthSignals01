@@ -45,8 +45,7 @@ const SOPManagement: React.FC = () => {
       toast({
         title: 'Error loading SOPs',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }
@@ -65,17 +64,14 @@ const SOPManagement: React.FC = () => {
             version: formData.version,
             changed_by: user.id,
             timestamp: new Date().toISOString(),
-            description: 'Initial creation',
-          },
-        ],
-      });
+            description: 'Initial creation'},
+        ]});
 
       if (error) throw error;
 
       toast({
         title: 'SOP Created',
-        description: 'SOP document created successfully',
-      });
+        description: 'SOP document created successfully'});
 
       await loadSOPDocuments();
       setIsCreateDialogOpen(false);
@@ -83,8 +79,7 @@ const SOPManagement: React.FC = () => {
       toast({
         title: 'Error creating SOP',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 
@@ -197,8 +192,7 @@ const SOPCreateForm: React.FC<SOPCreateFormProps> = ({ onSubmit, onCancel }) => 
     title: '',
     version: '1.0',
     effective_date: '',
-    status: 'draft',
-  });
+    status: 'draft'});
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

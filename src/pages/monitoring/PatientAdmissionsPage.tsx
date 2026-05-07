@@ -44,8 +44,7 @@ const PatientAdmissionsPage = () => {
       toast({
         title: "Error",
         description: "Failed to load patient admissions",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     } finally {
       setLoading(false);
     }
@@ -67,8 +66,7 @@ const PatientAdmissionsPage = () => {
   const stats = {
     total: admissions.length,
     critical: admissions.filter(a => a.acuity_level === "critical").length,
-    active: admissions.filter(a => a.is_active).length,
-  };
+    active: admissions.filter(a => a.is_active).length};
 
   const handlePatientClick = (admission: PatientAdmission) => {
     navigate(`/monitoring/patient/${admission.id}`);

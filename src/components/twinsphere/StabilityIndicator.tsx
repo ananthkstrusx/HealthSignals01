@@ -26,33 +26,27 @@ const stateConfig: Record<StabilityState, {
     label: 'Stable',
     icon: CheckCircle,
     variant: 'default',
-    colorClass: 'text-success',
-  },
+    colorClass: 'text-success'},
   recovering: {
     label: 'Recovering',
     icon: RefreshCw,
     variant: 'secondary',
-    colorClass: 'text-info',
-  },
+    colorClass: 'text-info'},
   rebalancing: {
     label: 'Rebalancing',
     icon: Clock,
     variant: 'outline',
-    colorClass: 'text-warning',
-  },
+    colorClass: 'text-warning'},
   under_load: {
     label: 'Under Load',
     icon: AlertTriangle,
     variant: 'destructive',
-    colorClass: 'text-destructive',
-  },
-};
+    colorClass: 'text-destructive'}};
 
 export const StabilityIndicator = ({
   state,
   showNoChangeMessage = true,
-  className,
-}: StabilityIndicatorProps) => {
+  className}: StabilityIndicatorProps) => {
   const config = stateConfig[state];
   const Icon = config.icon;
 

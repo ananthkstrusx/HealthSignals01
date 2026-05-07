@@ -11,8 +11,7 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+  DropdownMenuTrigger} from '@/components/ui/dropdown-menu';
 import { generateGovernedPDF } from '@/utils/governedPdfExport';
 import type { COADecision } from '@/services/clinical-oversight/governance/coaTypes';
 

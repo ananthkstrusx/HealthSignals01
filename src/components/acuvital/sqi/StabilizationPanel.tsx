@@ -24,8 +24,7 @@ export const StabilizationPanel: React.FC = () => {
   const handleSave = () => {
     toast({
       title: "Stabilization Config Saved",
-      description: "Training-free stabilization settings updated.",
-    });
+      description: "Training-free stabilization settings updated."});
   };
 
   return (

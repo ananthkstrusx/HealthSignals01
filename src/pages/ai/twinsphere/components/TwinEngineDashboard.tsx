@@ -56,8 +56,7 @@ export function TwinEngineDashboard({ patientId }: TwinEngineDashboardProps) {
         value: twinState.vitals.temperature,
         confidence: twinState.vitals.confidence ?? 0,
         unit: '°C'
-      } : null,
-    },
+      } : null},
     biomarkers: {
       hemoglobin: twinState.biomarkers.hemoglobin !== null ? {
         value: twinState.biomarkers.hemoglobin,
@@ -73,9 +72,7 @@ export function TwinEngineDashboard({ patientId }: TwinEngineDashboardProps) {
         value: twinState.biomarkers.cholesterol,
         confidence: twinState.biomarkers.confidence ?? 0,
         unit: 'mg/dL'
-      } : null,
-    },
-  };
+      } : null}};
 
   // Build data sources from actual connection status
   const dataSources: DataSource[] = [
@@ -85,24 +82,21 @@ export function TwinEngineDashboard({ patientId }: TwinEngineDashboardProps) {
       lastUpdate: longitudinal.latestScan?.timestamp
         ? new Date(longitudinal.latestScan.timestamp).toLocaleString()
         : 'No scans',
-      confidence: longitudinal.latestScan?.qualityMetrics?.confidenceScore ?? 0,
-    },
+      confidence: longitudinal.latestScan?.qualityMetrics?.confidenceScore ?? 0},
     {
       name: 'Laboratory Results',
       status: twinState.biomarkers.lastUpdated ? 'active' : 'inactive',
       lastUpdate: twinState.biomarkers.lastUpdated
         ? new Date(twinState.biomarkers.lastUpdated).toLocaleString()
         : 'No data',
-      confidence: twinState.biomarkers.confidence ?? 0,
-    },
+      confidence: twinState.biomarkers.confidence ?? 0},
     {
       name: 'FRDE Respiratory',
       status: twinState.respiratory?.lastUpdated ? 'active' : 'inactive',
       lastUpdate: twinState.respiratory?.lastUpdated
         ? new Date(twinState.respiratory.lastUpdated).toLocaleString()
         : 'Not connected',
-      confidence: twinState.respiratory?.confidence ?? 0,
-    },
+      confidence: twinState.respiratory?.confidence ?? 0},
   ];
 
   const getStatusIcon = (status: DataSource['status']) => {

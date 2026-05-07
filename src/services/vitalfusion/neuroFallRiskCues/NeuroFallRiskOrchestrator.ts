@@ -24,8 +24,7 @@ import type {
   NeuroMotorDeviations,
   MotorBaselineSignature,
   FallRiskMessaging,
-  CameraSource,
-} from './types';
+  CameraSource} from './types';
 import { FALL_RISK_GOVERNOR_IDS } from './types';
 import { validateCameraSource, getCameraWeightingInfo } from './cameraRegistry';
 import { MotorBaselineEngine } from './motorBaselineEngine';
@@ -165,9 +164,7 @@ export class NeuroFallRiskOrchestrator {
         riskBand: 'MODERATE',
         explanation: {
           ...fallRiskCue.explanation,
-          confidenceRationale: fallRiskCue.explanation.confidenceRationale + ' (downgraded from HIGH - single event)',
-        },
-      };
+          confidenceRationale: fallRiskCue.explanation.confidenceRationale + ' (downgraded from HIGH - single event)'}};
     }
     
     // ═══════════════════════════════════════════════════════════════════
@@ -187,8 +184,7 @@ export class NeuroFallRiskOrchestrator {
       latestDeviations: deviations,
       baseline,
       messaging,
-      governanceValidation,
-    };
+      governanceValidation};
   }
   
   /**
@@ -208,13 +204,10 @@ export class NeuroFallRiskOrchestrator {
       messaging: {
         staffMessage: 'Assessment suppressed: ' + reason,
         userMessage: consentGiven ? 'Unable to complete assessment at this time.' : '',
-        consentRequired: false,
-      },
+        consentRequired: false},
       governanceValidation: {
         passed: true,
-        violations: [],
-      },
-    };
+        violations: []}};
   }
   
   /**
@@ -263,8 +256,7 @@ export class NeuroFallRiskOrchestrator {
     
     return {
       passed: violations.length === 0,
-      violations,
-    };
+      violations};
   }
   
   /**

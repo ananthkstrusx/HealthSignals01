@@ -13,19 +13,16 @@ export const PhysicianRatingDisplay: React.FC<PhysicianRatingDisplayProps> = ({
   averageRating,
   totalRatings,
   size = 'md',
-  showCount = true,
-}) => {
+  showCount = true}) => {
   const sizeClasses = {
     sm: 'h-3 w-3',
     md: 'h-4 w-4',
-    lg: 'h-5 w-5',
-  };
+    lg: 'h-5 w-5'};
 
   const textSizeClasses = {
     sm: 'text-xs',
     md: 'text-sm',
-    lg: 'text-base',
-  };
+    lg: 'text-base'};
 
   const renderStars = () => {
     const stars = [];

@@ -16,8 +16,7 @@ export const TeamMembersGrid: React.FC<TeamMembersGridProps> = ({
   filteredTeams,
   totalTeams,
   onEdit,
-  onDelete,
-}) => {
+  onDelete}) => {
   if (filteredTeams.length === 0) {
     return (
       <Card className="border-united-blue-light bg-gradient-to-br from-background to-united-blue-muted/10">

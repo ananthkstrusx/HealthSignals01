@@ -33,8 +33,7 @@ const getMRIData = (): {
   sessionsAnalyzed: 5,
   contextMessage: 'Recovery patterns within expected range • Adequate adaptive capacity',
   ebraContribution: 'Informs EBRA reserve assessment - recovery capacity supports current risk evaluation',
-  volatilityEvent: null,
-});
+  volatilityEvent: null});
 
 type StatusType = 'Strong' | 'Normal' | 'Slowing' | 'Depleted' | 'Awaiting Data';
 
@@ -63,8 +62,7 @@ const STATUS_CONFIG: Record<StatusType, { color: string; bgColor: string; border
     color: 'text-gray-600 dark:text-gray-400', 
     bgColor: 'bg-gray-50 dark:bg-gray-800/50', 
     borderColor: 'border-gray-200 dark:border-gray-700' 
-  },
-};
+  }};
 
 export function MicroRecoveryPanel({ className }: MicroRecoveryPanelProps) {
   const data = getMRIData();

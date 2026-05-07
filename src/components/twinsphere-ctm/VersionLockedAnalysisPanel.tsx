@@ -19,8 +19,7 @@ interface VersionLockedAnalysisPanelProps {
 
 export const VersionLockedAnalysisPanel = ({
   analyses,
-  className,
-}: VersionLockedAnalysisPanelProps) => {
+  className}: VersionLockedAnalysisPanelProps) => {
   return (
     <Card className={cn("border-border/50", className)}>
       <CardHeader className="pb-3">

@@ -36,8 +36,7 @@ export const RECALIBRATION_THRESHOLDS = {
   SIGNAL_QUALITY_MIN: 0.5,
   
   /** Consecutive low signal quality readings */
-  LOW_SIGNAL_READINGS_MAX: 5,
-};
+  LOW_SIGNAL_READINGS_MAX: 5};
 
 // ═══════════════════════════════════════════════════════════════════════════
 // TYPES
@@ -181,16 +180,14 @@ export class RecalibrationGovernor {
       trigger,
       triggeredAt: new Date().toISOString(),
       message: this.getTriggerMessage(trigger),
-      suppressOutputs: true,
-    };
+      suppressOutputs: true};
     
     this.recalibrationStates.set(parameter, state);
     
     secureLog.log('🔁 Recalibration triggered', {
       parameter,
       trigger,
-      message: state.message,
-    });
+      message: state.message});
   }
   
   /**
@@ -258,8 +255,7 @@ export class RecalibrationGovernor {
       trigger: null,
       triggeredAt: null,
       message: '',
-      suppressOutputs: false,
-    };
+      suppressOutputs: false};
   }
   
   /**
@@ -290,8 +286,7 @@ export class RecalibrationGovernor {
         lowSignalReadings: 0,
         perfusionDropStart: null,
         lastDeviceId: null,
-        lastCameraId: null,
-      };
+        lastCameraId: null};
     }
     return state;
   }

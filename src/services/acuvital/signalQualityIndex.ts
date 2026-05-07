@@ -42,8 +42,7 @@ const SQI_THRESHOLD_WARNING = 0.4;
 export const SQI_PERCENTILE_CONFIG = {
   rollingWindowSize: 30,        // Last 30 scans per user
   acceptablePercentile: 40,     // >= 40th percentile = ACCEPTABLE
-  storageKey: 'acuvital_sqi_history_v2',
-} as const;
+  storageKey: 'acuvital_sqi_history_v2'} as const;
 
 /**
  * SECTION 6 COMPLIANT: SQI Component Weighting
@@ -88,8 +87,7 @@ const WEIGHTS = {
  */
 const BALANCED_REFERENCE = {
   luminance: { mean: 0.50, stdDev: 0.15 },
-  chromatic: { mean: 0.50, stdDev: 0.15 },
-};
+  chromatic: { mean: 0.50, stdDev: 0.15 }};
 
 /**
  * Normalize a metric against balanced reference distribution
@@ -201,8 +199,7 @@ export function computeSQI(input: SQIInput): SQIResult {
     components: input,
     penalties,
     passesThreshold: finalScore >= SQI_THRESHOLD_PASS,
-    recommendation,
-  };
+    recommendation};
 }
 
 /**

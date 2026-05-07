@@ -10,8 +10,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { 
   ACUVITAL_EVENTS, 
   type AcuVitalPipelineOutput,
-  type PipelineStageProgress,
-} from '@/services/acuvital/rppgPipeline';
+  type PipelineStageProgress} from '@/services/acuvital/rppgPipeline';
 import type { SQIResult } from '@/services/acuvital/sqi';
 
 export interface AcuVitalScanState {
@@ -72,8 +71,7 @@ export function useAcuVitalScanResults(): UseAcuVitalScanResultsReturn {
     lastScanTimestamp: null,
     scanCount: 0,
     lastError: null,
-    scanHistory: [],
-  });
+    scanHistory: []});
   
   const historyRef = useRef<AcuVitalPipelineOutput[]>([]);
   
@@ -93,8 +91,7 @@ export function useAcuVitalScanResults(): UseAcuVitalScanResultsReturn {
       lastScanTimestamp: results.timestamp,
       scanCount: prev.scanCount + 1,
       lastError: null,
-      scanHistory: historyRef.current,
-    }));
+      scanHistory: historyRef.current}));
   }, []);
   
   // Handle scan failed event
@@ -105,8 +102,7 @@ export function useAcuVitalScanResults(): UseAcuVitalScanResultsReturn {
       ...prev,
       isPipelineRunning: false,
       pipelineProgress: null,
-      lastError: reason,
-    }));
+      lastError: reason}));
   }, []);
   
   // Handle SQI update event
@@ -115,8 +111,7 @@ export function useAcuVitalScanResults(): UseAcuVitalScanResultsReturn {
     
     setState(prev => ({
       ...prev,
-      currentSQI: sqiResult,
-    }));
+      currentSQI: sqiResult}));
   }, []);
   
   // Handle pipeline progress event
@@ -126,8 +121,7 @@ export function useAcuVitalScanResults(): UseAcuVitalScanResultsReturn {
     setState(prev => ({
       ...prev,
       pipelineProgress: progress,
-      isPipelineRunning: true,
-    }));
+      isPipelineRunning: true}));
   }, []);
   
   // Set up event listeners
@@ -157,8 +151,7 @@ export function useAcuVitalScanResults(): UseAcuVitalScanResultsReturn {
       latestResults: null,
       currentSQI: null,
       pipelineProgress: null,
-      lastError: null,
-    }));
+      lastError: null}));
   }, []);
   
   const clearHistory = useCallback(() => {
@@ -166,8 +159,7 @@ export function useAcuVitalScanResults(): UseAcuVitalScanResultsReturn {
     setState(prev => ({
       ...prev,
       scanHistory: [],
-      scanCount: 0,
-    }));
+      scanCount: 0}));
   }, []);
   
   // Derived state - Accept any positive HR value (lowered threshold from 10 to 0)
@@ -192,8 +184,7 @@ export function useAcuVitalScanResults(): UseAcuVitalScanResultsReturn {
     hasValidResults,
     isSuppressed,
     overallConfidence,
-    sqiPassed,
-  };
+    sqiPassed};
 }
 
 /**
@@ -235,6 +226,5 @@ export function useAcuVitalSQI() {
     sqiPassed: currentSQI?.passed ?? false,
     confidenceLevel: currentSQI?.confidenceLevel ?? 'Insufficient',
     recommendation: currentSQI?.recommendation ?? '',
-    isPipelineRunning,
-  };
+    isPipelineRunning};
 }

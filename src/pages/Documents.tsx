@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { memo } from 'react';
 import DocumentUpload from '@/components/documents/DocumentUpload';
 
 const Documents = () => {

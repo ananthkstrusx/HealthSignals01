@@ -20,16 +20,14 @@ const NATIVE_BIOMETRIC_CONFIG = {
     reason: 'Log in to Forecura Health Connect',
     cancelTitle: 'Cancel',
     allowDeviceCredential: true,
-    iosFallbackTitle: 'Use Passcode',
-  },
+    iosFallbackTitle: 'Use Passcode'},
   android: {
     reason: 'Log in to Forecura Health Connect',
     cancelTitle: 'Cancel',
     allowDeviceCredential: true,
     androidTitle: 'Biometric Login',
     androidSubtitle: 'Verify your identity',
-    androidConfirmationRequired: false,
-  }
+    androidConfirmationRequired: false}
 };
 
 interface BiometricCapabilities {
@@ -47,8 +45,7 @@ export const useBiometricAuth = () => {
   const [capabilities, setCapabilities] = useState<BiometricCapabilities>({
     isAvailable: false,
     biometryType: BiometryType.none,
-    isEnrolled: false,
-  });
+    isEnrolled: false});
   const [isBiometricEnabled, setIsBiometricEnabled] = useState(false);
   const initializationCompleteRef = useRef(false);
   
@@ -64,8 +61,7 @@ export const useBiometricAuth = () => {
       isBrowserIOS: !isNativePlatform && isIOS,
       isBrowserAndroid: !isNativePlatform && isAndroid,
       isMobileBrowser: !isNativePlatform && (isIOS || isAndroid),
-      isDesktopBrowser: !isNativePlatform && !isIOS && !isAndroid,
-    };
+      isDesktopBrowser: !isNativePlatform && !isIOS && !isAndroid};
   }, [isIOS, isAndroid]);
 
   // Check biometric capabilities on mount
@@ -80,8 +76,7 @@ export const useBiometricAuth = () => {
     console.log('[BiometricAuth] Checking capabilities with platform info:', {
       ...platformInfo,
       hostname: window.location.hostname,
-      protocol: window.location.protocol,
-    });
+      protocol: window.location.protocol});
     
     try {
       // For native apps, use Capacitor BiometricAuth
@@ -95,8 +90,7 @@ export const useBiometricAuth = () => {
           setCapabilities({
             isAvailable: result.isAvailable,
             biometryType: result.biometryType,
-            isEnrolled: result.isAvailable,
-          });
+            isEnrolled: result.isAvailable});
           
           if (!result.isAvailable && result.reason) {
             console.warn('[BiometricAuth] Native biometric unavailable:', result.reason);
@@ -124,8 +118,7 @@ export const useBiometricAuth = () => {
                 setCapabilities({
                   isAvailable: true,
                   biometryType: BiometryType.faceId,
-                  isEnrolled: true,
-                });
+                  isEnrolled: true});
                 console.log('[BiometricAuth] iOS fallback succeeded - Face ID assumed');
                 return;
               }
@@ -137,8 +130,7 @@ export const useBiometricAuth = () => {
           setCapabilities({
             isAvailable: false,
             biometryType: BiometryType.none,
-            isEnrolled: false,
-          });
+            isEnrolled: false});
         }
         return;
       }
@@ -158,8 +150,7 @@ export const useBiometricAuth = () => {
         setCapabilities({
           isAvailable: false,
           biometryType: BiometryType.none,
-          isEnrolled: false,
-        });
+          isEnrolled: false});
         return;
       }
       
@@ -186,8 +177,7 @@ export const useBiometricAuth = () => {
         setCapabilities({
           isAvailable: true,
           biometryType,
-          isEnrolled: true,
-        });
+          isEnrolled: true});
         console.log('[BiometricAuth] Browser biometric (WebAuthn) available:', {
           type: biometryType,
           platform: platformInfo.isMobileBrowser ? 'mobile-browser' : 'desktop-browser'
@@ -197,8 +187,7 @@ export const useBiometricAuth = () => {
         setCapabilities({
           isAvailable: false,
           biometryType: BiometryType.none,
-          isEnrolled: false,
-        });
+          isEnrolled: false});
       }
     } catch (error) {
       console.error('[BiometricAuth] Error checking biometric capabilities:', error);
@@ -206,8 +195,7 @@ export const useBiometricAuth = () => {
       setCapabilities({
         isAvailable: false,
         biometryType: BiometryType.none,
-        isEnrolled: false,
-      });
+        isEnrolled: false});
     }
   }, [getPlatformInfo, isMacSafari]);
 
@@ -322,8 +310,7 @@ export const useBiometricAuth = () => {
           console.error('[BiometricAuth] Native authentication error:', {
             code: nativeAuthError?.code,
             message: nativeAuthError?.message,
-            name: nativeAuthError?.name,
-          });
+            name: nativeAuthError?.name});
           
           // Handle specific iOS errors
           if (platformInfo.isNativeIOS) {
@@ -422,23 +409,19 @@ export const useBiometricAuth = () => {
           // Android needs 'hybrid' for credential manager, Windows uses 'internal'
           transports: isAndroidChrome 
             ? ['internal', 'hybrid'] 
-            : ['internal', 'hybrid', 'usb', 'ble', 'nfc'],
-        }],
+            : ['internal', 'hybrid', 'usb', 'ble', 'nfc']}],
         userVerification: 'required',
-        timeout,
-      };
+        timeout};
 
       console.log('[BiometricAuth] Requesting WebAuthn credential with options:', {
         rpId,
         credentialIdLength: credentialId.length,
         timeout,
         isAndroidChrome,
-        isWindowsEdge,
-      });
+        isWindowsEdge});
       
       const credential = await navigator.credentials.get({
-        publicKey: publicKeyCredentialRequestOptions,
-      });
+        publicKey: publicKeyCredentialRequestOptions});
 
       if (credential) {
         console.log('[BiometricAuth] Browser WebAuthn authentication successful');
@@ -467,8 +450,7 @@ export const useBiometricAuth = () => {
       console.error('[BiometricAuth] Authentication failed:', {
         name: error?.name,
         code: error?.code,
-        message: error?.message,
-      });
+        message: error?.message});
       secureLog.error('Biometric authentication failed:', error);
       return false;
     }
@@ -580,10 +562,8 @@ export const useBiometricAuth = () => {
           browser: navigator.userAgent,
           device_fingerprint: deviceFingerprint,
           last_used_at: new Date().toISOString(),
-          enabled_at: new Date().toISOString(),
-        }, {
-          onConflict: 'user_id,device_identifier',
-        });
+          enabled_at: new Date().toISOString()}, {
+          onConflict: 'user_id,device_identifier'});
 
       if (error) {
         secureLog.error('Error saving device info:', error);
@@ -708,13 +688,11 @@ export const useBiometricAuth = () => {
       if (isNative) {
         await Preferences.set({
           key: ENCRYPTED_CREDENTIALS_KEY,
-          value: credentialData,
-        });
+          value: credentialData});
 
         await Preferences.set({
           key: BIOMETRIC_ENABLED_KEY,
-          value: 'true',
-        });
+          value: 'true'});
       } else {
       // For browsers, use persistent storage (IndexedDB + localStorage)
         await PersistentBiometricStorage.saveCredentials(
@@ -746,13 +724,11 @@ export const useBiometricAuth = () => {
           challenge,
           rp: {
             name: "Forecura Health Connect",
-            id: rpId,
-          },
+            id: rpId},
           user: {
             id: userId,
             name: email,
-            displayName: email,
-          },
+            displayName: email},
           pubKeyCredParams: [
             { alg: -257, type: "public-key" }, // RS256 first - better Android/Windows support
             { alg: -7, type: "public-key" },   // ES256
@@ -761,8 +737,7 @@ export const useBiometricAuth = () => {
             authenticatorAttachment: "platform",
             userVerification: "required",
             residentKey: "preferred", // Critical for Android Chrome
-            requireResidentKey: false,
-          },
+            requireResidentKey: false},
           timeout,
           attestation: "none"
         };
@@ -778,8 +753,7 @@ export const useBiometricAuth = () => {
         }
         console.debug('[useBiometricAuth] Prompting user for WebAuthn credential creation');
         const credential = await navigator.credentials.create({
-          publicKey: publicKeyCredentialCreationOptions,
-        });
+          publicKey: publicKeyCredentialCreationOptions});
 
         if (credential) {
           console.debug('[useBiometricAuth] WebAuthn credential created successfully');
@@ -987,8 +961,7 @@ export const useBiometricAuth = () => {
     console.log(`${prefix} loginWithBiometrics called`, {
       isBiometricEnabled,
       hasWebauthnCredential: !!hasWebauthnCredential,
-      isAvailable: capabilities.isAvailable,
-    });
+      isAvailable: capabilities.isAvailable});
     
     // Allow login if isBiometricEnabled OR if WebAuthn credential exists (browser fallback)
     if (!isBiometricEnabled && !hasWebauthnCredential) {
@@ -1085,8 +1058,7 @@ export const useBiometricAuth = () => {
         await Preferences.remove({ key: ENCRYPTED_CREDENTIALS_KEY });
         await Preferences.set({
           key: BIOMETRIC_ENABLED_KEY,
-          value: 'false',
-        });
+          value: 'false'});
       } else {
         localStorage.removeItem(ENCRYPTED_CREDENTIALS_KEY);
         localStorage.setItem(BIOMETRIC_ENABLED_KEY, 'false');
@@ -1146,6 +1118,5 @@ export const useBiometricAuth = () => {
     disableBiometric,
     getBiometricTypeName,
     checkBiometricEnabled,
-    validateBiometricCredentials,
-  };
+    validateBiometricCredentials};
 };

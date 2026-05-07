@@ -10,8 +10,7 @@ export const ExportPanel: React.FC = () => {
   const handleExport = (format: string) => {
     toast({
       title: `Exporting ${format.toUpperCase()}`,
-      description: `Generating diagnostic report in ${format} format...`,
-    });
+      description: `Generating diagnostic report in ${format} format...`});
   };
 
   return (

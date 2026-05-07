@@ -28,8 +28,7 @@ export const SkinGPTLLMFineTuningTab: React.FC = () => {
     runSkinGPTInference,
     fetchTrainingData,
     refreshSessions,
-    refreshInferenceResults,
-  } = useSkinGPTLLMFinetuning();
+    refreshInferenceResults} = useSkinGPTLLMFinetuning();
 
   const [activeTab, setActiveTab] = useState('sessions');
   const [newSessionName, setNewSessionName] = useState('');
@@ -65,8 +64,7 @@ export const SkinGPTLLMFineTuningTab: React.FC = () => {
       toast({
         title: 'Error',
         description: 'Please provide a session name',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -112,8 +110,7 @@ export const SkinGPTLLMFineTuningTab: React.FC = () => {
       setNewSessionName('');
       toast({
         title: 'Success',
-        description: 'SkinGPT LLM interpretation session created successfully',
-      });
+        description: 'SkinGPT LLM interpretation session created successfully'});
     } catch (error) {
       console.error('Error creating session:', error);
     } finally {

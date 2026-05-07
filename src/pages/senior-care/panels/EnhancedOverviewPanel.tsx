@@ -8,8 +8,7 @@ import {
   Accordion,
   AccordionContent,
   AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
+  AccordionTrigger} from '@/components/ui/accordion';
 
 interface EnhancedOverviewPanelProps {
   userId: string;
@@ -100,21 +99,17 @@ export function EnhancedOverviewPanel({ userId }: EnhancedOverviewPanelProps) {
             respiration_rate: getMetric('respiratory_rate'),
             oxygen_saturation: getMetric('spo2'),
             systolic_bp: getMetric('systolic_bp'),
-            diastolic_bp: getMetric('diastolic_bp'),
-          },
+            diastolic_bp: getMetric('diastolic_bp')},
           biomarkers: {
             hemoglobin: getMetric('hemoglobin'),
-            glucose: getMetric('glucose'),
-          },
+            glucose: getMetric('glucose')},
           risk_scores: {
-            cardiovascular: getMetric('cardiovascular_risk'),
-          },
+            cardiovascular: getMetric('cardiovascular_risk')},
           confidence_score: scan.signal_quality_score ? scan.signal_quality_score * 100 : undefined,
           profile: profileMap.get(scan.user_id) || undefined
         } as BiomarkerReading;
       });
-    },
-  });
+    }});
 
   // Group readings by user
   const groupedByUser = React.useMemo(() => {

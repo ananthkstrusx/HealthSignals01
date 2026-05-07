@@ -84,16 +84,13 @@ export const PhysicianReviewPanel: React.FC = () => {
               stridor_detected: aiResult.stridor_detected,
               risk_level: aiResult.risk_level,
               confidence_score: aiResult.confidence_score,
-              recommendations: aiResult.recommendations || [],
-            } : undefined,
-          };
+              recommendations: aiResult.recommendations || []} : undefined};
         })
       );
 
       return enrichedSessions as PendingSession[];
     },
-    enabled: !!user?.id,
-  });
+    enabled: !!user?.id});
 
   // Mutation to approve session
   const approveMutation = useMutation({
@@ -103,8 +100,7 @@ export const PhysicianReviewPanel: React.FC = () => {
         .update({
           review_status: 'reviewed',
           reviewed_by: user?.id,
-          reviewed_at: new Date().toISOString(),
-        })
+          reviewed_at: new Date().toISOString()})
         .eq('id', sessionId);
 
       if (error) throw error;
@@ -117,8 +113,7 @@ export const PhysicianReviewPanel: React.FC = () => {
     },
     onError: () => {
       toast.error('Failed to approve session');
-    },
-  });
+    }});
 
   // Mutation to flag session
   const flagMutation = useMutation({
@@ -128,8 +123,7 @@ export const PhysicianReviewPanel: React.FC = () => {
         .update({
           review_status: 'flagged',
           reviewed_by: user?.id,
-          reviewed_at: new Date().toISOString(),
-        })
+          reviewed_at: new Date().toISOString()})
         .eq('id', sessionId);
 
       if (error) throw error;
@@ -142,8 +136,7 @@ export const PhysicianReviewPanel: React.FC = () => {
     },
     onError: () => {
       toast.error('Failed to flag session');
-    },
-  });
+    }});
 
   const getRiskColor = (risk: string) => {
     switch (risk) {

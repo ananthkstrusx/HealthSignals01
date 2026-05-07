@@ -153,8 +153,7 @@ export const CreateSuperUser: React.FC = () => {
       
       toast({
         title: 'Success!',
-        description: `Super users created. Passwords: ${createdPasswords.join(', ')} - Save these securely and change immediately.`,
-      });
+        description: `Super users created. Passwords: ${createdPasswords.join(', ')} - Save these securely and change immediately.`});
       
       setCreated(true);
     } catch (error: any) {
@@ -231,8 +230,7 @@ export const CreateSuperUser: React.FC = () => {
       
       toast({
         title: 'Success!',
-        description: `Superuser ${firstName} ${lastName} was created. They can now log in with their email and password.`,
-      });
+        description: `Superuser ${firstName} ${lastName} was created. They can now log in with their email and password.`});
       
       setCreated(true);
       resetForm();

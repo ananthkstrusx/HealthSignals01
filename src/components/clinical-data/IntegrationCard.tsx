@@ -1,11 +1,10 @@
 
-import React from 'react';
+import React, { memo } from 'react';
 import { 
   Card, 
   CardContent, 
   CardHeader, 
-  CardTitle,
-} from "@/components/ui/card";
+  CardTitle} from "@/components/ui/card";
 
 const IntegrationCard = () => {
   return (

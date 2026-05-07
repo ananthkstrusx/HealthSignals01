@@ -105,8 +105,7 @@ export function usePyTorchCognitive() {
 
       toast({
         title: "PyTorch Cognitive Analysis Complete",
-        description: `Overall Score: ${mockResult.overall_score}% (Confidence: ${mockResult.confidence_level}%)`,
-      });
+        description: `Overall Score: ${mockResult.overall_score}% (Confidence: ${mockResult.confidence_level}%)`});
 
       console.log('PyTorch cognitive processing completed:', mockResult);
       return mockResult;

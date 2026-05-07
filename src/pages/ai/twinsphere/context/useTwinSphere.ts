@@ -147,6 +147,5 @@ export function useTwinSphere() {
     
     // Loading & error states
     isLoading: twinState.isLoading,
-    error: twinState.error,
-  };
+    error: twinState.error};
 }

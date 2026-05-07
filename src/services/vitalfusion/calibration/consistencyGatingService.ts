@@ -20,8 +20,7 @@ export interface ConsistencyConfig {
 const DEFAULT_CONFIG: ConsistencyConfig = {
   maxCV: 0.12, // 12% coefficient of variation
   minSamples: 3,
-  outlierThreshold: 2.5,
-};
+  outlierThreshold: 2.5};
 
 export function checkConsistency(
   values: number[],
@@ -35,8 +34,7 @@ export function checkConsistency(
       cv: 1,
       mean: values[0] || 0,
       stdDev: 0,
-      outlierCount: 0,
-    };
+      outlierCount: 0};
   }
 
   // Calculate mean
@@ -60,8 +58,7 @@ export function checkConsistency(
     cv,
     mean,
     stdDev,
-    outlierCount,
-  };
+    outlierCount};
 }
 
 export function removeOutliers(
@@ -117,8 +114,7 @@ export function validateConsistencyAcrossScans(
   return {
     isConsistent: check.passed,
     recommendation,
-    details: check,
-  };
+    details: check};
 }
 
 // Additional export for useCalibration hook compatibility
@@ -132,6 +128,5 @@ export function getConsistencyStatus(userId: string): ConsistencyStatus {
   return {
     status: 'good',
     message: 'Calibration data is consistent',
-    recommendations: [],
-  };
+    recommendations: []};
 }

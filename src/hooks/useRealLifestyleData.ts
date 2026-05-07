@@ -35,15 +35,13 @@ export const useRealLifestyleData = () => {
         toast({
           title: 'No Results',
           description: 'No nutrition data found for your search.',
-          variant: 'default',
-        });
+          variant: 'default'});
       }
     } catch (error) {
       toast({
         title: 'Search Failed',
         description: 'Failed to fetch nutrition data. Please try again.',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setIsLoading(false);
     }
@@ -59,8 +57,7 @@ export const useRealLifestyleData = () => {
       toast({
         title: 'Search Failed',
         description: 'Failed to fetch exercise data. Showing fallback exercises.',
-        variant: 'default',
-      });
+        variant: 'default'});
     } finally {
       setIsLoading(false);
     }
@@ -104,6 +101,5 @@ export const useRealLifestyleData = () => {
     searchExerciseData,
     updateSleepQuality,
     loadMentalWellbeingTips,
-    loadActivityRecommendations,
-  };
+    loadActivityRecommendations};
 };

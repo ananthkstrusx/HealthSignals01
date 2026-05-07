@@ -62,8 +62,7 @@ export const MFARequired: React.FC = () => {
     try {
       const { data, error } = await supabase.auth.mfa.enroll({
         factorType: 'totp',
-        friendlyName: 'Authenticator App',
-      });
+        friendlyName: 'Authenticator App'});
 
       if (error) throw error;
 
@@ -89,8 +88,7 @@ export const MFARequired: React.FC = () => {
     try {
       const { error } = await supabase.auth.mfa.challengeAndVerify({
         factorId,
-        code: verificationCode.trim(),
-      });
+        code: verificationCode.trim()});
 
       if (error) throw error;
 

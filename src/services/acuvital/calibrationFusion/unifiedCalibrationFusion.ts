@@ -52,16 +52,14 @@ export async function getUnifiedCalibration(userId: string, deviceId?: string, f
     spo2: calibration.baselines?.spo2 || 98,
     hba1c: calibration.baselines?.hba1c || 5.4,
     cholesterol: calibration.baselines?.cholesterol || 180,
-    glucose: calibration.baselines?.glucose || 90,
-  };
+    glucose: calibration.baselines?.glucose || 90};
   
   for (const anchor of calibration.anchors) {
     adjustments.set(anchor.metricType, {
       metricType: anchor.metricType,
       adjustmentFactor: 1.0,
       biasCorrection: 0,
-      confidence: anchor.confidence || 0.8,
-    });
+      confidence: anchor.confidence || 0.8});
 
     // Map to baselines
     if (anchor.metricType === 'heart_rate') {
@@ -97,11 +95,9 @@ export async function getUnifiedCalibration(userId: string, deviceId?: string, f
         { source: 'personal', applied: calibration.hasPersonalCalibration },
         { source: 'population', applied: !calibration.hasPersonalCalibration },
       ],
-      totalConfidence: calibration.hasLabCalibration ? 0.9 : calibration.hasPersonalCalibration ? 0.7 : 0.5,
-    },
+      totalConfidence: calibration.hasLabCalibration ? 0.9 : calibration.hasPersonalCalibration ? 0.7 : 0.5},
     deviceFactor: 1.0,
-    baselines,
-  };
+    baselines};
 }
 
 export function clearCalibrationCache(userId?: string): void {
@@ -133,8 +129,7 @@ export function convertAdjustmentsToObject(
     hba1c_adjustment: 1.0,
     hemoglobin_adjustment: 1.0,
     cholesterol_adjustment: 1.0,
-    bilirubin_adjustment: 1.0,
-  };
+    bilirubin_adjustment: 1.0};
   
   const keyMap: Record<string, keyof MLCalibrationAdjustments> = {
     heart_rate: 'hr_adjustment',
@@ -145,8 +140,7 @@ export function convertAdjustmentsToObject(
     hba1c: 'hba1c_adjustment',
     hemoglobin: 'hemoglobin_adjustment',
     total_cholesterol: 'cholesterol_adjustment',
-    bilirubin: 'bilirubin_adjustment',
-  };
+    bilirubin: 'bilirubin_adjustment'};
   
   for (const [key, adjustment] of adjustments.entries()) {
     const resultKey = keyMap[key];

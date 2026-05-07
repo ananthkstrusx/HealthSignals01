@@ -99,8 +99,7 @@ export const ComprehensiveGCOBIInput: React.FC = () => {
     genotype_melanin_index: 0,
     optical_melanin_index: 0,
     alpha_coefficient: 0.15,
-    beta_coefficient: 0.25,
-  });
+    beta_coefficient: 0.25});
 
   // Auto-populate data from various AI services
   const fetchAIServicesData = async () => {
@@ -191,8 +190,7 @@ export const ComprehensiveGCOBIInput: React.FC = () => {
         },
         diagnostic_data: {
           laboratory_results: labData || [],
-          vital_signs: vitalSignsData?.[0] || {},
-        },
+          vital_signs: vitalSignsData?.[0] || {}},
         ai_biomarkers: biomarkersData?.[0] || {},
         ai_disease_progression: diseaseProgressionData?.[0] || {},
         ai_ecg: ecgData?.[0] || {},
@@ -223,8 +221,7 @@ export const ComprehensiveGCOBIInput: React.FC = () => {
 
       toast({
         title: "Data Fetched Successfully",
-        description: "All AI services data has been populated automatically",
-      });
+        description: "All AI services data has been populated automatically"});
 
     } catch (error) {
       console.error('Error fetching AI services data:', error);
@@ -377,8 +374,7 @@ export const ComprehensiveGCOBIInput: React.FC = () => {
 
       toast({
         title: "Data Saved Successfully",
-        description: "GCOBI parameters have been persisted to Supabase",
-      });
+        description: "GCOBI parameters have been persisted to Supabase"});
 
     } catch (error) {
       console.error('Error saving data:', error);

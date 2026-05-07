@@ -15,8 +15,7 @@ export const ConsentGrantDialog: React.FC<ConsentDialogProps> = ({
   consentNotes,
   setConsentNotes,
   expiryDate,
-  setExpiryDate,
-}) => {
+  setExpiryDate}) => {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>

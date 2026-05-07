@@ -132,16 +132,13 @@ export default async function computeVRS(input: TechniqueInput): Promise<VRSResu
         computedAt: new Date(),
         inputsUsed: ['normalizedOD.R', 'normalizedOD.G', 'normalizedOD.B', 'sqiScore'],
         version: '1.0.0',
-        computeTimeMs,
-      },
+        computeTimeMs},
       internal: {
         reactivityIndex: adjustedReactivityIndex,
         reactivityClass,
         bpContextWeight,
         amplitudeModulation,
-        phaseResponsiveness,
-      },
-    };
+        phaseResponsiveness}};
   } catch (error) {
     return createFailedVRSResult(error instanceof Error ? error.message : 'Unknown error');
   }
@@ -279,9 +276,7 @@ function calculateVRSModifiers(reactivityIndex: number, reactivityClass: string)
     ebraAmplification: Math.max(0, Math.min(0.30, ebraAmplification)),
     scanGateWeight: 1.0,
     riskBandInfluence: {
-      vitals: reactivityClass === 'reduced' ? 0.95 : 1.0,
-    },
-  };
+      vitals: reactivityClass === 'reduced' ? 0.95 : 1.0}};
 }
 
 /**
@@ -296,14 +291,11 @@ function createFailedVRSResult(error: string): VRSResult {
       computedAt: new Date(),
       inputsUsed: [],
       version: '1.0.0',
-      computeTimeMs: 0,
-    },
+      computeTimeMs: 0},
     internal: {
       reactivityIndex: 0,
       reactivityClass: 'normal',
       bpContextWeight: 1.0,
       amplitudeModulation: 0,
-      phaseResponsiveness: 0,
-    },
-  };
+      phaseResponsiveness: 0}};
 }

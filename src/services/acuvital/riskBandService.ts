@@ -46,8 +46,7 @@ import {
   RESPIRATORY_RISK_INTERPRETATIONS,
   TEMPORAL_STABILITY_MIN_WINDOWS,
   TEMPORAL_CONVERGENCE_THRESHOLD,
-  LOW_CONFIDENCE_OVERRIDES,
-} from '@/config/acuvitalRiskBands.config';
+  LOW_CONFIDENCE_OVERRIDES} from '@/config/acuvitalRiskBands.config';
 
 // Re-export types for use by components
 export type { RiskBandOutput, RiskBandLevel, ConfidenceState } from '@/config/acuvitalRiskBands.config';
@@ -109,8 +108,7 @@ export function checkTemporalStability(windows: TemporalWindow[]): {
   if (validWindows.length < TEMPORAL_STABILITY_MIN_WINDOWS) {
     return {
       passed: false,
-      reason: `Insufficient valid windows (${validWindows.length}/${TEMPORAL_STABILITY_MIN_WINDOWS})`,
-    };
+      reason: `Insufficient valid windows (${validWindows.length}/${TEMPORAL_STABILITY_MIN_WINDOWS})`};
   }
 
   // Calculate variance
@@ -123,8 +121,7 @@ export function checkTemporalStability(windows: TemporalWindow[]): {
     return {
       passed: false,
       reason: `Variance too high (${(variance * 100).toFixed(1)}% > ${TEMPORAL_CONVERGENCE_THRESHOLD * 100}%)`,
-      variance,
-    };
+      variance};
   }
 
   return { passed: true, variance };
@@ -160,8 +157,7 @@ export function applyClinicalAnchor(
     return {
       adjustedValue: anchor.value, // Use anchor value
       anchorApplied: true,
-      calibrationWarning: 'Calibration instability detected - anchor divergence suppressed',
-    };
+      calibrationWarning: 'Calibration instability detected - anchor divergence suppressed'};
   }
 
   // If confidence is LOW, allow divergence but still prefer anchor-centered
@@ -170,8 +166,7 @@ export function applyClinicalAnchor(
     const adjustedValue = anchor.value * 0.7 + estimatedValue * 0.3;
     return {
       adjustedValue,
-      anchorApplied: true,
-    };
+      anchorApplied: true};
   }
 
   // Small divergence - use weighted blend
@@ -180,8 +175,7 @@ export function applyClinicalAnchor(
 
   return {
     adjustedValue,
-    anchorApplied: true,
-  };
+    anchorApplied: true};
 }
 
 // ============================================================================
@@ -238,8 +232,7 @@ export function calculateHeartRateRiskBand(input: RiskBandInput): RiskBandOutput
       confidence: confidenceState,
       tooltip: stabilityCheck.reason,
       temporalStabilityPassed: false,
-      clinicalAnchorApplied: false,
-    };
+      clinicalAnchorApplied: false};
   }
 
   // Apply clinical anchor if present
@@ -267,8 +260,7 @@ export function calculateHeartRateRiskBand(input: RiskBandInput): RiskBandOutput
       confidence: confidenceState,
       temporalStabilityPassed: true,
       clinicalAnchorApplied: anchorApplied,
-      calibrationWarning,
-    };
+      calibrationWarning};
   }
 
   // Only INSUFFICIENT confidence → Indeterminate (Low confidence still shows result)
@@ -277,8 +269,7 @@ export function calculateHeartRateRiskBand(input: RiskBandInput): RiskBandOutput
       ...LOW_CONFIDENCE_OVERRIDES,
       confidence: confidenceState,
       temporalStabilityPassed: true,
-      clinicalAnchorApplied: anchorApplied,
-    };
+      clinicalAnchorApplied: anchorApplied};
   }
 
   // Find risk band
@@ -289,8 +280,7 @@ export function calculateHeartRateRiskBand(input: RiskBandInput): RiskBandOutput
       valueRange: 'Out of range',
       confidence: confidenceState,
       temporalStabilityPassed: true,
-      clinicalAnchorApplied: anchorApplied,
-    };
+      clinicalAnchorApplied: anchorApplied};
   }
 
   return {
@@ -300,8 +290,7 @@ export function calculateHeartRateRiskBand(input: RiskBandInput): RiskBandOutput
     tooltip: band.label,
     temporalStabilityPassed: true,
     clinicalAnchorApplied: anchorApplied,
-    calibrationWarning,
-  };
+    calibrationWarning};
 }
 
 /**
@@ -332,9 +321,7 @@ export function calculateBloodPressureRiskBand(
       valueRange: `${systolicResult.valueRange} / ${diastolicResult.valueRange}`.replace(/ mmHg/g, '') + ' mmHg',
       confidence: lowerConfidence,
       temporalStabilityPassed: systolicResult.temporalStabilityPassed && diastolicResult.temporalStabilityPassed,
-      clinicalAnchorApplied: systolicResult.clinicalAnchorApplied || diastolicResult.clinicalAnchorApplied,
-    },
-  };
+      clinicalAnchorApplied: systolicResult.clinicalAnchorApplied || diastolicResult.clinicalAnchorApplied}};
 }
 
 /**
@@ -351,8 +338,7 @@ export function calculateHemoglobinRiskBand(input: RiskBandInput): RiskBandOutpu
       confidence: confidenceState,
       tooltip: 'Low hemoglobin values require clinical validation',
       temporalStabilityPassed: false,
-      clinicalAnchorApplied: false,
-    };
+      clinicalAnchorApplied: false};
   }
 
   return calculateGenericRiskBand(input, HEMOGLOBIN_RISK_BANDS, 'g/dL');
@@ -372,8 +358,7 @@ export function calculateHbA1cRiskBand(input: RiskBandInput): RiskBandOutput {
       confidence: confidenceState,
       tooltip: `Requires ${HBA1C_MIN_HISTORY_READINGS}+ readings for trend analysis`,
       temporalStabilityPassed: false,
-      clinicalAnchorApplied: false,
-    };
+      clinicalAnchorApplied: false};
   }
 
   return calculateGenericRiskBand(input, HBA1C_RISK_BANDS, '%');
@@ -415,8 +400,7 @@ export function calculateNeuroRiskBand(input: RiskBandInput): RiskBandOutput {
       confidence: confidenceState,
       tooltip: stabilityCheck.reason,
       temporalStabilityPassed: false,
-      clinicalAnchorApplied: false,
-    };
+      clinicalAnchorApplied: false};
   }
 
   // Confidence < Medium → Indeterminate
@@ -426,8 +410,7 @@ export function calculateNeuroRiskBand(input: RiskBandInput): RiskBandOutput {
       valueRange: NEURO_RISK_INTERPRETATIONS['Indeterminate'],
       confidence: confidenceState,
       temporalStabilityPassed: true,
-      clinicalAnchorApplied: false,
-    };
+      clinicalAnchorApplied: false};
   }
 
   // Map composite score to risk band (0-100 scale assumed)
@@ -447,8 +430,7 @@ export function calculateNeuroRiskBand(input: RiskBandInput): RiskBandOutput {
     valueRange: NEURO_RISK_INTERPRETATIONS[riskBand],
     confidence: confidenceState,
     temporalStabilityPassed: true,
-    clinicalAnchorApplied: false,
-  };
+    clinicalAnchorApplied: false};
 }
 
 /**
@@ -466,8 +448,7 @@ export function calculateRespiratoryRiskBand(input: RiskBandInput): RiskBandOutp
       confidence: confidenceState,
       tooltip: stabilityCheck.reason,
       temporalStabilityPassed: false,
-      clinicalAnchorApplied: false,
-    };
+      clinicalAnchorApplied: false};
   }
 
   // Confidence < Medium → Indeterminate
@@ -477,8 +458,7 @@ export function calculateRespiratoryRiskBand(input: RiskBandInput): RiskBandOutp
       valueRange: RESPIRATORY_RISK_INTERPRETATIONS['Indeterminate'],
       confidence: confidenceState,
       temporalStabilityPassed: true,
-      clinicalAnchorApplied: false,
-    };
+      clinicalAnchorApplied: false};
   }
 
   // Map composite score to risk band (0-100 scale assumed)
@@ -498,8 +478,7 @@ export function calculateRespiratoryRiskBand(input: RiskBandInput): RiskBandOutp
     valueRange: RESPIRATORY_RISK_INTERPRETATIONS[riskBand],
     confidence: confidenceState,
     temporalStabilityPassed: true,
-    clinicalAnchorApplied: false,
-  };
+    clinicalAnchorApplied: false};
 }
 
 /**
@@ -521,8 +500,7 @@ export function calculateGenericRiskBand(
       confidence: confidenceState,
       tooltip: stabilityCheck.reason,
       temporalStabilityPassed: false,
-      clinicalAnchorApplied: false,
-    };
+      clinicalAnchorApplied: false};
   }
 
   // Apply clinical anchor if present
@@ -548,8 +526,7 @@ export function calculateGenericRiskBand(
       ...LOW_CONFIDENCE_OVERRIDES,
       confidence: confidenceState,
       temporalStabilityPassed: true,
-      clinicalAnchorApplied: anchorApplied,
-    };
+      clinicalAnchorApplied: anchorApplied};
   }
 
   // Find risk band
@@ -560,8 +537,7 @@ export function calculateGenericRiskBand(
       valueRange: 'Out of range',
       confidence: confidenceState,
       temporalStabilityPassed: true,
-      clinicalAnchorApplied: anchorApplied,
-    };
+      clinicalAnchorApplied: anchorApplied};
   }
 
   return {
@@ -571,6 +547,5 @@ export function calculateGenericRiskBand(
     tooltip: band.label,
     temporalStabilityPassed: true,
     clinicalAnchorApplied: anchorApplied,
-    calibrationWarning,
-  };
+    calibrationWarning};
 }

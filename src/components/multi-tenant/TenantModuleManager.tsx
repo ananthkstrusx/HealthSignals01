@@ -83,8 +83,7 @@ export const TenantModuleManager: React.FC<TenantModuleManagerProps> = ({ organi
         const rows = Array.from(enabledModuleIds).map(moduleId => ({
           organization_id: selectedOrgId,
           module_id: moduleId,
-          enabled_by: user.id,
-        }));
+          enabled_by: user.id}));
 
         const { error: insertError } = await supabase
           .from('tenant_enabled_modules')
@@ -101,8 +100,7 @@ export const TenantModuleManager: React.FC<TenantModuleManagerProps> = ({ organi
         title: 'Modules Updated',
         description: enabledModuleIds.size > 0
           ? `${enabledModuleIds.size} module(s) enabled for ${orgName}`
-          : `All module restrictions removed for ${orgName} (full access)`,
-      });
+          : `All module restrictions removed for ${orgName} (full access)`});
     } catch (err: any) {
       console.error('Error saving tenant modules:', err);
       toast({ title: 'Error', description: 'Failed to save module configuration', variant: 'destructive' });

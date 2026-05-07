@@ -88,8 +88,7 @@ const HistoryDashboard: React.FC = () => {
       toast({
         title: "Error",
         description: "Failed to load history data",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     } finally {
       setLoading(false);
     }
@@ -141,8 +140,7 @@ const HistoryDashboard: React.FC = () => {
     setRefreshing(false);
     toast({
       title: "History Refreshed",
-      description: "Latest nudges and responses have been loaded",
-    });
+      description: "Latest nudges and responses have been loaded"});
   };
 
   const getStatusIcon = (status: string) => {

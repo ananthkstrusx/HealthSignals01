@@ -21,8 +21,7 @@ import {
   MONITORING_THRESHOLDS,
   EXPLICIT_RED_LINES,
   validatePreconditions,
-  validateSyntheticUsage,
-} from './SyntheticMLTrainingSpec';
+  validateSyntheticUsage} from './SyntheticMLTrainingSpec';
 
 // ============================================================================
 // TRAINING RUN CONFIGURATION
@@ -92,15 +91,13 @@ export class SyntheticMLTrainingValidation {
       redLineValidation: { passed: true, violations: [] },
       curriculumValidation: { passed: true, phases: [] },
       warnings: [],
-      validatedAt: new Date(),
-    };
+      validatedAt: new Date()};
 
     // 1. Validate preconditions
     const preconditionResult = validatePreconditions(preconditions);
     result.preconditionsValidation = {
       passed: preconditionResult.passed,
-      violations: preconditionResult.violations,
-    };
+      violations: preconditionResult.violations};
     if (!preconditionResult.passed) {
       result.passed = false;
     }
@@ -117,8 +114,7 @@ export class SyntheticMLTrainingValidation {
       maxAllowed,
       violations: syntheticRatio > maxAllowed 
         ? [`Synthetic ratio ${(syntheticRatio * 100).toFixed(1)}% exceeds maximum ${(maxAllowed * 100)}%`]
-        : [],
-    };
+        : []};
     if (!result.ratioValidation.passed) {
       result.passed = false;
     }
@@ -145,8 +141,7 @@ export class SyntheticMLTrainingValidation {
 
     result.redLineValidation = {
       passed: redLineViolations.length === 0,
-      violations: redLineViolations,
-    };
+      violations: redLineViolations};
     if (!result.redLineValidation.passed) {
       result.passed = false;
     }
@@ -158,8 +153,7 @@ export class SyntheticMLTrainingValidation {
       result.curriculumValidation.phases.push({
         phase: phase.phase,
         epochRange: [epochOffset, epochOffset + phaseEpochs - 1],
-        syntheticAllowed: phase.syntheticAllowed,
-      });
+        syntheticAllowed: phase.syntheticAllowed});
       epochOffset += phaseEpochs;
     }
 
@@ -206,8 +200,7 @@ export class SyntheticMLTrainingValidation {
 
     return {
       valid: violations.length === 0,
-      violations,
-    };
+      violations};
   }
 
   /**
@@ -242,8 +235,7 @@ export class SyntheticMLTrainingValidation {
 
     return {
       passed: issues.length === 0,
-      issues,
-    };
+      issues};
   }
 
   /**
@@ -273,31 +265,24 @@ export class SyntheticMLTrainingValidation {
         sources: syntheticSources,
         totalSyntheticRecords: totalSynthetic,
         totalRealRecords: totalReal,
-        syntheticRatio: totalSynthetic / (totalSynthetic + totalReal),
-      },
+        syntheticRatio: totalSynthetic / (totalSynthetic + totalReal)},
       fairnessDeltaComparison: {
         realOnlyMetrics: {
-          performance: trainingMetrics.realOnlyPerformance,
-        },
+          performance: trainingMetrics.realOnlyPerformance},
         mixedDataMetrics: {
-          performance: trainingMetrics.mixedPerformance,
-        },
+          performance: trainingMetrics.mixedPerformance},
         syntheticImpact: {
-          performanceChange: trainingMetrics.mixedPerformance - trainingMetrics.realOnlyPerformance,
-        },
-      },
+          performanceChange: trainingMetrics.mixedPerformance - trainingMetrics.realOnlyPerformance}},
       syntheticAblationResults: {
         baselinePerformance: trainingMetrics.realOnlyPerformance,
         withSyntheticPerformance: trainingMetrics.mixedPerformance,
         contribution: (trainingMetrics.mixedPerformance - trainingMetrics.realOnlyPerformance) / 
-                      trainingMetrics.realOnlyPerformance,
-      },
+                      trainingMetrics.realOnlyPerformance},
       subgroupSensitivityCurves: Object.entries(trainingMetrics.subgroupMetrics).map(
         ([subgroup, metrics]) => ({
           subgroup,
           sensitivityValues: [metrics.sensitivity],
-          thresholds: [0.5],
-        })
+          thresholds: [0.5]})
       ),
       trainingConfigLockfile: {
         modelArchitecture: config.modelArchitecture,
@@ -305,9 +290,7 @@ export class SyntheticMLTrainingValidation {
         batchComposition: BATCH_COMPOSITION_RULES,
         curriculumStrategy: CURRICULUM_STRATEGY,
         frozenAt: new Date().toISOString(),
-        hash: this.generateConfigHash(config),
-      },
-    };
+        hash: this.generateConfigHash(config)}};
   }
 
   /**
@@ -320,8 +303,7 @@ export class SyntheticMLTrainingValidation {
       realDatasetSize: config.realDatasetSize,
       syntheticDatasetSize: config.syntheticDatasetSize,
       syntheticTypes: config.syntheticTypes.sort(),
-      intent: config.intent,
-    });
+      intent: config.intent});
     
     // Simple hash function for demo purposes
     let hash = 0;

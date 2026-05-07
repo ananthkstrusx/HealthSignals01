@@ -24,8 +24,7 @@ export async function logValidation(
       overall_status: output.overallStatus,
       checklist: output.checklist as unknown as import('@/integrations/supabase/types').Json,
       explanation: output.explanation,
-      input_summary: null as import('@/integrations/supabase/types').Json,
-    };
+      input_summary: null as import('@/integrations/supabase/types').Json};
 
     const { error } = await supabase
       .from('clinical_oversight_validations')

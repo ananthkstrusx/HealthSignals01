@@ -60,8 +60,7 @@ const WIZARD_STEPS: { id: WizardStep; label: string; icon: React.ElementType }[]
 const ENV_CONFIG: Record<TenantEnvironment, { label: string; color: string; icon: React.ElementType; description: string }> = {
   dev: { label: 'Development', color: 'bg-amber-500/20 text-amber-500 border-amber-500/30', icon: Code, description: 'Super user only — all code & logic changes start here' },
   test: { label: 'Test (UAT)', color: 'bg-blue-500/20 text-blue-500 border-blue-500/30', icon: TestTube, description: 'Code from Dev + user provisioning, logo & regional changes' },
-  production: { label: 'Production', color: 'bg-green-500/20 text-green-500 border-green-500/30', icon: Globe, description: 'Final verified code + user provisioning, logo & regional changes' },
-};
+  production: { label: 'Production', color: 'bg-green-500/20 text-green-500 border-green-500/30', icon: Globe, description: 'Final verified code + user provisioning, logo & regional changes' }};
 
 const TenantDeploymentOrchestratorPage: React.FC = () => {
   const { hasRole } = useAuth();

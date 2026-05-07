@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { memo,  useState  } from 'react';
 import { AlertCircle, Plus, Syringe } from 'lucide-react';
 import { format } from 'date-fns';
 import DataCard from '../DataCard';

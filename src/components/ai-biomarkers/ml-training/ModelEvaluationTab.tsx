@@ -45,8 +45,7 @@ export const ModelEvaluationTab: React.FC = () => {
             }));
             toast({
               title: "Evaluation Complete",
-              description: "Model evaluation has been completed successfully.",
-            });
+              description: "Model evaluation has been completed successfully."});
             return 100;
           }
           return newProgress;
@@ -59,8 +58,7 @@ export const ModelEvaluationTab: React.FC = () => {
       toast({
         variant: "destructive",
         title: "Evaluation Failed",
-        description: "Failed to start evaluation. Please try again.",
-      });
+        description: "Failed to start evaluation. Please try again."});
     }
   };
 

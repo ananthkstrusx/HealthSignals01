@@ -18,8 +18,7 @@ import type {
   PulsePressureAnalysis,
   InstabilityDetection,
   ChangeExplanation,
-  VascularAgeInsight,
-} from '@/types/physiologicalIntelligenceTypes';
+  VascularAgeInsight} from '@/types/physiologicalIntelligenceTypes';
 import { useAuth } from '@/hooks/useAuth';
 
 interface UsePhysiologicalIntelligenceOptions {
@@ -86,8 +85,7 @@ export function usePhysiologicalIntelligence(
       physiologicalIntelligenceService.setUserContext({
         chronologicalAge: options.chronologicalAge,
         medications: options.medications,
-        lastMedicationChange: options.lastMedicationChange,
-      });
+        lastMedicationChange: options.lastMedicationChange});
     }
   }, [options.chronologicalAge, options.medications, options.lastMedicationChange]);
 
@@ -182,8 +180,7 @@ export function usePhysiologicalIntelligence(
     analyze,
     clearHistory,
     isReady: true,
-    scanCount,
-  };
+    scanCount};
 }
 
 /**
@@ -197,8 +194,7 @@ export function useBPBandDisplay(bpBand: BPBandRepresentation | null) {
         diastolicDisplay: '--',
         systolicRange: '--',
         diastolicRange: '--',
-        variabilityLabel: '',
-      };
+        variabilityLabel: ''};
     }
 
     return {
@@ -211,8 +207,7 @@ export function useBPBandDisplay(bpBand: BPBandRepresentation | null) {
         : bpBand.variabilityContext === 'moderate'
         ? 'Moderate variability'
         : '',
-      stateContext: bpBand.stateContext,
-    };
+      stateContext: bpBand.stateContext};
   }, [bpBand]);
 }
 
@@ -229,15 +224,13 @@ export function usePhysioConfidenceBadge(
         label: 'Analyzing',
         color: 'muted',
         showDelta: false,
-        deltaMessage: '',
-      };
+        deltaMessage: ''};
     }
 
     const confidenceColors = {
       High: 'green',
       Medium: 'amber',
-      Low: 'red',
-    };
+      Low: 'red'};
 
     return {
       label: `${confidence} Confidence`,
@@ -245,7 +238,6 @@ export function usePhysioConfidenceBadge(
       showDelta: sqiScore > 0.8 && confidence !== 'High',
       deltaMessage: sqiScore > 0.8 && confidence !== 'High'
         ? 'Signal quality good but physiological patterns inconsistent'
-        : '',
-    };
+        : ''};
   }, [confidence, sqiScore]);
 }

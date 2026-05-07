@@ -15,8 +15,7 @@ import {
   HBA1C_RISK_BANDS,
   SPO2_RISK_BANDS,
   GLUCOSE_RISK_BANDS,
-  CHOLESTEROL_RISK_BANDS,
-} from '@/config/acuvitalRiskBands.config';
+  CHOLESTEROL_RISK_BANDS} from '@/config/acuvitalRiskBands.config';
 
 // ============================================================================
 // TYPES
@@ -86,8 +85,7 @@ export const METRIC_CONFIG: Record<string, {
   // Renal
   creatinine: { category: 'renal', unit: 'mg/dL', minValid: 0.3, maxValid: 15 },
   bun: { category: 'renal', unit: 'mg/dL', minValid: 3, maxValid: 100 },
-  egfr: { category: 'renal', unit: 'mL/min/1.73m²', minValid: 5, maxValid: 150 },
-};
+  egfr: { category: 'renal', unit: 'mL/min/1.73m²', minValid: 5, maxValid: 150 }};
 
 // ============================================================================
 // SOURCE PRIORITY (lower = higher priority)
@@ -101,8 +99,7 @@ const SOURCE_PRIORITY: Record<string, number> = {
   health_prescreening: 5,
   vital_signs: 6,
   nurse_vital_readings: 7,
-  acuvital_outputs: 8,
-};
+  acuvital_outputs: 8};
 
 // ============================================================================
 // RISK BAND LOOKUP TABLES
@@ -116,8 +113,7 @@ const METRIC_RISK_BANDS: Record<string, RiskBandDefinition[]> = {
   hba1c: HBA1C_RISK_BANDS,
   spo2: SPO2_RISK_BANDS,
   glucose: GLUCOSE_RISK_BANDS,
-  cholesterol_total: CHOLESTEROL_RISK_BANDS,
-};
+  cholesterol_total: CHOLESTEROL_RISK_BANDS};
 
 // ============================================================================
 // VALUE EXTRACTION FROM SOURCES
@@ -157,8 +153,7 @@ async function extractFromClinicalLabBaseline(userId: string): Promise<Map<strin
       calcium: 'calcium',
       creatinine: 'creatinine',
       blood_urea_nitrogen: 'bun',
-      egfr: 'egfr',
-    };
+      egfr: 'egfr'};
     
     for (const [field, metric] of Object.entries(fieldMappings)) {
       const value = (data as any)[field];
@@ -172,8 +167,7 @@ async function extractFromClinicalLabBaseline(userId: string): Promise<Map<strin
             sourceTable: 'clinical_lab_baseline',
             sourceRecordId: data.id,
             sourceDate: testDate,
-            priority: SOURCE_PRIORITY.clinical_lab_baseline,
-          });
+            priority: SOURCE_PRIORITY.clinical_lab_baseline});
         }
       }
     }
@@ -219,8 +213,7 @@ async function extractFromAcuVitalCalibrations(userId: string): Promise<Map<stri
             sourceTable: 'acuvital_calibrations',
             sourceRecordId: record.id,
             sourceDate: new Date(record.created_at || Date.now()),
-            priority: SOURCE_PRIORITY.acuvital_calibrations,
-          });
+            priority: SOURCE_PRIORITY.acuvital_calibrations});
         }
       }
     }
@@ -263,14 +256,12 @@ async function extractFromHealthPrescreening(userId: string): Promise<Map<string
       measured_respiratory_rate: 'respiratory_rate',
       respiratory_rate: 'respiratory_rate',
       measured_spo2: 'spo2',
-      o2_saturation: 'spo2',
-    };
+      o2_saturation: 'spo2'};
     
     // Extract metabolic from prescreening (if available)
     const metabolicMappings: Record<string, string> = {
       hb: 'hemoglobin',
-      hemoglobin: 'hemoglobin',
-    };
+      hemoglobin: 'hemoglobin'};
     
     for (const [field, metric] of Object.entries(vitalMappings)) {
       const value = (data as any)[field];
@@ -284,8 +275,7 @@ async function extractFromHealthPrescreening(userId: string): Promise<Map<string
             sourceTable: 'health_prescreening',
             sourceRecordId: data.id,
             sourceDate: prescreeningDate,
-            priority: SOURCE_PRIORITY.health_prescreening,
-          });
+            priority: SOURCE_PRIORITY.health_prescreening});
         }
       }
     }
@@ -303,8 +293,7 @@ async function extractFromHealthPrescreening(userId: string): Promise<Map<string
             sourceTable: 'health_prescreening',
             sourceRecordId: data.id,
             sourceDate: prescreeningDate,
-            priority: SOURCE_PRIORITY.health_prescreening,
-          });
+            priority: SOURCE_PRIORITY.health_prescreening});
         }
       }
     }
@@ -340,8 +329,7 @@ async function extractFromVitalSigns(userId: string): Promise<Map<string, Source
       blood_pressure_diastolic: 'blood_pressure_diastolic',
       oxygen_saturation: 'spo2',
       respiratory_rate: 'respiratory_rate',
-      temperature: 'temperature',
-    };
+      temperature: 'temperature'};
     
     for (const [field, metric] of Object.entries(vitalMappings)) {
       const value = (data as any)[field];
@@ -355,8 +343,7 @@ async function extractFromVitalSigns(userId: string): Promise<Map<string, Source
             sourceTable: 'vital_signs',
             sourceRecordId: data.id,
             sourceDate: vitalDate,
-            priority: SOURCE_PRIORITY.vital_signs,
-          });
+            priority: SOURCE_PRIORITY.vital_signs});
         }
       }
     }
@@ -393,8 +380,7 @@ async function extractFromBloodWork(userId: string): Promise<Map<string, SourceR
       total_cholesterol: 'cholesterol_total',
       ldl: 'ldl',
       hdl: 'hdl',
-      triglycerides: 'triglycerides',
-    };
+      triglycerides: 'triglycerides'};
     
     for (const [field, metric] of Object.entries(fieldMappings)) {
       const value = (data as any)[field];
@@ -408,8 +394,7 @@ async function extractFromBloodWork(userId: string): Promise<Map<string, SourceR
             sourceTable: 'blood_work',
             sourceRecordId: data.id,
             sourceDate: testDate,
-            priority: SOURCE_PRIORITY.blood_work,
-          });
+            priority: SOURCE_PRIORITY.blood_work});
         }
       }
     }
@@ -440,8 +425,7 @@ function calculateRiskBandForMetric(metricType: string, value: number): { riskBa
     // For metrics without defined bands, use generic classification
     return {
       riskBand: 'Low',
-      valueRange: `~${value.toFixed(1)}`,
-    };
+      valueRange: `~${value.toFixed(1)}`};
   }
   
   const band = findRiskBand(value, bands);
@@ -461,8 +445,7 @@ function calculateRiskBandForMetric(metricType: string, value: number): { riskBa
   
   return {
     riskBand: band.level,
-    valueRange: `${band.range.min}-${band.range.max} ${unit}`.trim(),
-  };
+    valueRange: `${band.range.min}-${band.range.max} ${unit}`.trim()};
 }
 
 // ============================================================================
@@ -536,8 +519,7 @@ export async function reconcileUnifiedAnchors(userId: string): Promise<UnifiedAn
       riskBand,
       valueRange,
       isActive: true,
-      lastReconciledAt: new Date(),
-    });
+      lastReconciledAt: new Date()});
   }
   
   // Upsert to database
@@ -570,10 +552,8 @@ async function upsertAnchors(userId: string, anchors: UnifiedAnchor[]): Promise<
           risk_band: anchor.riskBand,
           value_range: anchor.valueRange,
           is_active: anchor.isActive,
-          last_reconciled_at: anchor.lastReconciledAt.toISOString(),
-        }, {
-          onConflict: 'user_id,metric_type',
-        });
+          last_reconciled_at: anchor.lastReconciledAt.toISOString()}, {
+          onConflict: 'user_id,metric_type'});
       
       if (error) {
         console.warn('[UnifiedAnchor] Upsert error for', anchor.metricType, ':', error);
@@ -614,8 +594,7 @@ export async function fetchUnifiedAnchors(userId: string): Promise<UnifiedAnchor
       riskBand: row.risk_band as RiskBandLevel,
       valueRange: row.value_range || '',
       isActive: row.is_active ?? true,
-      lastReconciledAt: new Date(row.last_reconciled_at || Date.now()),
-    }));
+      lastReconciledAt: new Date(row.last_reconciled_at || Date.now())}));
   } catch (err) {
     console.error('[UnifiedAnchor] Failed to fetch anchors:', err);
     return [];
@@ -651,8 +630,7 @@ export function formatSourceType(sourceType: UnifiedAnchor['sourceType']): strin
     clinical: 'Clinical Record',
     prescreening: 'Health Screening',
     user_calibration: 'User Calibration',
-    scan: 'AcuVital Scan',
-  };
+    scan: 'AcuVital Scan'};
   return labels[sourceType] || sourceType;
 }
 

@@ -46,8 +46,7 @@ const FALLBACK_DEFAULTS: Record<string, { value: number; min: number; max: numbe
   k_neuro: { value: 1.0, min: 0.8, max: 1.2, system: 'neuro' },
   k_renal: { value: 1.0, min: 0.8, max: 1.2, system: 'renal' },
   k_electrolytes: { value: 1.0, min: 0.9, max: 1.1, system: 'electrolytes' },
-  k_circadian: { value: 1.0, min: 0.7, max: 1.3, system: 'circadian' },
-};
+  k_circadian: { value: 1.0, min: 0.7, max: 1.3, system: 'circadian' }};
 
 class CoefficientResolverService {
   private cache: CachedResolution | null = null;
@@ -133,8 +132,7 @@ class CoefficientResolverService {
         minValue: row.min_value,
         maxValue: row.max_value,
         system: row.system,
-        version: row.version,
-      };
+        version: row.version};
     }
     return map;
   }

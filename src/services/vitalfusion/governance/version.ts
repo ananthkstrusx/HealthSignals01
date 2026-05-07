@@ -22,8 +22,7 @@ export const GOVERNANCE_VERSION = {
     repeatabilityValidation: true,
     confidenceControl: true,
     silenceHandler: true,
-    governanceOrchestrator: true,
-  },
+    governanceOrchestrator: true},
   
   // Supported domains
   domains: [
@@ -37,8 +36,7 @@ export const GOVERNANCE_VERSION = {
   
   toString(): string {
     return `${this.major}.${this.minor}.${this.patch}`;
-  },
-};
+  }};
 
 /**
  * Governance compliance check
@@ -61,6 +59,5 @@ export function getGovernanceStatus(): {
     version: GOVERNANCE_VERSION.toString(),
     compliant: isGovernanceCompliant(),
     features: GOVERNANCE_VERSION.features,
-    domains: GOVERNANCE_VERSION.domains,
-  };
+    domains: GOVERNANCE_VERSION.domains};
 }

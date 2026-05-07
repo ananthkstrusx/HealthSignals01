@@ -101,8 +101,7 @@ export function processTemporalStep(zNeuro: ZVector): TemporalTrajectory {
     trajectory_direction: direction,
     drift_score: band(driftNorm),
     instability_index: band(instabilityNorm),
-    recovery_rate: band(recoveryNorm),
-  };
+    recovery_rate: band(recoveryNorm)};
 }
 
 /** Reset temporal state (e.g., for new patient) */

@@ -28,8 +28,7 @@ export const useComorbidities = () => {
       toast({
         title: "Error",
         description: "Failed to load comorbidities",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     } finally {
       setIsLoading(false);
     }
@@ -44,8 +43,7 @@ export const useComorbidities = () => {
       if (result) {
         toast({
           title: "Success",
-          description: "Comorbidity added successfully",
-        });
+          description: "Comorbidity added successfully"});
         
         // Refresh the comorbidities
         loadComorbidities();
@@ -58,8 +56,7 @@ export const useComorbidities = () => {
       toast({
         title: "Error",
         description: "Could not add comorbidity",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return null;
     }
   };

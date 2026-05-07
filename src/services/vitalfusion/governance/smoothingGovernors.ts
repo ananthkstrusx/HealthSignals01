@@ -91,8 +91,7 @@ const GOVERNOR_RULES: GovernorRule[] = [
     stage: 'signal_preprocessing',
     allowedMethods: ['band_pass_filter', 'short_window_moving_average', 'roi_pixel_averaging'],
     constraints: ['preserve_pulse_morphology'],
-    logReason: 'hr_signal_smoothed',
-  },
+    logReason: 'hr_signal_smoothed'},
   {
     id: 'spectrasense.hr.time_frequency_smoothing',
     parameter: 'HR',
@@ -100,8 +99,7 @@ const GOVERNOR_RULES: GovernorRule[] = [
     allowedMethods: ['welch_psd_averaging', 'overlapping_stft_windows', 'median_psd_across_windows'],
     constraints: ['smoothing_before_peak_selection_only'],
     forbidden: ['post_selection_smoothing'],
-    logReason: 'hr_time_frequency_smoothed',
-  },
+    logReason: 'hr_time_frequency_smoothed'},
   {
     id: 'spectrasense.hr.short_window_smoothing',
     parameter: 'HR',
@@ -110,12 +108,10 @@ const GOVERNOR_RULES: GovernorRule[] = [
     preconditions: {
       baselineStatus: 'VALID',
       userState: 'RESTING',
-      consistencyPassed: true,
-    },
+      consistencyPassed: true},
     constraints: ['all_scans_must_be_valid', 'must_not_cross_baseline_deviation'],
     maxScans: 3,
-    logReason: 'hr_short_window_smoothed',
-  },
+    logReason: 'hr_short_window_smoothed'},
   
   // ============ RR GOVERNORS ============
   {
@@ -124,16 +120,14 @@ const GOVERNOR_RULES: GovernorRule[] = [
     stage: 'signal_preprocessing',
     allowedMethods: ['low_pass_filter', 'roi_temporal_smoothing'],
     constraints: ['preserve_respiratory_waveform'],
-    logReason: 'rr_signal_smoothed',
-  },
+    logReason: 'rr_signal_smoothed'},
   {
     id: 'spectrasense.rr.time_frequency_smoothing',
     parameter: 'RR',
     stage: 'frequency_analysis',
     allowedMethods: ['long_window_stft', 'psd_averaging'],
     constraints: ['smoothing_before_peak_selection_only'],
-    logReason: 'rr_time_frequency_smoothed',
-  },
+    logReason: 'rr_time_frequency_smoothed'},
   {
     id: 'spectrasense.rr.short_window_smoothing',
     parameter: 'RR',
@@ -141,12 +135,10 @@ const GOVERNOR_RULES: GovernorRule[] = [
     allowedMethods: ['median_of_last_n_scans'],
     preconditions: {
       consistencyPassed: true,
-      postureUnchanged: true,
-    },
+      postureUnchanged: true},
     constraints: ['no_smoothing_across_respiration_change'],
     maxScans: 3,
-    logReason: 'rr_short_window_smoothed',
-  },
+    logReason: 'rr_short_window_smoothed'},
   
   // ============ SPO2 GOVERNORS ============
   {
@@ -155,8 +147,7 @@ const GOVERNOR_RULES: GovernorRule[] = [
     stage: 'signal_preprocessing',
     allowedMethods: ['ac_dc_ratio_temporal_smoothing', 'channel_denoising'],
     constraints: ['preserve_ratio_integrity'],
-    logReason: 'spo2_signal_smoothed',
-  },
+    logReason: 'spo2_signal_smoothed'},
   {
     id: 'spectrasense.spo2.short_window_smoothing',
     parameter: 'SPO2',
@@ -164,12 +155,10 @@ const GOVERNOR_RULES: GovernorRule[] = [
     allowedMethods: ['median_of_last_n_scans'],
     preconditions: {
       perfusionIndexStable: true,
-      consistencyPassed: true,
-    },
+      consistencyPassed: true},
     constraints: ['no_smoothing_across_perfusion_drop'],
     maxScans: 2, // More restrictive for SpO2
-    logReason: 'spo2_short_window_smoothed',
-  },
+    logReason: 'spo2_short_window_smoothed'},
 ];
 
 // ================== FORBIDDEN ZONES ==================
@@ -194,8 +183,7 @@ const FORBIDDEN_ZONES: ForbiddenZone[] = [
       ctx.largeDeviationDetected
     ),
     logReason: 'hr_smoothing_blocked',
-    description: 'HR smoothing blocked: consistency failure, motion, state change, or large deviation',
-  },
+    description: 'HR smoothing blocked: consistency failure, motion, state change, or large deviation'},
   // RR Forbidden
   {
     id: 'spectrasense.rr.smoothing_forbidden',
@@ -206,8 +194,7 @@ const FORBIDDEN_ZONES: ForbiddenZone[] = [
       ctx.rhythmChanged
     ),
     logReason: 'rr_smoothing_blocked',
-    description: 'RR smoothing blocked: talking, coughing, or rhythm change',
-  },
+    description: 'RR smoothing blocked: talking, coughing, or rhythm change'},
   // SpO2 Forbidden
   {
     id: 'spectrasense.spo2.smoothing_forbidden',
@@ -218,8 +205,7 @@ const FORBIDDEN_ZONES: ForbiddenZone[] = [
       ctx.largeDeviationDetected
     ),
     logReason: 'spo2_smoothing_blocked',
-    description: 'SpO2 smoothing blocked: lighting change, calibration boundary, or implausible values',
-  },
+    description: 'SpO2 smoothing blocked: lighting change, calibration boundary, or implausible values'},
 ];
 
 // ================== DEVIATION THRESHOLDS ==================
@@ -271,8 +257,7 @@ export function checkPreconditions(
   
   return {
     passed: failedConditions.length === 0,
-    failedConditions,
-  };
+    failedConditions};
 }
 
 export function evaluateSmoothingGovernor(
@@ -288,8 +273,7 @@ export function evaluateSmoothingGovernor(
       reason: forbiddenZone.description,
       logReason: forbiddenZone.logReason,
       suppressValue: true,
-      constraints: [],
-    };
+      constraints: []};
   }
   
   // Step 2: Find applicable rule for this parameter + stage
@@ -304,8 +288,7 @@ export function evaluateSmoothingGovernor(
       reason: `No smoothing rule defined for ${ctx.parameter} at ${ctx.stage}`,
       logReason: 'no_rule_defined',
       suppressValue: false,
-      constraints: [],
-    };
+      constraints: []};
   }
   
   // Step 3: Check if requested method is allowed
@@ -316,8 +299,7 @@ export function evaluateSmoothingGovernor(
       reason: `Method ${requestedMethod} not allowed for ${ctx.parameter} at ${ctx.stage}`,
       logReason: 'method_not_allowed',
       suppressValue: false,
-      constraints: [],
-    };
+      constraints: []};
   }
   
   // Step 4: Check preconditions (for post-estimation stage)
@@ -330,8 +312,7 @@ export function evaluateSmoothingGovernor(
       reason: `Preconditions failed: ${preconditionCheck.failedConditions.join(', ')}`,
       logReason: 'precondition_failed',
       suppressValue: true,
-      constraints: applicableRule.constraints,
-    };
+      constraints: applicableRule.constraints};
   }
   
   // Step 5: All checks passed
@@ -342,8 +323,7 @@ export function evaluateSmoothingGovernor(
     reason: 'Smoothing allowed',
     logReason: applicableRule.logReason,
     suppressValue: false,
-    constraints: applicableRule.constraints,
-  };
+    constraints: applicableRule.constraints};
 }
 
 /**
@@ -395,9 +375,7 @@ export function executeGovernedSmoothing(
         reason: 'No current value to smooth',
         logReason: 'no_value',
         suppressValue: false,
-        constraints: [],
-      },
-    };
+        constraints: []}};
   }
 
   // Evaluate if smoothing is allowed
@@ -407,8 +385,7 @@ export function executeGovernedSmoothing(
     return {
       value: result.suppressValue ? null : currentValue,
       smoothed: false,
-      result,
-    };
+      result};
   }
   
   // Apply smoothing based on method
@@ -427,8 +404,7 @@ export function executeGovernedSmoothing(
     return {
       value: smoothedValue,
       smoothed: true,
-      result,
-    };
+      result};
   }
   
   // For signal/frequency stage methods, return current value
@@ -436,8 +412,7 @@ export function executeGovernedSmoothing(
   return {
     value: currentValue,
     smoothed: true,
-    result,
-  };
+    result};
 }
 
 /**
@@ -461,8 +436,7 @@ export function createDefaultSmoothingContext(
     calibrationBoundary: false,
     rhythmChanged: false,
     largeDeviationDetected: false,
-    validScanHistory: [],
-  };
+    validScanHistory: []};
 }
 
 // ================== SYSTEM LAW ==================

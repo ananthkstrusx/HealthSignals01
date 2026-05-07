@@ -6,8 +6,7 @@ import {
   TableCell,
   TableHead,
   TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+  TableRow} from "@/components/ui/table";
 import { cn } from "@/lib/utils";
 
 interface DataTableProps<TData> {
@@ -23,8 +22,7 @@ interface DataTableProps<TData> {
 export function DataTable<TData>({
   columns,
   data,
-  className,
-}: DataTableProps<TData>) {
+  className}: DataTableProps<TData>) {
   return (
     <div className={cn("rounded-md border", className)}>
       <Table>

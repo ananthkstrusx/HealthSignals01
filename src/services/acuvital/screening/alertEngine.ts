@@ -52,12 +52,10 @@ export async function generateAlert(input: AlertInput): Promise<void> {
         adjustedRisk: input.daclResult.adjustedRiskLevel,
         bmiContext: input.daclResult.bmiContext,
         priorsApplied: input.daclResult.priorsApplied.map(p => p.condition),
-        amplificationCapped: input.daclResult.amplificationCapped,
-      } : {},
+        amplificationCapped: input.daclResult.amplificationCapped} : {},
       status: 'active',
       suppressed: suppressed.suppress,
-      suppression_reason: suppressed.reason,
-    });
+      suppression_reason: suppressed.reason});
 
     // Check temporal escalation
     if (!suppressed.suppress && input.anomalyFlag) {
@@ -66,8 +64,7 @@ export async function generateAlert(input: AlertInput): Promise<void> {
 
     console.log(`🔔 Alert generated: ${input.decision.priority} for user ${input.userId.slice(0, 8)}...`, {
       suppressed: suppressed.suppress,
-      type: alertType,
-    });
+      type: alertType});
   } catch (e) {
     console.warn('⚠️ AlertEngine: Failed to generate alert:', e);
   }

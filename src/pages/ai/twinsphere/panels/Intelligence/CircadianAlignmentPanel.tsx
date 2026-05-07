@@ -37,15 +37,13 @@ export function CircadianAlignmentPanel() {
     morning: "Morning",
     afternoon: "Afternoon", 
     evening: "Evening",
-    night: "Night",
-  };
+    night: "Night"};
 
   const phaseIcons = {
     morning: Sunrise,
     afternoon: Sun,
     evening: Sunset,
-    night: Moon,
-  };
+    night: Moon};
 
   const alignmentColor = circadianAlignment >= 75 
     ? "text-teal-500" 

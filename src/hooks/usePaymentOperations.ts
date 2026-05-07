@@ -60,8 +60,7 @@ export const usePaymentOperations = (setPricing: any, setServices: any) => {
 
       toast({
         title: 'Success',
-        description: 'Pricing updated successfully',
-      });
+        description: 'Pricing updated successfully'});
 
       // Refresh pricing data
       const { data: updatedPricingData } = await supabase
@@ -102,8 +101,7 @@ export const usePaymentOperations = (setPricing: any, setServices: any) => {
 
       toast({
         title: 'Success',
-        description: `Service ${isActive ? 'activated' : 'deactivated'} successfully`,
-      });
+        description: `Service ${isActive ? 'activated' : 'deactivated'} successfully`});
 
       // Refresh services data
       const { data: updatedServicesData } = await supabase
@@ -140,8 +138,7 @@ export const usePaymentOperations = (setPricing: any, setServices: any) => {
       // For now, just show success toast since we don't have trial table yet
       toast({
         title: 'Trial Started',
-        description: 'Your 7-day trial has begun!',
-      });
+        description: 'Your 7-day trial has begun!'});
 
       return true;
     } catch (error: any) {

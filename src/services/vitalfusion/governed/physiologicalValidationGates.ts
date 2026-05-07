@@ -14,8 +14,7 @@ import {
   GovernedSyntheticIndividual,
   LongitudinalTimepoint,
   ValidationGateResult,
-  PhysiologicalValidationResult,
-} from '@/types/governedSyntheticData';
+  PhysiologicalValidationResult} from '@/types/governedSyntheticData';
 
 /**
  * Validation gate function type
@@ -36,8 +35,7 @@ const validateEgfrCreatinineCoherence: ValidationGate = (individual) => {
       gate_name: 'egfr_creatinine_coherence',
       passed: true,
       message: 'Insufficient renal readings for validation',
-      severity: 'info',
-    };
+      severity: 'info'};
   }
 
   // Calculate trends
@@ -59,8 +57,7 @@ const validateEgfrCreatinineCoherence: ValidationGate = (individual) => {
       gate_name: 'egfr_creatinine_coherence',
       passed: false,
       message: `eGFR declined by ${egfrDecline.toFixed(1)} but creatinine only changed by ${creatRise.toFixed(2)}`,
-      severity: 'error',
-    };
+      severity: 'error'};
   }
 
   // If creatinine rose significantly, eGFR should decline
@@ -69,16 +66,14 @@ const validateEgfrCreatinineCoherence: ValidationGate = (individual) => {
       gate_name: 'egfr_creatinine_coherence',
       passed: false,
       message: `Creatinine rose by ${creatRise.toFixed(2)} but eGFR only declined by ${egfrDecline.toFixed(1)}`,
-      severity: 'error',
-    };
+      severity: 'error'};
   }
 
   return {
     gate_name: 'egfr_creatinine_coherence',
     passed: true,
     message: 'eGFR and creatinine trends are coherent',
-    severity: 'info',
-  };
+    severity: 'info'};
 };
 
 /**
@@ -92,8 +87,7 @@ const validateHypotensionRenalCoupling: ValidationGate = (individual) => {
       gate_name: 'hypotension_renal_coupling',
       passed: true,
       message: 'Not applicable - not hypotensive phenotype',
-      severity: 'info',
-    };
+      severity: 'info'};
   }
 
   const readings = individual.timeline.filter(tp => 
@@ -105,8 +99,7 @@ const validateHypotensionRenalCoupling: ValidationGate = (individual) => {
       gate_name: 'hypotension_renal_coupling',
       passed: true,
       message: 'Insufficient readings for validation',
-      severity: 'info',
-    };
+      severity: 'info'};
   }
 
   // Find periods of severe hypotension (SBP < 90)
@@ -117,8 +110,7 @@ const validateHypotensionRenalCoupling: ValidationGate = (individual) => {
       gate_name: 'hypotension_renal_coupling',
       passed: true,
       message: 'No severe hypotension periods detected',
-      severity: 'info',
-    };
+      severity: 'info'};
   }
 
   // Check if any renal impact is observed
@@ -140,8 +132,7 @@ const validateHypotensionRenalCoupling: ValidationGate = (individual) => {
         gate_name: 'hypotension_renal_coupling',
         passed: false,
         message: 'eGFR improved after severe hypotension - physiologically implausible',
-        severity: 'warning',
-      };
+        severity: 'warning'};
     }
   }
 
@@ -149,8 +140,7 @@ const validateHypotensionRenalCoupling: ValidationGate = (individual) => {
     gate_name: 'hypotension_renal_coupling',
     passed: true,
     message: 'Hypotension-renal coupling is physiologically coherent',
-    severity: 'info',
-  };
+    severity: 'info'};
 };
 
 /**
@@ -165,8 +155,7 @@ const validateDiureticElectrolyteCoupling: ValidationGate = (individual) => {
       gate_name: 'diuretic_electrolyte_coupling',
       passed: true,
       message: 'Not applicable - no diuretic prescribed',
-      severity: 'info',
-    };
+      severity: 'info'};
   }
 
   const electrolyteReadings = individual.timeline.filter(tp => 
@@ -178,8 +167,7 @@ const validateDiureticElectrolyteCoupling: ValidationGate = (individual) => {
       gate_name: 'diuretic_electrolyte_coupling',
       passed: true,
       message: 'Insufficient electrolyte readings',
-      severity: 'info',
-    };
+      severity: 'info'};
   }
 
   // Calculate electrolyte variability
@@ -195,8 +183,7 @@ const validateDiureticElectrolyteCoupling: ValidationGate = (individual) => {
       gate_name: 'diuretic_electrolyte_coupling',
       passed: false,
       message: `Electrolyte variability too low for diuretic use: K+ std=${potassiumStd.toFixed(2)}, Na+ std=${sodiumStd.toFixed(1)}`,
-      severity: 'warning',
-    };
+      severity: 'warning'};
   }
 
   // Check for expected potassium trend (should trend lower on thiazides)
@@ -208,16 +195,14 @@ const validateDiureticElectrolyteCoupling: ValidationGate = (individual) => {
       gate_name: 'diuretic_electrolyte_coupling',
       passed: false,
       message: 'Potassium increased on diuretic therapy - physiologically implausible',
-      severity: 'error',
-    };
+      severity: 'error'};
   }
 
   return {
     gate_name: 'diuretic_electrolyte_coupling',
     passed: true,
     message: 'Diuretic-electrolyte coupling is coherent',
-    severity: 'info',
-  };
+    severity: 'info'};
 };
 
 /**
@@ -234,8 +219,7 @@ const validateGlycemicVascularCoupling: ValidationGate = (individual) => {
       gate_name: 'glycemic_vascular_coupling',
       passed: true,
       message: 'Insufficient metabolic readings',
-      severity: 'info',
-    };
+      severity: 'info'};
   }
 
   const avgHba1c = metabolicReadings.reduce((sum, tp) => sum + (tp.metabolic?.hba1c || 5.5), 0) / metabolicReadings.length;
@@ -246,8 +230,7 @@ const validateGlycemicVascularCoupling: ValidationGate = (individual) => {
       gate_name: 'glycemic_vascular_coupling',
       passed: true,
       message: 'Glycemic control adequate - vascular coupling not strictly required',
-      severity: 'info',
-    };
+      severity: 'info'};
   }
 
   // Poor glycemic control should show in renal markers over time
@@ -263,8 +246,7 @@ const validateGlycemicVascularCoupling: ValidationGate = (individual) => {
         gate_name: 'glycemic_vascular_coupling',
         passed: false,
         message: `eGFR improved despite poor glycemic control (HbA1c ${avgHba1c.toFixed(1)}%)`,
-        severity: 'warning',
-      };
+        severity: 'warning'};
     }
   }
 
@@ -272,8 +254,7 @@ const validateGlycemicVascularCoupling: ValidationGate = (individual) => {
     gate_name: 'glycemic_vascular_coupling',
     passed: true,
     message: 'Glycemic-vascular coupling is coherent',
-    severity: 'info',
-  };
+    severity: 'info'};
 };
 
 /**
@@ -288,8 +269,7 @@ const validateStatinLipidCoupling: ValidationGate = (individual) => {
       gate_name: 'statin_lipid_coupling',
       passed: true,
       message: 'Not applicable - no statin prescribed',
-      severity: 'info',
-    };
+      severity: 'info'};
   }
 
   const lipidReadings = individual.timeline.filter(tp => 
@@ -301,8 +281,7 @@ const validateStatinLipidCoupling: ValidationGate = (individual) => {
       gate_name: 'statin_lipid_coupling',
       passed: true,
       message: 'Insufficient lipid readings',
-      severity: 'info',
-    };
+      severity: 'info'};
   }
 
   const ldlValues = lipidReadings.map(tp => tp.lipids?.ldl || 100);
@@ -327,8 +306,7 @@ const validateStatinLipidCoupling: ValidationGate = (individual) => {
         gate_name: 'statin_lipid_coupling',
         passed: false,
         message: `LDL reduction only ${(ldlReduction * 100).toFixed(1)}% on statin therapy`,
-        severity: 'warning',
-      };
+        severity: 'warning'};
     }
 
     if (avgLdlPost > avgLdlPre) {
@@ -336,8 +314,7 @@ const validateStatinLipidCoupling: ValidationGate = (individual) => {
         gate_name: 'statin_lipid_coupling',
         passed: false,
         message: 'LDL increased on statin therapy - physiologically implausible',
-        severity: 'error',
-      };
+        severity: 'error'};
     }
   }
 
@@ -345,8 +322,7 @@ const validateStatinLipidCoupling: ValidationGate = (individual) => {
     gate_name: 'statin_lipid_coupling',
     passed: true,
     message: 'Statin-lipid coupling is coherent',
-    severity: 'info',
-  };
+    severity: 'info'};
 };
 
 /**
@@ -368,8 +344,7 @@ const validateBloodPressureBounds: ValidationGate = (individual) => {
         gate_name: 'blood_pressure_bounds',
         passed: false,
         message: `SBP ${sbp} out of physiological bounds (60-250)`,
-        severity: 'error',
-      };
+        severity: 'error'};
     }
 
     if (dbp < 30 || dbp > 150) {
@@ -377,8 +352,7 @@ const validateBloodPressureBounds: ValidationGate = (individual) => {
         gate_name: 'blood_pressure_bounds',
         passed: false,
         message: `DBP ${dbp} out of physiological bounds (30-150)`,
-        severity: 'error',
-      };
+        severity: 'error'};
     }
 
     // Pulse pressure must be positive and reasonable
@@ -388,8 +362,7 @@ const validateBloodPressureBounds: ValidationGate = (individual) => {
         gate_name: 'blood_pressure_bounds',
         passed: false,
         message: `Pulse pressure ${pulsePressure} out of physiological bounds (15-100)`,
-        severity: 'error',
-      };
+        severity: 'error'};
     }
   }
 
@@ -397,8 +370,7 @@ const validateBloodPressureBounds: ValidationGate = (individual) => {
     gate_name: 'blood_pressure_bounds',
     passed: true,
     message: 'All BP readings within physiological bounds',
-    severity: 'info',
-  };
+    severity: 'info'};
 };
 
 /**
@@ -413,8 +385,7 @@ const validateHeartRateCoherence: ValidationGate = (individual) => {
       gate_name: 'heart_rate_coherence',
       passed: true,
       message: 'Insufficient HR readings',
-      severity: 'info',
-    };
+      severity: 'info'};
   }
 
   const hrValues = hrReadings.map(tp => tp.vitals?.heart_rate || 70);
@@ -428,8 +399,7 @@ const validateHeartRateCoherence: ValidationGate = (individual) => {
       gate_name: 'heart_rate_coherence',
       passed: false,
       message: `Average HR ${avgHr.toFixed(0)} too high for beta blocker therapy`,
-      severity: 'warning',
-    };
+      severity: 'warning'};
   }
 
   // Absolute bounds
@@ -438,16 +408,14 @@ const validateHeartRateCoherence: ValidationGate = (individual) => {
       gate_name: 'heart_rate_coherence',
       passed: false,
       message: `Average HR ${avgHr.toFixed(0)} out of expected range`,
-      severity: 'error',
-    };
+      severity: 'error'};
   }
 
   return {
     gate_name: 'heart_rate_coherence',
     passed: true,
     message: 'Heart rate is coherent with clinical profile',
-    severity: 'info',
-  };
+    severity: 'info'};
 };
 
 /**
@@ -478,8 +446,7 @@ const validateHba1cGlucoseTrendCoherence: ValidationGate = (individual) => {
       gate_name: 'hba1c_glucose_coherence',
       passed: true,
       message: 'Insufficient metabolic readings for HbA1c validation',
-      severity: 'info',
-    };
+      severity: 'info'};
   }
 
   // Get HbA1c trajectory
@@ -501,16 +468,14 @@ const validateHba1cGlucoseTrendCoherence: ValidationGate = (individual) => {
       gate_name: 'hba1c_glucose_coherence',
       passed: false,
       message: `HbA1c changed by ${hba1cChange.toFixed(1)}% while glucose changed by ${glucoseChange.toFixed(0)} mg/dL - incoherent`,
-      severity: 'error',
-    };
+      severity: 'error'};
   }
 
   return {
     gate_name: 'hba1c_glucose_coherence',
     passed: true,
     message: 'HbA1c and glucose trends are coherent',
-    severity: 'info',
-  };
+    severity: 'info'};
 };
 
 /**
@@ -525,8 +490,7 @@ const validateInsulinHypoglycemiaCoupling: ValidationGate = (individual) => {
       gate_name: 'insulin_hypoglycemia_coupling',
       passed: true,
       message: 'Not applicable - no insulin prescribed',
-      severity: 'info',
-    };
+      severity: 'info'};
   }
 
   const insulinMed = individual.medications.glucose_lowering.find(m => m.class === 'insulin');
@@ -541,8 +505,7 @@ const validateInsulinHypoglycemiaCoupling: ValidationGate = (individual) => {
       gate_name: 'insulin_hypoglycemia_coupling',
       passed: true,
       message: 'Insufficient metabolic readings',
-      severity: 'info',
-    };
+      severity: 'info'};
   }
 
   // Check glucose readings after insulin start
@@ -559,8 +522,7 @@ const validateInsulinHypoglycemiaCoupling: ValidationGate = (individual) => {
         gate_name: 'insulin_hypoglycemia_coupling',
         passed: false,
         message: `Average glucose ${avgGlucose.toFixed(0)} mg/dL too high on insulin therapy`,
-        severity: 'warning',
-      };
+        severity: 'warning'};
     }
 
     // At least some hypoglycemia signals expected on insulin
@@ -569,8 +531,7 @@ const validateInsulinHypoglycemiaCoupling: ValidationGate = (individual) => {
         gate_name: 'insulin_hypoglycemia_coupling',
         passed: false,
         message: 'No hypoglycemia signals despite effective insulin therapy - implausible',
-        severity: 'warning',
-      };
+        severity: 'warning'};
     }
   }
 
@@ -578,8 +539,7 @@ const validateInsulinHypoglycemiaCoupling: ValidationGate = (individual) => {
     gate_name: 'insulin_hypoglycemia_coupling',
     passed: true,
     message: 'Insulin-hypoglycemia coupling is coherent',
-    severity: 'info',
-  };
+    severity: 'info'};
 };
 
 /**
@@ -594,8 +554,7 @@ const validateStatinTemporalCoherence: ValidationGate = (individual) => {
       gate_name: 'statin_temporal_coherence',
       passed: true,
       message: 'Not applicable - no statin prescribed',
-      severity: 'info',
-    };
+      severity: 'info'};
   }
 
   const statinMed = individual.medications.lipid_lowering.find(m => m.class === 'statin');
@@ -610,8 +569,7 @@ const validateStatinTemporalCoherence: ValidationGate = (individual) => {
       gate_name: 'statin_temporal_coherence',
       passed: true,
       message: 'Insufficient lipid readings',
-      severity: 'info',
-    };
+      severity: 'info'};
   }
 
   // Check for acute drop (within 14 days of statin start)
@@ -632,8 +590,7 @@ const validateStatinTemporalCoherence: ValidationGate = (individual) => {
         gate_name: 'statin_temporal_coherence',
         passed: false,
         message: `LDL dropped ${(acuteReduction * 100).toFixed(0)}% within 2 weeks of statin start - implausibly fast`,
-        severity: 'error',
-      };
+        severity: 'error'};
     }
   }
 
@@ -641,8 +598,7 @@ const validateStatinTemporalCoherence: ValidationGate = (individual) => {
     gate_name: 'statin_temporal_coherence',
     passed: true,
     message: 'Statin temporal effect is coherent',
-    severity: 'info',
-  };
+    severity: 'info'};
 };
 
 /**
@@ -664,8 +620,7 @@ const validateMetabolicSyndromeCoherence: ValidationGate = (individual) => {
       gate_name: 'metabolic_syndrome_coherence',
       passed: true,
       message: 'Insufficient readings for metabolic syndrome validation',
-      severity: 'info',
-    };
+      severity: 'info'};
   }
 
   const avgIR = metabolicReadings.reduce((sum, tp) => sum + (tp.metabolic?.insulin_resistance_proxy || 0), 0) / metabolicReadings.length;
@@ -680,8 +635,7 @@ const validateMetabolicSyndromeCoherence: ValidationGate = (individual) => {
         gate_name: 'metabolic_syndrome_coherence',
         passed: false,
         message: `High insulin resistance (${avgIR.toFixed(2)}) without dyslipidemia - incoherent`,
-        severity: 'warning',
-      };
+        severity: 'warning'};
     }
   }
 
@@ -691,16 +645,14 @@ const validateMetabolicSyndromeCoherence: ValidationGate = (individual) => {
       gate_name: 'metabolic_syndrome_coherence',
       passed: false,
       message: 'Severe dyslipidemia without insulin resistance - metabolically incoherent',
-      severity: 'warning',
-    };
+      severity: 'warning'};
   }
 
   return {
     gate_name: 'metabolic_syndrome_coherence',
     passed: true,
     message: 'Metabolic syndrome components are coherent',
-    severity: 'info',
-  };
+    severity: 'info'};
 };
 
 /**
@@ -749,8 +701,7 @@ export function validateIndividual(
     gates: results,
     coherence_score: coherenceScore,
     regeneration_attempts: 0,
-    validated_at: new Date().toISOString(),
-  };
+    validated_at: new Date().toISOString()};
 }
 
 /**

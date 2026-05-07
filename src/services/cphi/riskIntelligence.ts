@@ -49,8 +49,7 @@ export function assessRisk(input: RiskInput): RiskAssessmentResult {
     autonomic,
     respiratory,
     overallRisk,
-    timestamp: new Date().toISOString(),
-  };
+    timestamp: new Date().toISOString()};
 }
 
 function assessCardiovascularRisk(input: RiskInput): RiskDomain {

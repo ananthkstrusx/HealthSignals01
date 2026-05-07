@@ -58,8 +58,7 @@ export function VitalRing({
   dataSource,
   trend,
   secondaryValue,
-  secondaryLabel,
-}: VitalRingProps) {
+  secondaryLabel}: VitalRingProps) {
   const [expanded, setExpanded] = useState(false);
   
   const size = 100;
@@ -133,8 +132,7 @@ export function VitalRing({
               className={cn("transition-all duration-500", strokeColor)}
               style={{
                 strokeDasharray: circumference,
-                strokeDashoffset: offset,
-              }}
+                strokeDashoffset: offset}}
             />
           </svg>
           

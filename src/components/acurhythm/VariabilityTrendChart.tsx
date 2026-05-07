@@ -6,8 +6,7 @@ import {
   YAxis,
   Tooltip,
   ResponsiveContainer,
-  ReferenceArea,
-} from 'recharts';
+  ReferenceArea} from 'recharts';
 import { Card, CardContent } from '@/components/ui/card';
 import { Activity, HelpCircle } from 'lucide-react';
 import { Tooltip as UITooltip, TooltipTrigger, TooltipContent, TooltipProvider } from '@/components/ui/tooltip';
@@ -86,8 +85,7 @@ export const VariabilityTrendChart: React.FC<VariabilityTrendChartProps> = ({ da
                   border: 'none',
                   borderRadius: '8px',
                   color: 'white',
-                  fontSize: '12px',
-                }}
+                  fontSize: '12px'}}
                 formatter={(value: number) => [`${value} ms`, 'IBI']}
                 labelFormatter={(label) => `Time: ${label}s`}
               />

@@ -9,8 +9,7 @@ import {
   TrainingMonitoringMetrics,
   MONITORING_THRESHOLDS,
   ModelArchitecture,
-  CurriculumPhase,
-} from './SyntheticMLTrainingSpec';
+  CurriculumPhase} from './SyntheticMLTrainingSpec';
 import { SyntheticMLTrainingValidation } from './SyntheticMLTrainingValidation';
 
 // ============================================================================
@@ -75,8 +74,7 @@ export class SyntheticMLTrainingMonitor {
       epochMetrics: [],
       driftAlerts: [],
       isHealthy: true,
-      shouldPause: false,
-    };
+      shouldPause: false};
   }
 
   /**
@@ -90,8 +88,7 @@ export class SyntheticMLTrainingMonitor {
 
     const fullMetrics: EpochMetrics = {
       ...metrics,
-      phase,
-    };
+      phase};
 
     this.state.epochMetrics.push(fullMetrics);
     this.state.currentEpoch = metrics.epoch;
@@ -128,8 +125,7 @@ export class SyntheticMLTrainingMonitor {
         message: `Loss divergence ${(lossDivergence * 100).toFixed(1)}% exceeds threshold`,
         recommendedAction: severity === 'critical'
           ? 'Reduce synthetic data ratio or pause training'
-          : 'Monitor closely, consider reducing synthetic ratio',
-      });
+          : 'Monitor closely, consider reducing synthetic ratio'});
     }
 
     // 2. Gradient norm imbalance check
@@ -148,8 +144,7 @@ export class SyntheticMLTrainingMonitor {
         message: `Gradient norm imbalance ${(gradientImbalance * 100).toFixed(1)}% exceeds threshold`,
         recommendedAction: severity === 'critical'
           ? 'Synthetic data may be dominating gradients - pause training'
-          : 'Adjust learning rate or batch composition',
-      });
+          : 'Adjust learning rate or batch composition'});
     }
 
     // 3. Feature embedding overlap check
@@ -165,8 +160,7 @@ export class SyntheticMLTrainingMonitor {
         message: `Feature embedding overlap ${(metrics.featureEmbeddingOverlap * 100).toFixed(1)}% below minimum`,
         recommendedAction: severity === 'critical'
           ? 'Model learning separate representations - critical issue'
-          : 'Check synthetic data distribution match',
-      });
+          : 'Check synthetic data distribution match'});
     }
 
     // 4. Activation drift check
@@ -182,8 +176,7 @@ export class SyntheticMLTrainingMonitor {
         message: `Activation drift ${(metrics.activationDrift * 100).toFixed(1)}% exceeds threshold`,
         recommendedAction: severity === 'critical'
           ? 'Synthetic data causing feature drift - pause training'
-          : 'Monitor activation patterns closely',
-      });
+          : 'Monitor activation patterns closely'});
     }
 
     // 5. Saliency consistency check
@@ -199,8 +192,7 @@ export class SyntheticMLTrainingMonitor {
         message: `Saliency consistency ${(metrics.saliencyConsistency * 100).toFixed(1)}% below minimum`,
         recommendedAction: severity === 'critical'
           ? 'Model attention patterns diverging - critical interpretability issue'
-          : 'Review saliency maps for real vs synthetic',
-      });
+          : 'Review saliency maps for real vs synthetic'});
     }
 
     // 6. Phase-specific synthetic ratio check
@@ -217,8 +209,7 @@ export class SyntheticMLTrainingMonitor {
         threshold: 0,
         severity: 'critical',
         message: `Synthetic data used in ${metrics.phase} phase (not allowed)`,
-        recommendedAction: 'Remove synthetic data from current training batch',
-      });
+        recommendedAction: 'Remove synthetic data from current training batch'});
     }
 
     return alerts;
@@ -289,8 +280,7 @@ export class SyntheticMLTrainingMonitor {
       warningAlerts: warningCount,
       isHealthy: this.state.isHealthy,
       averageLossDivergence: avgLossDivergence,
-      averageFeatureOverlap: avgFeatureOverlap,
-    };
+      averageFeatureOverlap: avgFeatureOverlap};
   }
 
   /**
@@ -354,16 +344,13 @@ export class SyntheticMLTrainingMonitor {
       modelArchitecture: this.state.modelArchitecture,
       monitoringPeriod: this.state.epochMetrics.length > 0 ? {
         start: this.state.epochMetrics[0].timestamp,
-        end: this.state.epochMetrics[this.state.epochMetrics.length - 1].timestamp,
-      } : null,
+        end: this.state.epochMetrics[this.state.epochMetrics.length - 1].timestamp} : null,
       healthStatus,
       alertSummary,
       recommendations,
       epochMetricsTrend: {
         lossDivergenceTrend,
-        featureOverlapTrend,
-      },
-    };
+        featureOverlapTrend}};
   }
 
   /**

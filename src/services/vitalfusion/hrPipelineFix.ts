@@ -79,8 +79,7 @@ const DEFAULT_CONFIG: HRPipelineConfig = {
   smoothingWindowSec: 1.5,
   adaptiveSNRThreshold: 0.8,
   assumedFPS: 30,
-  enableRuntimeFPSDetection: true,
-};
+  enableRuntimeFPSDetection: true};
 
 // HR bounds
 const HR_MIN = 40;
@@ -438,8 +437,7 @@ export class EnhancedHRPipeline {
       rawWaveform: greenSignal.slice(-100),
       filteredWaveform: filteredSignal.slice(-100),
       frequencySpectrum: spectrum.slice(0, 50),
-      peakIndices: peaks.slice(-20),
-    };
+      peakIndices: peaks.slice(-20)};
 
     return {
       heartRate: finalHR,
@@ -449,9 +447,7 @@ export class EnhancedHRPipeline {
         snrLow: snr < 0.5,
         fpsUnstable: fpsMismatch,
         motionArtifacts: roiQuality < 0.3,
-        roiOccluded: greenSignal.length < actualFPS * 3,
-      },
-    };
+        roiOccluded: greenSignal.length < actualFPS * 3}};
   }
 
   private calculateConfidence(snr: number, roiQuality: number, peakCount: number, fpsMismatch: boolean): number {

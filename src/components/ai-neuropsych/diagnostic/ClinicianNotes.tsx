@@ -21,16 +21,14 @@ export const ClinicianNotes: React.FC = () => {
   const handleSave = () => {
     toast({
       title: "Notes Saved",
-      description: "Clinical notes have been saved successfully.",
-    });
+      description: "Clinical notes have been saved successfully."});
   };
 
   const handleSign = () => {
     setIsSigned(true);
     toast({
       title: "Document Signed",
-      description: "Diagnostic report has been digitally signed and timestamped.",
-    });
+      description: "Diagnostic report has been digitally signed and timestamped."});
   };
 
   return (

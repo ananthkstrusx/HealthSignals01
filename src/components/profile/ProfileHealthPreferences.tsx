@@ -98,8 +98,7 @@ const ProfileHealthPreferences: React.FC<ProfileHealthPreferencesProps> = ({
       
       toast({
         title: "Success",
-        description: "Health preferences updated successfully",
-      });
+        description: "Health preferences updated successfully"});
     } catch (error) {
       console.error("Error updating health preferences:", error);
       toast({

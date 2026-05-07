@@ -117,14 +117,12 @@ export function useParallelAgenticCognitive() {
         
         toast({
           title: "Agentic Analysis Complete",
-          description: `Multi-agent consensus achieved with ${Math.round(functionResponse.agenticResult.overall_confidence * 100)}% confidence`,
-        });
+          description: `Multi-agent consensus achieved with ${Math.round(functionResponse.agenticResult.overall_confidence * 100)}% confidence`});
       } else {
         console.warn('No agentic results in response');
         toast({
           title: "Processing Complete",
-          description: "Agentic processing completed but no specific results returned",
-        });
+          description: "Agentic processing completed but no specific results returned"});
       }
 
     } catch (err) {

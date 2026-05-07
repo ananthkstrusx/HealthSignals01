@@ -28,8 +28,7 @@ export const medicationComplianceService = {
       taken_at: new Date().toISOString(),
       confirmed_by: 'self',
       notes: data.notes,
-      created_at: new Date().toISOString(),
-    };
+      created_at: new Date().toISOString()};
 
     // Store in encrypted localStorage
     const { encryptedMedicalStorage } = await import('./encryptedMedicalStorage');
@@ -65,5 +64,4 @@ export const medicationComplianceService = {
 
     // Calculate compliance rate based on expected medications per day
     return Math.round((history.length / (days * 4)) * 100); // Assuming 4 meds per day
-  },
-};
+  }};

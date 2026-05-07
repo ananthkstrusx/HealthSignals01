@@ -18,8 +18,7 @@ import {
   Lightbulb,
   Brain,
   Sparkles,
-  Eye,
-} from "lucide-react";
+  Eye} from "lucide-react";
 import { cn } from "@/lib/utils";
 import { usePLLMTimeline } from "../../hooks/usePLLM";
 import { 

@@ -25,8 +25,7 @@ export function WelcomeBanner() {
     overallScore: 0,
     heartRate: null,
     bloodPressure: null,
-    spo2: null,
-  });
+    spo2: null});
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -58,8 +57,7 @@ export function WelcomeBanner() {
             bloodPressure: vitals.blood_pressure 
               ? `${vitals.blood_pressure.systolic}/${vitals.blood_pressure.diastolic}`
               : null,
-            spo2: vitals.spo2 || vitals.oxygen_saturation || null,
-          });
+            spo2: vitals.spo2 || vitals.oxygen_saturation || null});
         }
       } catch (err) {
         console.error('Error fetching last scan:', err);

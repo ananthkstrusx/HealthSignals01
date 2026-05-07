@@ -9,8 +9,7 @@ import { cn } from '@/lib/utils';
 import {
   LayoutGrid, Box, Sparkles, Users, Tablet,
   CheckCircle, Server, AlertTriangle, LucideIcon,
-  Network, Ambulance, Building2, HeartPulse, UsersRound, BookOpen, Brain,
-} from 'lucide-react';
+  Network, Ambulance, Building2, HeartPulse, UsersRound, BookOpen, Brain} from 'lucide-react';
 
 export interface MonitoringTile {
   id: string;

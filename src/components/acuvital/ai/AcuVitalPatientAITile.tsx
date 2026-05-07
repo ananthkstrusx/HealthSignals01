@@ -25,8 +25,7 @@ import {
   AlertCircle,
   RefreshCw,
   Info,
-  Lightbulb,
-} from 'lucide-react';
+  Lightbulb} from 'lucide-react';
 import { useAcuVitalAIInterpretation, type PatientAIInterpretation } from '@/hooks/acuvital/useAcuVitalAIInterpretation';
 import { cn } from '@/lib/utils';
 
@@ -86,8 +85,7 @@ export function AcuVitalPatientAITile({ userId, vitalsData, className }: AcuVita
     accessDenied,
     denialReason,
     fetchInterpretation,
-    clearInterpretation,
-  } = useAcuVitalAIInterpretation(userId, 'patient');
+    clearInterpretation} = useAcuVitalAIInterpretation(userId, 'patient');
 
   // Type guard for patient interpretation
   const patientInterpretation = interpretation as PatientAIInterpretation | null;
@@ -109,8 +107,7 @@ export function AcuVitalPatientAITile({ userId, vitalsData, className }: AcuVita
         spo2: 98,
         respiratoryRate: 16,
         temperature: 36.8,
-        readingsCount: 7,
-      };
+        readingsCount: 7};
       await fetchInterpretation(demoData);
     } else {
       await fetchInterpretation(vitalsData);

@@ -36,8 +36,7 @@ export const CAMERA_WEIGHTING: Record<CameraSource, CameraWeighting> = {
     source: 'tablet_camera',
     longitudinalWeight: 'medium',   // More stable than phone, less than fixed
     perEventPrecision: 'high',      // Good framing, larger sensor
-  },
-};
+  }};
 
 // ═══════════════════════════════════════════════════════════════════════════
 // ALLOWED CAMERA SOURCES

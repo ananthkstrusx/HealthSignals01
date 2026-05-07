@@ -41,41 +41,34 @@ const getAndrogenData = (): {
   windowDays: 12,
   contextMessage: 'Requires at least 30 days of longitudinal scanning for reserve depletion pattern awareness. Optimal assessment at 90+ days.',
   ebraContribution: 'Adds neuro-endocrine context to EBRA risk banding — declining reserves may amplify autonomic strain patterns.',
-  volatilityEvent: null,
-});
+  volatilityEvent: null});
 
 const TRAJECTORY_CONFIG: Record<TrajectoryType, { color: string; bgColor: string; borderColor: string; icon: React.ElementType }> = {
   'Stable': {
     color: 'text-teal-700 dark:text-teal-400',
     bgColor: 'bg-teal-50 dark:bg-teal-900/20',
     borderColor: 'border-teal-200 dark:border-teal-800',
-    icon: Minus,
-  },
+    icon: Minus},
   'Early decline': {
     color: 'text-blue-700 dark:text-blue-400',
     bgColor: 'bg-blue-50 dark:bg-blue-900/20',
     borderColor: 'border-blue-200 dark:border-blue-800',
-    icon: TrendingDown,
-  },
+    icon: TrendingDown},
   'Accelerated decline': {
     color: 'text-purple-700 dark:text-purple-400',
     bgColor: 'bg-purple-50 dark:bg-purple-900/20',
     borderColor: 'border-purple-200 dark:border-purple-800',
-    icon: TrendingDown,
-  },
+    icon: TrendingDown},
   'Awaiting Data': {
     color: 'text-gray-600 dark:text-gray-400',
     bgColor: 'bg-gray-50 dark:bg-gray-800/50',
     borderColor: 'border-gray-200 dark:border-gray-700',
-    icon: Minus,
-  },
-};
+    icon: Minus}};
 
 const CONFIDENCE_CONFIG: Record<ConfidenceType, string> = {
   'Low': 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-900/20 dark:text-amber-400 dark:border-amber-800',
   'Medium': 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-900/20 dark:text-blue-400 dark:border-blue-800',
-  'High': 'bg-green-50 text-green-700 border-green-200 dark:bg-green-900/20 dark:text-green-400 dark:border-green-800',
-};
+  'High': 'bg-green-50 text-green-700 border-green-200 dark:bg-green-900/20 dark:text-green-400 dark:border-green-800'};
 
 const DETECTION_SIGNALS = [
   { icon: Scan, label: 'Jawline muscle tone trajectory', detail: 'Lower face structural changes observed over time' },

@@ -145,8 +145,7 @@ export const DEFAULT_CONFIDENCE_CONFIG: ConfidenceIntelligenceConfig = {
   bssWeight: 0.15,
   lowConfidenceThreshold: 65,      // Raised from 50 (reflects improved baseline)
   moderateConfidenceThreshold: 85, // Raised from 75 (target: ≥90% under optimal)
-  temporalWindowMs: 20000,
-};
+  temporalWindowMs: 20000};
 
 export interface VitalsInput {
   heartRate?: number;

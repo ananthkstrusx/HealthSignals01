@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo } from 'react';
+import React, { memo,  useEffect, useState, useMemo  } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useProfile } from '@/contexts/ProfileContext';
 import { useSecurePermissions } from '@/hooks/useSecurePermissions';
@@ -47,8 +47,7 @@ const sectionIcons: Record<MainSectionId, LucideIcon> = {
   risk_assessment: AlertTriangle,
   biomarkers: TestTube,
   appointments: Calendar,
-  emr: FileText,
-};
+  emr: FileText};
 
 const Dashboard = () => {
   const { user } = useAuth();
@@ -359,9 +358,7 @@ const Dashboard = () => {
                     systolicBP: viewModel?.vitals?.systolic_bp,
                     diastolicBP: viewModel?.vitals?.diastolic_bp,
                     spO2: viewModel?.vitals?.spo2,
-                    respiratoryRate: viewModel?.vitals?.respiratory_rate,
-                  },
-                } as NCEInput}
+                    respiratoryRate: viewModel?.vitals?.respiratory_rate}} as NCEInput}
                 compact
                 showLink
               />

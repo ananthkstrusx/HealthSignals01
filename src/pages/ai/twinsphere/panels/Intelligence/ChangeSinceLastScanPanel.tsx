@@ -11,8 +11,7 @@ const HEALTH_DATA_EVENTS = {
   DIAGNOSTIC_UPDATED: 'forecura:diagnostic-data-updated',
   PRESCREENING_UPDATED: 'forecura:prescreening-updated',
   MEDICATION_UPDATED: 'forecura:medication-updated',
-  SCAN_COMPLETE: 'acuvital:v1:scan-complete',
-};
+  SCAN_COMPLETE: 'acuvital:v1:scan-complete'};
 
 // Explains what changed since the last scan in human-friendly terms
 export function ChangeSinceLastScanPanel() {

@@ -27,15 +27,13 @@ const STATE_CONFIG = {
   stable: { label: 'Stable', color: 'bg-green-500', textColor: 'text-green-700', bgLight: 'bg-green-50' },
   mild_deviation: { label: 'Mild Deviation', color: 'bg-yellow-500', textColor: 'text-yellow-700', bgLight: 'bg-yellow-50' },
   moderate_risk: { label: 'Moderate Risk', color: 'bg-orange-500', textColor: 'text-orange-700', bgLight: 'bg-orange-50' },
-  high_risk: { label: 'High Risk', color: 'bg-red-500', textColor: 'text-red-700', bgLight: 'bg-red-50' },
-};
+  high_risk: { label: 'High Risk', color: 'bg-red-500', textColor: 'text-red-700', bgLight: 'bg-red-50' }};
 
 const AVATAR_CONFIG = {
   healthy: { icon: Heart, color: 'text-green-500', pulse: false },
   attention: { icon: Activity, color: 'text-yellow-500', pulse: true },
   concern: { icon: Brain, color: 'text-orange-500', pulse: true },
-  critical: { icon: Zap, color: 'text-red-500', pulse: true },
-};
+  critical: { icon: Zap, color: 'text-red-500', pulse: true }};
 
 export function DashboardHeader({
   healthScore,
@@ -43,8 +41,7 @@ export function DashboardHeader({
   avatarState,
   currentState,
   forecastMessage,
-  userName,
-}: DashboardHeaderProps) {
+  userName}: DashboardHeaderProps) {
   const stateConfig = currentState ? STATE_CONFIG[currentState] : null;
   const avatarConfig = avatarState ? AVATAR_CONFIG[avatarState] : null;
   const AvatarIcon = avatarConfig?.icon || HelpCircle;

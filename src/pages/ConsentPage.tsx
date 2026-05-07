@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { Shield, Info } from 'lucide-react';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { UniversalConsentManagement } from '@/components/consent/UniversalConsentManagement';

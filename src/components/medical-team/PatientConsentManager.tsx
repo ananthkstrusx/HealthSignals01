@@ -33,8 +33,7 @@ export const PatientConsentManager: React.FC<PatientConsentManagerProps> = ({ te
       await grantConsent({
         medical_team_member_id: selectedMember.id,
         consent_granted: true,
-        ...consentData,
-      });
+        ...consentData});
       setShowConsentDialog(false);
       setSelectedMember(null);
     }

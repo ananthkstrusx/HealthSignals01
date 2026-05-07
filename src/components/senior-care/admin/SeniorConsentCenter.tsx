@@ -9,8 +9,7 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
-} from '@/components/ui/dialog';
+  DialogTrigger} from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
@@ -42,8 +41,7 @@ const DATA_CATEGORY_LABELS: Record<string, string> = {
   appointments: '📅 Appointments',
   lab_results: '🔬 Lab Results',
   imaging: '🩻 Imaging Reports',
-  allergies: '⚠️ Allergies',
-};
+  allergies: '⚠️ Allergies'};
 
 export const SeniorConsentCenter: React.FC = () => {
   const { toast } = useToast();
@@ -155,8 +153,7 @@ export const SeniorConsentCenter: React.FC = () => {
 
       const formattedRequests = consentsData.map((consent: any) => ({
         ...consent,
-        caregiver_profile: profilesData?.find(p => p.id === consent.caregiver_id) || null,
-      }));
+        caregiver_profile: profilesData?.find(p => p.id === consent.caregiver_id) || null}));
 
       setRequests(formattedRequests);
     } catch (error: any) {
@@ -180,16 +177,14 @@ export const SeniorConsentCenter: React.FC = () => {
         .update({
           consent_status: 'approved',
           approved_at: new Date().toISOString(),
-          data_categories: modifiedCategories,
-        })
+          data_categories: modifiedCategories})
         .eq('id', selectedRequest.id);
 
       if (error) throw error;
 
       toast({
         title: '✅ Consent Approved',
-        description: 'The care team member now has access to your selected health information.',
-      });
+        description: 'The care team member now has access to your selected health information.'});
 
       setSelectedRequest(null);
       fetchConsentRequests();
@@ -197,8 +192,7 @@ export const SeniorConsentCenter: React.FC = () => {
       toast({
         title: 'Error',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 
@@ -209,16 +203,14 @@ export const SeniorConsentCenter: React.FC = () => {
       const { error } = await supabase
         .from('senior_consent_management')
         .update({
-          consent_status: 'denied',
-        })
+          consent_status: 'denied'})
         .eq('id', selectedRequest.id);
 
       if (error) throw error;
 
       toast({
         title: 'Consent Denied',
-        description: 'The access request has been declined.',
-      });
+        description: 'The access request has been declined.'});
 
       setSelectedRequest(null);
       fetchConsentRequests();
@@ -226,8 +218,7 @@ export const SeniorConsentCenter: React.FC = () => {
       toast({
         title: 'Error',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 
@@ -237,24 +228,21 @@ export const SeniorConsentCenter: React.FC = () => {
         .from('senior_consent_management')
         .update({
           consent_status: 'revoked',
-          revoked_at: new Date().toISOString(),
-        })
+          revoked_at: new Date().toISOString()})
         .eq('id', requestId);
 
       if (error) throw error;
 
       toast({
         title: 'Access Revoked',
-        description: 'The care team member no longer has access to your information.',
-      });
+        description: 'The care team member no longer has access to your information.'});
 
       fetchConsentRequests();
     } catch (error: any) {
       toast({
         title: 'Error',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 
@@ -264,24 +252,21 @@ export const SeniorConsentCenter: React.FC = () => {
         .from('senior_consent_management')
         .update({
           consent_channel: channel,
-          consent_status: 'pending',
-        })
+          consent_status: 'pending'})
         .eq('id', seniorId);
 
       if (error) throw error;
 
       toast({
         title: '✅ Consent Request Sent',
-        description: `Consent request sent via ${channel}. The senior will be notified to review and approve.`,
-      });
+        description: `Consent request sent via ${channel}. The senior will be notified to review and approve.`});
 
       fetchEnrolledSeniors();
     } catch (error: any) {
       toast({
         title: 'Error',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 
@@ -295,16 +280,14 @@ export const SeniorConsentCenter: React.FC = () => {
         .from('senior_consent_management')
         .update({
           consent_status: 'approved',
-          approved_at: new Date().toISOString(),
-        })
+          approved_at: new Date().toISOString()})
         .eq('id', requestId);
 
       if (error) throw error;
 
       toast({
         title: '✅ Consent Approved (Super User)',
-        description: 'You approved this consent on behalf of the senior.',
-      });
+        description: 'You approved this consent on behalf of the senior.'});
 
       fetchConsentRequests();
       fetchEnrolledSeniors();
@@ -312,8 +295,7 @@ export const SeniorConsentCenter: React.FC = () => {
       toast({
         title: 'Error',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 

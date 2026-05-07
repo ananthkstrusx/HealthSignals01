@@ -29,8 +29,7 @@ const CHANNEL_REGIONS: Record<string, 'frontal' | 'central' | 'temporal' | 'pari
   C3: 'central', C4: 'central', Cz: 'central',
   T3: 'temporal', T4: 'temporal', T5: 'temporal', T6: 'temporal',
   P3: 'parietal', P4: 'parietal', Pz: 'parietal',
-  O1: 'occipital', O2: 'occipital',
-};
+  O1: 'occipital', O2: 'occipital'};
 
 /** Clinical EEG band definitions */
 const EEG_BANDS = {
@@ -38,8 +37,7 @@ const EEG_BANDS = {
   theta: { minHz: 4, maxHz: 8, label: 'Theta' },
   alpha: { minHz: 8, maxHz: 13, label: 'Alpha' },
   beta:  { minHz: 13, maxHz: 30, label: 'Beta' },
-  gamma: { minHz: 30, maxHz: 45, label: 'Gamma' },
-} as const;
+  gamma: { minHz: 30, maxHz: 45, label: 'Gamma' }} as const;
 
 type BandKey = keyof typeof EEG_BANDS;
 
@@ -49,15 +47,13 @@ const NORMAL_POWER_RANGES: Record<BandKey, { min: number; max: number; abnormalT
   theta: { min: 1, max: 6, abnormalThreshold: 8 },
   alpha: { min: 8, max: 25, abnormalThreshold: 5 },  // abnormal = attenuation (below)
   beta:  { min: 2, max: 10, abnormalThreshold: 2 },   // abnormal = hypoactivation (below)
-  gamma: { min: 0.5, max: 3, abnormalThreshold: 0.5 },
-};
+  gamma: { min: 0.5, max: 3, abnormalThreshold: 0.5 }};
 
 /** Clinical ratio thresholds */
 const RATIO_THRESHOLDS = {
   deltaAlpha: { normal: 1.5, risk: 2.5 },
   thetaAlpha: { normalMin: 0.5, normalMax: 1.2, risk: 1.5 },
-  alphaBeta:  { normalMin: 1, normalMax: 2, risk: 2.5 },
-};
+  alphaBeta:  { normalMin: 1, normalMax: 2, risk: 2.5 }};
 
 /** Regional weighting multipliers for spatial realism */
 const REGIONAL_WEIGHTS: Record<string, Record<BandKey, number>> = {
@@ -65,8 +61,7 @@ const REGIONAL_WEIGHTS: Record<string, Record<BandKey, number>> = {
   central:   { delta: 1.0, theta: 1.0, alpha: 1.0, beta: 1.0, gamma: 1.0 },
   temporal:  { delta: 1.1, theta: 1.0, alpha: 0.9, beta: 0.9, gamma: 0.8 },
   parietal:  { delta: 0.9, theta: 0.9, alpha: 1.2, beta: 1.0, gamma: 1.0 },
-  occipital: { delta: 0.8, theta: 0.8, alpha: 1.5, beta: 0.8, gamma: 0.9 },
-};
+  occipital: { delta: 0.8, theta: 0.8, alpha: 1.5, beta: 0.8, gamma: 0.9 }};
 
 // ─── Utility ─────────────────────────────────────────────────────────────────
 
@@ -223,8 +218,7 @@ export function generateBehavioralSignals(state: NCECognitiveState): NCEBehavior
     fixation_duration: clamp(
       200 + 300 * state.attention - 100 * state.fatigue + gaussianRandom(0, 30),
       100, 800
-    ),
-  };
+    )};
 }
 
 // ─── Temporal Sequence Generator ─────────────────────────────────────────────
@@ -237,8 +231,7 @@ function evolveCognitiveState(prev: NCECognitiveState): NCECognitiveState {
     fatigue: clamp(prev.fatigue + gaussianRandom(0.01, 0.02), 0, 1),
     attention: clamp(prev.attention + gaussianRandom(-0.01, 0.02), 0, 1),
     cognitive_load: clamp(prev.cognitive_load + gaussianRandom(0, 0.03), 0, 1),
-    neuro_risk: clamp(prev.neuro_risk + gaussianRandom(0, 0.005), 0, 1),
-  };
+    neuro_risk: clamp(prev.neuro_risk + gaussianRandom(0, 0.005), 0, 1)};
 }
 
 /**
@@ -354,8 +347,7 @@ export function generateNCESyntheticBatch(
       temporalSequence = seq.map(s => ({
         state: s.state,
         eegSnapshot: averageBandPowers(s.eeg),
-        behaviorSnapshot: s.behavior,
-      }));
+        behaviorSnapshot: s.behavior}));
     }
 
     records.push({
@@ -364,8 +356,7 @@ export function generateNCESyntheticBatch(
       eegBandPowers,
       behavioralSignals,
       crossModalAlignmentScore,
-      temporalSequence,
-    });
+      temporalSequence});
   }
 
   return records;

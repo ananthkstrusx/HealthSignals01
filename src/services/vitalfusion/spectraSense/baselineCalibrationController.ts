@@ -32,8 +32,7 @@ export const CALIBRATION_CONFIG = {
   MIN_RESTING_STATE_CONFIDENCE: 0.6,
   
   /** Time window for calibration scans (ms) - 30 minutes */
-  CALIBRATION_WINDOW_MS: 30 * 60 * 1000,
-};
+  CALIBRATION_WINDOW_MS: 30 * 60 * 1000};
 
 // ═══════════════════════════════════════════════════════════════════════════
 // TYPES
@@ -95,8 +94,7 @@ export class BaselineCalibrationController {
       timestamp: Date.now(),
       signalQuality,
       restingStateConfidence,
-      isValid: isValidScan,
-    };
+      isValid: isValidScan};
     
     // Get or create state
     let state = this.calibrationStates.get(parameter);
@@ -108,8 +106,7 @@ export class BaselineCalibrationController {
         baselineValue: null,
         variationPercent: null,
         lastUpdated: new Date().toISOString(),
-        message: 'Collecting baseline scans...',
-      };
+        message: 'Collecting baseline scans...'};
     }
     
     // Only add valid scans
@@ -134,8 +131,7 @@ export class BaselineCalibrationController {
       parameter,
       isValidScan,
       scansCollected: state.scans.length,
-      status: result.status,
-    });
+      status: result.status});
     
     return result;
   }
@@ -157,8 +153,7 @@ export class BaselineCalibrationController {
         status: 'COLLECTING',
         scansCollected,
         scansRequired,
-        message: `Collecting baseline: ${scansCollected}/${scansRequired} scans`,
-      };
+        message: `Collecting baseline: ${scansCollected}/${scansRequired} scans`};
     }
     
     // Calculate median and variation
@@ -175,8 +170,7 @@ export class BaselineCalibrationController {
         status: 'VALID',
         scansCollected,
         scansRequired,
-        message: 'Baseline established successfully',
-      };
+        message: 'Baseline established successfully'};
     }
     
     // Variation too high
@@ -187,8 +181,7 @@ export class BaselineCalibrationController {
       status: 'INVALID',
       scansCollected,
       scansRequired,
-      message: `Variation too high (${variation.toFixed(1)}% > ${CALIBRATION_CONFIG.MAX_VARIATION_PERCENT}%). Please ensure resting state.`,
-    };
+      message: `Variation too high (${variation.toFixed(1)}% > ${CALIBRATION_CONFIG.MAX_VARIATION_PERCENT}%). Please ensure resting state.`};
   }
   
   /**

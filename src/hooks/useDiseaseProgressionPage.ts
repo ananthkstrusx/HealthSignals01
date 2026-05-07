@@ -136,16 +136,14 @@ export const useDiseaseProgressionPage = () => {
           granted_to_user_id: user.id,
           status: 'active',
           scope: 'full',
-          granted_at: new Date().toISOString(),
-        });
+          granted_at: new Date().toISOString()});
 
       if (error) {
         console.error('Error updating consent:', error);
         toast({
           title: 'Error',
           description: 'Failed to update consent',
-          variant: 'destructive',
-        });
+          variant: 'destructive'});
         return;
       }
 
@@ -153,15 +151,13 @@ export const useDiseaseProgressionPage = () => {
       setSetupCompleted(true);
       toast({
         title: 'Success',
-        description: 'Consent updated successfully',
-      });
+        description: 'Consent updated successfully'});
     } catch (error) {
       console.error('Error updating consent:', error);
       toast({
         title: 'Error',
         description: 'Failed to update consent',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   }, [user?.id, isSuperUser, toast]);
 
@@ -172,23 +168,20 @@ export const useDiseaseProgressionPage = () => {
     try {
       toast({
         title: 'Testing Connection',
-        description: `Testing ${diseaseType} API connection...`,
-      });
+        description: `Testing ${diseaseType} API connection...`});
 
       // Simulate API test - replace with actual API call
       await new Promise(resolve => setTimeout(resolve, 2000));
 
       toast({
         title: 'Connection Test',
-        description: `${diseaseType} API connection successful`,
-      });
+        description: `${diseaseType} API connection successful`});
     } catch (error) {
       console.error(`Error testing ${diseaseType} connection:`, error);
       toast({
         title: 'Connection Test Failed',
         description: `Failed to connect to ${diseaseType} API`,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   }, [settings, toast]);
 

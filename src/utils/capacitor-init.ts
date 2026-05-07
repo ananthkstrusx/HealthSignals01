@@ -96,8 +96,72 @@ export const initializeCapacitor = async () => {
 
     // Handle app state changes
     if (Capacitor.isPluginAvailable('App')) {
-      App.addListener('appStateChange', ({ isActive }) => {
-        console.log('App state changed. Active:', isActive);
+
+      let backgroundedAt: number | null = null;
+
+      App.addListener('appStateChange', async ({ isActive }) => {
+
+        console.log('[AppState] Active:', isActive);
+
+        // APP MOVED TO BACKGROUND
+        if (!isActive) {
+          backgroundedAt = Date.now();
+          console.log('[Security] App backgrounded');
+          return;
+        }
+
+        // APP RETURNED TO FOREGROUND
+        const now = Date.now();
+        const inactiveDuration =
+          backgroundedAt ? now - backgroundedAt : 0;
+
+        console.log(
+          '[Security] App resumed after',
+          inactiveDuration,
+          'ms'
+        );
+
+        // Require biometric re-auth after 15 seconds
+        const REQUIRE_REAUTH_AFTER_MS = 15000;
+
+        if (inactiveDuration > REQUIRE_REAUTH_AFTER_MS) {
+
+          console.log('[Security] Re-authentication required');
+
+          try {
+
+            const { performBiometricAuth } =
+              await import('./capacitor-biometric-init');
+
+            const result = await performBiometricAuth(
+              'Authenticate to resume Forecura Health Signals'
+            );
+
+            if (!result.success) {
+
+              console.warn(
+                '[Security] Biometric authentication failed'
+              );
+
+              window.location.href = '/login';
+
+              return;
+            }
+
+            console.log(
+              '[Security] Biometric authentication successful'
+            );
+
+          } catch (authError) {
+
+            console.error(
+              '[Security] Re-authentication error:',
+              authError
+            );
+
+            window.location.href = '/login';
+          }
+        }
       });
 
       App.addListener('backButton', ({ canGoBack }) => {

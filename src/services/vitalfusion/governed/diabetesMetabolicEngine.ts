@@ -18,8 +18,7 @@ import {
   MetabolicFeatures,
   LipidFeatures,
   RenalFeatures,
-  VitalsFeatures,
-} from '@/types/governedSyntheticData';
+  VitalsFeatures} from '@/types/governedSyntheticData';
 
 // ==================== METABOLIC PHENOTYPE TYPES ====================
 
@@ -69,26 +68,22 @@ export const METABOLIC_DIAGNOSTIC_CRITERIA: Record<MetabolicPhenotype, Metabolic
     hba1c_range: [4.0, 5.6],
     fasting_glucose_range: [70, 99],
     glycemic_variability: 'low',
-    insulin_resistance_proxy_range: [0, 0.5],
-  },
+    insulin_resistance_proxy_range: [0, 0.5]},
   prediabetes: {
     hba1c_range: [5.7, 6.4],
     fasting_glucose_range: [100, 125],
     glycemic_variability: 'moderate',
-    insulin_resistance_proxy_range: [0.5, 0.75],
-  },
+    insulin_resistance_proxy_range: [0.5, 0.75]},
   t2dm_controlled: {
     hba1c_range: [6.5, 7.5],
     fasting_glucose_range: [100, 140],
     glycemic_variability: 'moderate',
-    insulin_resistance_proxy_range: [0.6, 0.85],
-  },
+    insulin_resistance_proxy_range: [0.6, 0.85]},
   t2dm_poorly_controlled: {
     hba1c_range: [8.0, 14.0],
     fasting_glucose_range: [150, 300],
     glycemic_variability: 'high',
-    insulin_resistance_proxy_range: [0.8, 1.0],
-  },
+    insulin_resistance_proxy_range: [0.8, 1.0]},
   metabolic_syndrome_no_diabetes: {
     hba1c_range: [5.0, 6.4],
     fasting_glucose_range: [90, 125],
@@ -96,9 +91,7 @@ export const METABOLIC_DIAGNOSTIC_CRITERIA: Record<MetabolicPhenotype, Metabolic
     insulin_resistance_proxy_range: [0.6, 0.9],
     requires_dyslipidemia: true,
     requires_central_obesity: true,
-    requires_bp_elevation: true,
-  },
-};
+    requires_bp_elevation: true}};
 
 // ==================== ETHNICITY MODIFIERS ====================
 
@@ -118,16 +111,14 @@ export const ETHNICITY_HBA1C_OFFSETS: Record<Ethnicity, number> = {
   indian_south_asian: 0.2,        // Tend to run slightly higher
   middle_eastern_mena: 0.15,
   asian_east_asian: 0.0,
-  american_caucasian: 0.0,
-};
+  american_caucasian: 0.0};
 
 /** Ethnicity-specific metabolic syndrome prevalence multipliers */
 export const ETHNICITY_METABOLIC_SYNDROME_PREVALENCE: Record<Ethnicity, number> = {
   indian_south_asian: 1.4,
   middle_eastern_mena: 1.3,
   asian_east_asian: 1.1,
-  american_caucasian: 1.0,
-};
+  american_caucasian: 1.0};
 
 // ==================== METABOLIC STATE ====================
 
@@ -349,9 +340,7 @@ export function generateMetabolicState(
       insulin_resistance_proxy: baselineInsulinResistance,
       metabolic_risk_score: metabolicRiskScore,
       circadian_rai: circadianProfile.circadian_rai_score,
-      sleep_duration: circadianProfile.sleep_duration_hours,
-    },
-  };
+      sleep_duration: circadianProfile.sleep_duration_hours}};
 }
 
 // ==================== CIRCADIAN PROFILE GENERATION ====================
@@ -446,8 +435,7 @@ function generateCircadianProfile(
     chronotype,
     circadian_rai_score: Math.max(0, Math.min(100, circadianRaiScore)),
     wake_time_hours: Number(wakeTime.toFixed(1)),
-    phase_stability: Number(phaseStability.toFixed(2)),
-  };
+    phase_stability: Number(phaseStability.toFixed(2))};
 }
 
 // ==================== LONGITUDINAL PROGRESSION ====================
@@ -465,8 +453,7 @@ export const METABOLIC_PROGRESSION_RULES: Record<MetabolicPhenotype, MetabolicPr
     can_progress_to: ['prediabetes'],
     progression_probability_per_year: 0.02, // 2% per year
     can_remit_to: [],
-    remission_probability_per_year: 0,
-  },
+    remission_probability_per_year: 0},
   prediabetes: {
     can_progress_to: ['t2dm_controlled', 'metabolic_syndrome_no_diabetes'],
     progression_probability_per_year: 0.05, // 5% per year
@@ -477,8 +464,7 @@ export const METABOLIC_PROGRESSION_RULES: Record<MetabolicPhenotype, MetabolicPr
     can_progress_to: ['t2dm_poorly_controlled'],
     progression_probability_per_year: 0.08,
     can_remit_to: ['prediabetes'], // Rare with intensive intervention
-    remission_probability_per_year: 0.01,
-  },
+    remission_probability_per_year: 0.01},
   t2dm_poorly_controlled: {
     can_progress_to: [],
     progression_probability_per_year: 0,
@@ -489,9 +475,7 @@ export const METABOLIC_PROGRESSION_RULES: Record<MetabolicPhenotype, MetabolicPr
     can_progress_to: ['prediabetes', 't2dm_controlled'],
     progression_probability_per_year: 0.06,
     can_remit_to: ['normoglycemic'],
-    remission_probability_per_year: 0.02,
-  },
-};
+    remission_probability_per_year: 0.02}};
 
 /**
  * Simulate metabolic progression over time
@@ -579,8 +563,7 @@ export function calculateDiabetesHypertensionInteraction(
     renal_decline_acceleration: renalDeclineAcceleration,
     cv_risk_multiplier: cvRiskMultiplier,
     aki_risk: akiRisk,
-    orthostatic_instability: orthostaticInstability,
-  };
+    orthostatic_instability: orthostaticInstability};
 }
 
 /**
@@ -708,8 +691,7 @@ export function calculateAdherenceEffects(
     glycemic_variability_modifier: gvModifier,
     weight_proxy_change: weightChange,
     renal_stress_modifier: renalStress,
-    hypoglycemia_risk: hypoglycemiaRisk,
-  };
+    hypoglycemia_risk: hypoglycemiaRisk};
 }
 
 // ==================== HELPER FUNCTIONS ====================
@@ -740,8 +722,7 @@ function calculateMetabolicRiskScore(
     prediabetes: 0.35,
     t2dm_controlled: 0.55,
     t2dm_poorly_controlled: 0.85,
-    metabolic_syndrome_no_diabetes: 0.45,
-  };
+    metabolic_syndrome_no_diabetes: 0.45};
   score = phenotypeScores[phenotype];
   
   // HbA1c contribution

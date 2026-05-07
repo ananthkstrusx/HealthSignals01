@@ -13,8 +13,7 @@ interface VirtualWaitingRoomProps {
 
 export const VirtualWaitingRoom: React.FC<VirtualWaitingRoomProps> = ({
   appointment,
-  onJoinMeeting,
-}) => {
+  onJoinMeeting}) => {
   const [waitTime, setWaitTime] = useState(0);
   const [patientJoined, setPatientJoined] = useState(false);
 

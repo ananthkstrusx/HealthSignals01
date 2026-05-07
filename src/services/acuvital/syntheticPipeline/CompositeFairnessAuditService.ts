@@ -19,8 +19,7 @@ import type {
   SyntheticRegion,
   BiologicalSex,
   BMICategory,
-  ClinicalCondition,
-} from '@/types/syntheticPipelineTypes';
+  ClinicalCondition} from '@/types/syntheticPipelineTypes';
 
 // ═══════════════════════════════════════════════════════════════
 // Types
@@ -69,15 +68,13 @@ export const COMPOSITE_THRESHOLDS = {
   relativeErrorRatio: 1.20,  // ≤ 1.20x
   calibrationGap: 0.05,      // ≤ 5%
   outcomeConsistency: 0.05,  // ≤ 5%
-  compositePassThreshold: 0.85,
-} as const;
+  compositePassThreshold: 0.85} as const;
 
 export const COMPOSITE_WEIGHTS = {
   errorDelta: 0.40,
   relativeErrorRatio: 0.20,
   calibrationGap: 0.20,
-  outcomeConsistency: 0.20,
-} as const;
+  outcomeConsistency: 0.20} as const;
 
 const MIN_GROUP_FRACTION = 0.05; // 5% minimum representation
 
@@ -174,8 +171,7 @@ export class CompositeFairnessAuditService {
       ...report.regionPerformance,
       ...report.genderPerformance,
       ...(report.bmiPerformance || {}),
-      ...(report.diseasePerformance || {}),
-    };
+      ...(report.diseasePerformance || {})};
 
     const totalCount = Object.values(allGroups).reduce((s, g) => s + g.count, 0);
 
@@ -209,8 +205,7 @@ export class CompositeFairnessAuditService {
       delta: relativeErrorRatio,
       threshold: COMPOSITE_THRESHOLDS.relativeErrorRatio,
       status: ratioStatus,
-      notes: ratioStatus === 'FAIL' ? `Ratio ${relativeErrorRatio.toFixed(3)} exceeds 1.20` : undefined,
-    });
+      notes: ratioStatus === 'FAIL' ? `Ratio ${relativeErrorRatio.toFixed(3)} exceeds 1.20` : undefined});
 
     // ── 4. Calibration Gap ──
     const calibrationGap = computeCalibrationGap(allGroups);
@@ -224,8 +219,7 @@ export class CompositeFairnessAuditService {
       delta: calibrationGap,
       threshold: COMPOSITE_THRESHOLDS.calibrationGap,
       status: calStatus,
-      notes: calStatus === 'WARN' ? 'Zero calibration gap — possible over-normalization' : undefined,
-    });
+      notes: calStatus === 'WARN' ? 'Zero calibration gap — possible over-normalization' : undefined});
 
     // ── 5. Outcome Consistency ──
     const outcomeConsistency = computeOutcomeConsistency(allGroups);
@@ -239,8 +233,7 @@ export class CompositeFairnessAuditService {
       delta: outcomeConsistency,
       threshold: COMPOSITE_THRESHOLDS.outcomeConsistency,
       status: outStatus,
-      notes: outStatus === 'WARN' ? 'Identical outcomes — possible mode collapse' : undefined,
-    });
+      notes: outStatus === 'WARN' ? 'Identical outcomes — possible mode collapse' : undefined});
 
     // ── 6. Compute per-metric scores (0-1, higher is better) ──
     const errorDeltaResults = metricResults.filter(r => r.metric === 'error_delta');
@@ -257,8 +250,7 @@ export class CompositeFairnessAuditService {
       errorDeltaScore: Math.min(1, errorDeltaScore),
       relativeErrorRatioScore: Math.min(1, relativeRatioScore),
       calibrationGapScore: Math.min(1, calibrationGapScore),
-      outcomeConsistencyScore: Math.min(1, outcomeConsistencyScore),
-    };
+      outcomeConsistencyScore: Math.min(1, outcomeConsistencyScore)};
 
     // ── 7. Composite Score ──
     const compositeScore =
@@ -309,8 +301,7 @@ export class CompositeFairnessAuditService {
       overNormalizationWarnings,
       relativeErrorRatio,
       calibrationGap,
-      outcomeConsistency,
-    };
+      outcomeConsistency};
   }
 
   /**
@@ -356,8 +347,7 @@ export class CompositeFairnessAuditService {
         threshold: r.threshold,
         status: r.status,
         notes: r.notes || null,
-        composite_score: result.compositeScore,
-      }));
+        composite_score: result.compositeScore}));
 
       // Also log the composite result
       rows.push({
@@ -374,8 +364,7 @@ export class CompositeFairnessAuditService {
           ...result.sampleSizeWarnings,
           ...result.overNormalizationWarnings,
         ].join('; ') || null,
-        composite_score: result.compositeScore,
-      });
+        composite_score: result.compositeScore});
 
       // Insert in batches of 50
       for (let i = 0; i < rows.length; i += 50) {
@@ -413,8 +402,7 @@ export class CompositeFairnessAuditService {
     if (initialResult.compositeVerdict !== 'FAIL') {
       return {
         ...initialResult,
-        correctionApplied: false,
-      };
+        correctionApplied: false};
     }
 
     // FAIL detected — run correction loop
@@ -444,8 +432,7 @@ export class CompositeFairnessAuditService {
         compositeVerdict: finalAudit.compositeVerdict === 'PASS' ? 'WARN' : finalAudit.compositeVerdict,
         correctionApplied: true,
         correctionResult,
-        correctedReport,
-      };
+        correctedReport};
     }
 
     // Correction failed after max attempts
@@ -453,8 +440,7 @@ export class CompositeFairnessAuditService {
     return {
       ...initialResult,
       correctionApplied: true,
-      correctionResult,
-    };
+      correctionResult};
   }
 }
 
@@ -508,8 +494,7 @@ export async function callFairnessAuditEdgeFunction(
   input: EdgeFunctionFairnessInput
 ): Promise<EdgeFunctionFairnessResponse> {
   const { data, error } = await supabase.functions.invoke('fairness-audit', {
-    body: input,
-  });
+    body: input});
 
   if (error) {
     console.error('❌ Fairness audit edge function error:', error);
@@ -517,8 +502,7 @@ export async function callFairnessAuditEdgeFunction(
     return {
       status: 'FAIL',
       comparisons: [],
-      persisted: false,
-    };
+      persisted: false};
   }
 
   return data as EdgeFunctionFairnessResponse;

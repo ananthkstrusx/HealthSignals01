@@ -54,6 +54,5 @@ export function checkEBRAConvergence(input: ConvergenceInput): ConvergenceResult
     converged,
     deviatingDomains,
     deviatingDomainNames,
-    reason: converged ? null : `Single-domain deviation insufficient (${deviatingDomainNames.join(', ') || 'none'} only). Requires ≥${MIN_DEVIATING_DOMAINS} domains.`,
-  };
+    reason: converged ? null : `Single-domain deviation insufficient (${deviatingDomainNames.join(', ') || 'none'} only). Requires ≥${MIN_DEVIATING_DOMAINS} domains.`};
 }

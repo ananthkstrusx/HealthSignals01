@@ -56,8 +56,7 @@ const ComprehensiveHistoryTab: React.FC<ComprehensiveHistoryTabProps> = ({
       symptoms: 'bg-united-gold/20 text-united-navy dark:bg-united-gold/30 dark:text-united-gold-light',
       provider: 'bg-united-navy/15 text-united-navy dark:bg-united-navy/30 dark:text-united-navy-lighter',
       consultation: 'bg-united-blue/15 text-united-blue dark:bg-united-blue/30 dark:text-blue-300',
-      alert: 'bg-united-gold/30 text-united-navy dark:bg-united-gold/40 dark:text-united-gold-light',
-    };
+      alert: 'bg-united-gold/30 text-united-navy dark:bg-united-gold/40 dark:text-united-gold-light'};
 
     return (
       <Badge variant="outline" className={colors[type] || ''}>

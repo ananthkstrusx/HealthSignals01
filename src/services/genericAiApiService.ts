@@ -34,8 +34,7 @@ export async function callGenericAIApi(
     const { data, error } = await supabase.functions.invoke('disease-progression-api', {
       body: payload,
       headers: {
-        'x-disease-type': diseaseType,
-      }
+        'x-disease-type': diseaseType}
     });
 
     console.log('Disease progression edge function response:', { hasData: !!data, hasError: !!error });

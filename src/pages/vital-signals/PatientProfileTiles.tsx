@@ -41,8 +41,7 @@ const tileTitles: Record<ProfileTileId, string> = {
   metadata: 'System Metadata',
   access: 'Access & Consent',
   integrations: 'External Integrations',
-  consent: 'Consent Management',
-};
+  consent: 'Consent Management'};
 
 export function PatientProfileTiles() {
   const [selectedTile, setSelectedTile] = useState<ProfileTileId | null>(null);

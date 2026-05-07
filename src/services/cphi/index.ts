@@ -12,28 +12,24 @@ export {
   type CompositeIndicesInput,
   type VSIResult,
   type MBIResult,
-  type NRCResult,
-} from './compositeIndices';
+  type NRCResult} from './compositeIndices';
 
 export {
   computeCPHIScore,
   type CPHIInput,
   type CPHIResult,
-  type CPHICategory,
-} from './cphiScore';
+  type CPHICategory} from './cphiScore';
 
 export {
   assessRisk,
   type RiskInput,
   type RiskAssessmentResult,
-  type RiskDomain,
-} from './riskIntelligence';
+  type RiskDomain} from './riskIntelligence';
 
 export {
   runCPHIPipeline,
   type CPHIPipelineInput,
-  type CPHIPipelineResult,
-} from './cphiPipeline';
+  type CPHIPipelineResult} from './cphiPipeline';
 
 export {
   getLatestUserCPHI,
@@ -41,8 +37,7 @@ export {
   getPopulationCPHI,
   getWorkforceCPHI,
   type CPHIPatientRecord,
-  type CPHIWorkerRecord,
-} from './cphiDataService';
+  type CPHIWorkerRecord} from './cphiDataService';
 
 // Re-export integrated types for consumers
 export type { LongitudinalBaselineResult } from '@/services/vitals/longitudinalBaselineEngine';

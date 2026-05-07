@@ -12,8 +12,7 @@ const typeLabels: Record<string, { label: string; description: string }> = {
   ai_anomaly: { label: 'AI Anomalies', description: 'AI-detected health anomalies' },
   consent_request: { label: 'Consent Requests', description: 'Data access consent requests' },
   care_message: { label: 'Care Team Messages', description: 'Messages from your care team' },
-  custom: { label: 'General', description: 'System and organizational notifications' },
-};
+  custom: { label: 'General', description: 'System and organizational notifications' }};
 
 const channels = [
   { key: 'in_app' as const, label: 'In-App', icon: Bell },

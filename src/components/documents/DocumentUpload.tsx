@@ -53,8 +53,7 @@ const DocumentUpload: React.FC = () => {
       toast({
         title: "Missing information",
         description: "Please fill in all required fields and select a file.",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return;
     }
 
@@ -78,8 +77,7 @@ const DocumentUpload: React.FC = () => {
       
       toast({
         title: "Document uploaded",
-        description: "Your document has been uploaded successfully.",
-      });
+        description: "Your document has been uploaded successfully."});
     }, 1500);
   };
 
@@ -88,8 +86,7 @@ const DocumentUpload: React.FC = () => {
     setUploadedFiles(uploadedFiles.filter(file => file.id !== id));
     toast({
       title: "Document deleted",
-      description: "The document has been removed.",
-    });
+      description: "The document has been removed."});
   };
 
   return (

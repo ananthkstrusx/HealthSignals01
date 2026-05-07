@@ -11,8 +11,7 @@ import {
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
-  AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
+  AlertDialogTitle} from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -33,8 +32,7 @@ export const WindowLockConfirmDialog = ({
   onOpenChange,
   window: observationWindow,
   onConfirmLock,
-  isLocking = false,
-}: WindowLockConfirmDialogProps) => {
+  isLocking = false}: WindowLockConfirmDialogProps) => {
   const [reason, setReason] = useState('');
   const [acknowledged, setAcknowledged] = useState(false);
   const [confirmText, setConfirmText] = useState('');

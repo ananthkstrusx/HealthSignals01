@@ -26,8 +26,7 @@ export const POPULATION_REFERENCE_RANGES = {
   hemoglobin: { min: 12, max: 16, unit: 'g/dL', label: 'Hemoglobin' },
   hba1c: { min: 4.0, max: 5.6, unit: '%', label: 'HbA1c' },
   glucose: { min: 70, max: 100, unit: 'mg/dL', label: 'Blood Glucose' },
-  cholesterol: { min: 125, max: 200, unit: 'mg/dL', label: 'Total Cholesterol' },
-} as const;
+  cholesterol: { min: 125, max: 200, unit: 'mg/dL', label: 'Total Cholesterol' }} as const;
 
 interface ProfileCompleteness {
   hasAge: boolean;
@@ -54,8 +53,7 @@ export function PreScanGuidance({
   isCalibrated = false,
   profileCompleteness,
   onNavigateToProfile,
-  className,
-}: PreScanGuidanceProps) {
+  className}: PreScanGuidanceProps) {
   const completedFields = profileCompleteness 
     ? [
         profileCompleteness.hasAge,

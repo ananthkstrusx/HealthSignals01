@@ -14,15 +14,13 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-  DialogFooter,
-} from "@/components/ui/dialog";
+  DialogFooter} from "@/components/ui/dialog";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+  SelectValue} from "@/components/ui/select";
 import {
   Form,
   FormControl,
@@ -30,8 +28,7 @@ import {
   FormField,
   FormItem,
   FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
+  FormMessage} from "@/components/ui/form";
 import { Textarea } from '@/components/ui/textarea';
 import { standardAllergens, allergenCategories, AllergyStatus, AllergySeverity } from './allergen-data';
 import { DataSource } from '../DataSourceBadge';
@@ -66,8 +63,7 @@ export default function AllergyForm({ isOpen, onClose, onSuccess }: AllergyFormP
       severity: 'Moderate',
       status: 'Active',
       identifiedDate: format(new Date(), 'yyyy-MM-dd'),
-      notes: '',
-    }
+      notes: ''}
   });
 
   // Filter allergens based on selected category

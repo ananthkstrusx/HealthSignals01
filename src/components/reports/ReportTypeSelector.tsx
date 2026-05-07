@@ -15,36 +15,31 @@ const reportTypes = [
     title: 'Clinical Summary',
     description: 'Physician-ready overview with vitals, biomarkers, and interventions',
     icon: FileText,
-    color: 'from-blue-500 to-cyan-500',
-  },
+    color: 'from-blue-500 to-cyan-500'},
   {
     id: 'regulatory_filing',
     title: 'Regulatory Filing',
     description: 'CDSCO/FDA/ISO-compatible summaries for device trials',
     icon: FileCheck,
-    color: 'from-purple-500 to-pink-500',
-  },
+    color: 'from-purple-500 to-pink-500'},
   {
     id: 'patient_narrative',
     title: 'Patient Narrative',
     description: 'Layered explanations of vitals, biomarkers, and trends',
     icon: Heart,
-    color: 'from-rose-500 to-red-500',
-  },
+    color: 'from-rose-500 to-red-500'},
   {
     id: 'advisor_brief',
     title: 'Advisor Brief',
     description: 'Financial, operational, and compliance metrics',
     icon: TrendingUp,
-    color: 'from-green-500 to-emerald-500',
-  },
+    color: 'from-green-500 to-emerald-500'},
   {
     id: 'biomarker_narrative',
     title: 'Biomarker Narrative',
     description: 'Risk stratification with layman-friendly interpretation',
     icon: FlaskConical,
-    color: 'from-amber-500 to-orange-500',
-  },
+    color: 'from-amber-500 to-orange-500'},
 ];
 
 export const ReportTypeSelector = ({ selectedType, onSelectType, allowedTypes }: ReportTypeSelectorProps) => {

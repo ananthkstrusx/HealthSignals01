@@ -49,8 +49,7 @@ const ResetPassword: React.FC = () => {
         toast({
           title: 'Invalid Reset Link',
           description: 'This password reset link is invalid or has expired. Please request a new one.',
-          variant: 'destructive',
-        });
+          variant: 'destructive'});
         setTimeout(() => navigate('/forgot-password'), 3000);
       }
     };
@@ -90,8 +89,7 @@ const ResetPassword: React.FC = () => {
       toast({
         title: 'Validation Error',
         description: firstError.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
     
@@ -109,8 +107,7 @@ const ResetPassword: React.FC = () => {
       setPasswordReset(true);
       toast({
         title: 'Password Reset Successful',
-        description: 'Your password has been updated successfully',
-      });
+        description: 'Your password has been updated successfully'});
       
       // Sign out and redirect to login after 2 seconds
       setTimeout(async () => {
@@ -122,8 +119,7 @@ const ResetPassword: React.FC = () => {
       toast({
         title: 'Error',
         description: error.message || 'Failed to reset password. Please try again.',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setIsSubmitting(false);
     }

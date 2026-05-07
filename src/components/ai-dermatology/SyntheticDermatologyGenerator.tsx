@@ -28,15 +28,13 @@ export function SyntheticDermatologyGenerator() {
       const result = await SyntheticDermatologyDataService.generateFromPrompt(prompt, 100);
       toast({
         title: 'Synthetic Dermatology Data Generated',
-        description: `Generated dermatology data using: ${title}`,
-      });
+        description: `Generated dermatology data using: ${title}`});
     } catch (error) {
       console.error('Error generating from prompt:', error);
       toast({
         variant: 'destructive',
         title: 'Generation Failed',
-        description: 'Failed to generate synthetic dermatology data from prompt',
-      });
+        description: 'Failed to generate synthetic dermatology data from prompt'});
     } finally {
       setIsGenerating(false);
     }
@@ -47,8 +45,7 @@ export function SyntheticDermatologyGenerator() {
       toast({
         variant: 'destructive',
         title: 'Empty Prompt',
-        description: 'Please enter a custom prompt',
-      });
+        description: 'Please enter a custom prompt'});
       return;
     }
 
@@ -57,15 +54,13 @@ export function SyntheticDermatologyGenerator() {
       const result = await SyntheticDermatologyDataService.generateFromPrompt(customPrompt, 50);
       toast({
         title: 'Custom Dermatology Data Generated',
-        description: 'Generated dermatology data from your custom prompt',
-      });
+        description: 'Generated dermatology data from your custom prompt'});
     } catch (error) {
       console.error('Error generating custom dermatology data:', error);
       toast({
         variant: 'destructive',
         title: 'Generation Failed',
-        description: 'Failed to generate synthetic dermatology data from custom prompt',
-      });
+        description: 'Failed to generate synthetic dermatology data from custom prompt'});
     } finally {
       setIsGenerating(false);
     }

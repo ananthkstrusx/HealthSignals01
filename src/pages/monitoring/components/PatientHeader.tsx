@@ -24,8 +24,7 @@ export interface PatientHeaderProps {
 const statusConfig: Record<OverallStatus, { label: string; icon: React.ElementType; badgeClass: string }> = {
   stable: { label: 'Stable', icon: ShieldCheck, badgeClass: 'bg-primary text-primary-foreground' },
   watch: { label: 'Watch', icon: Activity, badgeClass: 'bg-warning text-warning-foreground' },
-  escalate: { label: 'Escalate', icon: AlertTriangle, badgeClass: 'bg-destructive text-destructive-foreground' },
-};
+  escalate: { label: 'Escalate', icon: AlertTriangle, badgeClass: 'bg-destructive text-destructive-foreground' }};
 
 export function PatientHeader({
   name,
@@ -35,8 +34,7 @@ export function PatientHeader({
   age,
   sex,
   status = 'stable',
-  className,
-}: PatientHeaderProps) {
+  className}: PatientHeaderProps) {
   const cfg = statusConfig[status];
   const StatusIcon = cfg.icon;
 

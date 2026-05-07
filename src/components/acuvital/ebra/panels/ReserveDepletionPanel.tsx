@@ -35,8 +35,7 @@ const getRDTData = (): {
   windowDays: 2,
   contextMessage: 'Requires at least 5 scans over 3+ days for longitudinal assessment',
   ebraContribution: 'Moves EBRA from moment awareness to longitudinal foresight - amplifies early risk detection',
-  volatilityEvent: null,
-});
+  volatilityEvent: null});
 
 type StatusType = 'Full' | 'Adequate' | 'Declining' | 'Depleted' | 'Awaiting Data';
 type TrajectoryType = 'Building' | 'Stable' | 'Eroding';
@@ -66,14 +65,12 @@ const STATUS_CONFIG: Record<StatusType, { color: string; bgColor: string; border
     color: 'text-gray-600 dark:text-gray-400', 
     bgColor: 'bg-gray-50 dark:bg-gray-800/50', 
     borderColor: 'border-gray-200 dark:border-gray-700' 
-  },
-};
+  }};
 
 const TRAJECTORY_CONFIG: Record<TrajectoryType, { icon: React.ElementType; color: string }> = {
   'Building': { icon: TrendingUp, color: 'text-green-600 dark:text-green-400' },
   'Stable': { icon: Minus, color: 'text-gray-500 dark:text-gray-400' },
-  'Eroding': { icon: TrendingDown, color: 'text-red-600 dark:text-red-400' },
-};
+  'Eroding': { icon: TrendingDown, color: 'text-red-600 dark:text-red-400' }};
 
 export function ReserveDepletionPanel({ className }: ReserveDepletionPanelProps) {
   const data = getRDTData();

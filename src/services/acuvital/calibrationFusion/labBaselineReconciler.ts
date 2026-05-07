@@ -47,8 +47,7 @@ export const LAB_PARAMETERS: Record<string, LabParameterConfig> = {
   EGFR: { name: 'eGFR', code: 'egfr', unit: 'mL/min', category: 'renal', referenceRange: { min: 90, max: 120 } },
   SPO2: { name: 'SpO2', code: 'spo2', unit: '%', category: 'vitals', referenceRange: { min: 95, max: 100 } },
   RR: { name: 'Respiratory Rate', code: 'respiration_rate', unit: 'breaths/min', category: 'vitals', referenceRange: { min: 12, max: 20 } },
-  TEMP: { name: 'Temperature', code: 'temperature', unit: '°C', category: 'vitals', referenceRange: { min: 36.1, max: 37.2 } },
-};
+  TEMP: { name: 'Temperature', code: 'temperature', unit: '°C', category: 'vitals', referenceRange: { min: 36.1, max: 37.2 } }};
 
 // Alias for backward compatibility
 export const ALL_LAB_PARAMETERS = LAB_PARAMETERS;
@@ -71,8 +70,7 @@ export const VALIDATION_RANGES: Record<string, { min: number; max: number }> = {
   egfr: { min: 5, max: 150 },
   spo2: { min: 70, max: 100 },
   respiration_rate: { min: 5, max: 40 },
-  temperature: { min: 34, max: 42 },
-};
+  temperature: { min: 34, max: 42 }};
 
 export function validateLabValue(parameter: string, value: number): boolean {
   const range = VALIDATION_RANGES[parameter];
@@ -106,10 +104,8 @@ export async function reconcileLabBaseline(
         source_table: 'lab_upload',
         source_date: labValue.collectionDate,
         is_active: true,
-        updated_at: new Date().toISOString(),
-      }, {
-        onConflict: 'user_id,metric_type',
-      })
+        updated_at: new Date().toISOString()}, {
+        onConflict: 'user_id,metric_type'})
       .select()
       .single();
 
@@ -125,8 +121,7 @@ export async function reconcileLabBaseline(
       anchorValue: labValue.value,
       anchorUnit: param.unit,
       sourceType: labValue.source === 'manual' ? 'user_input' : 'clinical',
-      sourceDate: labValue.collectionDate,
-    };
+      sourceDate: labValue.collectionDate};
   } catch (error) {
     console.error('Failed to reconcile lab baseline:', error);
     return null;
@@ -168,8 +163,7 @@ export async function loadClinicalLabBaselines(userId: string): Promise<Reconcil
       unit: row.anchor_unit,
       source: row.source_type as ReconciledBaseline['source'],
       sourceDate: row.source_date,
-      confidence: 0.85,
-    }));
+      confidence: 0.85}));
   } catch (error) {
     console.error('Failed to load clinical lab baselines:', error);
     return [];
@@ -187,8 +181,7 @@ export async function setManualLabBaseline(
     value,
     unit,
     collectionDate: new Date().toISOString().split('T')[0],
-    source: 'manual',
-  };
+    source: 'manual'};
 
   const result = await reconcileLabBaseline(userId, labValue);
   return result !== null;

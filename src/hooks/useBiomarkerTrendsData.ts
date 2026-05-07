@@ -100,8 +100,7 @@ export const useBiomarkerTrendsData = (readings?: any[]) => {
             blood_glucose: getMetric('glucose') || getMetric('blood_glucose'),
             bilirubin: getMetric('bilirubin'),
             hydration: getMetric('hydration'),
-            confidence_score: scan.signal_quality_score ? scan.signal_quality_score * 100 : undefined,
-          };
+            confidence_score: scan.signal_quality_score ? scan.signal_quality_score * 100 : undefined};
         });
 
         setTrendsData(formattedData);

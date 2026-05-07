@@ -1,0 +1,100 @@
+src/components/rbac/UserManager.tsx:      .channel('password_reset_requests_changes')
+src/components/rbac/user-manager/hooks/useRealtimeSubscriptions.ts:      .channel('profiles-changes')
+src/components/biomarkers/MLTrainingTab.tsx:      .channel('ml-training-stats')
+src/components/ai-training/TrainingMetricsChart.tsx:      .channel('training-metrics-updates')
+src/components/ai-training/AITrainingMonitor.tsx:      .channel('ai-training-monitor')
+src/components/senior-care/senior-view/FamilyMemberApprovalBanner.tsx:      .channel('family-approval-requests')
+src/components/senior-care/senior-view/MyConsentsTab.tsx:      .channel('my-consents-changes')
+src/components/senior-care/admin/EnrolledSeniorsList.tsx:      .channel('enrolled-seniors-changes')
+src/components/senior-care/admin/EnrolledSeniorsList.tsx:      .channel('family-members-changes')
+src/components/senior-care/admin/PendingConsentsList.tsx:      .channel('pending-consents-changes')
+src/components/senior-care/caregiver-view/CareNotesWidget.tsx:      .channel('care-notes-changes')
+src/components/senior-care/caregiver-view/PatientSelector.tsx:      .channel('patient-changes')
+src/components/senior-care/caregiver-view/SeniorSnapshotCards.tsx:      .channel('patient-snapshot-changes')
+src/components/acuvital/synthetic/panels/RPPGSynthesisPanel.tsx:      .channel(`remediation-job-${activeJobId}`)
+src/hooks/useUserActivities.ts:        .channel('user_activities_changes')
+src/hooks/usePatientNotifications.ts:      .channel('patient-notifications-realtime')
+src/hooks/useCircadianRhythm.ts:      .channel('circadian-realtime')
+src/hooks/useMonitoringRealtime.ts:    const newChannel = supabase.channel(channelName);
+src/hooks/useMonitoringRealtime.ts:    const channel = supabase.channel('risk-tile-updates');
+src/hooks/useContinuousLearning.ts:      .channel('continuous-learning-updates')
+src/hooks/useEmotionalConnectClips.ts:      .channel('emotional-clips-changes')
+src/hooks/useRAIHistory.ts:      .channel(`rai-history-${userId}`)
+src/hooks/useRoleApprovals.ts:      .channel('role_approval_changes')
+src/hooks/screening/useScreeningDashboard.ts:      .channel('screening-alerts-realtime')
+src/pages/monitoring/components/InsightMomentsPanel.tsx:      .channel(channelName)
+src/services/mlFineTuningService.ts:      .channel(`training-session-${sessionId}`)
+src/services/mlFineTuningService.ts:      .channel(`ml-sessions-${userId}`)
+src/services/acuvital/syntheticPipeline/PhenotypeInjectionService.ts:    .channel(`injection-${runId}`)
+src/services/acuvital/syntheticPipeline/remediationApi.ts:    .channel(`remediation-${runId}`)
+src/store/useDashboardStore.ts:        .channel('dashboard-realtime-updates')
+src/contexts/auth/authService.ts:  return createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+src/types/specializedAgents.ts:  updateFrequency: 'realtime' | 'daily' | 'weekly';
+src/components/rbac/user-manager/useUsers.ts:  // Set up realtime subscriptions
+src/components/ai-biomarkers/hrv/HRVLiveAnalysis.tsx:          peakDetectionMethod: 'realtime_rr_capture',
+src/components/ai-biomarkers/rai-finetuning/ContinuousLearningMode.tsx:      case 'realtime': return 'After each session';
+src/components/ai-biomarkers/rai-finetuning/ContinuousLearningMode.tsx:                  <SelectItem value="realtime">Real-time (After each session)</SelectItem>
+src/components/biomarkers/forecura/FaceDetectionScanner.tsx:  const realtimeIntervalRef = useRef<NodeJS.Timeout | null>(null);
+src/components/biomarkers/forecura/FaceDetectionScanner.tsx:    // Start realtime OD value generation
+src/components/biomarkers/forecura/FaceDetectionScanner.tsx:    realtimeIntervalRef.current = setInterval(generateRealtimeOdValues, 2000);
+src/components/biomarkers/forecura/FaceDetectionScanner.tsx:    if (realtimeIntervalRef.current) {
+src/components/biomarkers/forecura/FaceDetectionScanner.tsx:      clearInterval(realtimeIntervalRef.current);
+src/components/biomarkers/forecura/FaceDetectionScanner.tsx:      realtimeIntervalRef.current = null;
+src/components/biomarkers/forecura/FaceDetectionScanner.tsx:    if (realtimeIntervalRef.current) {
+src/components/biomarkers/forecura/FaceDetectionScanner.tsx:      clearInterval(realtimeIntervalRef.current);
+src/components/biomarkers/forecura/FaceDetectionScanner.tsx:      realtimeIntervalRef.current = null;
+src/components/dashboard/twinsphere/drilldowns/VitalsPanel.tsx: * - vitalfusion.vitals_realtime (real-time values)
+src/components/dashboard/twinsphere/drilldowns/VitalsPanel.tsx:      <Tabs defaultValue="realtime" className="w-full">
+src/components/dashboard/twinsphere/drilldowns/VitalsPanel.tsx:          <TabsTrigger value="realtime" className="text-xs sm:text-sm py-2">Real-Time</TabsTrigger>
+src/components/dashboard/twinsphere/drilldowns/VitalsPanel.tsx:        <TabsContent value="realtime" className="mt-4">
+src/hooks/useStreamPersistentScanLogic.ts:          const hrResult = enforceHRFloor(rawHR, calibratedBaselineHR, 'realtime_stream', 'resting');
+src/hooks/useStreamPersistentScanLogic.ts:          const hrResult = enforceHRFloor(rawHR, calibratedBaselineHR, 'realtime_catch', 'resting');
+src/hooks/useStreamPersistentScanLogic.ts:        const realtimeHRV = deriveHRVFromRPPG(currentOdValues.current.G);
+src/hooks/useStreamPersistentScanLogic.ts:          const finalResult = enforceHRFloor(smoothedHR, calibratedBaselineHR, 'realtime_final', 'resting');
+src/hooks/useStreamPersistentScanLogic.ts:            realtimeHRV.value || 30, 
+src/hooks/useStreamPersistentScanLogic.ts:        let realtimeBP;
+src/hooks/useStreamPersistentScanLogic.ts:          realtimeBP = {
+src/hooks/useStreamPersistentScanLogic.ts:          realtimeBP = deriveBloodPressureFromRPPG(
+src/hooks/useStreamPersistentScanLogic.ts:        const realtimeSpO2 = enhancedSpO2Data?.spo2_percent || deriveSpO2FromRPPG({
+src/hooks/useStreamPersistentScanLogic.ts:        const rawSBP = realtimeBP.systolic.value;
+src/hooks/useStreamPersistentScanLogic.ts:        const rawDBP = realtimeBP.diastolic.value;
+src/hooks/useStreamPersistentScanLogic.ts:        const realtimeHRVValue = enhancedHRVData?.rmssd_ms || realtimeHRV.value;
+src/hooks/useStreamPersistentScanLogic.ts:        const isHRVStuck = [40, 35, 28].includes(Math.round(realtimeHRVValue));
+src/hooks/useStreamPersistentScanLogic.ts:          oxygenSaturation: realtimeSpO2,
+src/hooks/useStreamPersistentScanLogic.ts:          hrv: isHRVStuck ? 0 : realtimeHRVValue,
+src/hooks/useStreamPersistentScanLogic.ts:          sdnn: isHRVStuck ? 0 : (enhancedHRVData?.sdnn_ms || realtimeHRV.value),
+src/hooks/useStreamPersistentScanLogic.ts:          rmssd: isHRVStuck ? 0 : (enhancedHRVData?.rmssd_ms || (realtimeHRV.value * 0.8)),
+src/hooks/usePatientNotifications.ts:      .channel('patient-notifications-realtime')
+src/hooks/useCircadianRhythm.ts:    console.log('📡 Subscribing to realtime circadian updates for user:', user.id);
+src/hooks/useCircadianRhythm.ts:      .channel('circadian-realtime')
+src/hooks/useCircadianRhythm.ts:      console.log('🧹 Unsubscribing from circadian realtime channel');
+src/hooks/useMonitoringRealtime.ts:    secureLog.log('🔌 Setting up monitoring realtime subscription');
+src/hooks/useMonitoringRealtime.ts:          secureLog.log('✅ Monitoring realtime connected');
+src/hooks/useMonitoringRealtime.ts:          secureLog.error('❌ Monitoring realtime error:', err);
+src/hooks/useMonitoringRealtime.ts:          secureLog.warn('⏱️ Monitoring realtime timed out');
+src/hooks/useMonitoringRealtime.ts:      secureLog.log('🔌 Cleaning up monitoring realtime subscription');
+src/hooks/acuvital/useRealtimeVoice.ts:      const { data, error } = await supabase.functions.invoke('realtime-session', {
+src/hooks/acuvital/useRealtimeVoice.ts:          model: 'gpt-4o-realtime-preview',
+src/hooks/acuvital/useRealtimeVoice.ts:        console.log('[RealtimeVoice] WebRTC upgraded! Switching from TTS to realtime.');
+src/hooks/acuvital/useRealtimeVoice.ts:        'https://api.openai.com/v1/realtime?model=gpt-4o-realtime-preview',
+src/hooks/useRoleApprovals.ts:    // Set up realtime subscription
+src/hooks/screening/useScreeningDashboard.ts:      .channel('screening-alerts-realtime')
+src/pages/monitoring/components/InsightMomentsPanel.tsx:    // Subscribe to realtime updates
+src/pages/monitoring/components/RiskTileGrid.tsx:  // Update with realtime data
+src/services/acuvital/syntheticPipeline/PhenotypeInjectionService.ts: * Poll for injection status (fallback if realtime not available)
+src/services/acuvital/syntheticPipeline/remediationApi.ts: * Poll for remediation status (fallback if realtime not available)
+src/store/useDashboardStore.ts:  vitals_realtime: {
+src/store/useDashboardStore.ts:  vitals: VitalFusionData['vitals_realtime'];
+src/store/useDashboardStore.ts:  realtimeChannel: ReturnType<typeof supabase.channel> | null;
+src/store/useDashboardStore.ts:  realtimeChannel: null,
+src/store/useDashboardStore.ts:        .channel('dashboard-realtime-updates')
+src/store/useDashboardStore.ts:          console.log('📡 Dashboard realtime subscription status:', status);
+src/store/useDashboardStore.ts:      set({ realtimeChannel: channel });
+src/store/useDashboardStore.ts:      console.error('❌ Failed to setup realtime subscription, falling back to polling:', error);
+src/store/useDashboardStore.ts:    const { realtimeChannel } = get();
+src/store/useDashboardStore.ts:    if (realtimeChannel) {
+src/store/useDashboardStore.ts:      supabase.removeChannel(realtimeChannel);
+src/store/useDashboardStore.ts:      set({ realtimeChannel: null });
+src/store/useDashboardStore.ts:      vitals: vitalfusion?.vitals_realtime || null,
+src/store/useDashboardStore.ts:        vitals_realtime: {
+src/store/useDashboardStore.ts:    vitals_realtime: null,

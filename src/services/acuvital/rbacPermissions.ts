@@ -64,8 +64,7 @@ export const ACUVITAL_PERMISSIONS: Record<AcuVitalRole, RolePermissions> = {
     review_emergency_access: false,
     can_request_emergency: false,
     view_ai_insights: true, // Own insights
-    opt_in_ai_training: true,
-  },
+    opt_in_ai_training: true},
   
   senior: {
     // Same as patient - seniors are patients
@@ -85,8 +84,7 @@ export const ACUVITAL_PERMISSIONS: Record<AcuVitalRole, RolePermissions> = {
     review_emergency_access: false,
     can_request_emergency: false,
     view_ai_insights: true,
-    opt_in_ai_training: true,
-  },
+    opt_in_ai_training: true},
   
   physician: {
     view_own_data: false,
@@ -105,8 +103,7 @@ export const ACUVITAL_PERMISSIONS: Record<AcuVitalRole, RolePermissions> = {
     review_emergency_access: false,
     can_request_emergency: true,
     view_ai_insights: 'consent_required',
-    opt_in_ai_training: false,
-  },
+    opt_in_ai_training: false},
   
   nurse: {
     view_own_data: false,
@@ -125,8 +122,7 @@ export const ACUVITAL_PERMISSIONS: Record<AcuVitalRole, RolePermissions> = {
     review_emergency_access: false,
     can_request_emergency: true,
     view_ai_insights: 'consent_required',
-    opt_in_ai_training: false,
-  },
+    opt_in_ai_training: false},
   
   org_admin: {
     view_own_data: false,
@@ -145,8 +141,7 @@ export const ACUVITAL_PERMISSIONS: Record<AcuVitalRole, RolePermissions> = {
     review_emergency_access: true,
     can_request_emergency: false,
     view_ai_insights: false,
-    opt_in_ai_training: false,
-  },
+    opt_in_ai_training: false},
   
   super_user: {
     view_own_data: true,
@@ -165,9 +160,7 @@ export const ACUVITAL_PERMISSIONS: Record<AcuVitalRole, RolePermissions> = {
     review_emergency_access: true,
     can_request_emergency: true,
     view_ai_insights: 'consent_required',
-    opt_in_ai_training: true,
-  },
-};
+    opt_in_ai_training: true}};
 
 /**
  * Check if a role has a specific permission
@@ -210,8 +203,7 @@ export function getRoleDisplayName(role: AcuVitalRole): string {
     physician: 'Physician',
     nurse: 'Nurse',
     org_admin: 'Organization Admin',
-    super_user: 'Super User',
-  };
+    super_user: 'Super User'};
   return names[role] || role;
 }
 

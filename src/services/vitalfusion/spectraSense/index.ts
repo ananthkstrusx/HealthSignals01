@@ -24,8 +24,7 @@ export {
   getBaselineStatus,
   isWithinValidityWindow,
   buildBaselineMetadata,
-  logBaselineDecision,
-} from './baselineGovernor';
+  logBaselineDecision} from './baselineGovernor';
 
 // Risk stratification (Tier 3)
 export {
@@ -37,8 +36,7 @@ export {
   stratifyHemoglobinRisk,
   stratifyCholesterolRisk,
   stratifyParameterRisk,
-  type RiskStratificationResult,
-} from './riskStratificationEngine';
+  type RiskStratificationResult} from './riskStratificationEngine';
 
 // Timestamp enforcement
 export {
@@ -51,8 +49,7 @@ export {
   hasValidTimestamp,
   getDaysSince,
   type TimestampedValue,
-  type TimestampDisplay,
-} from './timestampEnforcer';
+  type TimestampDisplay} from './timestampEnforcer';
 
 // Fail-safe controller
 export {
@@ -60,8 +57,7 @@ export {
   getFailSafeGuidance,
   checkFailSafeConditions,
   shouldUseFailSafe,
-  logFailSafeEvent,
-} from './failSafeController';
+  logFailSafeEvent} from './failSafeController';
 
 // PEFs (Proprietary Estimation Functions)
 export * from './pef/vitalsPEF';
@@ -96,8 +92,7 @@ export {
   formatLabValue,
   getRiskLevelColor,
   getRiskLevelLabel,
-  getFailSafeDisplayMessage,
-} from './labGovernance';
+  getFailSafeDisplayMessage} from './labGovernance';
 
 /**
  * SpectraSense 2.0 Version
@@ -118,6 +113,4 @@ export const GOVERNANCE_RULES = {
     1: 'Fresh baseline - full numeric output',
     1.5: 'Valid baseline > 30 days - numeric + advisory',
     2: 'Stale baseline - numeric + warning',
-    3: 'No baseline - risk band only',
-  },
-};
+    3: 'No baseline - risk band only'}};

@@ -67,8 +67,7 @@ export const calculateVFSQI = (input: VFSQIInput): VFSQIResult => {
   const rppgMetrics: RPPGMetrics = {
     waveform: input.rppgWaveform,
     snr: snrResult.snr_ratio, // Use ratio for compatibility with existing code
-    motion: input.boundingBoxJitter,
-  };
+    motion: input.boundingBoxJitter};
 
   // Extract facial metrics
   const facialMetrics: FacialMetrics = {
@@ -77,8 +76,7 @@ export const calculateVFSQI = (input: VFSQIInput): VFSQIResult => {
     opticalFlow: input.opticalFlowVectors,
     cnr: input.chrominanceNoiseRatio,
     perfusionVariance: input.microPerfusionVariance,
-    compressionIndex: input.compressionArtifacts,
-  };
+    compressionIndex: input.compressionArtifacts};
 
   // Calculate component SQIs
   const rppgSqi = calculateRPPGSQI(rppgMetrics);
@@ -137,14 +135,12 @@ export const calculateVFSQI = (input: VFSQIInput): VFSQIResult => {
     rppg: {
       snr: rppgSqi.snr,
       pulse_strength: rppgSqi.pulse_strength,
-      motion: rppgSqi.motion,
-    },
+      motion: rppgSqi.motion},
     facial: {
       illumination: facialSqi.illumination,
       roi_stability: facialSqi.roi_stability,
       texture_clarity: facialSqi.texture_clarity,
-      perfusion_contrast: facialSqi.perfusion_contrast,
-    },
+      perfusion_contrast: facialSqi.perfusion_contrast},
     qualityMetrics
   };
 };
@@ -157,5 +153,4 @@ export const calculateVFSQI = (input: VFSQIInput): VFSQIResult => {
 export const getQualityThresholds = () => ({
   low: { max: 45, action: 'stop', message: 'Low quality - biomarker estimation stopped' },
   medium: { min: 45, max: 70, action: 'high_smoothing', message: 'Medium quality - using higher smoothing' },
-  high: { min: 70, action: 'full_precision', message: 'High quality - full precision pipeline' },
-});
+  high: { min: 70, action: 'full_precision', message: 'High quality - full precision pipeline' }});

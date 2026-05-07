@@ -10,7 +10,7 @@ import { CapacitorConfig } from '@capacitor/cli';
  */
 
 const config: CapacitorConfig = {
-  appId: 'app.lovable.d25f92268e6c4d08825ce4cd25affa8a',
+  appId: 'com.forecurahealthsignals.myapp',
   appName: 'Forecura Health Connect',
   webDir: 'dist',
   plugins: {

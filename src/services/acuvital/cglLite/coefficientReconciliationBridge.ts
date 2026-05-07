@@ -34,8 +34,7 @@ export function reconcileCoefficients(
       originalK: kUncal,
       reconciledK: kUncal,
       correctionRatio: 1.0,
-      bounded: false,
-    };
+      bounded: false};
   }
 
   // Raw correction ratio
@@ -57,8 +56,7 @@ export function reconcileCoefficients(
     originalK: kUncal,
     reconciledK,
     correctionRatio,
-    bounded,
-  };
+    bounded};
 }
 
 /**

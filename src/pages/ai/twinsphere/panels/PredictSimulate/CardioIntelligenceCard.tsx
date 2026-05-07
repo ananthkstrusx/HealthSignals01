@@ -176,8 +176,7 @@ function useCardioIntelligence(patientId: string) {
       };
     },
     enabled: !!patientId,
-    staleTime: 5 * 60 * 1000,
-  });
+    staleTime: 5 * 60 * 1000});
 }
 
 export function CardioIntelligenceCard({ patientId }: CardioIntelligenceCardProps) {

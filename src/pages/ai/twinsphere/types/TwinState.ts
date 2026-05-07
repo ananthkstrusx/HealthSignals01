@@ -267,5 +267,4 @@ export const createEmptyTwinState = (patientId: string): TwinState => ({
   simulations: [],
   insights: [],
   isLoading: true,
-  error: null,
-});
+  error: null});

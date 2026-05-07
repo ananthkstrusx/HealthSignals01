@@ -41,8 +41,7 @@ export function computeIDI(ptiState: PTIState): IDIResult {
     narrative: getIDINarrative(state),
     timeContext: getTimeContext(state),
     adaptationContext: getAdaptationContext(ptiState),
-    reserveContext: getReserveContext(ptiState),
-  };
+    reserveContext: getReserveContext(ptiState)};
 }
 
 export function getIDINarrative(state: IDIState): string {

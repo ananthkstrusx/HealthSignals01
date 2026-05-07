@@ -115,8 +115,7 @@ export const useUserOperations = (fetchUsers: () => Promise<void>) => {
         if (success) {
           toast({
             title: 'Approval Required',
-            description: getApprovalRequirementMessage(validatedRole as UserRole),
-          });
+            description: getApprovalRequirementMessage(validatedRole as UserRole)});
         }
         return;
       }
@@ -173,8 +172,7 @@ export const useUserOperations = (fetchUsers: () => Promise<void>) => {
       
       toast({
         title: 'Role Updated',
-        description: `Successfully updated ${userEmail} to ${validatedRole}`,
-      });
+        description: `Successfully updated ${userEmail} to ${validatedRole}`});
       
       // Refresh the user list immediately
       await fetchUsers();
@@ -224,8 +222,7 @@ export const useUserOperations = (fetchUsers: () => Promise<void>) => {
       
       toast({
         title: active ? 'User Activated' : 'User Deactivated',
-        description: `Successfully ${active ? 'activated' : 'deactivated'} ${userEmail}`,
-      });
+        description: `Successfully ${active ? 'activated' : 'deactivated'} ${userEmail}`});
       
       // Refresh the user list immediately
       await fetchUsers();

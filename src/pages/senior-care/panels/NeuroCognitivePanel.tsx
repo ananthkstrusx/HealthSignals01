@@ -25,11 +25,9 @@ export function NeuroCognitivePanel() {
       spO2: latestScan?.vitals?.spo2 ?? 96,
       respiratoryRate: latestScan?.vitals?.respiratoryRate ?? 17,
       hrvSDNN: latestScan?.vitals?.hrv ?? 38,
-      signalQualityScore: latestScan?.signalQualityScore ?? 0.85,
-    },
+      signalQualityScore: latestScan?.signalQualityScore ?? 0.85},
     face: latestScan?.nceFeatures?.faceInput ?? undefined,
-    eye: latestScan?.nceFeatures?.eyeInput ?? undefined,
-  }), [userId, latestScan]);
+    eye: latestScan?.nceFeatures?.eyeInput ?? undefined}), [userId, latestScan]);
 
   const hasLiveData = !!latestScan?.vitals;
 

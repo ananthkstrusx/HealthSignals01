@@ -94,8 +94,7 @@ export const SecurityFixedDashboard: React.FC = () => {
       } else {
         toast({
           title: "Security Verification Complete",
-          description: "All critical security fixes are functioning properly",
-        });
+          description: "All critical security fixes are functioning properly"});
       }
     } catch (error) {
       console.error('Security verification error:', error);

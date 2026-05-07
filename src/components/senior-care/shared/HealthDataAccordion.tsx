@@ -23,8 +23,7 @@ export const HealthDataAccordion: React.FC<HealthDataAccordionProps> = ({
   patientId,
   readOnly = false,
   defaultExpanded = ['vitals'],
-  useCaregiverVitals = false,
-}) => {
+  useCaregiverVitals = false}) => {
   const effectiveId = userId || patientId || undefined;
 
   return (

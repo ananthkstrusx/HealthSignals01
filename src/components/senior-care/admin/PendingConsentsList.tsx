@@ -71,8 +71,7 @@ export const PendingConsentsList: React.FC = () => {
         created_at: item.created_at,
         notes: item.notes,
         requester_first_name: '',
-        requester_last_name: '',
-      }));
+        requester_last_name: ''}));
       
       setPending(formattedData);
     } catch (error) {

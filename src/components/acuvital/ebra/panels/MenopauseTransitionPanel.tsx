@@ -42,48 +42,39 @@ const getMenopauseData = (): {
   windowDays: 8,
   contextMessage: 'Requires at least 21 days of longitudinal scanning for transition pattern awareness. Confidence improves significantly after 90 days.',
   ebraContribution: 'Adds hormonal transition context to EBRA risk banding — autonomic and circadian disruptions during transition may amplify baseline instability.',
-  volatilityEvent: null,
-});
+  volatilityEvent: null});
 
 const PHASE_CONFIG: Record<PhaseType, { color: string; bgColor: string; borderColor: string }> = {
   'Pre-transition': {
     color: 'text-teal-700 dark:text-teal-400',
     bgColor: 'bg-teal-50 dark:bg-teal-900/20',
-    borderColor: 'border-teal-200 dark:border-teal-800',
-  },
+    borderColor: 'border-teal-200 dark:border-teal-800'},
   'Early perimenopause': {
     color: 'text-blue-700 dark:text-blue-400',
     bgColor: 'bg-blue-50 dark:bg-blue-900/20',
-    borderColor: 'border-blue-200 dark:border-blue-800',
-  },
+    borderColor: 'border-blue-200 dark:border-blue-800'},
   'Late perimenopause': {
     color: 'text-purple-700 dark:text-purple-400',
     bgColor: 'bg-purple-50 dark:bg-purple-900/20',
-    borderColor: 'border-purple-200 dark:border-purple-800',
-  },
+    borderColor: 'border-purple-200 dark:border-purple-800'},
   'Post-transition likelihood': {
     color: 'text-indigo-700 dark:text-indigo-400',
     bgColor: 'bg-indigo-50 dark:bg-indigo-900/20',
-    borderColor: 'border-indigo-200 dark:border-indigo-800',
-  },
+    borderColor: 'border-indigo-200 dark:border-indigo-800'},
   'Awaiting Data': {
     color: 'text-gray-600 dark:text-gray-400',
     bgColor: 'bg-gray-50 dark:bg-gray-800/50',
-    borderColor: 'border-gray-200 dark:border-gray-700',
-  },
-};
+    borderColor: 'border-gray-200 dark:border-gray-700'}};
 
 const VELOCITY_CONFIG: Record<VelocityType, { icon: React.ElementType; color: string }> = {
   'Stable': { icon: Minus, color: 'text-teal-600 dark:text-teal-400' },
   'Gradual': { icon: TrendingUp, color: 'text-blue-600 dark:text-blue-400' },
-  'Accelerated': { icon: TrendingDown, color: 'text-purple-600 dark:text-purple-400' },
-};
+  'Accelerated': { icon: TrendingDown, color: 'text-purple-600 dark:text-purple-400' }};
 
 const CONFIDENCE_CONFIG: Record<ConfidenceType, string> = {
   'Low': 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-900/20 dark:text-amber-400 dark:border-amber-800',
   'Medium': 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-900/20 dark:text-blue-400 dark:border-blue-800',
-  'High': 'bg-green-50 text-green-700 border-green-200 dark:bg-green-900/20 dark:text-green-400 dark:border-green-800',
-};
+  'High': 'bg-green-50 text-green-700 border-green-200 dark:bg-green-900/20 dark:text-green-400 dark:border-green-800'};
 
 const DETECTION_SIGNALS = [
   { icon: Thermometer, label: 'Vasomotor instability patterns', detail: 'Facial thermal flush frequency and intensity over time' },

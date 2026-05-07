@@ -17,14 +17,12 @@ export type {
   RespiratoryRiskCueExplanation,
   RespiratoryFeatureContribution,
   RespiratoryLongitudinalState,
-  RespiratoryBaseline,
-} from './types';
+  RespiratoryBaseline} from './types';
 
 export {
   RESPIRATORY_CONFIDENCE_RULES,
   RESPIRATORY_CUE_TOOLTIPS,
-  RESPIRATORY_SECTION_HELPER,
-} from './types';
+  RESPIRATORY_SECTION_HELPER} from './types';
 
 // Engine
 export { RespiratoryRiskCueEngine } from './RespiratoryRiskCueEngine';

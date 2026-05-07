@@ -158,24 +158,19 @@ const NARRATIVES: Record<PLCState, Record<PLCDirection, string>> = {
   LOW: {
     Improving: 'Cardio-respiratory coupling patterns appear favorable and continue to improve.',
     Stable: 'Pulmonary load patterns appear low and stable.',
-    Worsening: 'Pulmonary patterns are currently low, though recent trends show slight changes worth observing.',
-  },
+    Worsening: 'Pulmonary patterns are currently low, though recent trends show slight changes worth observing.'},
   TRANSIENT: {
     Improving: 'Transient respiratory load signals are trending toward resolution.',
     Stable: 'Some patterns consistent with transient pulmonary load were observed. Continued observation recommended.',
-    Worsening: 'Patterns consistent with increasing pulmonary load are emerging.',
-  },
+    Worsening: 'Patterns consistent with increasing pulmonary load are emerging.'},
   REDUCED_ADAPTABILITY: {
     Improving: 'Although respiratory adaptability has been reduced, recent patterns suggest gradual improvement.',
     Stable: 'Patterns consistent with increased pulmonary load. Recovery after exertion appears delayed.',
-    Worsening: 'Cardio-respiratory coupling strain continues to persist and show worsening trends.',
-  },
+    Worsening: 'Cardio-respiratory coupling strain continues to persist and show worsening trends.'},
   PERSISTENT: {
     Improving: 'Persistent pulmonary load patterns are observed, though recent trends show early improvement.',
     Stable: 'Sustained patterns suggest persistent cardio-respiratory coupling strain.',
-    Worsening: 'Persistent and worsening patterns consistent with increasing pulmonary load.',
-  },
-};
+    Worsening: 'Persistent and worsening patterns consistent with increasing pulmonary load.'}};
 
 // ============= MAIN COMPUTATION =============
 
@@ -185,8 +180,7 @@ export function computePLCContext(input: PLCInput): PLCResult {
     return {
       state: 'LOW', direction: 'Stable', confidence: 0, ebraVigilanceModifier: 0,
       narrative: 'Insufficient data for pulmonary load context assessment.',
-      gatingPassed: false, gatingReason: gating.reason,
-    };
+      gatingPassed: false, gatingReason: gating.reason};
   }
 
   // Persistence validation

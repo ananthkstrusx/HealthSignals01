@@ -79,8 +79,7 @@ const EVENT_CATEGORY_MAP: Record<TwinsphereAuditEventType, TwinsphereAuditCatego
   insight_consumed: 'insight',
   sync_failed: 'error',
   twin_deleted: 'management',
-  twin_reset: 'management',
-};
+  twin_reset: 'management'};
 
 // =====================================================
 // PATIENT-FRIENDLY DESCRIPTIONS
@@ -95,8 +94,7 @@ const EVENT_DESCRIPTIONS: Record<TwinsphereAuditEventType, string> = {
   insight_consumed: 'Insight viewed',
   sync_failed: 'Data sync encountered an issue',
   twin_deleted: 'Digital Twin data deleted',
-  twin_reset: 'Digital Twin reset to initial state',
-};
+  twin_reset: 'Digital Twin reset to initial state'};
 
 // =====================================================
 // CORE AUDIT FUNCTIONS
@@ -143,8 +141,7 @@ export async function logTwinsphereAudit(
         actor_role: actorRole,
         patient_visible: patientVisible,
         compliance_visible: complianceVisible,
-        admin_phi_visible: adminPhiVisible,
-      });
+        admin_phi_visible: adminPhiVisible});
   } catch (error) {
     console.error('[TwinsphereAudit] Failed to log audit event:', error);
     // Don't throw - audit logging should never break main functionality
@@ -204,8 +201,7 @@ export async function getPatientAuditSummaries(
   return data.map(row => ({
     eventType: row.event_type as TwinsphereAuditEventType,
     description: EVENT_DESCRIPTIONS[row.event_type as TwinsphereAuditEventType] || row.event_type,
-    timestamp: row.created_at,
-  }));
+    timestamp: row.created_at}));
 }
 
 // =====================================================
@@ -265,8 +261,7 @@ export async function getComplianceAuditEntries(
     eventCategory: row.event_category as TwinsphereAuditCategory,
     actorIdHash: row.actor_id_hash || '',
     actorRole: row.actor_role || '',
-    timestamp: row.created_at,
-  }));
+    timestamp: row.created_at}));
 }
 
 // =====================================================
@@ -292,8 +287,7 @@ export async function getAuditStatistics(userId: string): Promise<AuditStatistic
       totalEvents: 0,
       eventsByCategory: {} as Record<TwinsphereAuditCategory, number>,
       eventsByType: {} as Record<TwinsphereAuditEventType, number>,
-      lastEventAt: null,
-    };
+      lastEventAt: null};
   }
   
   const eventsByCategory: Record<string, number> = {};
@@ -308,6 +302,5 @@ export async function getAuditStatistics(userId: string): Promise<AuditStatistic
     totalEvents: data.length,
     eventsByCategory: eventsByCategory as Record<TwinsphereAuditCategory, number>,
     eventsByType: eventsByType as Record<TwinsphereAuditEventType, number>,
-    lastEventAt: data.length > 0 ? data[0].created_at : null,
-  };
+    lastEventAt: data.length > 0 ? data[0].created_at : null};
 }

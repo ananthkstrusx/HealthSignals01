@@ -38,8 +38,7 @@ export function PopulationGeneratorPanel({
   savePopulationBatch,
   batchSize,
   existingCount,
-  ensureRunExists,
-}: PopulationGeneratorPanelProps) {
+  ensureRunExists}: PopulationGeneratorPanelProps) {
   const [targetCount, setTargetCount] = useState(250000);
   const [seed, setSeed] = useState(42);
   const [progress, setProgress] = useState(0);

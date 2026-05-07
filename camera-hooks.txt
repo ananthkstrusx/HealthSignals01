@@ -1,0 +1,11 @@
+src/hooks/useIPadMacCamera.ts
+src/hooks/usePersistentCamera.ts
+src/hooks/useIOSCamera.ts
+src/hooks/useStablePersistentCamera.ts
+src/hooks/useCleanCamera.ts
+src/hooks/useOptimizedCamera.ts
+src/hooks/useStreamPersistentCamera.ts
+src/hooks/useAndroidCamera.ts
+src/hooks/useCamera.ts
+src/hooks/useFacialRecordingCamera.ts
+src/hooks/useResponsiveCameraLayout.ts

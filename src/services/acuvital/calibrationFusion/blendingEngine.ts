@@ -31,8 +31,7 @@ const DEFAULT_CONFIG: BlendingConfig = {
   anchorWeight: 0.4,
   scanWeight: 0.5,
   populationWeight: 0.1,
-  minScansForFullWeight: 10,
-};
+  minScansForFullWeight: 10};
 
 export async function blendWithCalibration(
   userId: string,
@@ -92,10 +91,8 @@ export async function blendWithCalibration(
     weights: {
       scan: scanWeight,
       anchor: anchorWeight,
-      population: populationWeight,
-    },
-    confidence,
-  };
+      population: populationWeight},
+    confidence};
 }
 
 export async function blendAllMetrics(
@@ -139,8 +136,7 @@ export function updateBlendingWeight(userId: string, scanCount?: number): number
 export function getBlendingInfo(userId: string): { weight: number; config: BlendingConfig } {
   return {
     weight: getBlendingWeight(userId),
-    config: DEFAULT_CONFIG,
-  };
+    config: DEFAULT_CONFIG};
 }
 
 export function processBlendedPrediction(
@@ -182,6 +178,5 @@ export function processBlendedPrediction(
       : blendingWeight >= 0.5
         ? 'Building personalization...'
         : 'Population-based estimate',
-    timestamp: new Date().toISOString(),
-  };
+    timestamp: new Date().toISOString()};
 }

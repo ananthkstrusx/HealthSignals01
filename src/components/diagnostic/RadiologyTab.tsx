@@ -26,8 +26,7 @@ const RadiologyTab: React.FC<RadiologyTabProps> = ({ userId }) => {
     radiologyTests,
     addRadiologyTest,
     updateRadiologyTest,
-    deleteRadiologyTest,
-  } = useRadiology();
+    deleteRadiologyTest} = useRadiology();
 
   console.log('Radiology tests loaded:', radiologyTests);
 

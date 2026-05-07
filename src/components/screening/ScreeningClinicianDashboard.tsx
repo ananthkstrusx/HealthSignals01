@@ -19,15 +19,13 @@ const priorityColors: Record<string, string> = {
   critical: 'bg-destructive text-destructive-foreground',
   high: 'bg-orange-600 text-white',
   elevated: 'bg-yellow-500 text-black',
-  normal: 'bg-muted text-muted-foreground',
-};
+  normal: 'bg-muted text-muted-foreground'};
 
 const priorityIcons: Record<string, typeof AlertTriangle> = {
   critical: AlertTriangle,
   high: AlertTriangle,
   elevated: Activity,
-  normal: ShieldCheck,
-};
+  normal: ShieldCheck};
 
 export default function ScreeningClinicianDashboard() {
   const { alerts, results, stats, loading, dismissAlert, markViewed, refetch } = useScreeningDashboard();

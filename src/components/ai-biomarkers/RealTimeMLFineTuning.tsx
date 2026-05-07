@@ -126,8 +126,7 @@ const RealTimeMLFineTuning: React.FC = () => {
         setSessionName('');
         toast({
           title: "Success",
-          description: "New training session created",
-        });
+          description: "New training session created"});
       }
     } catch (error) {
       toast({
@@ -145,8 +144,7 @@ const RealTimeMLFineTuning: React.FC = () => {
     
     toast({
       title: "Training Started",
-      description: "ML model training has begun",
-    });
+      description: "ML model training has begun"});
     
     // Start mock training (in real implementation, this would trigger actual ML training)
     MLFineTuningService.startMockTraining(activeSession.id);
@@ -161,8 +159,7 @@ const RealTimeMLFineTuning: React.FC = () => {
     
     toast({
       title: "Training Paused",
-      description: "ML model training has been paused",
-    });
+      description: "ML model training has been paused"});
   };
 
   const stopTraining = async () => {
@@ -175,8 +172,7 @@ const RealTimeMLFineTuning: React.FC = () => {
     
     toast({
       title: "Training Stopped",
-      description: "ML model training has been stopped",
-    });
+      description: "ML model training has been stopped"});
   };
 
   const getStatusColor = (status: string) => {

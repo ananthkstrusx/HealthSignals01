@@ -23,6 +23,5 @@ export const extractEnhancedFaceFeatures = (
     melaninIndex: 0.3,
     hemoglobinProxy: 14.5,
     bmiEstimate: 24,
-    perfusionQuality: 0.75,
-  };
+    perfusionQuality: 0.75};
 };

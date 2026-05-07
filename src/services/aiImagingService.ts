@@ -173,8 +173,7 @@ export async function analyzeImage(
       findings: `Analysis service temporarily unavailable. Please try again later.`,
       confidence_score: 0,
       ai_model: `${aiModel} (Error)`,
-      pytorch_enhanced: false,
-    };
+      pytorch_enhanced: false};
 
     return fallbackAnalysis;
   }

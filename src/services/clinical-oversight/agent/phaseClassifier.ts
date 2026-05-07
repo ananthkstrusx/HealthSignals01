@@ -83,8 +83,7 @@ export function classifyPhysiologicalPhase(
   if (hrHist.length < 3 && sysHist.length < 3) {
     return {
       phase: 'Stable',
-      explanation: 'Insufficient trend data for phase classification; defaulting to Stable.',
-    };
+      explanation: 'Insufficient trend data for phase classification; defaulting to Stable.'};
   }
 
   // Check for Adapting — monotonic drift across 3+ readings
@@ -95,8 +94,7 @@ export function classifyPhysiologicalPhase(
     const direction = hrMono ?? sysMono;
     return {
       phase: 'Adapting',
-      explanation: `Physiological trend shows consistent ${direction === 'up' ? 'upward' : 'downward'} movement across recent readings.`,
-    };
+      explanation: `Physiological trend shows consistent ${direction === 'up' ? 'upward' : 'downward'} movement across recent readings.`};
   }
 
   // Check for Recovering — deviation narrowing toward baseline
@@ -106,14 +104,12 @@ export function classifyPhysiologicalPhase(
   if (hrBaseline !== undefined && isNarrowing(hrHist, hrBaseline)) {
     return {
       phase: 'Recovering',
-      explanation: 'Heart rate deviation is narrowing toward personal baseline.',
-    };
+      explanation: 'Heart rate deviation is narrowing toward personal baseline.'};
   }
   if (sysBaseline !== undefined && isNarrowing(sysHist, sysBaseline)) {
     return {
       phase: 'Recovering',
-      explanation: 'Blood pressure deviation is narrowing toward personal baseline.',
-    };
+      explanation: 'Blood pressure deviation is narrowing toward personal baseline.'};
   }
 
   // Check for Drifting — variance increasing
@@ -126,8 +122,7 @@ export function classifyPhysiologicalPhase(
     if (sdSecond > sdFirst * 1.5 && sdSecond > 1) {
       return {
         phase: 'Drifting',
-        explanation: 'Physiological variance is increasing across recent readings; trend direction is unclear.',
-      };
+        explanation: 'Physiological variance is increasing across recent readings; trend direction is unclear.'};
     }
   }
 
@@ -144,14 +139,12 @@ export function classifyPhysiologicalPhase(
     if (allWithinSD) {
       return {
         phase: 'Stable',
-        explanation: 'All recent readings are within one standard deviation of personal baseline.',
-      };
+        explanation: 'All recent readings are within one standard deviation of personal baseline.'};
     }
   }
 
   // Default: Stable
   return {
     phase: 'Stable',
-    explanation: 'Physiological trends do not indicate adaptation, recovery, or drift.',
-  };
+    explanation: 'Physiological trends do not indicate adaptation, recovery, or drift.'};
 }

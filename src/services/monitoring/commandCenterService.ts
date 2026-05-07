@@ -13,8 +13,7 @@ export const mockHospitalStats: HospitalStats = {
   activeAlerts: 16,
   aiUptime: 99.7,
   incomingEMS: 2,
-  dischargesPlanned: 6,
-};
+  dischargesPlanned: 6};
 
 export interface WardCard {
   ward: string;

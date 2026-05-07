@@ -18,8 +18,7 @@ interface EnhancedAppointmentBookingProps {
 
 export const EnhancedAppointmentBooking: React.FC<EnhancedAppointmentBookingProps> = ({
   patientId,
-  onBookingComplete,
-}) => {
+  onBookingComplete}) => {
   const { toast } = useToast();
   const { createTeamsMeeting, loading: teamsLoading } = useTeamsIntegration();
   const [loading, setLoading] = useState(false);
@@ -33,8 +32,7 @@ export const EnhancedAppointmentBooking: React.FC<EnhancedAppointmentBookingProp
     date: '',
     time: '',
     reason: '',
-    notes: '',
-  });
+    notes: ''});
 
   useEffect(() => {
     loadProviders();
@@ -63,8 +61,7 @@ export const EnhancedAppointmentBooking: React.FC<EnhancedAppointmentBookingProp
       toast({
         title: 'Missing Information',
         description: 'Please fill in all required fields',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -90,8 +87,7 @@ export const EnhancedAppointmentBooking: React.FC<EnhancedAppointmentBookingProp
           created_by: user.id,
           auto_record: enableRecording,
           auto_transcribe: enableTranscription,
-          is_synced_to_teams: createTeamsMeet,
-        })
+          is_synced_to_teams: createTeamsMeet})
         .select()
         .single();
 
@@ -112,8 +108,7 @@ export const EnhancedAppointmentBooking: React.FC<EnhancedAppointmentBookingProp
 
       toast({
         title: 'Success',
-        description: 'Appointment booked successfully' + (createTeamsMeet ? ' with Teams meeting' : ''),
-      });
+        description: 'Appointment booked successfully' + (createTeamsMeet ? ' with Teams meeting' : '')});
 
       onBookingComplete?.(appointment);
 
@@ -123,15 +118,13 @@ export const EnhancedAppointmentBooking: React.FC<EnhancedAppointmentBookingProp
         date: '',
         time: '',
         reason: '',
-        notes: '',
-      });
+        notes: ''});
     } catch (error) {
       console.error('Error booking appointment:', error);
       toast({
         title: 'Error',
         description: 'Failed to book appointment',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }

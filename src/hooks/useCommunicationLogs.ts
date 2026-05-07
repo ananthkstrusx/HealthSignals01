@@ -56,14 +56,12 @@ export function useCommunicationLogs(seniorId?: string) {
       // SECURITY FIX: Validate input data
       const validationSchema = z.object({
         communication_type: z.enum(['video_call', 'voice_call', 'message']),
-        participant_ids: z.array(z.string().uuid()).min(1).max(10),
-      });
+        participant_ids: z.array(z.string().uuid()).min(1).max(10)});
 
       try {
         validationSchema.parse({
           communication_type: logData.communication_type,
-          participant_ids: logData.participant_ids,
-        });
+          participant_ids: logData.participant_ids});
       } catch (error) {
         if (error instanceof z.ZodError) {
           throw new Error(error.errors[0]?.message || 'Invalid input data');

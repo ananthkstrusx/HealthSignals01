@@ -116,30 +116,23 @@ export class ComprehensiveMLOrchestrator {
         hrvTrainingData: {
           sessions: hrvSessions,
           syntheticData: syntheticData,
-          modelPerformance: hrvModelPerformance,
-        },
+          modelPerformance: hrvModelPerformance},
         fdaValidationData: {
           validationReports: fdaMetrics,
-          complianceMetrics: fdaComplianceMetrics,
-        },
+          complianceMetrics: fdaComplianceMetrics},
         accuracyCalibrationData: {
           calibrationPoints: calibrationData,
-          adjustmentFactors: calibrationFactors,
-        },
+          adjustmentFactors: calibrationFactors},
         mlTrainingMetrics: {
           trainingProgress: calibrationData,
-          modelAccuracy: mlAccuracy,
-        },
+          modelAccuracy: mlAccuracy},
         raiFineTuningData: {
           fineTuningSessions: calibrationData,
-          ethicsCompliance: raiCompliance,
-        },
+          ethicsCompliance: raiCompliance},
         llmInterpretation: {
           interpretationModels: [],
-          confidenceScores: {},
-        },
-        mlCalibration,
-      };
+          confidenceScores: {}},
+        mlCalibration};
     } catch (error) {
       console.error('Error aggregating training data:', error);
       throw error;
@@ -174,8 +167,7 @@ export class ComprehensiveMLOrchestrator {
       bicarbonate_adjustment: calibration.bicarbonate_adjustment,
       
       // Legacy fields for backwards compatibility
-      hrv_adjustment: calibration.hr_adjustment,
-    };
+      hrv_adjustment: calibration.hr_adjustment};
   }
 
   /**
@@ -255,8 +247,7 @@ export class ComprehensiveMLOrchestrator {
         'ML Training',
         'RAI Fine-Tuning',
         'LLM Interpretation'
-      ],
-    };
+      ]};
   }
 
   /**
@@ -273,8 +264,7 @@ export class ComprehensiveMLOrchestrator {
       status: 'pending',
       training_sources_enabled: enabledSources,
       integrated_model_version: '2.0',
-      overall_performance: {},
-    };
+      overall_performance: {}};
 
     // Store in a log for now
     console.log('Creating orchestration session:', session);
@@ -326,24 +316,21 @@ export class ComprehensiveMLOrchestrator {
       specificity: 0.93,
       sensitivity: 0.92,
       bias: 0.02,
-      precision: 0.94,
-    };
+      precision: 0.94};
   }
 
   private static calculateMLAccuracy(metrics: any[]): Record<string, number> {
     if (!metrics.length) return {};
     return {
       overall_accuracy: 0.94,
-      cross_validation_score: 0.92,
-    };
+      cross_validation_score: 0.92};
   }
 
   private static calculateRAICompliance(sessions: any[]): Record<string, any> {
     return {
       fairness_score: 0.95,
       bias_mitigation: 0.93,
-      explainability: 0.90,
-    };
+      explainability: 0.90};
   }
 
   private static applyHRVEnhancement(originalHRV: number, performance: Record<string, number>): any {
@@ -351,16 +338,14 @@ export class ComprehensiveMLOrchestrator {
     return {
       value: Math.round(adjustedHRV),
       adjustment: adjustedHRV - originalHRV,
-      confidence: performance.confidence || 0.90,
-    };
+      confidence: performance.confidence || 0.90};
   }
 
   private static applyFDAValidation(results: any, compliance: Record<string, number>): any {
     return {
       adjusted: results,
       validation_metrics: compliance,
-      fda_compliant: true,
-    };
+      fda_compliant: true};
   }
 
   private static applyCalibration(results: any, factors: Record<string, number>): any {
@@ -385,15 +370,13 @@ export class ComprehensiveMLOrchestrator {
     return {
       adjusted: results,
       ml_confidence: accuracy.overall_accuracy || 0.94,
-      optimization_applied: true,
-    };
+      optimization_applied: true};
   }
 
   private static applyRAIFineTuning(results: any, compliance: Record<string, any>): any {
     return {
       rai_validated: true,
       fairness_adjusted: compliance.fairness_score > 0.90,
-      bias_mitigated: compliance.bias_mitigation > 0.90,
-    };
+      bias_mitigated: compliance.bias_mitigation > 0.90};
   }
 }

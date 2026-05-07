@@ -302,8 +302,7 @@ const COPDDataInputsTable: React.FC = () => {
 
       toast({
         title: "Success",
-        description: "Data availability refreshed successfully",
-      });
+        description: "Data availability refreshed successfully"});
 
     } catch (error) {
       console.error('Error refreshing data availability:', error);
@@ -337,8 +336,7 @@ const COPDDataInputsTable: React.FC = () => {
         data_source_smoking: dataAvailability.find(d => d.field === 'smoking')?.source,
         data_source_tobacco: dataAvailability.find(d => d.field === 'tobacco')?.source,
         data_source_spo2: dataAvailability.find(d => d.field === 'spo2')?.source,
-        data_source_pulse_rate: dataAvailability.find(d => d.field === 'pulse_rate_change')?.source,
-      };
+        data_source_pulse_rate: dataAvailability.find(d => d.field === 'pulse_rate_change')?.source};
 
       const { error } = data.id 
         ? await supabase.from('copd_data_inputs').update(dataToSave).eq('id', data.id)
@@ -348,8 +346,7 @@ const COPDDataInputsTable: React.FC = () => {
 
       toast({
         title: "Success",
-        description: "COPD data inputs saved successfully",
-      });
+        description: "COPD data inputs saved successfully"});
 
       // Refresh data to get the latest
       await fetchExistingData();

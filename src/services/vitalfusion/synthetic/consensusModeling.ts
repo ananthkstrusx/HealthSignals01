@@ -8,8 +8,7 @@ import { ConsensusModelConfig, ConsensusOutput } from './types';
 const DEFAULT_CONFIG: ConsensusModelConfig = {
   ensembleSize: 5,
   agreementThreshold: 0.8,
-  diversityRequirement: 0.3,
-};
+  diversityRequirement: 0.3};
 
 // Simulated lightweight model architectures
 type ModelType = 'linear' | 'tree' | 'svm' | 'neural_small' | 'gradient_boost';
@@ -60,16 +59,14 @@ export class ConsensusModeler {
     const modelContributions = this.ensemble.map((model, i) => ({
       modelId: model.id,
       weight: this.calculateModelWeight(agreementScore, predictions[i], consensusValue),
-      prediction: predictions[i],
-    }));
+      prediction: predictions[i]}));
     
     return {
       predictions,
       agreementScore,
       consensusValue,
       disagreementRegions,
-      modelContributions,
-    };
+      modelContributions};
   }
 
   private modelPredict(model: EnsembleMember, features: number[]): number {
@@ -169,8 +166,7 @@ export class ConsensusModeler {
       regions.push({
         start: Math.min(...outliers),
         end: Math.max(...outliers),
-        variance: iqr,
-      });
+        variance: iqr});
     }
     
     return regions;
@@ -214,8 +210,7 @@ export class ConsensusModeler {
     return {
       trainedModels: this.config.ensembleSize,
       avgError,
-      diversityScore: Math.min(1, Math.sqrt(variance) / 0.2),
-    };
+      diversityScore: Math.min(1, Math.sqrt(variance) / 0.2)};
   }
 
   getEnsembleInfo(): {
@@ -226,8 +221,7 @@ export class ConsensusModeler {
     return {
       size: this.config.ensembleSize,
       types: this.ensemble.map(m => m.type),
-      agreementThreshold: this.config.agreementThreshold,
-    };
+      agreementThreshold: this.config.agreementThreshold};
   }
 }
 

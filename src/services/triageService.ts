@@ -34,14 +34,12 @@ const WEIGHTS = {
   afib: 0.3,
   hrvStress: 0.25,
   glucose: 0.2,
-  circadian: 0.25,
-} as const;
+  circadian: 0.25} as const;
 
 const SLA_MINUTES: Record<TriagePriority, number> = {
   critical: 2,
   high: 10,
-  normal: 30,
-};
+  normal: 30};
 
 function normalizeAfibRisk(value?: number): number {
   if (value == null) return 0;
@@ -80,8 +78,7 @@ export function computeTriageScore(inputs: TriageInputs): TriageResult {
     afibRisk: normalizeAfibRisk(inputs.afibRisk),
     hrvStressAnomaly: normalizeHrvStress(inputs.hrv, inputs.stressLevel),
     glucoseOutOfRange: normalizeGlucose(inputs.glucose),
-    circadianDisruption: normalizeCircadian(inputs.circadianRAI),
-  };
+    circadianDisruption: normalizeCircadian(inputs.circadianRAI)};
 
   const riskScore = Math.round((
     factors.afibRisk * WEIGHTS.afib +

@@ -11,8 +11,7 @@ const actionLabels: Record<string, string> = {
   assigned: 'Assigned',
   comment_added: 'Comment Added',
   resolved: 'Resolved',
-  reopened: 'Reopened',
-};
+  reopened: 'Reopened'};
 
 const SupportAuditLog: React.FC = () => {
   const { entries, loading, fetchAuditLog } = useSupportAudit();

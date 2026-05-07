@@ -47,8 +47,7 @@ export const DeleteUser: React.FC = () => {
       
       toast({
         title: 'Success!',
-        description: `User ${email} was deleted successfully.`,
-      });
+        description: `User ${email} was deleted successfully.`});
       
       setSuccess(true);
       setEmail('');

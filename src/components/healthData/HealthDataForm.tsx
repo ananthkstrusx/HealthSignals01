@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { memo } from 'react';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { HealthTileNavigator, HealthTileId } from './components/TabsList';
 import { HealthDataHeader } from './components/HealthDataHeader';

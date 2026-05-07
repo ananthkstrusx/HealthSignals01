@@ -60,8 +60,7 @@ export async function fetchDimensionMetrics(organizationId?: string | null): Pro
             validated: 0,
             reduced_confidence: 0,
             not_validated: 0,
-            total: 0,
-          };
+            total: 0};
         }
         dimensionMap[item.dimension].total++;
         if (item.status === 'validated') dimensionMap[item.dimension].validated++;
@@ -97,8 +96,7 @@ export async function fetchPrecisionMetrics(organizationId?: string | null): Pro
     medicationModifierPercent: 0,
     avgScansUsed: 0,
     phaseDistribution: { Stable: 0, Adapting: 0, Recovering: 0, Drifting: 0 },
-    totalValidations: 0,
-  };
+    totalValidations: 0};
 
   try {
     const since = new Date();
@@ -144,8 +142,7 @@ export async function fetchPrecisionMetrics(organizationId?: string | null): Pro
       medicationModifierPercent: data.length > 0 ? Math.round((p2Validated / data.length) * 100) : 0,
       avgScansUsed: scansCount > 0 ? Math.round(totalScans / scansCount) : 0,
       phaseDistribution: phases,
-      totalValidations: data.length,
-    };
+      totalValidations: data.length};
   } catch (err) {
     console.error('[AggregationEngine] Precision metrics error:', err);
     return defaultMetrics;
@@ -176,8 +173,7 @@ export async function fetchVersionHistory(organizationId?: string | null): Promi
 
     return Object.entries(versionMap).map(([agent_version, count]) => ({
       agent_version,
-      count,
-    }));
+      count}));
   } catch (err) {
     console.error('[AggregationEngine] Version fetch error:', err);
     return [];

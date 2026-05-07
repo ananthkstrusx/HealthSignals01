@@ -14,15 +14,13 @@ const templateSamples = [
     channel: "whatsapp",
     name: "Appointment Reminder",
     subject: "Upcoming Appointment",
-    body: "Dear {{patient_name}}, this is a reminder for your appointment on {{appointment_date}} at {{appointment_time}}.",
-  },
+    body: "Dear {{patient_name}}, this is a reminder for your appointment on {{appointment_date}} at {{appointment_time}}."},
   {
     template_type: "medication_reminder",
     channel: "whatsapp",
     name: "Medication Reminder",
     subject: "Medication Time",
-    body: "Hello {{patient_name}}, it's time to take your medication: {{medication_details}}.",
-  }
+    body: "Hello {{patient_name}}, it's time to take your medication: {{medication_details}}."}
 ];
 
 const NotificationTemplateManager: React.FC = () => {
@@ -56,8 +54,7 @@ const NotificationTemplateManager: React.FC = () => {
         .insert([{ ...tpl, organization_id: orgId }]);
       if (error) throw error;
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["notification_templates", orgId] }),
-  });
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["notification_templates", orgId] })});
 
   const updateTemplate = useMutation({
     mutationFn: async (tpl: any) => {
@@ -66,8 +63,7 @@ const NotificationTemplateManager: React.FC = () => {
       const { error } = await supabase.from("notification_templates").update(rest).eq("id", id);
       if (error) throw error;
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["notification_templates", orgId] }),
-  });
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["notification_templates", orgId] })});
 
   const [editing, setEditing] = useState<string | null>(null);
   const [editValues, setEditValues] = useState<any | null>(null);

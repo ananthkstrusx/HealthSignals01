@@ -58,8 +58,7 @@ const CardioBioAgeTraining: React.FC<CardioBioAgeTrainingProps> = ({ userId }) =
     try {
       toast({
         title: "Generating Training Data",
-        description: `Creating ${sampleCount.toLocaleString()} diverse samples across all demographics...`,
-      });
+        description: `Creating ${sampleCount.toLocaleString()} diverse samples across all demographics...`});
 
       const { data, error } = await supabase.functions.invoke('generate-age-training-data', {
         body: {
@@ -72,8 +71,7 @@ const CardioBioAgeTraining: React.FC<CardioBioAgeTrainingProps> = ({ userId }) =
 
       toast({
         title: "✅ Training Data Generated",
-        description: data.message,
-      });
+        description: data.message});
 
       await fetchStats();
 

@@ -118,8 +118,7 @@ export const useAvatarUpload = () => {
 
       toast({
         title: "Success",
-        description: "Avatar uploaded successfully",
-      });
+        description: "Avatar uploaded successfully"});
 
       return urlData.publicUrl;
     } catch (error: any) {

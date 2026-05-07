@@ -44,8 +44,7 @@ export const MFAVerification: React.FC<MFAVerificationProps> = ({ onSuccess, onC
 
       // Create a challenge
       const { data: challengeData, error: challengeError } = await supabase.auth.mfa.challenge({
-        factorId: totpFactor.id,
-      });
+        factorId: totpFactor.id});
 
       if (challengeError) throw challengeError;
 
@@ -53,8 +52,7 @@ export const MFAVerification: React.FC<MFAVerificationProps> = ({ onSuccess, onC
       const { error: verifyError } = await supabase.auth.mfa.verify({
         factorId: totpFactor.id,
         challengeId: challengeData.id,
-        code: code,
-      });
+        code: code});
 
       if (verifyError) throw verifyError;
 

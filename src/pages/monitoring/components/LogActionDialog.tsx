@@ -38,8 +38,7 @@ export function LogActionDialog({
   onOpenChange,
   admissionId,
   userId,
-  onSuccess,
-}: LogActionDialogProps) {
+  onSuccess}: LogActionDialogProps) {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
@@ -48,8 +47,7 @@ export function LogActionDialog({
     description: '',
     priority: 'normal' as 'low' | 'normal' | 'high' | 'urgent',
     requires_verification: false,
-    notes: '',
-  });
+    notes: ''});
 
   const selectedActionType = actionTypes.find(t => t.value === formData.action_type);
 
@@ -58,8 +56,7 @@ export function LogActionDialog({
       toast({
         title: 'Validation Error',
         description: 'Please select an action type and enter a title.',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -74,13 +71,11 @@ export function LogActionDialog({
         priority: formData.priority,
         status: 'completed',
         performed_by: userId,
-        notes: formData.notes,
-      });
+        notes: formData.notes});
 
       toast({
         title: 'Action Logged',
-        description: 'Clinical action has been recorded successfully.',
-      });
+        description: 'Clinical action has been recorded successfully.'});
 
       onOpenChange(false);
       onSuccess?.();
@@ -92,15 +87,13 @@ export function LogActionDialog({
         description: '',
         priority: 'normal',
         requires_verification: false,
-        notes: '',
-      });
+        notes: ''});
     } catch (error) {
       console.error('Error logging action:', error);
       toast({
         title: 'Error',
         description: 'Failed to log action. Please try again.',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setIsSubmitting(false);
     }

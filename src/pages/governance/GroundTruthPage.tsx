@@ -8,8 +8,7 @@ type ValidationStatus = 'Experimental' | 'Internally Validated' | 'Externally Be
 const statusColors: Record<ValidationStatus, string> = {
   'Experimental': 'bg-amber-100 text-amber-800',
   'Internally Validated': 'bg-blue-100 text-blue-800',
-  'Externally Benchmarked': 'bg-emerald-100 text-emerald-800',
-};
+  'Externally Benchmarked': 'bg-emerald-100 text-emerald-800'};
 
 interface GroundTruthEntry {
   output: string;

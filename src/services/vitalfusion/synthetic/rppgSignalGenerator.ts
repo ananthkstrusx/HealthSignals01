@@ -10,15 +10,13 @@ const DEFAULT_CONFIG: SyntheticRPPGConfig = {
   hrvMetrics: {
     rmssd: { min: 10, max: 100 },
     sdnn: { min: 20, max: 150 },
-    lfHfRatio: { min: 0.5, max: 4.0 },
-  },
+    lfHfRatio: { min: 0.5, max: 4.0 }},
   rsaCoupling: 0.3,
   perfusionAmplitudeVariance: 0.15,
   phaseNoise: 0.05,
   motionJitter: 0.1,
   durationSeconds: 60,
-  samplingRate: 30,
-};
+  samplingRate: 30};
 
 // Physiological plausibility rules
 const PLAUSIBILITY_RULES = {
@@ -26,8 +24,7 @@ const PLAUSIBILITY_RULES = {
   rsaFrequencyRange: { min: 0.15, max: 0.4 }, // Hz
   maxPerfusionVariance: 0.5,
   maxPhaseNoise: 0.2,
-  maxMotionJitter: 0.4,
-};
+  maxMotionJitter: 0.4};
 
 export class SyntheticRPPGGenerator {
   private config: SyntheticRPPGConfig;
@@ -80,11 +77,9 @@ export class SyntheticRPPGGenerator {
         noiseLevel: this.config.phaseNoise,
         motionArtifacts: this.config.motionJitter,
         generatedAt: new Date().toISOString(),
-        configHash: this.hashConfig(),
-      },
+        configHash: this.hashConfig()},
       qualityScore,
-      physiologicallyValid: isValid,
-    };
+      physiologicallyValid: isValid};
   }
 
   private generateTargetHR(): number {
@@ -106,8 +101,7 @@ export class SyntheticRPPGGenerator {
       rmssd: hrvMetrics.rmssd.min + Math.random() * rmssdRange * hrvReduction,
       sdnn: hrvMetrics.sdnn.min + Math.random() * sdnnRange * hrvReduction,
       lfHf: hrvMetrics.lfHfRatio.min + Math.random() * 
-            (hrvMetrics.lfHfRatio.max - hrvMetrics.lfHfRatio.min),
-    };
+            (hrvMetrics.lfHfRatio.max - hrvMetrics.lfHfRatio.min)};
   }
 
   private generatePPGWaveform(

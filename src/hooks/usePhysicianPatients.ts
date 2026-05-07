@@ -84,8 +84,7 @@ export const usePhysicianPatients = () => {
           consent_type: consent!.consent_type as 'full_access' | 'limited_access' | 'emergency_only',
           consent_granted: consent!.consent_granted,
           data_categories: consent!.data_categories || [],
-          expires_at: consent!.expires_at,
-        };
+          expires_at: consent!.expires_at};
       }) || [];
 
       setPatients(patientsWithConsent);
@@ -95,8 +94,7 @@ export const usePhysicianPatients = () => {
       toast({
         title: 'Error',
         description: 'Failed to load patient list',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }
@@ -128,6 +126,5 @@ export const usePhysicianPatients = () => {
     error,
     hasConsentForDataCategory,
     getPatientConsent,
-    refetch: fetchPatientsWithConsent,
-  };
+    refetch: fetchPatientsWithConsent};
 };

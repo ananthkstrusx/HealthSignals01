@@ -81,8 +81,7 @@ export function AcuVitalPendingRequests({
       .from('acuvital_consent_requests')
       .update({
         status: 'denied',
-        responded_at: new Date().toISOString(),
-      })
+        responded_at: new Date().toISOString()})
       .eq('id', request.id);
 
     if (error) {
@@ -101,8 +100,7 @@ export function AcuVitalPendingRequests({
       .from('acuvital_consent_requests')
       .update({
         status: 'approved',
-        responded_at: new Date().toISOString(),
-      })
+        responded_at: new Date().toISOString()})
       .eq('id', selectedRequest.id);
 
     setApproveDialogOpen(false);

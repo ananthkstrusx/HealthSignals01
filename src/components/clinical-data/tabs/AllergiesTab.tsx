@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { memo,  useState  } from 'react';
 import { AlertCircle, Plus } from 'lucide-react';
 import DataCard from '../DataCard';
 import { DataSource } from '../DataSourceBadge';

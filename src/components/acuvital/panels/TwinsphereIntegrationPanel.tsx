@@ -22,8 +22,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
-} from '@/components/ui/dialog';
+  DialogTrigger} from '@/components/ui/dialog';
 import {
   Brain,
   Shield,
@@ -37,8 +36,7 @@ import {
   Trash2,
   Info,
   Activity,
-  Sparkles,
-} from 'lucide-react';
+  Sparkles} from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { format, formatDistanceToNow } from 'date-fns';
 import { useTwinsphereIntegration } from '@/hooks/acuvital/useTwinsphereIntegration';
@@ -65,8 +63,7 @@ function ConsentTile({
   onEnable,
   onDisable,
   onDelete,
-  isLoading,
-}: ConsentTileProps) {
+  isLoading}: ConsentTileProps) {
   const [showDisableDialog, setShowDisableDialog] = useState(false);
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   
@@ -364,16 +361,14 @@ export function TwinsphereIntegrationPanel() {
     hasInsights,
     maturityLevel,
     auditSummaries,
-    auditStats,
-  } = useTwinsphereIntegration(user?.id);
+    auditStats} = useTwinsphereIntegration(user?.id);
   
   const handleEnable = () => {
     enableTwin({
       categories: ['vital', 'metabolic', 'derived', 'composite'],
       allowLongitudinalLearning: true,
       allowModeledInsights: true,
-      allowAiInterpretation: true,
-    });
+      allowAiInterpretation: true});
   };
   
   if (isLoading) {

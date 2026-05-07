@@ -133,8 +133,7 @@ const ProprietaryFormulaDevelopment: React.FC<ProprietaryFormulaDevelopmentProps
     calibrationProfile,
     saveLoading,
     setSaveLoading,
-    usedOds,
-  } = useRefinedBiomarkers(user, fitzType, finalLabCalibration, 300, realOds);
+    usedOds} = useRefinedBiomarkers(user, fitzType, finalLabCalibration, 300, realOds);
 
   // Filter keys: exclude proprietary indices in main section
   const coreResultKeys = Object.keys(refined).filter(

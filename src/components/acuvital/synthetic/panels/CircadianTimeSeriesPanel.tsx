@@ -60,8 +60,7 @@ export interface CircadianTimeSeriesOutput {
 const CHRONOTYPE_WEIGHTS: Record<ChronotypeClass, number> = {
   lark: 0.30,
   neutral: 0.45,
-  owl: 0.25,
-};
+  owl: 0.25};
 
 export function CircadianTimeSeriesPanel({
   individuals,
@@ -80,8 +79,7 @@ export function CircadianTimeSeriesPanel({
   getPopulationBatchCount,
   loadPopulationBatch,
   getECGBatchCount,
-  loadECGBatch,
-}: CircadianTimeSeriesPanelProps) {
+  loadECGBatch}: CircadianTimeSeriesPanelProps) {
   const [progress, setProgress] = useState(0);
   const [processedCount, setProcessedCount] = useState(existingCount);
   const [stats, setStats] = useState<{
@@ -189,8 +187,7 @@ export function CircadianTimeSeriesPanel({
       bpCircadianAmplitude,
       hrCircadianAmplitude,
       phaseShiftHours,
-      isNocturnalNonDipper,
-    };
+      isNocturnalNonDipper};
   };
 
   const handleGenerate = useCallback(async () => {
@@ -353,8 +350,7 @@ export function CircadianTimeSeriesPanel({
         neutralCount: runningStats.neutralCount,
         owlCount: runningStats.owlCount,
         avgMorningSurge: totalProcessed > 0 ? runningStats.totalMorningSurge / totalProcessed : 0,
-        avgNocturnalDip: totalProcessed > 0 ? runningStats.totalNocturnalDip / totalProcessed : 0,
-      });
+        avgNocturnalDip: totalProcessed > 0 ? runningStats.totalNocturnalDip / totalProcessed : 0});
 
       onGenerationComplete(allCircadian);
     } catch (err) {

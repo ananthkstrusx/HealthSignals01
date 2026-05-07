@@ -112,8 +112,7 @@ export const useVitalSigns = (timeframe: TimeframeFilter = 'all') => {
         recorded_by: options?.recordedBy || user.id,
         recorder_name: options?.recorderName || userFullName || null,
         device_type: options?.deviceType || null,
-        notes: options?.notes || null,
-      };
+        notes: options?.notes || null};
 
       const { error } = await supabase
         .from('vital_signs')
@@ -139,8 +138,7 @@ export const useVitalSigns = (timeframe: TimeframeFilter = 'all') => {
 
       toast({
         title: 'Success',
-        description: 'Vital signs recorded successfully',
-      });
+        description: 'Vital signs recorded successfully'});
 
       // Dispatch event for AcuVital panels to auto-refresh
       window.dispatchEvent(new CustomEvent('acuvital-calibration-updated', { 

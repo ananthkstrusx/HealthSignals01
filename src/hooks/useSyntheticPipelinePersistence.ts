@@ -190,8 +190,7 @@ export function useSyntheticPipelinePersistence(): UseSyntheticPipelinePersisten
         circadianData,
         fairnessReport: currentRun?.fairness_report || null,
         validationResult: currentRun?.validation_result || null,
-        schemaLocked: currentRun?.schema_locked || false,
-      };
+        schemaLocked: currentRun?.schema_locked || false};
     } catch (err) {
       console.error('Error loading run data:', err);
       return null;
@@ -229,8 +228,7 @@ export function useSyntheticPipelinePersistence(): UseSyntheticPipelinePersisten
         circadianData,
         fairnessReport: run?.fairness_report || null,
         validationResult: run?.validation_result || null,
-        schemaLocked: run?.schema_locked || false,
-      };
+        schemaLocked: run?.schema_locked || false};
     } catch (err) {
       console.error('Error resuming run:', err);
       return null;
@@ -527,6 +525,5 @@ export function useSyntheticPipelinePersistence(): UseSyntheticPipelinePersisten
     loadBPBatch,
     getNCEBatchCount,
     loadNCEBatch,
-    batchSize: PERSISTENCE_BATCH_SIZE,
-  };
+    batchSize: PERSISTENCE_BATCH_SIZE};
 }

@@ -55,8 +55,7 @@ const CIRCADIAN_SENSITIVITY = {
   cognitiveHealthIndex: 0.5,
   cortisol: 0.9,
   melatonin: 0.95,
-  bodyTemperature: 0.4,
-};
+  bodyTemperature: 0.4};
 
 /**
  * Calculate sunrise and sunset times
@@ -72,8 +71,7 @@ function calculateSolarTimes(
     sunrise: times.sunrise,
     sunset: times.sunset,
     solarNoon: times.solarNoon,
-    daylightHours: (times.sunset.getTime() - times.sunrise.getTime()) / (1000 * 60 * 60),
-  };
+    daylightHours: (times.sunset.getTime() - times.sunrise.getTime()) / (1000 * 60 * 60)};
 }
 
 /**
@@ -216,9 +214,7 @@ export function applyCircadianAdjustment(input: CircadianInput): CircadianAdjust
       solarNoon: solarTimes.solarNoon,
       timeOfDay,
       seasonalityFactor,
-      urbanLightingFactor,
-    },
-  };
+      urbanLightingFactor}};
 }
 
 /**

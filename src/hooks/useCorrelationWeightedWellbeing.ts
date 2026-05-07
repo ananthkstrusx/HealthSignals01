@@ -42,8 +42,7 @@ export const useCorrelationWeightedWellbeing = () => {
       
       toast({
         title: "AI Wellbeing Score Calculated",
-        description: `Your correlation-weighted score is ${result.overall_score}/100`,
-      });
+        description: `Your correlation-weighted score is ${result.overall_score}/100`});
 
       return result;
     } catch (error) {
@@ -105,8 +104,7 @@ export const useCorrelationWeightedWellbeing = () => {
       
       toast({
         title: "Coefficient Updated",
-        description: `Correlation coefficient for ${moduleName} updated successfully`,
-      });
+        description: `Correlation coefficient for ${moduleName} updated successfully`});
       
       return true;
     } catch (error) {

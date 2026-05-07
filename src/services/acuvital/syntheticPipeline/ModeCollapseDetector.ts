@@ -28,8 +28,7 @@ import {
   ModeCollapseResult,
   ModeCollapseIndicators,
   SubgroupMetricsForCollapse,
-  SYNTHETIC_FAIRNESS_THRESHOLDS,
-} from '@/types/syntheticFairnessTypes';
+  SYNTHETIC_FAIRNESS_THRESHOLDS} from '@/types/syntheticFairnessTypes';
 import { SubgroupMetrics, FitzpatrickType } from '@/types/syntheticPipelineTypes';
 import { FairnessValidationInput } from './FairnessValidationService';
 
@@ -101,8 +100,7 @@ export class ModeCollapseDetector {
         centroidDistances: {},
         varianceHomogeneity: 1,
         failureReason: 'MODE_COLLAPSE_PRECHECK',
-        details: 'Insufficient data for separability check',
-      };
+        details: 'Insufficient data for separability check'};
     }
 
     // Group data by phenotype
@@ -208,8 +206,7 @@ export class ModeCollapseDetector {
       failureReason: passed ? null : 'MODE_COLLAPSE_PRECHECK',
       details: passed 
         ? `Subgroup separability OK: ratio=${separabilityRatio.toFixed(2)} (threshold: ${this.minSeparabilityRatio}), variance homogeneity=${(varianceHomogeneity * 100).toFixed(1)}%`
-        : `SYNTHETIC_GENERATION_LIMITATION: ${failureDetails.join('; ')}. Regenerate with strengthened phenotype→signal coupling.`,
-    };
+        : `SYNTHETIC_GENERATION_LIMITATION: ${failureDetails.join('; ')}. Regenerate with strengthened phenotype→signal coupling.`};
   }
 
   /**
@@ -262,8 +259,7 @@ export class ModeCollapseDetector {
       collapseScore,
       collapsed,
       affectedMetrics,
-      details: this.generateDetails(indicators, collapseScore, affectedMetrics),
-    };
+      details: this.generateDetails(indicators, collapseScore, affectedMetrics)};
   }
 
   private checkIndicators(metrics: Record<string, SubgroupMetrics>): ModeCollapseIndicators {
@@ -271,8 +267,7 @@ export class ModeCollapseDetector {
       identicalMeansDetected: this.checkIdenticalMeans(metrics),
       identicalVariancesDetected: this.checkIdenticalVariances(metrics),
       flatlinedResiduals: this.checkFlatlinedResiduals(metrics),
-      perfectSymmetry: this.checkPerfectSymmetry(metrics),
-    };
+      perfectSymmetry: this.checkPerfectSymmetry(metrics)};
   }
 
   private checkIdenticalMeans(metrics: Record<string, SubgroupMetrics>): boolean {

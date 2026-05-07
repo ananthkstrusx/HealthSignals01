@@ -50,8 +50,7 @@ const transformConfig = (data: any): MLTrainingConfig => ({
   dataset_config: safeJsonToRecord(data.dataset_config),
   training_status: data.training_status,
   created_at: data.created_at,
-  updated_at: data.updated_at,
-});
+  updated_at: data.updated_at});
 
 const transformSession = (data: any): MLTrainingSession => ({
   id: data.id,
@@ -67,8 +66,7 @@ const transformSession = (data: any): MLTrainingSession => ({
   started_at: data.started_at,
   completed_at: data.completed_at,
   created_at: data.created_at,
-  updated_at: data.updated_at,
-});
+  updated_at: data.updated_at});
 
 export function useEcgMlTraining() {
   const { user } = useAuth();
@@ -94,8 +92,7 @@ export function useEcgMlTraining() {
       toast({
         title: 'Error',
         description: 'Failed to load ML training configurations',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 
@@ -116,8 +113,7 @@ export function useEcgMlTraining() {
       toast({
         title: 'Error',
         description: 'Failed to load ML training sessions',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 
@@ -129,8 +125,7 @@ export function useEcgMlTraining() {
         .from('ecg_ml_training_configs')
         .insert({
           ...config,
-          user_id: user.id,
-        })
+          user_id: user.id})
         .select()
         .single();
 
@@ -140,8 +135,7 @@ export function useEcgMlTraining() {
       setConfigs(prev => [transformedData, ...prev]);
       toast({
         title: 'Success',
-        description: 'ML training configuration saved',
-      });
+        description: 'ML training configuration saved'});
 
       return transformedData;
     } catch (error) {
@@ -149,8 +143,7 @@ export function useEcgMlTraining() {
       toast({
         title: 'Error',
         description: 'Failed to save ML training configuration',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return null;
     }
   };
@@ -164,8 +157,7 @@ export function useEcgMlTraining() {
         .insert({
           ...session,
           user_id: user.id,
-          started_at: new Date().toISOString(),
-        })
+          started_at: new Date().toISOString()})
         .select()
         .single();
 
@@ -175,8 +167,7 @@ export function useEcgMlTraining() {
       setSessions(prev => [transformedData, ...prev]);
       toast({
         title: 'Success',
-        description: 'ML training session started',
-      });
+        description: 'ML training session started'});
 
       return transformedData;
     } catch (error) {
@@ -184,8 +175,7 @@ export function useEcgMlTraining() {
       toast({
         title: 'Error',
         description: 'Failed to start ML training session',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return null;
     }
   };
@@ -225,6 +215,5 @@ export function useEcgMlTraining() {
     saveConfig,
     startTrainingSession,
     updateSession,
-    refreshData: () => Promise.all([fetchConfigs(), fetchSessions()]),
-  };
+    refreshData: () => Promise.all([fetchConfigs(), fetchSessions()])};
 }

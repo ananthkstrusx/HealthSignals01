@@ -89,8 +89,7 @@ export const createTeamReward = async (reward: Omit<TeamReward, 'id'>): Promise<
         motivation_type: reward.motivation_type,
         reward_frequency: reward.reward_frequency,
         effectiveness_metrics: reward.effectiveness_metrics,
-        status: 'pending',
-      })
+        status: 'pending'})
       .select()
       .single();
 

@@ -44,10 +44,8 @@ export class GovernanceManager {
         transformations: ['noise_injection', 'motion_augmentation'],
         version: '1.0.0',
         createdAt: new Date().toISOString(),
-        createdBy: 'system',
-      },
-      sampleCount: 10000,
-    });
+        createdBy: 'system'},
+      sampleCount: 10000});
 
     this.registerDataset({
       id: 'real-validation-v1',
@@ -58,10 +56,8 @@ export class GovernanceManager {
         transformations: ['normalization'],
         version: '1.0.0',
         createdAt: new Date().toISOString(),
-        createdBy: 'system',
-      },
-      sampleCount: 500,
-    });
+        createdBy: 'system'},
+      sampleCount: 500});
 
     this.registerModel({
       id: 'vitallynx-confidence-v1',
@@ -69,16 +65,13 @@ export class GovernanceManager {
       syntheticRatio: 0.95,
       validationMetrics: {
         accuracy: 0.87,
-        confidence: 0.72,
-      },
-    });
+        confidence: 0.72}});
   }
 
   registerDataset(dataset: Omit<Dataset, 'createdAt'>): void {
     const fullDataset: Dataset = {
       ...dataset,
-      createdAt: new Date().toISOString(),
-    };
+      createdAt: new Date().toISOString()};
     this.datasets.set(dataset.id, fullDataset);
     
     this.logAudit({
@@ -88,17 +81,14 @@ export class GovernanceManager {
       metadata: {
         dataType: dataset.lineage.dataType,
         purpose: dataset.lineage.purpose,
-        sampleCount: dataset.sampleCount,
-      },
-      complianceTags: this.getComplianceTags(dataset.lineage.purpose),
-    });
+        sampleCount: dataset.sampleCount},
+      complianceTags: this.getComplianceTags(dataset.lineage.purpose)});
   }
 
   registerModel(model: Omit<Model, 'trainedOn'>): void {
     const fullModel: Model = {
       ...model,
-      trainedOn: new Date().toISOString(),
-    };
+      trainedOn: new Date().toISOString()};
     this.models.set(model.id, fullModel);
     
     this.logAudit({
@@ -108,10 +98,8 @@ export class GovernanceManager {
       metadata: {
         version: model.version,
         syntheticRatio: model.syntheticRatio,
-        validationMetrics: model.validationMetrics,
-      },
-      complianceTags: ['fda', 'hipaa'],
-    });
+        validationMetrics: model.validationMetrics},
+      complianceTags: ['fda', 'hipaa']});
   }
 
   logAudit(entry: Omit<AuditLogEntry, 'id' | 'timestamp' | 'userId'>): void {
@@ -119,8 +107,7 @@ export class GovernanceManager {
       id: crypto.randomUUID(),
       timestamp: new Date().toISOString(),
       userId: 'system', // In production, get from auth context
-      ...entry,
-    };
+      ...entry};
     this.auditLog.push(fullEntry);
   }
 
@@ -167,22 +154,18 @@ export class GovernanceManager {
       syntheticDataUsage: {
         totalSamples: totalSynthetic,
         trainingOnly,
-        validationExcluded: totalSynthetic - trainingOnly,
-      },
+        validationExcluded: totalSynthetic - trainingOnly},
       realDataValidation: {
         totalSamples: totalReal,
         confidenceMetrics: {
           mean: meanConfidence,
           std: stdConfidence,
-          p95: p95Confidence,
-        },
-      },
+          p95: p95Confidence}},
       modelVersions: Array.from(this.models.values()).map(m => ({
         modelId: m.id,
         version: m.version,
         trainedOn: m.trainedOn,
-        syntheticRatio: m.syntheticRatio,
-      })),
+        syntheticRatio: m.syntheticRatio})),
       auditTrail: this.auditLog.slice(-100), // Last 100 entries
     };
   }
@@ -205,20 +188,16 @@ export class GovernanceManager {
       metadata: {
         exportType: 'FDA',
         datasetCount: this.datasets.size,
-        modelCount: this.models.size,
-      },
-      complianceTags: ['fda'],
-    });
+        modelCount: this.models.size},
+      complianceTags: ['fda']});
     
     return {
       report,
       dataLineages: Array.from(this.datasets.values()).map(d => d.lineage),
       validationSegregation: {
         syntheticUsedInValidation: false, // Critical: synthetic NEVER in validation
-        realDataValidationOnly: true,
-      },
-      timestamp: new Date().toISOString(),
-    };
+        realDataValidationOnly: true},
+      timestamp: new Date().toISOString()};
   }
 
   exportForIRB(): {
@@ -240,20 +219,16 @@ export class GovernanceManager {
       entityId: `irb-export-${Date.now()}`,
       metadata: {
         exportType: 'IRB',
-        realDatasetCount: realDatasets.length,
-      },
-      complianceTags: ['irb', 'hipaa'],
-    });
+        realDatasetCount: realDatasets.length},
+      complianceTags: ['irb', 'hipaa']});
     
     return {
       report,
       humanSubjectDataUsage: {
         totalRealSamples: report.realDataValidation.totalSamples,
         dataTypes: ['rPPG signals', 'facial video metadata'],
-        deidentified: true,
-      },
-      timestamp: new Date().toISOString(),
-    };
+        deidentified: true},
+      timestamp: new Date().toISOString()};
   }
 
   validateDataSegregation(): {
@@ -288,8 +263,7 @@ export class GovernanceManager {
     
     return {
       isValid: issues.length === 0,
-      issues,
-    };
+      issues};
   }
 
   getAuditLog(filters?: {

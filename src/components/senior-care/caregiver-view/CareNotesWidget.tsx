@@ -85,15 +85,13 @@ export const CareNotesWidget: React.FC<CareNotesWidgetProps> = ({ patientId }) =
       {
         note_text: trimmedNote,
         category,
-        senior_id: patientId,
-      },
+        senior_id: patientId},
       {
         onSuccess: () => {
           setNewNote('');
           setCategory('general');
           setIsAdding(false);
-        },
-      }
+        }}
     );
   };
 

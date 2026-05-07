@@ -50,8 +50,7 @@ export const useProviderAvailability = (providerId?: string) => {
       toast({
         title: 'Error',
         description: 'Failed to load available slots',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }
@@ -79,16 +78,13 @@ export const useProviderAvailability = (providerId?: string) => {
           providerId,
           startDate,
           endDate,
-          ...dailySchedule,
-        },
-      });
+          ...dailySchedule}});
 
       if (error) throw error;
 
       toast({
         title: 'Success',
-        description: 'Availability slots generated successfully',
-      });
+        description: 'Availability slots generated successfully'});
 
       await fetchAvailability(undefined, providerId);
       return true;
@@ -97,8 +93,7 @@ export const useProviderAvailability = (providerId?: string) => {
       toast({
         title: 'Error',
         description: 'Failed to generate availability slots',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return false;
     } finally {
       setLoading(false);
@@ -111,16 +106,14 @@ export const useProviderAvailability = (providerId?: string) => {
         .from('provider_availability_slots')
         .update({
           is_booked: true,
-          current_participants: 1,
-        })
+          current_participants: 1})
         .eq('id', slotId);
 
       if (error) throw error;
 
       toast({
         title: 'Success',
-        description: 'Slot booked successfully',
-      });
+        description: 'Slot booked successfully'});
 
       return true;
     } catch (error) {
@@ -128,8 +121,7 @@ export const useProviderAvailability = (providerId?: string) => {
       toast({
         title: 'Error',
         description: 'Failed to book slot',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return false;
     }
   }, [toast]);
@@ -145,8 +137,7 @@ export const useProviderAvailability = (providerId?: string) => {
 
       toast({
         title: 'Success',
-        description: 'Slot deleted successfully',
-      });
+        description: 'Slot deleted successfully'});
 
       return true;
     } catch (error) {
@@ -154,8 +145,7 @@ export const useProviderAvailability = (providerId?: string) => {
       toast({
         title: 'Error',
         description: 'Failed to delete slot',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return false;
     }
   }, [toast]);
@@ -172,6 +162,5 @@ export const useProviderAvailability = (providerId?: string) => {
     fetchAvailability,
     generateSlots,
     bookSlot,
-    deleteSlot,
-  };
+    deleteSlot};
 };

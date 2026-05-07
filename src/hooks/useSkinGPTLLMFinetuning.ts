@@ -141,8 +141,7 @@ export function useSkinGPTLLMFinetuning() {
         training_config: convertJsonToRecord(session.training_config),
         metrics_history: convertJsonToArray(session.metrics_history),
         model_artifacts: convertJsonToRecord(session.model_artifacts),
-        deployment_config: convertJsonToRecord(session.deployment_config),
-      }));
+        deployment_config: convertJsonToRecord(session.deployment_config)}));
       
       setSessions(convertedData);
     } catch (error) {
@@ -150,8 +149,7 @@ export function useSkinGPTLLMFinetuning() {
       toast({
         title: 'Error',
         description: 'Failed to load SkinGPT LLM interpretation sessions',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 
@@ -176,8 +174,7 @@ export function useSkinGPTLLMFinetuning() {
         severity_assessment: convertJsonToRecord(item.severity_assessment),
         patient_demographics: convertJsonToRecord(item.patient_demographics),
         compliance_tags: convertJsonToArray(item.compliance_tags),
-        metadata: convertJsonToRecord(item.metadata),
-      }));
+        metadata: convertJsonToRecord(item.metadata)}));
       
       setTrainingData(convertedData);
     } catch (error) {
@@ -185,8 +182,7 @@ export function useSkinGPTLLMFinetuning() {
       toast({
         title: 'Error',
         description: 'Failed to load training data',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 
@@ -213,8 +209,7 @@ export function useSkinGPTLLMFinetuning() {
         kin_engagement_data: convertJsonToRecord(result.kin_engagement_data),
         compliance_metadata: convertJsonToRecord(result.compliance_metadata),
         clinician_insights: convertJsonToRecord(result.clinician_insights),
-        explainability_data: convertJsonToRecord(result.explainability_data),
-      }));
+        explainability_data: convertJsonToRecord(result.explainability_data)}));
       
       setInferenceResults(convertedData);
     } catch (error) {
@@ -222,8 +217,7 @@ export function useSkinGPTLLMFinetuning() {
       toast({
         title: 'Error',
         description: 'Failed to load inference results',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 
@@ -235,8 +229,7 @@ export function useSkinGPTLLMFinetuning() {
         .from('skingpt_llm_finetuning_sessions')
         .insert({
           ...session,
-          user_id: user.id,
-        })
+          user_id: user.id})
         .select()
         .single();
 
@@ -248,14 +241,12 @@ export function useSkinGPTLLMFinetuning() {
         training_config: convertJsonToRecord(data.training_config),
         metrics_history: convertJsonToArray(data.metrics_history),
         model_artifacts: convertJsonToRecord(data.model_artifacts),
-        deployment_config: convertJsonToRecord(data.deployment_config),
-      };
+        deployment_config: convertJsonToRecord(data.deployment_config)};
 
       setSessions(prev => [convertedSession, ...prev]);
       toast({
         title: 'Success',
-        description: 'SkinGPT LLM interpretation session created successfully',
-      });
+        description: 'SkinGPT LLM interpretation session created successfully'});
 
       return convertedSession;
     } catch (error) {
@@ -263,8 +254,7 @@ export function useSkinGPTLLMFinetuning() {
       toast({
         title: 'Error',
         description: 'Failed to create SkinGPT LLM interpretation session',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return null;
     }
   };
@@ -288,8 +278,7 @@ export function useSkinGPTLLMFinetuning() {
         training_config: convertJsonToRecord(data.training_config),
         metrics_history: convertJsonToArray(data.metrics_history),
         model_artifacts: convertJsonToRecord(data.model_artifacts),
-        deployment_config: convertJsonToRecord(data.deployment_config),
-      };
+        deployment_config: convertJsonToRecord(data.deployment_config)};
 
       setSessions(prev => prev.map(s => s.id === sessionId ? convertedSession : s));
       return convertedSession;
@@ -315,8 +304,7 @@ export function useSkinGPTLLMFinetuning() {
 
       toast({
         title: 'Success',
-        description: 'SkinGPT LLM interpretation started successfully',
-      });
+        description: 'SkinGPT LLM interpretation started successfully'});
 
       return data;
     } catch (error) {
@@ -324,8 +312,7 @@ export function useSkinGPTLLMFinetuning() {
       toast({
         title: 'Error',
         description: 'Failed to start SkinGPT LLM interpretation',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return null;
     }
   };
@@ -349,8 +336,7 @@ export function useSkinGPTLLMFinetuning() {
 
       toast({
         title: 'Success',
-        description: 'SkinGPT inference completed successfully',
-      });
+        description: 'SkinGPT inference completed successfully'});
 
       return data;
     } catch (error) {
@@ -358,8 +344,7 @@ export function useSkinGPTLLMFinetuning() {
       toast({
         title: 'Error',
         description: 'Failed to run SkinGPT inference',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return null;
     }
   };
@@ -386,6 +371,5 @@ export function useSkinGPTLLMFinetuning() {
     runSkinGPTInference,
     fetchTrainingData,
     refreshSessions: fetchSessions,
-    refreshInferenceResults: fetchInferenceResults,
-  };
+    refreshInferenceResults: fetchInferenceResults};
 }

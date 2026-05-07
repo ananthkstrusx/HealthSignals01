@@ -50,8 +50,7 @@ export class PersistentBiometricStorage {
         encrypted: encryptedPassword,
         deviceId,
         timestamp: Date.now(),
-        rpId: rpId || window.location.hostname,
-      };
+        rpId: rpId || window.location.hostname};
       
       await store.put({
         id: 'biometric_credentials',
@@ -101,8 +100,7 @@ export class PersistentBiometricStorage {
           encrypted: result.encrypted,
           deviceId: result.deviceId,
           timestamp: result.timestamp,
-          rpId: result.rpId,
-        };
+          rpId: result.rpId};
       }
       
       // Fallback to localStorage
@@ -115,8 +113,7 @@ export class PersistentBiometricStorage {
           encrypted: parsed.encrypted,
           deviceId: localStorage.getItem('biometric_device_id') || '',
           timestamp: Date.now(),
-          rpId: localStorage.getItem('biometric_rpid') || undefined,
-        };
+          rpId: localStorage.getItem('biometric_rpid') || undefined};
       }
       
       return null;
@@ -133,8 +130,7 @@ export class PersistentBiometricStorage {
             encrypted: parsed.encrypted,
             deviceId: localStorage.getItem('biometric_device_id') || '',
             timestamp: Date.now(),
-            rpId: localStorage.getItem('biometric_rpid') || undefined,
-          };
+            rpId: localStorage.getItem('biometric_rpid') || undefined};
         }
       } catch (fallbackError) {
         console.error('[PersistentStorage] Fallback also failed:', fallbackError);
@@ -177,8 +173,7 @@ export class PersistentBiometricStorage {
       hasDeviceId: false,
       hasDeviceSalt: false,
       isComplete: false,
-      errors: [],
-    };
+      errors: []};
     
     try {
       // Check IndexedDB

@@ -37,8 +37,7 @@ const MLImagingTrainingTab: React.FC = () => {
             setIsGenerating(false);
             toast({
               title: "Synthetic Imaging Data Generated",
-              description: `Generated ${datasetSize} ${selectedImageType} images for ${selectedCondition} condition`,
-            });
+              description: `Generated ${datasetSize} ${selectedImageType} images for ${selectedCondition} condition`});
             return 100;
           }
           return prev + 2;
@@ -51,8 +50,7 @@ const MLImagingTrainingTab: React.FC = () => {
       toast({
         variant: "destructive",
         title: "Generation Failed",
-        description: "Failed to generate synthetic imaging data",
-      });
+        description: "Failed to generate synthetic imaging data"});
     }
   };
 
@@ -69,8 +67,7 @@ const MLImagingTrainingTab: React.FC = () => {
             setIsTraining(false);
             toast({
               title: "Training Complete",
-              description: "Imaging ML model fine-tuning completed successfully",
-            });
+              description: "Imaging ML model fine-tuning completed successfully"});
             return 100;
           }
           return prev + 1;
@@ -83,8 +80,7 @@ const MLImagingTrainingTab: React.FC = () => {
       toast({
         variant: "destructive",
         title: "Training Failed",
-        description: "Failed to fine-tune imaging ML model",
-      });
+        description: "Failed to fine-tune imaging ML model"});
     }
   };
 

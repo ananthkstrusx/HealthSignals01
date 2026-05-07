@@ -40,8 +40,7 @@ export const APPROVED_TERMS = {
   recalibrating: 'refreshing baseline',
   recalibrate: 'refresh baseline',
   baseline: 'baseline',
-  normal: 'your normal',
-};
+  normal: 'your normal'};
 
 // ═══════════════════════════════════════════════════════════════════════════
 // TYPES
@@ -155,8 +154,7 @@ export class OnboardingUXController {
       progressPercent,
       statusMessage,
       showProgress,
-      isComplete,
-    };
+      isComplete};
   }
   
   /**
@@ -170,8 +168,7 @@ export class OnboardingUXController {
       instructions: 'Please sit comfortably in a well-lit area. We\'ll take a few readings to understand your normal.',
       progressStatus: 'Getting your normal readings...',
       completion: `Your ${paramName} baseline is ready!`,
-      retry: 'Please ensure you\'re in a resting state and try again.',
-    };
+      retry: 'Please ensure you\'re in a resting state and try again.'};
   }
   
   /**
@@ -185,8 +182,7 @@ export class OnboardingUXController {
       respiratory_rate: 'breathing',
       hrv: 'heart rhythm',
       glucose: 'glucose',
-      hemoglobin: 'hemoglobin',
-    };
+      hemoglobin: 'hemoglobin'};
     
     return parameterNames[parameter.toLowerCase()] || parameter.replace(/_/g, ' ');
   }
@@ -221,8 +217,7 @@ export class OnboardingUXController {
     if (this.containsForbiddenTerms(text)) {
       secureLog.error('⚠️ Forbidden term in user-facing text', {
         context,
-        text: text.substring(0, 100),
-      });
+        text: text.substring(0, 100)});
       
       // In development, log warning; in production this could throw
       console.warn(`[OnboardingUXController] Forbidden term found in "${context}": "${text}"`);

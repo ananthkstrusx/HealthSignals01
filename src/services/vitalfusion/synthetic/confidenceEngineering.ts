@@ -9,8 +9,7 @@ const DEFAULT_CONFIG: ConfidenceEngineConfig = {
   signalQualityWeight: 0.3,
   stabilityWeight: 0.25,
   uncertaintyWeight: 0.25,
-  populationFitWeight: 0.2,
-};
+  populationFitWeight: 0.2};
 
 // Target: 90% confidence with proper calibration
 const CONFIDENCE_TARGETS = {
@@ -82,8 +81,7 @@ export class ConfidenceEngineer {
       stabilityScore,
       epistemicUncertainty,
       aleatoricUncertainty,
-      populationFit,
-    });
+      populationFit});
     
     return {
       finalConfidence,
@@ -92,12 +90,10 @@ export class ConfidenceEngineer {
         stability: stabilityScore,
         epistemicUncertainty,
         aleatoricUncertainty,
-        populationFit,
-      },
+        populationFit},
       sqi,
       confidenceLevel: this.getConfidenceLevel(finalConfidence),
-      breakdown,
-    };
+      breakdown};
   }
 
   private calculateSQI(quality: {
@@ -182,8 +178,7 @@ export class ConfidenceEngineer {
       3: 0.88,
       4: 0.82,
       5: 0.75,
-      6: 0.70,
-    };
+      6: 0.70};
     return coverage[fitzpatrickType] || 0.8;
   }
 
@@ -193,8 +188,7 @@ export class ConfidenceEngineer {
       '31-45': 0.92,
       '46-60': 0.88,
       '61-75': 0.82,
-      '75+': 0.75,
-    };
+      '75+': 0.75};
     return fits[ageGroup] || 0.8;
   }
 
@@ -222,8 +216,7 @@ export class ConfidenceEngineer {
         ? 'Excellent signal quality with minimal noise'
         : components.sqi > 0.6
         ? 'Acceptable signal quality, some noise present'
-        : 'Signal quality may affect accuracy',
-    });
+        : 'Signal quality may affect accuracy'});
     
     breakdown.push({
       factor: 'Temporal Stability',
@@ -231,8 +224,7 @@ export class ConfidenceEngineer {
       weight: this.config.stabilityWeight,
       explanation: components.stabilityScore > 0.8
         ? 'Highly stable measurements over time'
-        : 'Some variation in measurements detected',
-    });
+        : 'Some variation in measurements detected'});
     
     breakdown.push({
       factor: 'Model Certainty',
@@ -240,8 +232,7 @@ export class ConfidenceEngineer {
       weight: this.config.uncertaintyWeight / 2,
       explanation: components.epistemicUncertainty < 0.2
         ? 'Model predictions are consistent'
-        : 'Some model uncertainty present',
-    });
+        : 'Some model uncertainty present'});
     
     breakdown.push({
       factor: 'Data Quality',
@@ -249,8 +240,7 @@ export class ConfidenceEngineer {
       weight: this.config.uncertaintyWeight / 2,
       explanation: components.aleatoricUncertainty < 0.2
         ? 'Data quality supports reliable estimation'
-        : 'Data quality introduces some uncertainty',
-    });
+        : 'Data quality introduces some uncertainty'});
     
     breakdown.push({
       factor: 'Population Fit',
@@ -258,8 +248,7 @@ export class ConfidenceEngineer {
       weight: this.config.populationFitWeight,
       explanation: components.populationFit > 0.8
         ? 'Well-represented demographic in training data'
-        : 'Limited representation may affect accuracy',
-    });
+        : 'Limited representation may affect accuracy'});
     
     return breakdown;
   }
@@ -294,8 +283,7 @@ export class ConfidenceEngineer {
         reliabilityDiagram.push({
           bin: i,
           avgPredicted,
-          avgActual,
-        });
+          avgActual});
         
         ece += Math.abs(avgPredicted - avgActual) * (binIndices.length / predictions.length);
       }

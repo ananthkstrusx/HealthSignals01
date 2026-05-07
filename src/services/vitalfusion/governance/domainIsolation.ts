@@ -50,32 +50,28 @@ export const CROSS_DOMAIN_CONFIDENCE_THRESHOLDS: Record<DomainType, Record<Domai
     electrolytes: 0.85,
     renal: 0.85,
     neuro: 0.8,
-    circadian: 0.75,
-  },
+    circadian: 0.75},
   metabolic: {
     vitals: 0.8,
     metabolic: 0.7,
     electrolytes: 0.85,
     renal: 0.85,
     neuro: 0.8,
-    circadian: 0.75,
-  },
+    circadian: 0.75},
   electrolytes: {
     vitals: 0.8,
     metabolic: 0.85,
     electrolytes: 0.7,
     renal: 0.8,
     neuro: 0.8,
-    circadian: 0.75,
-  },
+    circadian: 0.75},
   renal: {
     vitals: 0.8,
     metabolic: 0.85,
     electrolytes: 0.85,
     renal: 0.7,
     neuro: 0.8,
-    circadian: 0.75,
-  },
+    circadian: 0.75},
   neuro: {
     vitals: 0.8,       // Neuro heavily depends on vitals
     metabolic: 0.8,
@@ -90,9 +86,7 @@ export const CROSS_DOMAIN_CONFIDENCE_THRESHOLDS: Record<DomainType, Record<Domai
     electrolytes: 0.75,
     renal: 0.75,
     neuro: 0.8,
-    circadian: 0.7,
-  },
-};
+    circadian: 0.7}};
 
 // ============================================================================
 // DOMAIN DEPENDENCY MAP
@@ -108,43 +102,31 @@ export const DOMAIN_DEPENDENCIES: Record<DomainType, {
 }> = {
   vitals: {
     canConsumeFrom: [],  // Vitals is foundational, no upstream dependencies
-    requiredParameters: {},
-  },
+    requiredParameters: {}},
   metabolic: {
     canConsumeFrom: ['vitals'],
     requiredParameters: {
-      vitals: ['hr', 'hrv_rmssd'],
-    },
-  },
+      vitals: ['hr', 'hrv_rmssd']}},
   electrolytes: {
     canConsumeFrom: ['vitals', 'metabolic'],
     requiredParameters: {
       vitals: ['hr'],
-      metabolic: ['glucose'],
-    },
-  },
+      metabolic: ['glucose']}},
   renal: {
     canConsumeFrom: ['vitals', 'metabolic', 'electrolytes'],
     requiredParameters: {
       vitals: ['hr', 'sbp', 'dbp'],
       metabolic: ['glucose'],
-      electrolytes: ['sodium', 'potassium'],
-    },
-  },
+      electrolytes: ['sodium', 'potassium']}},
   neuro: {
     canConsumeFrom: ['vitals', 'circadian'],
     requiredParameters: {
       vitals: ['hr', 'hrv_rmssd'],
-      circadian: ['stability_index'],
-    },
-  },
+      circadian: ['stability_index']}},
   circadian: {
     canConsumeFrom: ['vitals'],
     requiredParameters: {
-      vitals: ['hr'],
-    },
-  },
-};
+      vitals: ['hr']}}};
 
 // ============================================================================
 // ISOLATION GUARD FUNCTIONS
@@ -171,8 +153,7 @@ export function canConsumeDomainOutput(
     return {
       allowed: false,
       reason: `${consumerDomain} cannot consume from ${producerDomain} (not in allowed sources)`,
-      consumedValue: null,
-    };
+      consumedValue: null};
   }
 
   // Rule 1: source_type must be 'measured'
@@ -180,8 +161,7 @@ export function canConsumeDomainOutput(
     return {
       allowed: false,
       reason: `Cannot consume ${producerOutput.source_type} data (only 'measured' allowed)`,
-      consumedValue: null,
-    };
+      consumedValue: null};
   }
 
   // Rule 2: SQI must be valid
@@ -189,8 +169,7 @@ export function canConsumeDomainOutput(
     return {
       allowed: false,
       reason: `SQI invalid for ${producerDomain}.${producerOutput.parameter}`,
-      consumedValue: null,
-    };
+      consumedValue: null};
   }
 
   // Rule 3: confidence_score >= threshold
@@ -201,16 +180,14 @@ export function canConsumeDomainOutput(
     return {
       allowed: false,
       reason: `Confidence ${producerOutput.confidence_score.toFixed(2)} < threshold ${threshold} for ${producerDomain}.${producerOutput.parameter}`,
-      consumedValue: null,
-    };
+      consumedValue: null};
   }
 
   // All checks passed
   return {
     allowed: true,
     reason: 'All isolation requirements met',
-    consumedValue: producerOutput.value,
-  };
+    consumedValue: producerOutput.value};
 }
 
 /**
@@ -266,8 +243,7 @@ export function validateRequiredUpstreamInputs(
 
   return {
     hasAllRequired: missingParameters.length === 0,
-    missingParameters,
-  };
+    missingParameters};
 }
 
 /**
@@ -285,8 +261,7 @@ export function createDomainOutput<T>(
     value: output.value,
     source_type: output.source_type,
     confidence_score: output.confidence_score,
-    sqiValid,
-  };
+    sqiValid};
 }
 
 /**

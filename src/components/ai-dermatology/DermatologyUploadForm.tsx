@@ -19,8 +19,7 @@ const formSchema = z.object({
   patientGender: z.string().optional(),
   fitzpatrickType: z.string().optional(),
   symptoms: z.string().optional(),
-  knownAllergies: z.string().optional(),
-});
+  knownAllergies: z.string().optional()});
 
 type FormValues = z.infer<typeof formSchema>;
 
@@ -53,9 +52,7 @@ export function DermatologyUploadForm({
       patientGender: "",
       fitzpatrickType: "",
       symptoms: "",
-      knownAllergies: "",
-    },
-  });
+      knownAllergies: ""}});
   
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -88,8 +85,7 @@ export function DermatologyUploadForm({
             patientGender: data.patientGender,
             fitzpatrickType: data.fitzpatrickType,
             symptoms: data.symptoms,
-            knownAllergies: data.knownAllergies,
-          },
+            knownAllergies: data.knownAllergies},
           storageUrl // Pass storage URL for database record
         );
         if (analysis && onAnalysisComplete) {
@@ -111,8 +107,7 @@ export function DermatologyUploadForm({
       patientGender: "",
       fitzpatrickType: "",
       symptoms: "",
-      knownAllergies: "",
-    });
+      knownAllergies: ""});
   };
   
   const isLoading = uploading || analyzing;

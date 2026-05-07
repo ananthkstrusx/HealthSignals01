@@ -22,8 +22,7 @@ export const ConsentInitializer: React.FC<ConsentInitializerProps> = ({
   applicationPages,
   getRoleDefault,
   onInitializeConsent,
-  userId,
-}) => {
+  userId}) => {
   const [selectedTeamMember, setSelectedTeamMember] = useState<string>('');
 
   const handleInitialize = () => {

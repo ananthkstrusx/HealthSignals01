@@ -50,14 +50,12 @@ class CalibratedConfigLoaderService {
       learningRateCal: Number(data.learning_rate_cal),
       syntheticAnchorLambda: Number(data.synthetic_anchor_lambda),
       systemDampening: data.system_dampening as unknown as Record<string, number>,
-      reconciliationEnabled: data.reconciliation_enabled ?? true,
-    };
+      reconciliationEnabled: data.reconciliation_enabled ?? true};
 
     this.cache = {
       config,
       loadedAt: new Date(),
-      expiresAt: new Date(Date.now() + CACHE_TTL_MS),
-    };
+      expiresAt: new Date(Date.now() + CACHE_TTL_MS)};
 
     console.log('✅ CalibratedConfigLoader: Loaded config', config.configVersion);
     return config;

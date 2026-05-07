@@ -49,8 +49,7 @@ export const QuickOrganizationSetup: React.FC = () => {
       if (existingOrg) {
         toast({
           title: 'Organization Already Exists',
-          description: `${orgName} is already set up.`,
-        });
+          description: `${orgName} is already set up.`});
         setIsCreated(true);
         return;
       }
@@ -72,8 +71,7 @@ export const QuickOrganizationSetup: React.FC = () => {
       
       toast({
         title: 'Organization Created',
-        description: `Successfully created ${orgName} with access code ${accessCode}`,
-      });
+        description: `Successfully created ${orgName} with access code ${accessCode}`});
       
       setIsCreated(true);
       

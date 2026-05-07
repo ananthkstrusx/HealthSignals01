@@ -8,7 +8,6 @@ export const formSchema = z.object({
   message: z.string().min(1, "Message is required").max(1000, "Message too long"),
   action_required: z.string().optional(),
   action_complexity: z.enum(['low', 'medium', 'high']).default('medium'),
-  timing_preference: z.enum(['optimal', 'immediate', 'delayed']).default('optimal'),
-});
+  timing_preference: z.enum(['optimal', 'immediate', 'delayed']).default('optimal')});
 
 export type FormValues = z.infer<typeof formSchema>;

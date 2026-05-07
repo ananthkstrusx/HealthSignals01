@@ -199,8 +199,7 @@ export const useConsentRequests = (userId?: string) => {
             grantee_role: 'physician',
             consent_date: new Date().toISOString(),
             revoked_date: null,
-            expires_at: data.expires_at || null,
-          })
+            expires_at: data.expires_at || null})
           .select()
           .single();
 

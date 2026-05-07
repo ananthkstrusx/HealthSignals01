@@ -60,8 +60,7 @@ export const useWearables = () => {
       toast({
         title: 'Error fetching devices',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }
@@ -78,8 +77,7 @@ export const useWearables = () => {
         autoSync: true,
         syncFrequency: 'daily',
         dataTypesToSync: ['activity', 'heartrate', 'sleep'],
-        notifications: true,
-      };
+        notifications: true};
       
       const { data, error } = await supabase
         .from('user_wearable_connections')
@@ -88,8 +86,7 @@ export const useWearables = () => {
           platform,
           is_connected: true,
           settings: { ...defaultSettings, ...settings },
-          last_sync_at: new Date().toISOString(),
-        }, {
+          last_sync_at: new Date().toISOString()}, {
           onConflict: 'user_id, platform'
         });
       
@@ -97,8 +94,7 @@ export const useWearables = () => {
       
       toast({
         title: 'Connection successful',
-        description: `Successfully connected to ${platform}`,
-      });
+        description: `Successfully connected to ${platform}`});
       
       await fetchUserConnections();
       return true;
@@ -106,8 +102,7 @@ export const useWearables = () => {
       toast({
         title: 'Connection failed',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return false;
     }
   };
@@ -120,8 +115,7 @@ export const useWearables = () => {
       const { error } = await supabase
         .from('user_wearable_connections')
         .update({
-          is_connected: false,
-        })
+          is_connected: false})
         .eq('user_id', user.id)
         .eq('platform', platform);
       
@@ -129,8 +123,7 @@ export const useWearables = () => {
       
       toast({
         title: 'Disconnected',
-        description: `Successfully disconnected from ${platform}`,
-      });
+        description: `Successfully disconnected from ${platform}`});
       
       await fetchUserConnections();
       return true;
@@ -138,8 +131,7 @@ export const useWearables = () => {
       toast({
         title: 'Disconnection failed',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return false;
     }
   };
@@ -161,8 +153,7 @@ export const useWearables = () => {
         defaultUnit: 'metric',
         autoConnect: true,
         notifications: true,
-        customFields: {},
-      };
+        customFields: {}};
       
       const { data, error } = await supabase
         .from('user_measurement_devices')
@@ -174,15 +165,13 @@ export const useWearables = () => {
           model: deviceInfo.model,
           is_active: true,
           last_connected_at: new Date().toISOString(),
-          settings: { ...defaultSettings, ...deviceInfo.settings },
-        });
+          settings: { ...defaultSettings, ...deviceInfo.settings }});
       
       if (error) throw error;
       
       toast({
         title: 'Device added',
-        description: `${deviceName} has been added to your devices`,
-      });
+        description: `${deviceName} has been added to your devices`});
       
       await fetchUserConnections();
       return true;
@@ -190,8 +179,7 @@ export const useWearables = () => {
       toast({
         title: 'Failed to add device',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return false;
     }
   };
@@ -214,8 +202,7 @@ export const useWearables = () => {
       
       toast({
         title: 'Device updated',
-        description: 'Device settings have been updated',
-      });
+        description: 'Device settings have been updated'});
       
       await fetchUserConnections();
       return true;
@@ -223,8 +210,7 @@ export const useWearables = () => {
       toast({
         title: 'Update failed',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return false;
     }
   };
@@ -244,8 +230,7 @@ export const useWearables = () => {
       
       toast({
         title: 'Device removed',
-        description: 'Device has been removed from your account',
-      });
+        description: 'Device has been removed from your account'});
       
       await fetchUserConnections();
       return true;
@@ -253,8 +238,7 @@ export const useWearables = () => {
       toast({
         title: 'Remove failed',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return false;
     }
   };
@@ -293,8 +277,7 @@ export const useWearables = () => {
           records_count: recordsCount,
           status: 'completed',
           started_at: new Date().toISOString(),
-          completed_at: new Date().toISOString(),
-        });
+          completed_at: new Date().toISOString()});
       
       if (error) throw error;
       
@@ -302,36 +285,31 @@ export const useWearables = () => {
       await supabase
         .from('user_wearable_connections')
         .update({
-          last_sync_at: new Date().toISOString(),
-        })
+          last_sync_at: new Date().toISOString()})
         .eq('user_id', user.id)
         .eq('platform', platform);
       
       toast({
         title: 'Sync complete',
-        description: `Successfully synced ${recordsCount} records from ${platform}`,
-      });
+        description: `Successfully synced ${recordsCount} records from ${platform}`});
       
       await fetchUserConnections();
       
       return {
         success: true,
         recordsCount,
-        dataTypes: syncedDataTypes,
-      };
+        dataTypes: syncedDataTypes};
     } catch (error: any) {
       toast({
         title: 'Sync failed',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       
       return {
         success: false,
         recordsCount: 0,
         dataTypes: [],
-        errorMessage: error.message,
-      };
+        errorMessage: error.message};
     } finally {
       setSyncing(false);
     }
@@ -355,8 +333,7 @@ export const useWearables = () => {
       const { error } = await supabase
         .from('user_wearable_connections')
         .update({
-          settings: updatedSettings,
-        })
+          settings: updatedSettings})
         .eq('user_id', user.id)
         .eq('platform', platform);
       
@@ -364,8 +341,7 @@ export const useWearables = () => {
       
       toast({
         title: 'Settings updated',
-        description: `Successfully updated settings for ${platform}`,
-      });
+        description: `Successfully updated settings for ${platform}`});
       
       await fetchUserConnections();
       return true;
@@ -373,8 +349,7 @@ export const useWearables = () => {
       toast({
         title: 'Update failed',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return false;
     }
   };

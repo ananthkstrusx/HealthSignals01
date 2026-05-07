@@ -143,8 +143,7 @@ export class SyntheticCognitiveDataService {
               reaction_time_ms: Math.floor(Math.random() * 1000) + 200, // 200-1200ms
               task_switching_efficiency: Math.random() * 100,
               working_memory_capacity: Math.floor(Math.random() * 9) + 1, // 1-9 items
-              inhibitory_control_score: Math.random() * 100,
-            },
+              inhibitory_control_score: Math.random() * 100},
             physiological_features: {
               heart_rate_variability: Math.random() * 100,
               skin_conductance: Math.random() * 50,
@@ -157,33 +156,28 @@ export class SyntheticCognitiveDataService {
               executive_function_score: Math.random() * 100,
               processing_speed_index: Math.random() * 100,
               verbal_fluency_score: Math.random() * 100,
-              visuospatial_processing: Math.random() * 100,
-            },
+              visuospatial_processing: Math.random() * 100},
             emotion_signals: {
               facial_emotion_recognition: ['happy', 'sad', 'angry', 'fear', 'surprise', 'disgust', 'neutral'],
               vocal_emotion_markers: Array.from({length: 5}, () => Math.random() * 100),
               micro_expression_frequency: Math.random() * 10,
-              emotional_regulation_score: Math.random() * 100,
-            },
+              emotional_regulation_score: Math.random() * 100},
             attention_metrics: {
               sustained_attention_score: Math.random() * 100,
               selective_attention_efficiency: Math.random() * 100,
               divided_attention_capacity: Math.random() * 100,
-              attention_deficit_indicators: Array.from({length: 3}, () => Math.random() * 100),
-            },
+              attention_deficit_indicators: Array.from({length: 3}, () => Math.random() * 100)},
             memory_metrics: {
               short_term_memory_score: Math.random() * 100,
               long_term_memory_retention: Math.random() * 100,
               working_memory_efficiency: Math.random() * 100,
               episodic_memory_performance: Math.random() * 100,
-              semantic_memory_access: Math.random() * 100,
-            },
+              semantic_memory_access: Math.random() * 100},
             fairness_metadata: {
               bias_mitigation_applied: true,
               ethnic_representation_score: Math.random() * 0.2 + 0.8, // 0.8-1.0
               age_normalization_factor: Math.random() * 0.2 + 0.8,
-              fitzpatrick_adjustment: Math.random() * 0.2 + 0.8,
-            },
+              fitzpatrick_adjustment: Math.random() * 0.2 + 0.8},
             generation_metadata: {
               generation_method: 'Multimodal_Cognitive_GAN_v2.1',
               quality_score: Math.random() * 0.2 + 0.8, // 0.8-1.0

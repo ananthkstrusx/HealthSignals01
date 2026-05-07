@@ -102,8 +102,7 @@ export const useRolePermissions = () => {
       toast({
         title: 'Error',
         description: 'Failed to load permission settings. Using defaults.',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       // Use defaults as fallback
       setPermissions(defaultPermissions);
       setRolePermissions(getDefaultRolePermissionMappings());
@@ -183,8 +182,7 @@ export const useRolePermissions = () => {
       
       toast({
         title: 'Success',
-        description: 'Role permissions saved successfully',
-      });
+        description: 'Role permissions saved successfully'});
       
       console.log('Permissions saved successfully');
     } catch (error: any) {
@@ -192,8 +190,7 @@ export const useRolePermissions = () => {
       toast({
         title: 'Error',
         description: `Failed to save permissions: ${error.message || 'Unknown error'}`,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setSaving(false);
     }

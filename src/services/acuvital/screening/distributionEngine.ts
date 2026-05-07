@@ -60,6 +60,5 @@ export function blendDistributions(
     p75: ws * synthetic.p75 + wr * real.p75,
     p95: ws * synthetic.p95 + wr * real.p95,
     mean: ws * synthetic.mean + wr * real.mean,
-    std: ws * synthetic.std + wr * real.std,
-  };
+    std: ws * synthetic.std + wr * real.std};
 }

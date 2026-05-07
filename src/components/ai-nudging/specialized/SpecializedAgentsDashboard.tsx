@@ -59,8 +59,7 @@ const SpecializedAgentsDashboard: React.FC = () => {
       toast({
         title: "Error",
         description: "Failed to load specialized agents",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     } finally {
       setLoading(false);
     }
@@ -71,8 +70,7 @@ const SpecializedAgentsDashboard: React.FC = () => {
       toast({
         title: "Authentication Required",
         description: "Please log in to create a medication reminder",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return;
     }
 
@@ -107,8 +105,7 @@ const SpecializedAgentsDashboard: React.FC = () => {
         toast({
           title: "Medication Reminder Created",
           description: "Test medication reminder nudge has been sent",
-          duration: 5000,
-        });
+          duration: 5000});
         
         setTimeout(() => {
           simulatePatientResponse(result.id);
@@ -121,8 +118,7 @@ const SpecializedAgentsDashboard: React.FC = () => {
       toast({
         title: "Error",
         description: error instanceof Error ? error.message : "Failed to create medication reminder",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     } finally {
       setCreatingMedReminder(false);
     }
@@ -151,8 +147,7 @@ const SpecializedAgentsDashboard: React.FC = () => {
         toast({
           title: "Patient Response Recorded",
           description: "✅ Patient marked medication as taken.",
-          duration: 4000,
-        });
+          duration: 4000});
       }
     } catch (error) {
       console.error('Error recording patient response:', error);
@@ -171,16 +166,14 @@ const SpecializedAgentsDashboard: React.FC = () => {
       if (nudge) {
         toast({
           title: "Test Nudge Created",
-          description: `${agent.name} nudge created successfully`,
-        });
+          description: `${agent.name} nudge created successfully`});
       }
     } catch (error) {
       console.error('Error creating test nudge:', error);
       toast({
         title: "Test Failed",
         description: error instanceof Error ? error.message : "Failed to create test nudge",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     } finally {
       setTestingAgent(null);
     }
@@ -201,8 +194,7 @@ const SpecializedAgentsDashboard: React.FC = () => {
   const toggleAgent = async (agentId: string, enabled: boolean) => {
     toast({
       title: enabled ? "Agent Activated" : "Agent Deactivated",
-      description: `Agent has been ${enabled ? 'activated' : 'deactivated'}`,
-    });
+      description: `Agent has been ${enabled ? 'activated' : 'deactivated'}`});
   };
 
   if (loading) {

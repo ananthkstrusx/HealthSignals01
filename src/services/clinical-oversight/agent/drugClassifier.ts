@@ -252,8 +252,7 @@ const BRAND_TO_GENERIC: Record<string, string> = {
   'norpramin': 'desipramine',
   'anafranil': 'clomipramine',
   'sinequan': 'doxepin',
-  'surmontil': 'trimipramine',
-};
+  'surmontil': 'trimipramine'};
 
 // ─── Drug Class Generic Name Dictionaries ─────────────────────────────────────
 
@@ -331,8 +330,7 @@ const DRUG_CLASS_MAP: Record<DrugClass, string[]> = {
   alpha_blocker: [
     'doxazosin', 'terazosin', 'prazosin', 'tamsulosin', 'alfuzosin',
     'silodosin', 'phenoxybenzamine', 'phentolamine',
-  ],
-};
+  ]};
 
 // ─── Class Metadata ────────────────────────────────────────────────────────────
 
@@ -352,8 +350,7 @@ const CLASS_LABELS: Record<DrugClass, string> = {
   corticosteroid: 'Corticosteroid',
   antidepressant_ssri: 'Antidepressant (SSRI/SNRI)',
   antidepressant_tca: 'Antidepressant (TCA)',
-  alpha_blocker: 'Alpha Blocker',
-};
+  alpha_blocker: 'Alpha Blocker'};
 
 /** Classes that directly affect HR, BP, SpO2, or RR */
 const CARDIOVASCULARLY_RELEVANT = new Set<DrugClass>([
@@ -399,8 +396,7 @@ export function classifyMedication(med: MedicationRecord): ClassifiedMedication 
     classLabel: matchedClass ? CLASS_LABELS[matchedClass] : 'Unclassified',
     cardiovascularlyRelevant: matchedClass
       ? CARDIOVASCULARLY_RELEVANT.has(matchedClass)
-      : false,
-  };
+      : false};
 }
 
 /** Classify an array of medications. */

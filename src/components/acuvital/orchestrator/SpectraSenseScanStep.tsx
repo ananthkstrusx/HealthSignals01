@@ -27,8 +27,7 @@ export function SpectraSenseScanStep({
   interactionMode,
   voiceState,
   onConfirm,
-  onBack,
-}: SpectraSenseScanStepProps) {
+  onBack}: SpectraSenseScanStepProps) {
   const [scanMode, setScanMode] = useState<ScanMode>('uncalibrated');
 
   // In voice mode, send coaching instruction to Realtime agent on mount

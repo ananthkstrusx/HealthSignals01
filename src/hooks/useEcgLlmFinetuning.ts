@@ -76,8 +76,7 @@ export function useEcgLlmFinetuning() {
         training_config: (session.training_config as any) || {},
         metrics_history: (session.metrics_history as any[]) || [],
         model_artifacts: (session.model_artifacts as any) || {},
-        deployment_config: (session.deployment_config as any) || {},
-      }));
+        deployment_config: (session.deployment_config as any) || {}}));
       
       setSessions(transformedSessions);
     } catch (error) {
@@ -85,8 +84,7 @@ export function useEcgLlmFinetuning() {
       toast({
         title: 'Error',
         description: 'Failed to load LLM interpretation sessions',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 
@@ -106,8 +104,7 @@ export function useEcgLlmFinetuning() {
       const transformedData: EcgLlmTrainingData[] = (data || []).map(item => ({
         ...item,
         ecg_data: (item.ecg_data as any) || {},
-        metadata: (item.metadata as any) || {},
-      }));
+        metadata: (item.metadata as any) || {}}));
       
       setTrainingData(transformedData);
     } catch (error) {
@@ -115,8 +112,7 @@ export function useEcgLlmFinetuning() {
       toast({
         title: 'Error',
         description: 'Failed to load training data',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 
@@ -128,8 +124,7 @@ export function useEcgLlmFinetuning() {
         .from('ecg_llm_finetuning_sessions')
         .insert({
           ...session,
-          user_id: user.id,
-        })
+          user_id: user.id})
         .select()
         .single();
 
@@ -141,14 +136,12 @@ export function useEcgLlmFinetuning() {
         training_config: (data.training_config as any) || {},
         metrics_history: (data.metrics_history as any[]) || [],
         model_artifacts: (data.model_artifacts as any) || {},
-        deployment_config: (data.deployment_config as any) || {},
-      };
+        deployment_config: (data.deployment_config as any) || {}};
 
       setSessions(prev => [transformedSession, ...prev]);
       toast({
         title: 'Success',
-        description: 'LLM interpretation session created successfully',
-      });
+        description: 'LLM interpretation session created successfully'});
 
       return transformedSession;
     } catch (error) {
@@ -156,8 +149,7 @@ export function useEcgLlmFinetuning() {
       toast({
         title: 'Error',
         description: 'Failed to create LLM interpretation session',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return null;
     }
   };
@@ -181,8 +173,7 @@ export function useEcgLlmFinetuning() {
         training_config: (data.training_config as any) || {},
         metrics_history: (data.metrics_history as any[]) || [],
         model_artifacts: (data.model_artifacts as any) || {},
-        deployment_config: (data.deployment_config as any) || {},
-      };
+        deployment_config: (data.deployment_config as any) || {}};
 
       setSessions(prev => prev.map(s => s.id === sessionId ? transformedSession : s));
       return transformedSession;
@@ -208,8 +199,7 @@ export function useEcgLlmFinetuning() {
 
       toast({
         title: 'Success',
-        description: 'LLM interpretation started successfully',
-      });
+        description: 'LLM interpretation started successfully'});
 
       return data;
     } catch (error) {
@@ -217,8 +207,7 @@ export function useEcgLlmFinetuning() {
       toast({
         title: 'Error',
         description: 'Failed to start LLM interpretation',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return null;
     }
   };
@@ -242,6 +231,5 @@ export function useEcgLlmFinetuning() {
     updateSession,
     startTraining,
     fetchTrainingData,
-    refreshSessions: fetchSessions,
-  };
+    refreshSessions: fetchSessions};
 }

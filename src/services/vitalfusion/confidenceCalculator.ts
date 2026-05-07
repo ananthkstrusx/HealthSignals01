@@ -59,8 +59,7 @@ const PHYSIOLOGICAL_BOUNDS: Record<string, { min: number; max: number }> = {
   chloride: { min: 90, max: 115 },
   creatinine: { min: 0.5, max: 5 },
   urea: { min: 5, max: 50 },
-  crp: { min: 0, max: 50 },
-};
+  crp: { min: 0, max: 50 }};
 
 /**
  * Check if a value is physiologically valid
@@ -176,8 +175,7 @@ export function calculateAllConfidences(
       guardrailTriggered: guardrailsTriggered[guardrailKey || key] || false,
       isCalibrated,
       measurementType,
-      valueIsValid: validation.valid,
-    });
+      valueIsValid: validation.valid});
   };
 
   return {
@@ -208,8 +206,7 @@ export function calculateAllConfidences(
     urea: getConf('urea', 'estimated'),
     
     // Inflammation - estimated
-    crp: getConf('crp', 'estimated'),
-  };
+    crp: getConf('crp', 'estimated')};
 }
 
 /**

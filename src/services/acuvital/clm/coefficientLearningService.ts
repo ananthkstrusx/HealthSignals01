@@ -23,8 +23,7 @@ const DEFAULT_PARAMS: LearningParams = {
   beta: 0.005,
   lambda: 0.01,
   kMin: 0.5,
-  kMax: 2.0,
-};
+  kMax: 2.0};
 
 class CoefficientLearningService {
   /**

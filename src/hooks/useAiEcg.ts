@@ -97,6 +97,5 @@ export function useAiEcg() {
     analyzing,
     handleEcgAnalysis,
     refreshAnalyses: fetchAnalyses,
-    generateSimulatedEcgData,
-  };
+    generateSimulatedEcgData};
 }

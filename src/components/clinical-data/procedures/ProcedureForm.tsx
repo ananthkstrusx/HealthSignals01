@@ -14,15 +14,13 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-  DialogFooter,
-} from "@/components/ui/dialog";
+  DialogFooter} from "@/components/ui/dialog";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+  SelectValue} from "@/components/ui/select";
 import {
   Form,
   FormControl,
@@ -30,8 +28,7 @@ import {
   FormField,
   FormItem,
   FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
+  FormMessage} from "@/components/ui/form";
 import { Textarea } from '@/components/ui/textarea';
 import { standardProcedures, procedureCategories, ProcedureStatus } from './procedure-data';
 import { DataSource } from '../DataSourceBadge';
@@ -66,8 +63,7 @@ export default function ProcedureForm({ isOpen, onClose, onSuccess }: ProcedureF
       performedDate: format(new Date(), 'yyyy-MM-dd'),
       status: 'Completed',
       provider: '',
-      notes: '',
-    }
+      notes: ''}
   });
 
   // Filter procedures based on selected category

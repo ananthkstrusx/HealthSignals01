@@ -45,8 +45,7 @@ export const CareTeamWidget: React.FC = () => {
       window.open(meeting.joinUrl, '_blank');
       toast({
         title: 'Teams Meeting Started',
-        description: `Connecting you with ${selectedMember.provider_name}...`,
-      });
+        description: `Connecting you with ${selectedMember.provider_name}...`});
       setShowVideoDialog(false);
     }
   };
@@ -63,8 +62,7 @@ export const CareTeamWidget: React.FC = () => {
     });
     toast({
       title: 'Message',
-      description: `Opening chat with ${member.provider_name}...`,
-    });
+      description: `Opening chat with ${member.provider_name}...`});
   };
 
   const handleCall = (member: any) => {

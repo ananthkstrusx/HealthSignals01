@@ -87,34 +87,28 @@ export const STATE_ANCHOR_CONFIGS: Record<HemodynamicState, StateConfig> = {
     // Fix 4: Increased to 45-60% → anchor gets 55% weight to correct overestimation
     anchorWeight: { min: 0.45, max: 0.60, default: 0.55 },
     anchorUpdateRate: 0.10,
-    smoothing: 'normal',
-  },
+    smoothing: 'normal'},
   VASCULAR_DOMINANT: {
     // KEPT LOW: Signal-dominant for real BP variability
     anchorWeight: { min: 0.05, max: 0.15, default: 0.10 },
     anchorUpdateRate: 0.20,
     smoothing: 'loose',
-    preserveBpVariability: true,
-  },
+    preserveBpVariability: true},
   CARDIAC_DRIVEN: {
     // REDUCED: Was 40-60%, now 25-40% → signal gets 60-75% weight  
     anchorWeight: { min: 0.25, max: 0.40, default: 0.30 },
     anchorUpdateRate: 0.12,
-    smoothing: 'medium',
-  },
+    smoothing: 'medium'},
   TRANSITIONAL: {
     // REDUCED: Was 50-65%, now 30-45% → signal gets 55-70% weight
     anchorWeight: { min: 0.30, max: 0.45, default: 0.35 },
     anchorUpdateRate: 0.10,
-    smoothing: 'medium',
-  },
+    smoothing: 'medium'},
   LOW_CONFIDENCE: {
     // v9.1.0: Further reduced from 50-70% → 40-60% to allow signal expression with moderate SQI
     anchorWeight: { min: 0.40, max: 0.60, default: 0.50 },
     anchorUpdateRate: 0.03, // Slow but not zero
-    smoothing: 'high',
-  },
-};
+    smoothing: 'high'}};
 
 // ============= VASCULAR DOMINANT EPISODES =============
 
@@ -215,33 +209,27 @@ export const STATE_ANCHOR_WEIGHTS: Record<HemodynamicState, AnchorWeightAdjustme
     state: 'STABLE',
     anchorWeight: 0.75,
     signalWeight: 0.25,
-    confidenceMultiplier: 1.0,
-  },
+    confidenceMultiplier: 1.0},
   VASCULAR_DOMINANT: {
     state: 'VASCULAR_DOMINANT',
     anchorWeight: 0.15,
     signalWeight: 0.85,
-    confidenceMultiplier: 1.15,
-  },
+    confidenceMultiplier: 1.15},
   CARDIAC_DRIVEN: {
     state: 'CARDIAC_DRIVEN',
     anchorWeight: 0.50,
     signalWeight: 0.50,
-    confidenceMultiplier: 0.9,
-  },
+    confidenceMultiplier: 0.9},
   TRANSITIONAL: {
     state: 'TRANSITIONAL',
     anchorWeight: 0.55,
     signalWeight: 0.45,
-    confidenceMultiplier: 0.85,
-  },
+    confidenceMultiplier: 0.85},
   LOW_CONFIDENCE: {
     state: 'LOW_CONFIDENCE',
     anchorWeight: 0.85,
     signalWeight: 0.15,
-    confidenceMultiplier: 0.6,
-  },
-};
+    confidenceMultiplier: 0.6}};
 
 // ============= THRESHOLDS (6-STEP ENGINE) =============
 
@@ -332,8 +320,7 @@ export const HEMODYNAMICS_THRESHOLDS = {
   ANCHOR_REGRESSION_DBP: 7,
   ANCHOR_REGRESSION_SCANS: 5,
   MIN_ANCHOR_UPDATE_RATE: 0.15,
-  HISTORY_WINDOW_SCANS: 5,
-} as const;
+  HISTORY_WINDOW_SCANS: 5} as const;
 
 // ============= CIRCADIAN MODULATION =============
 
@@ -349,5 +336,4 @@ export interface CircadianModulationParams {
 export const SQI_DISTRIBUTION = {
   high: { range: [0.85, 1.0] as const, weight: 0.70 },
   medium: { range: [0.70, 0.85] as const, weight: 0.20 },
-  low: { range: [0.35, 0.70] as const, weight: 0.10 },
-} as const;
+  low: { range: [0.35, 0.70] as const, weight: 0.10 }} as const;

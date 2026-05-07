@@ -20,8 +20,7 @@ export const ConsentDetailsDialog: React.FC<ConsentDetailsDialogProps> = ({
   open,
   onOpenChange,
   teamMember,
-  onSubmit,
-}) => {
+  onSubmit}) => {
   const [consentType, setConsentType] = useState<'full_access' | 'limited_access' | 'emergency_only'>('full_access');
   const [dataCategories, setDataCategories] = useState<string[]>(['health_data', 'appointments', 'prescriptions', 'test_results']);
   const [notes, setNotes] = useState('');
@@ -44,8 +43,7 @@ export const ConsentDetailsDialog: React.FC<ConsentDetailsDialogProps> = ({
         consent_type: consentType,
         data_categories: dataCategories,
         notes: notes || undefined,
-        expires_at: expiresAt || undefined,
-      });
+        expires_at: expiresAt || undefined});
       // Reset form
       setConsentType('full_access');
       setDataCategories(['health_data', 'appointments', 'prescriptions', 'test_results']);

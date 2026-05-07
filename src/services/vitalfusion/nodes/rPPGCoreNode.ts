@@ -52,8 +52,7 @@ export class RPPGCoreNode implements ProcessingNode<RPPGCoreInput, RPPGCoreOutpu
     const sqiPerRoi: Record<string, number> = {
       forehead: computeRPPGSqi(foreheadSignal, input.fps),
       cheeks: computeRPPGSqi(cheeksSignal, input.fps),
-      periorbital: computeRPPGSqi(periorbitalSignal, input.fps),
-    };
+      periorbital: computeRPPGSqi(periorbitalSignal, input.fps)};
     
     // Compute global SQI as weighted average
     const globalSqi = this.computeWeightedSqi(sqiPerRoi);
@@ -94,8 +93,7 @@ export class RPPGCoreNode implements ProcessingNode<RPPGCoreInput, RPPGCoreOutpu
       sqiRppg: globalSqi,
       temporalStability,
       physiologicConsistency,
-      crossRoiAgreement,
-    });
+      crossRoiAgreement});
     
     // ═══════════════════════════════════════════════════════════════════════════
     // CRITICAL FIX: AI/ML Anchored Estimation for Vitals
@@ -175,8 +173,7 @@ export class RPPGCoreNode implements ProcessingNode<RPPGCoreInput, RPPGCoreOutpu
         spo2Proxy: { value: finalSpo2, confidence: overallConfidence * 0.8 },
         perfusionIndex: { value: perfusionIndex, confidence: overallConfidence },
         pulseMorphology: { features: pulseMorphology, confidence: overallConfidence * 0.85 },
-        sqi: { global: globalSqi, perRoi: sqiPerRoi },
-      },
+        sqi: { global: globalSqi, perRoi: sqiPerRoi }},
       confidence: overallConfidence,
       uncertainty: 1 - overallConfidence,
       metadata: {
@@ -185,9 +182,7 @@ export class RPPGCoreNode implements ProcessingNode<RPPGCoreInput, RPPGCoreOutpu
         suppressed: overallConfidence < nodeConfidenceThresholds.rppgCore,
         suppressionReason: overallConfidence < nodeConfidenceThresholds.rppgCore 
           ? 'Low signal quality' 
-          : undefined,
-      },
-    };
+          : undefined}};
   }
 
   getRequiredInputs(): string[] {

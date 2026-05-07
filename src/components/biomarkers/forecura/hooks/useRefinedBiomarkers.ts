@@ -67,8 +67,7 @@ export function useRefinedBiomarkers(
     calibrationVector,
     lightingLux: currentLighting,
     lightingQuality,
-    user_id: user?.id ?? undefined,
-  };
+    user_id: user?.id ?? undefined};
 
   const biomarkerCards = [
     { label: "Pulse", value: refined.pulse || 0, unit: "bpm", confidence: realOds ? Math.min(96, 70 + lightingQuality * 0.26) : 0 },
@@ -100,6 +99,5 @@ export function useRefinedBiomarkers(
     usedOds: realOds || { R: [], G: [], B: [], Y: [] },
     currentLighting,
     lightingQuality,
-    handleLightingChange,
-  };
+    handleLightingChange};
 }

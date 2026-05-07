@@ -42,8 +42,7 @@ interface CauseEffectDashboardPanelProps {
 export const CauseEffectDashboardPanel: React.FC<CauseEffectDashboardPanelProps> = ({
   report,
   onApplyToStaging,
-  onDiscard,
-}) => {
+  onDiscard}) => {
   const { user } = useAuth();
   const [isSaving, setIsSaving] = React.useState(false);
   
@@ -99,8 +98,7 @@ export const CauseEffectDashboardPanel: React.FC<CauseEffectDashboardPanelProps>
         <TrendingUp className="h-4 w-4 text-success" />
       ) : (
         <TrendingDown className="h-4 w-4 text-destructive" />
-      ),
-    };
+      )};
   };
   
   const { parameterChanged, metricsBefore, metricsAfter, tradeoffs, releaseGateDetails } = report;

@@ -248,24 +248,19 @@ const NARRATIVES: Record<MDCState, Record<MDCDirection, string>> = {
   WELL_REGULATED: {
     Improving: 'Your body appears to recover efficiently after metabolic load. Recent patterns show continued improvement.',
     Stable: 'Your body appears to recover efficiently after metabolic load. Patterns remain consistent.',
-    Worsening: 'Recovery efficiency is currently good, though recent patterns suggest slight changes worth observing.',
-  },
+    Worsening: 'Recovery efficiency is currently good, though recent patterns suggest slight changes worth observing.'},
   MILD_DYSREGULATION: {
     Improving: 'Recovery patterns show mild variability but are trending toward more consistent responses.',
     Stable: 'Recovery patterns show some variability after metabolic load. Continued observation is recommended.',
-    Worsening: 'Recent patterns suggest recovery after metabolic load is becoming less consistent over time.',
-  },
+    Worsening: 'Recent patterns suggest recovery after metabolic load is becoming less consistent over time.'},
   REDUCED_FLEXIBILITY: {
     Improving: 'Although recovery flexibility has been reduced, recent patterns suggest gradual improvement.',
     Stable: 'Recent patterns suggest recovery is slower than usual after meals. Metabolic flexibility appears reduced.',
-    Worsening: 'This may indicate reduced metabolic flexibility over time. Recovery patterns continue to show strain.',
-  },
+    Worsening: 'This may indicate reduced metabolic flexibility over time. Recovery patterns continue to show strain.'},
   PERSISTENT_DYSREGULATION: {
     Improving: 'Persistent recovery challenges are observed, though recent trends show early signs of improvement.',
     Stable: 'Sustained patterns suggest the body is consistently challenged by metabolic load recovery.',
-    Worsening: 'Persistent and worsening recovery patterns suggest increasing difficulty adapting to metabolic load.',
-  },
-};
+    Worsening: 'Persistent and worsening recovery patterns suggest increasing difficulty adapting to metabolic load.'}};
 
 function generateNarrative(state: MDCState, direction: MDCDirection): string {
   return NARRATIVES[state][direction];
@@ -291,8 +286,7 @@ export function computeMDCContext(input: MDCInput): MDCResult {
       ebraVigilanceModifier: 0,
       narrative: 'Insufficient data for metabolic context assessment.',
       gatingPassed: false,
-      gatingReason: gating.reason,
-    };
+      gatingReason: gating.reason};
   }
 
   // Persistence validation: exclude non-persistent signals
@@ -335,8 +329,7 @@ export function computeMDCContext(input: MDCInput): MDCResult {
     ebraVigilanceModifier,
     narrative,
     gatingPassed: true,
-    volatilityEvent,
-  };
+    volatilityEvent};
 }
 
 // ============= DISPLAY HELPERS =============
@@ -366,25 +359,21 @@ export function getMDCStateConfig(state: MDCState): {
       return {
         color: 'text-green-700 dark:text-green-400',
         bgColor: 'bg-green-50 dark:bg-green-900/20',
-        borderColor: 'border-green-200 dark:border-green-800',
-      };
+        borderColor: 'border-green-200 dark:border-green-800'};
     case 'MILD_DYSREGULATION':
       return {
         color: 'text-blue-700 dark:text-blue-400',
         bgColor: 'bg-blue-50 dark:bg-blue-900/20',
-        borderColor: 'border-blue-200 dark:border-blue-800',
-      };
+        borderColor: 'border-blue-200 dark:border-blue-800'};
     case 'REDUCED_FLEXIBILITY':
       return {
         color: 'text-amber-700 dark:text-amber-400',
         bgColor: 'bg-amber-50 dark:bg-amber-900/20',
-        borderColor: 'border-amber-200 dark:border-amber-800',
-      };
+        borderColor: 'border-amber-200 dark:border-amber-800'};
     case 'PERSISTENT_DYSREGULATION':
       return {
         color: 'text-red-700 dark:text-red-400',
         bgColor: 'bg-red-50 dark:bg-red-900/20',
-        borderColor: 'border-red-200 dark:border-red-800',
-      };
+        borderColor: 'border-red-200 dark:border-red-800'};
   }
 }

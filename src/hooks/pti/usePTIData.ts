@@ -19,8 +19,7 @@ import {
   computeCLT, CLTResult,
   computeRTE, RTEResult,
   computeTrajectoryMode, TrajectoryModeResult,
-  computePopulationField, PopulationFieldResult,
-} from '@/services/pti/ptiAdvancedServices';
+  computePopulationField, PopulationFieldResult} from '@/services/pti/ptiAdvancedServices';
 import { ContextualInput } from '@/services/pti/ptiContextualLoad';
 
 export interface PTIDataResult {
@@ -150,8 +149,7 @@ export function usePTIData(): PTIDataResult {
       stabilityIndex,
       twinTrend,
       recoveryLatency,
-      circadianAlignment: 0.7,
-    };
+      circadianAlignment: 0.7};
   }, [dbScans, latestScan, stabilityIndex, twinTrend]);
 
   // Compute all PhysioTrace™ outputs
@@ -172,8 +170,7 @@ export function usePTIData(): PTIDataResult {
         modeResult: computeTrajectoryMode(defaultState),
         populationResult: computePopulationField(defaultState),
         hasData: false,
-        scanCount: 0,
-      };
+        scanCount: 0};
     }
 
     const ptiState = computePTIState(ptiInput);
@@ -189,8 +186,7 @@ export function usePTIData(): PTIDataResult {
       modeResult: computeTrajectoryMode(ptiState),
       populationResult: computePopulationField(ptiState),
       hasData: true,
-      scanCount,
-    };
+      scanCount};
   }, [ptiInput, dbScans]);
 
   const handleSetContextualInput = useCallback((input: ContextualInput) => {

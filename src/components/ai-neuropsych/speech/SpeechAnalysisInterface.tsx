@@ -1,3 +1,4 @@
+// @deprecated UnifiedCameraProvider migration
 import React, { useState, useRef } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -10,6 +11,7 @@ import { SpeechAnalysisResults } from './SpeechAnalysisResults';
 import { useNeuropsychAssessments } from '@/hooks/ai-neuropsych/useNeuropsychAssessments';
 import { useAuditLogger } from '@/hooks/ai-neuropsych/useAuditLogger';
 import { useAuth } from '@/contexts/auth/AuthProvider';
+import { useUnifiedCamera } from '@/camera/useUnifiedCamera';
 
 interface SpeechAnalysisData {
   acoustic_features: {
@@ -39,6 +41,7 @@ interface SpeechAnalysisData {
 
 export const SpeechAnalysisInterface: React.FC = () => {
   const [isRecording, setIsRecording] = useState(false);
+  const { acquireCameraStream } = useUnifiedCamera();
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [audioBlob, setAudioBlob] = useState<Blob | null>(null);
@@ -56,7 +59,7 @@ export const SpeechAnalysisInterface: React.FC = () => {
 
   const startRecording = async () => {
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const stream = await acquireCameraStream({ audio: true });
       const mediaRecorder = new MediaRecorder(stream);
       mediaRecorderRef.current = mediaRecorder;
       audioChunksRef.current = [];
@@ -90,14 +93,12 @@ export const SpeechAnalysisInterface: React.FC = () => {
 
       toast({
         title: "Recording Started",
-        description: "Speak clearly for up to 60 seconds",
-      });
+        description: "Speak clearly for up to 60 seconds"});
     } catch (error) {
       toast({
         title: "Error",
         description: "Failed to access microphone",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     }
   };
 
@@ -126,15 +127,13 @@ export const SpeechAnalysisInterface: React.FC = () => {
         toast({
           title: "File Too Large",
           description: "Please upload a file smaller than 10MB",
-          variant: "destructive",
-        });
+          variant: "destructive"});
         return;
       }
       setAudioBlob(file);
       toast({
         title: "File Uploaded",
-        description: `${file.name} ready for analysis`,
-      });
+        description: `${file.name} ready for analysis`});
     }
   };
 
@@ -219,16 +218,14 @@ export const SpeechAnalysisInterface: React.FC = () => {
 
         toast({
           title: "Analysis Complete & Saved",
-          description: "Speech analysis saved to patient history",
-        });
+          description: "Speech analysis saved to patient history"});
       };
     } catch (error) {
       console.error('Analysis error:', error);
       toast({
         title: "Analysis Failed",
         description: error instanceof Error ? error.message : "Please try again",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       setIsAnalyzing(false);
       setIsSaving(false);
     }

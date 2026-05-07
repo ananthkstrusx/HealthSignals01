@@ -94,8 +94,7 @@ export const SyntheticLifestyleDataManager: React.FC = () => {
 
       toast({
         title: "Data Generated Successfully",
-        description: `Generated ${sampleCount} synthetic lifestyle samples with the selected demographics.`,
-      });
+        description: `Generated ${sampleCount} synthetic lifestyle samples with the selected demographics.`});
 
       await loadDataCount();
     } catch (error) {
@@ -118,8 +117,7 @@ export const SyntheticLifestyleDataManager: React.FC = () => {
       await SyntheticLifestyleDataService.deleteSyntheticData(user.id);
       toast({
         title: "Data Cleared",
-        description: "All synthetic lifestyle data has been deleted.",
-      });
+        description: "All synthetic lifestyle data has been deleted."});
       await loadDataCount();
     } catch (error) {
       console.error('Error clearing data:', error);

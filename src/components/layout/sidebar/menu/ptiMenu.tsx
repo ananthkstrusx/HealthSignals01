@@ -14,7 +14,5 @@ export const ptiMenu: MenuGroup = {
       path: '/pti',
       icon: Navigation,
       roles: ['super_user'],
-      badge: 'new' as const,
-    },
-  ],
-};
+      badge: 'new' as const},
+  ]};

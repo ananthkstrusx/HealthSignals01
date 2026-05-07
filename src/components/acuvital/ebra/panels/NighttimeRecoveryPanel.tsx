@@ -37,8 +37,7 @@ const getNRIData = (): {
   ebraContribution: 'Nighttime recovery failure increases EBRA risk weighting for early awareness',
   lastMorningScan: '08:32 AM',
   lastEveningScan: null,
-  volatilityEvent: null,
-});
+  volatilityEvent: null});
 
 type StatusType = 'Complete' | 'Partial' | 'Incomplete' | 'Non-dipping' | 'Awaiting Data';
 
@@ -67,8 +66,7 @@ const STATUS_CONFIG: Record<StatusType, { color: string; bgColor: string; border
     color: 'text-gray-600 dark:text-gray-400', 
     bgColor: 'bg-gray-50 dark:bg-gray-800/50', 
     borderColor: 'border-gray-200 dark:border-gray-700' 
-  },
-};
+  }};
 
 export function NighttimeRecoveryPanel({ className }: NighttimeRecoveryPanelProps) {
   const data = getNRIData();

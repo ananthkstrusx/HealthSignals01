@@ -159,8 +159,7 @@ export function useCancerImaging() {
       cancerImagingAnalysisSchema.parse({
         imageType,
         organSystem,
-        aiModel,
-      });
+        aiModel});
       
       const analysis = await analyzeCancerImage(safeUserId, imageUrl, imageType, organSystem, aiModel);
       if (analysis) {
@@ -188,6 +187,5 @@ export function useCancerImaging() {
     analyzing,
     handleImageUpload,
     handleCancerImageAnalysis,
-    refreshAnalyses: fetchAnalyses,
-  };
+    refreshAnalyses: fetchAnalyses};
 }

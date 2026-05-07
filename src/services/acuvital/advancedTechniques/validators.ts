@@ -74,8 +74,7 @@ export function validateTechniqueResult(result: TechniqueResult): ValidationResu
   return {
     valid: errors.length === 0,
     errors,
-    warnings,
-  };
+    warnings};
 }
 
 /**
@@ -110,8 +109,7 @@ export function validateAggregatedModifiers(modifiers: AggregatedModifiers): Val
   return {
     valid: errors.length === 0,
     errors,
-    warnings,
-  };
+    warnings};
 }
 
 /**
@@ -142,8 +140,7 @@ export function validateNoDirectEBRATrigger(
   return {
     valid: errors.length === 0,
     errors,
-    warnings,
-  };
+    warnings};
 }
 
 /**
@@ -169,8 +166,7 @@ export function validateSQIGating(
   return {
     valid: errors.length === 0,
     errors,
-    warnings,
-  };
+    warnings};
 }
 
 /**
@@ -210,8 +206,7 @@ export function validateAll(
   return {
     valid: allErrors.length === 0,
     errors: allErrors,
-    warnings: allWarnings,
-  };
+    warnings: allWarnings};
 }
 
 export default {
@@ -219,5 +214,4 @@ export default {
   validateAggregatedModifiers,
   validateNoDirectEBRATrigger,
   validateSQIGating,
-  validateAll,
-};
+  validateAll};

@@ -63,8 +63,7 @@ export function useScanBiometricVerification(userId?: string): UseScanBiometricV
     showDialog: false,
     biometricAvailable: false,
     preferences: null,
-    shouldAskForVerification: true,
-  });
+    shouldAskForVerification: true});
 
   // Load user's scan biometric preferences
   const loadPreferences = useCallback(async () => {
@@ -100,8 +99,7 @@ export function useScanBiometricVerification(userId?: string): UseScanBiometricV
         biometricAvailable: capabilities.isAvailable && hasBiometricEnrolled,
         shouldAskForVerification: shouldAsk,
         // If user previously chose to skip and remember, don't require verification
-        isVerified: preferences?.remember_choice && !preferences?.biometric_enabled,
-      }));
+        isVerified: preferences?.remember_choice && !preferences?.biometric_enabled}));
     } catch (error) {
       console.error('[ScanBiometric] Error loading preferences:', error);
       setState(prev => ({ ...prev, isLoading: false }));
@@ -122,8 +120,7 @@ export function useScanBiometricVerification(userId?: string): UseScanBiometricV
   useEffect(() => {
     setState(prev => ({
       ...prev,
-      biometricAvailable: capabilities.isAvailable && hasBiometricEnrolled,
-    }));
+      biometricAvailable: capabilities.isAvailable && hasBiometricEnrolled}));
   }, [capabilities.isAvailable, hasBiometricEnrolled]);
 
   // Request verification (opens dialog)
@@ -142,8 +139,7 @@ export function useScanBiometricVerification(userId?: string): UseScanBiometricV
       toast({
         title: "Error",
         description: "User not authenticated",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return false;
     }
 
@@ -167,10 +163,8 @@ export function useScanBiometricVerification(userId?: string): UseScanBiometricV
             biometric_verified_at: now,
             verification_method: 'biometric',
             remember_choice: false,
-            updated_at: now,
-          }, {
-            onConflict: 'user_id,device_fingerprint',
-          });
+            updated_at: now}, {
+            onConflict: 'user_id,device_fingerprint'});
 
         if (error) {
           console.error('[ScanBiometric] Error saving verification:', error);
@@ -181,13 +175,11 @@ export function useScanBiometricVerification(userId?: string): UseScanBiometricV
           isVerifying: false,
           isVerified: true,
           verificationMethod: 'biometric',
-          showDialog: false,
-        }));
+          showDialog: false}));
 
         toast({
           title: "Identity Verified",
-          description: `Successfully verified using ${biometricName}`,
-        });
+          description: `Successfully verified using ${biometricName}`});
 
         return true;
       } else {
@@ -195,8 +187,7 @@ export function useScanBiometricVerification(userId?: string): UseScanBiometricV
         toast({
           title: "Verification Failed",
           description: "Biometric verification was not successful. Please try again.",
-          variant: "destructive",
-        });
+          variant: "destructive"});
         return false;
       }
     } catch (error) {
@@ -205,8 +196,7 @@ export function useScanBiometricVerification(userId?: string): UseScanBiometricV
       toast({
         title: "Verification Error",
         description: "An error occurred during verification. Please try again.",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return false;
     }
   }, [userId, authenticate, getBiometricTypeName, toast]);
@@ -231,10 +221,8 @@ export function useScanBiometricVerification(userId?: string): UseScanBiometricV
           skip_count: currentSkipCount + 1,
           last_skip_at: now,
           remember_choice: rememberChoice,
-          updated_at: now,
-        }, {
-          onConflict: 'user_id,device_fingerprint',
-        });
+          updated_at: now}, {
+          onConflict: 'user_id,device_fingerprint'});
 
       if (error) {
         console.error('[ScanBiometric] Error saving skip preference:', error);
@@ -245,14 +233,12 @@ export function useScanBiometricVerification(userId?: string): UseScanBiometricV
         isVerified: true, // Allow scan to proceed
         verificationMethod: 'none',
         showDialog: false,
-        shouldAskForVerification: !rememberChoice,
-      }));
+        shouldAskForVerification: !rememberChoice}));
 
       if (rememberChoice) {
         toast({
           title: "Preference Saved",
-          description: "You won't be asked for biometric verification on this device.",
-        });
+          description: "You won't be asked for biometric verification on this device."});
       }
     } catch (error) {
       console.error('[ScanBiometric] Error skipping verification:', error);
@@ -264,8 +250,7 @@ export function useScanBiometricVerification(userId?: string): UseScanBiometricV
     setState(prev => ({
       ...prev,
       isVerified: false,
-      verificationMethod: 'none',
-    }));
+      verificationMethod: 'none'}));
   }, []);
 
   return {
@@ -275,6 +260,5 @@ export function useScanBiometricVerification(userId?: string): UseScanBiometricV
     skipVerification,
     resetVerification,
     closeDialog,
-    refreshPreferences,
-  };
+    refreshPreferences};
 }

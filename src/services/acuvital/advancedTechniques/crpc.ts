@@ -86,13 +86,10 @@ export async function computeCRPC(input: TechniqueInput): Promise<CRPCResult> {
         computedAt: new Date(),
         inputsUsed,
         version: VERSION,
-        computeTimeMs,
-      },
+        computeTimeMs},
       internal: {
         phaseCoherenceScore,
-        asymmetryDetected,
-      },
-    };
+        asymmetryDetected}};
   } catch (error) {
     console.error('[CRPC] Computation error:', error);
     return createFailedResult('CRPC', error instanceof Error ? error.message : 'Unknown error') as CRPCResult;
@@ -167,8 +164,7 @@ function calculateModifiers(coherence: number, asymmetryDetected: boolean): Tech
     scanGateWeight: 1, // CRPC doesn't gate scans
     riskBandInfluence: {
       neuro: asymmetryDetected ? 0.15 : 0, // Asymmetry influences neuro risk
-    },
-  };
+    }};
 }
 
 export default computeCRPC;

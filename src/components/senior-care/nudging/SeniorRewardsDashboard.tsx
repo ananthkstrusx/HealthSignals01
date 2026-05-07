@@ -63,8 +63,7 @@ const SeniorRewardsDashboard: React.FC = () => {
         toast({
           variant: "destructive",
           title: "Error fetching rewards",
-          description: error.message,
-        });
+          description: error.message});
         return [];
       }
       

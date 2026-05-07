@@ -45,8 +45,7 @@ interface ModuleContainerProps {
 
 export const ModuleContainer: React.FC<ModuleContainerProps> = ({
   modules,
-  onModuleOrderChange,
-}) => {
+  onModuleOrderChange}) => {
   // Keep track of module order/visibility
   const [modList, setModList] = useState<ModuleData[]>(modules);
 

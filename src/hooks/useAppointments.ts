@@ -30,8 +30,7 @@ export const useAppointments = () => {
       toast({
         title: 'Error',
         description: 'Failed to fetch appointments',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }
@@ -78,8 +77,7 @@ export const useAppointments = () => {
 
       toast({
         title: 'Appointment Created',
-        description: `Your appointment has been scheduled for ${appointmentData.appointment_date} at ${appointmentData.appointment_time}`,
-      });
+        description: `Your appointment has been scheduled for ${appointmentData.appointment_date} at ${appointmentData.appointment_time}`});
 
       fetchAppointments();
       return data;
@@ -88,8 +86,7 @@ export const useAppointments = () => {
       toast({
         title: 'Error',
         description: 'Failed to create appointment',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       throw error;
     }
   };
@@ -100,8 +97,7 @@ export const useAppointments = () => {
         .from('appointments')
         .update({
           ...updates,
-          updated_at: new Date().toISOString(),
-        })
+          updated_at: new Date().toISOString()})
         .eq('id', appointmentId)
         .select()
         .single();
@@ -110,8 +106,7 @@ export const useAppointments = () => {
 
       toast({
         title: 'Appointment Updated',
-        description: 'Your appointment has been updated successfully',
-      });
+        description: 'Your appointment has been updated successfully'});
 
       fetchAppointments();
       return data;
@@ -120,8 +115,7 @@ export const useAppointments = () => {
       toast({
         title: 'Error',
         description: 'Failed to update appointment',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       throw error;
     }
   };
@@ -133,8 +127,7 @@ export const useAppointments = () => {
         .update({
           status: 'cancelled',
           notes: reason ? `Cancelled: ${reason}` : 'Cancelled by user',
-          updated_at: new Date().toISOString(),
-        })
+          updated_at: new Date().toISOString()})
         .eq('id', appointmentId)
         .select()
         .single();
@@ -143,8 +136,7 @@ export const useAppointments = () => {
 
       toast({
         title: 'Appointment Cancelled',
-        description: 'Your appointment has been cancelled',
-      });
+        description: 'Your appointment has been cancelled'});
 
       fetchAppointments();
       return data;
@@ -153,8 +145,7 @@ export const useAppointments = () => {
       toast({
         title: 'Error',
         description: 'Failed to cancel appointment',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       throw error;
     }
   };
@@ -169,6 +160,5 @@ export const useAppointments = () => {
     fetchAppointments,
     createAppointment,
     updateAppointment,
-    cancelAppointment,
-  };
+    cancelAppointment};
 };

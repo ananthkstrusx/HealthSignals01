@@ -32,8 +32,7 @@ const CreateTicketDialog: React.FC<CreateTicketDialogProps> = ({ open, onOpenCha
   const [formData, setFormData] = useState({
     title: '', description: '', issue_type: 'Bug', priority: 'Medium',
     lovable_module: '', category: 'technical_issue', source: 'portal',
-    application: '', environment: 'production', assigned_team: '',
-  });
+    application: '', environment: 'production', assigned_team: ''});
 
   const handleAIClassify = async () => {
     if (!formData.title || !formData.description) return;
@@ -44,8 +43,7 @@ const CreateTicketDialog: React.FC<CreateTicketDialogProps> = ({ open, onOpenCha
         ...prev,
         category: result.category,
         priority: result.priority === 'critical' ? 'Highest' : result.priority.charAt(0).toUpperCase() + result.priority.slice(1),
-        assigned_team: result.assigned_team,
-      }));
+        assigned_team: result.assigned_team}));
     }
   };
 

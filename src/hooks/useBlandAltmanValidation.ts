@@ -68,8 +68,7 @@ export const useBlandAltmanValidation = (userId?: string) => {
 
       toast({
         title: "Validation Complete",
-        description: `Bland-Altman analysis for ${biomarkerName} has been saved`,
-      });
+        description: `Bland-Altman analysis for ${biomarkerName} has been saved`});
 
       await fetchValidations();
       return metrics;

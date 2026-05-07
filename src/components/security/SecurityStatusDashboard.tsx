@@ -128,8 +128,7 @@ export const SecurityStatusDashboard: React.FC = () => {
       if (criticalCount === 0) {
         toast({
           title: "Security Scan Complete",
-          description: `No critical security issues found. Security score: ${securityScore}/100`,
-        });
+          description: `No critical security issues found. Security score: ${securityScore}/100`});
       } else {
         toast({
           title: "Security Issues Detected",

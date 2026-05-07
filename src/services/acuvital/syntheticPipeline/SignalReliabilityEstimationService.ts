@@ -103,16 +103,13 @@ export class SignalReliabilityEstimationService {
           historicalStability: Math.round(historicalStability * 100) / 100,
           snrDb: Math.round(snrDb * 100) / 100,
           sqiScore: Math.round(sqiScore * 100) / 100,
-          luxLevel: Math.round(luxLevel),
-        },
+          luxLevel: Math.round(luxLevel)},
         reliabilityFactors: factors,
         phenotype: {
           fitzpatrick: individual.fitzpatrick,
           age: individual.ageExact,
-          bmi: individual.bmi,
-        },
-        generatedAt: new Date().toISOString(),
-      });
+          bmi: individual.bmi},
+        generatedAt: new Date().toISOString()});
     }
     
     return outputs;

@@ -49,8 +49,7 @@ export function updateHbTrend(hbEstimate: number): HbTrendResult {
   // Record
   scanHistory.push({
     hbEstimate,
-    timestamp: new Date().toISOString(),
-  });
+    timestamp: new Date().toISOString()});
 
   // Trim to max
   while (scanHistory.length > MAX_HISTORY) {
@@ -65,8 +64,7 @@ export function updateHbTrend(hbEstimate: number): HbTrendResult {
       deltaDisplay: 'Insufficient scans',
       scanCount: scanHistory.length,
       ewmaValue: hbEstimate,
-      confidence: 0,
-    };
+      confidence: 0};
   }
 
   const values = scanHistory.map(e => e.hbEstimate);
@@ -107,8 +105,7 @@ export function updateHbTrend(hbEstimate: number): HbTrendResult {
     deltaDisplay,
     scanCount: scanHistory.length,
     ewmaValue: ewmaCurrent,
-    confidence,
-  };
+    confidence};
 }
 
 /**

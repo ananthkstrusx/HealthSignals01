@@ -69,6 +69,5 @@ export function validateMultiSignal(
   return {
     patternsMatched: matched,
     strongCorroboration,
-    details,
-  };
+    details};
 }

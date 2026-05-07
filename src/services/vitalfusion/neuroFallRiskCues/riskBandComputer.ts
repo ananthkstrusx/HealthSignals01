@@ -17,8 +17,7 @@ import type {
   PhysiologySupportResult,
   NeuroFallRiskCue,
   FallRiskBand,
-  FallRiskExplanation,
-} from './types';
+  FallRiskExplanation} from './types';
 import { FALL_RISK_GOVERNOR_IDS } from './types';
 import { getLongitudinalWeight } from './cameraRegistry';
 
@@ -91,8 +90,7 @@ export class RiskBandComputer {
       cameraSource: source,
       explanation,
       suppressed: false,
-      computedAt: new Date().toISOString(),
-    };
+      computedAt: new Date().toISOString()};
   }
   
   /**
@@ -177,8 +175,7 @@ export class RiskBandComputer {
     const topContributors = contributors.slice(0, 3).map(c => ({
       signal: c.signal,
       contribution: c.value,
-      direction: c.value > 0.3 ? 'increase' as const : 'decrease' as const,
-    }));
+      direction: c.value > 0.3 ? 'increase' as const : 'decrease' as const}));
     
     // Build temporal context
     const temporalContext = accumulation.observationWindowDays > 0
@@ -198,8 +195,7 @@ export class RiskBandComputer {
       topContributors,
       temporalContext,
       physiologySupport: physiologySupport?.used ?? false,
-      confidenceRationale,
-    };
+      confidenceRationale};
   }
   
   /**
@@ -216,11 +212,9 @@ export class RiskBandComputer {
         topContributors: [],
         temporalContext: 'Output suppressed',
         physiologySupport: false,
-        confidenceRationale: `Suppressed: ${reason}`,
-      },
+        confidenceRationale: `Suppressed: ${reason}`},
       suppressed: true,
       suppressionReason: reason,
-      computedAt: new Date().toISOString(),
-    };
+      computedAt: new Date().toISOString()};
   }
 }

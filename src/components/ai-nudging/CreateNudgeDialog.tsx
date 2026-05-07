@@ -28,8 +28,7 @@ const CreateNudgeDialog: React.FC<CreateNudgeDialogProps> = ({
     activeTab,
     setActiveTab,
     watchedValues,
-    onSubmit,
-  } = useCreateNudgeLogic(open, onOpenChange, onNudgeCreated);
+    onSubmit} = useCreateNudgeLogic(open, onOpenChange, onNudgeCreated);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

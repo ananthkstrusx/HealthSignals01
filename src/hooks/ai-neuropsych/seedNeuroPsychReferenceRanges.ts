@@ -31,8 +31,7 @@ export async function seedNeuroPsychReferenceRanges() {
       abnormal_threshold: 2.5,
       evaluation_direction: ">",
       reference_model: "EEG Spectral - Adult Healthy, n=120",
-      unit: "",
-    },
+      unit: ""},
     {
       index_key: "ESI",
       index_label: "Emotional State Index",
@@ -41,8 +40,7 @@ export async function seedNeuroPsychReferenceRanges() {
       abnormal_threshold: 1.5,
       evaluation_direction: ">",
       reference_model: "HRV Norms - Adult, n=110",
-      unit: "",
-    },
+      unit: ""},
     {
       index_key: "SSI",
       index_label: "Speech Sentiment Index",
@@ -51,8 +49,7 @@ export async function seedNeuroPsychReferenceRanges() {
       abnormal_threshold: 0.25,
       evaluation_direction: ">",
       reference_model: "Speech NLP Analysis - Control, n=100",
-      unit: "",
-    },
+      unit: ""},
     {
       index_key: "FMI",
       index_label: "Facial Micro-Expression Index",
@@ -61,8 +58,7 @@ export async function seedNeuroPsychReferenceRanges() {
       abnormal_threshold: 1.0,
       evaluation_direction: ">",
       reference_model: "Facial Action Unit Norms",
-      unit: "",
-    },
+      unit: ""},
     {
       index_key: "NPRS",
       index_label: "Neuropsychiatric Risk Score",
@@ -71,8 +67,7 @@ export async function seedNeuroPsychReferenceRanges() {
       abnormal_threshold: 30,
       evaluation_direction: ">",
       reference_model: "Composite Risk Model, N=150",
-      unit: "",
-    }
+      unit: ""}
   ];
 
   // 3. Insert records

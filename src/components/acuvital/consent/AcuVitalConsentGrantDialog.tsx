@@ -12,8 +12,7 @@ import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
+  DialogTitle} from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -24,8 +23,7 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+  SelectValue} from '@/components/ui/select';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Shield, AlertTriangle, Clock, FileCheck } from 'lucide-react';
 import { AcuVitalConsentEnforcement } from '@/services/acuvital/consentEnforcement';
@@ -52,8 +50,7 @@ export function AcuVitalConsentGrantDialog({
   prefilledGranteeId,
   prefilledRole,
   prefilledCategories,
-  prefilledDuration,
-}: AcuVitalConsentGrantDialogProps) {
+  prefilledDuration}: AcuVitalConsentGrantDialogProps) {
   const [granteeEmail, setGranteeEmail] = useState('');
   const [granteeId, setGranteeId] = useState(prefilledGranteeId || '');
   const [granteeRole, setGranteeRole] = useState<string>(prefilledRole || 'physician');
@@ -88,15 +85,13 @@ export function AcuVitalConsentGrantDialog({
       granteeRole,
       consentType,
       vitalCategories: selectedCategories,
-      duration,
-    });
+      duration});
 
     setLoading(false);
 
     if (result.success) {
       toast.success('Access granted', {
-        description: `Consent has been granted successfully.`,
-      });
+        description: `Consent has been granted successfully.`});
       onOpenChange(false);
       onConsentGranted?.();
       
@@ -108,8 +103,7 @@ export function AcuVitalConsentGrantDialog({
       setDuration('7d');
     } else {
       toast.error('Failed to grant consent', {
-        description: result.error,
-      });
+        description: result.error});
     }
   };
 

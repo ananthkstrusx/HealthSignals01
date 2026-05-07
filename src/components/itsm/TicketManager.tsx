@@ -21,8 +21,7 @@ const TicketManager: React.FC = () => {
     status: statusFilter,
     priority: priorityFilter,
     category: categoryFilter,
-    search: searchTerm,
-  });
+    search: searchTerm});
 
   const handleCreateTicket = async (ticketData: any) => {
     await createTicket(ticketData);

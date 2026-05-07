@@ -7,5 +7,4 @@ export const monitoringMenuItem: MenuItem = {
   label: 'Forecura Monitoring',
   path: '/monitoring',
   icon: Monitor,
-  roles: ['super_user'],
-};
+  roles: ['super_user']};

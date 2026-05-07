@@ -81,15 +81,13 @@ export function useEBRAComputation(): UseEBRAComputationResult {
     sodium: null,
     potassium: null,
     calcium: null,
-    magnesium: null,
-  });
+    magnesium: null});
   const [gatingContext, setGatingContext] = useState<EBRAGatingContext>({
     consecutiveScans: 0,
     confidenceLevel: 'Insufficient',
     isPopulationBaseline: true,
     totalScans: 0,
-    hasMotionArtifacts: false,
-  });
+    hasMotionArtifacts: false});
   const [previousBands, setPreviousBands] = useState<EBRABand[]>([]);
 
   // Memoized fetch function for use in event listener
@@ -145,8 +143,7 @@ export function useEBRAComputation(): UseEBRAComputationResult {
         confidenceLevel: determineConfidenceLevel(scans, outputs),
         isPopulationBaseline: anchors.length === 0,
         totalScans: scans?.length || 0,
-        hasMotionArtifacts: checkMotionArtifacts(scans),
-      };
+        hasMotionArtifacts: checkMotionArtifacts(scans)};
       setGatingContext(context);
 
       setLastUpdated(new Date());
@@ -195,8 +192,7 @@ export function useEBRAComputation(): UseEBRAComputationResult {
         confidence: 'Insufficient',
         components: { magnitude: 0, persistence: 0, coupling: 0, recovery: 0 },
         amplifiers: { neuroApplied: false, electrolyteApplied: false, neuroFactor: 1, electrolyteFactor: 1, essScore: 0 },
-        gatingReason: 'Insufficient data for EBRA calculation',
-      };
+        gatingReason: 'Insufficient data for EBRA calculation'};
     }
 
     const currentMAP = calculateMAP(currentVitals.systolic, currentVitals.diastolic);
@@ -219,8 +215,7 @@ export function useEBRAComputation(): UseEBRAComputationResult {
       
       neuro_instability_index: 0, // Would come from neuro analysis
       
-      electrolyte_values: electrolytes,
-    };
+      electrolyte_values: electrolytes};
 
     const result = computeEBRA(input, gatingContext);
     
@@ -244,8 +239,7 @@ export function useEBRAComputation(): UseEBRAComputationResult {
     isLoading,
     error,
     lastUpdated,
-    refetch,
-  };
+    refetch};
 }
 
 // ============= Helper Functions =============
@@ -280,8 +274,7 @@ function calculateBaseline(outputs: any[] | null): VitalBaseline | null {
     hr: hrValues.reduce((a, b) => a + b, 0) / hrValues.length,
     map: mapValues.length > 0 ? mapValues.reduce((a, b) => a + b, 0) / mapValues.length : 93,
     hrv: hrvValues.length > 0 ? hrvValues.reduce((a, b) => a + b, 0) / hrvValues.length : 50,
-    rr: rrValues.length > 0 ? rrValues.reduce((a, b) => a + b, 0) / rrValues.length : 16,
-  };
+    rr: rrValues.length > 0 ? rrValues.reduce((a, b) => a + b, 0) / rrValues.length : 16};
 }
 
 function extractCurrentVitals(outputs: any[] | null): CurrentVitals | null {
@@ -333,8 +326,7 @@ function extractElectrolytes(anchors: any[] | null): ElectrolyteValues {
     sodium: null,
     potassium: null,
     calcium: null,
-    magnesium: null,
-  };
+    magnesium: null};
 
   if (!anchors) return result;
 

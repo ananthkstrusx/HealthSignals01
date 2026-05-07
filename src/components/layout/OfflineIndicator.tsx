@@ -5,14 +5,12 @@ import { Badge } from '@/components/ui/badge';
 import {
   Popover,
   PopoverContent,
-  PopoverTrigger,
-} from '@/components/ui/popover';
+  PopoverTrigger} from '@/components/ui/popover';
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
-  TooltipTrigger,
-} from '@/components/ui/tooltip';
+  TooltipTrigger} from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
 
 export function OfflineIndicator({ className }: { className?: string }) {

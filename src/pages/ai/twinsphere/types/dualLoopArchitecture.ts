@@ -332,8 +332,7 @@ export const ARCHITECTURE_COMPONENT_NAMES = {
   ARTIFACT_GENERATOR: 'Learning Artifact Generator',
   PROMOTION_ORCHESTRATOR: 'Model Promotion Orchestrator',
   AUDIT_GUARD: 'Audit & Compliance Guard',
-  ISOLATION_GUARD: 'Cross-Loop Isolation Guard',
-} as const;
+  ISOLATION_GUARD: 'Cross-Loop Isolation Guard'} as const;
 
 /** One-line summary for internal docs */
 export const ARCHITECTURE_SUMMARY = 

@@ -105,8 +105,7 @@ const CLINICAL_RISK_BANDS: Record<LabAnchoredParameter, (v: number) => { riskLev
     if (v >= 30) return { riskLevel: 'high', indicators: ['Moderate reduction', 'Stage 3 CKD'] };
     if (v >= 15) return { riskLevel: 'elevated', indicators: ['Severe reduction', 'Stage 4 CKD'] };
     return { riskLevel: 'elevated', indicators: ['Kidney failure', 'Stage 5 CKD'] };
-  },
-};
+  }};
 
 /**
  * Parameter mapping for signal-based stratification
@@ -151,8 +150,7 @@ export function activateRiskEngine(
       riskLevel,
       confidence: 0.90, // High confidence when value-based
       signalIndicators: indicators,
-      source: 'VALUE_BASED',
-    };
+      source: 'VALUE_BASED'};
   }
   
   // Fallback to signal-based risk stratification (Tier 3)
@@ -178,8 +176,7 @@ export function activateRiskEngine(
         riskLevel,
         confidence: result.confidence,
         signalIndicators: result.signalIndicators,
-        source: 'SIGNAL_DERIVED',
-      };
+        source: 'SIGNAL_DERIVED'};
     } catch (error) {
       secureLog.warn(`⚠️ [Governor 2] Signal-based risk failed for ${parameter}:`, error);
     }
@@ -192,8 +189,7 @@ export function activateRiskEngine(
     riskLevel: null,
     confidence: 0,
     signalIndicators: [],
-    source: 'NONE',
-  };
+    source: 'NONE'};
 }
 
 /**

@@ -18,13 +18,11 @@ import {
   DEFAULT_SIMULATION_CONFIG,
   RELEASE_GATE_REQUIREMENTS,
   CALIBRATION_PARAMETERS,
-  getParameterDefinition,
-} from '@/types/calibrationTypes';
+  getParameterDefinition} from '@/types/calibrationTypes';
 import {
   groupScansIntoWindows,
   calculateDecisionWindowMetrics,
-  compareMetrics,
-} from './DecisionWindowMetricsService';
+  compareMetrics} from './DecisionWindowMetricsService';
 import type { ScanResultForWindow } from '@/types/calibrationTypes';
 
 // ============================================================================
@@ -113,8 +111,7 @@ export async function loadSyntheticValidationData(
         groundTruthLabel: bpOutput?.is_persistent ? 'BP_PERSISTENT' : 
                           (bpOutput?.sbp_mmhg > 140 || bpOutput?.dbp_mmhg > 90) ? 'crisis' : 'stable',
         hrStable: output.hr_stable ?? true,
-        bpPersistent: bpOutput?.is_persistent ?? false,
-      });
+        bpPersistent: bpOutput?.is_persistent ?? false});
       
       recordCount++;
     }
@@ -157,8 +154,7 @@ export function getCurrentThresholds(): ThresholdConfig {
     PERSISTENCE_THRESHOLD: getDefault('PERSISTENCE_THRESHOLD'),
     SQI_FLOOR: getDefault('SQI_FLOOR'),
     SQI_HIGH_THRESHOLD: getDefault('SQI_HIGH_THRESHOLD'),
-    SQI_MEDIUM_THRESHOLD: getDefault('SQI_MEDIUM_THRESHOLD'),
-  };
+    SQI_MEDIUM_THRESHOLD: getDefault('SQI_MEDIUM_THRESHOLD')};
 }
 
 /**
@@ -229,8 +225,7 @@ function applyThresholdsToData(
       heartRate: record.heartRate,
       sqi: record.sqi,
       predictedState,
-      groundTruthLabel: record.groundTruthLabel,
-    };
+      groundTruthLabel: record.groundTruthLabel};
   });
 }
 
@@ -259,8 +254,7 @@ export async function runWhatIfSimulation(
   // Create modified thresholds with the single parameter change
   const modifiedThresholds: ThresholdConfig = {
     ...baseThresholds,
-    [parameterChange.name]: parameterChange.proposedValue,
-  };
+    [parameterChange.name]: parameterChange.proposedValue};
   
   // Run classification with base thresholds
   const baseScanResults = applyThresholdsToData(syntheticData, baseThresholds);
@@ -300,8 +294,7 @@ export async function runWhatIfSimulation(
     recommendations: generateRecommendations(deltas, releaseGateDetails),
     syntheticDatasetVersion: runId,
     sampleCount: syntheticData.length,
-    windowCount: modifiedWindows.filter(w => w.persistenceValidated).length,
-  };
+    windowCount: modifiedWindows.filter(w => w.persistenceValidated).length};
 }
 
 // ============================================================================
@@ -319,33 +312,28 @@ export function validateReleaseGate(metrics: DecisionWindowMetrics): ReleaseGate
       tolerance: RELEASE_GATE_REQUIREMENTS.sensitivity.tolerance,
       actual: metrics.sensitivity,
       passed: metrics.sensitivity >= RELEASE_GATE_REQUIREMENTS.sensitivity.required,
-      margin: metrics.sensitivity - RELEASE_GATE_REQUIREMENTS.sensitivity.required,
-    },
+      margin: metrics.sensitivity - RELEASE_GATE_REQUIREMENTS.sensitivity.required},
     specificity: {
       name: 'Specificity',
       required: RELEASE_GATE_REQUIREMENTS.specificity.required,
       tolerance: RELEASE_GATE_REQUIREMENTS.specificity.tolerance,
       actual: metrics.specificity,
       passed: metrics.specificity >= RELEASE_GATE_REQUIREMENTS.specificity.required,
-      margin: metrics.specificity - RELEASE_GATE_REQUIREMENTS.specificity.required,
-    },
+      margin: metrics.specificity - RELEASE_GATE_REQUIREMENTS.specificity.required},
     accuracy: {
       name: 'Accuracy',
       required: RELEASE_GATE_REQUIREMENTS.accuracy.required,
       tolerance: RELEASE_GATE_REQUIREMENTS.accuracy.tolerance,
       actual: metrics.accuracy,
       passed: metrics.accuracy >= (RELEASE_GATE_REQUIREMENTS.accuracy.required - RELEASE_GATE_REQUIREMENTS.accuracy.tolerance),
-      margin: metrics.accuracy - RELEASE_GATE_REQUIREMENTS.accuracy.required,
-    },
+      margin: metrics.accuracy - RELEASE_GATE_REQUIREMENTS.accuracy.required},
     falseCrisis: {
       name: 'False Crisis Rate',
       required: RELEASE_GATE_REQUIREMENTS.falseCrisis.required,
       tolerance: RELEASE_GATE_REQUIREMENTS.falseCrisis.tolerance,
       actual: metrics.falseCrisisRate,
       passed: metrics.falseCrisisRate <= (RELEASE_GATE_REQUIREMENTS.falseCrisis.required + RELEASE_GATE_REQUIREMENTS.falseCrisis.tolerance),
-      margin: RELEASE_GATE_REQUIREMENTS.falseCrisis.tolerance - metrics.falseCrisisRate,
-    },
-  };
+      margin: RELEASE_GATE_REQUIREMENTS.falseCrisis.tolerance - metrics.falseCrisisRate}};
   
   const blockers: string[] = [];
   const warnings: string[] = [];
@@ -377,8 +365,7 @@ export function validateReleaseGate(metrics: DecisionWindowMetrics): ReleaseGate
     windowCount: metrics.windowsEvaluated,
     gates,
     blockers,
-    warnings,
-  };
+    warnings};
 }
 
 // ============================================================================
@@ -405,16 +392,14 @@ function generateTradeoffs(
       direction: 'improved',
       delta: deltas.sensitivityDelta,
       deltaPercent: (deltas.sensitivityDelta / before.sensitivity) * 100,
-      explanation: `Detection rate improved by ${(deltas.sensitivityDelta * 100).toFixed(1)}%`,
-    });
+      explanation: `Detection rate improved by ${(deltas.sensitivityDelta * 100).toFixed(1)}%`});
   } else {
     degraded.push({
       metric: 'Sensitivity',
       direction: 'degraded',
       delta: deltas.sensitivityDelta,
       deltaPercent: (deltas.sensitivityDelta / before.sensitivity) * 100,
-      explanation: `Detection rate decreased by ${(Math.abs(deltas.sensitivityDelta) * 100).toFixed(1)}%`,
-    });
+      explanation: `Detection rate decreased by ${(Math.abs(deltas.sensitivityDelta) * 100).toFixed(1)}%`});
   }
   
   // Specificity
@@ -426,16 +411,14 @@ function generateTradeoffs(
       direction: 'improved',
       delta: deltas.specificityDelta,
       deltaPercent: (deltas.specificityDelta / before.specificity) * 100,
-      explanation: `Fewer false alarms - specificity improved by ${(deltas.specificityDelta * 100).toFixed(1)}%`,
-    });
+      explanation: `Fewer false alarms - specificity improved by ${(deltas.specificityDelta * 100).toFixed(1)}%`});
   } else {
     degraded.push({
       metric: 'Specificity',
       direction: 'degraded',
       delta: deltas.specificityDelta,
       deltaPercent: (deltas.specificityDelta / before.specificity) * 100,
-      explanation: `More false alarms - specificity decreased by ${(Math.abs(deltas.specificityDelta) * 100).toFixed(1)}%`,
-    });
+      explanation: `More false alarms - specificity decreased by ${(Math.abs(deltas.specificityDelta) * 100).toFixed(1)}%`});
   }
   
   // False Crisis Rate (lower is better)
@@ -447,16 +430,14 @@ function generateTradeoffs(
       direction: 'improved',
       delta: deltas.falseCrisisDelta,
       deltaPercent: before.falseCrisisRate > 0 ? (deltas.falseCrisisDelta / before.falseCrisisRate) * 100 : 0,
-      explanation: `False crisis declarations reduced by ${(Math.abs(deltas.falseCrisisDelta) * 100).toFixed(1)}%`,
-    });
+      explanation: `False crisis declarations reduced by ${(Math.abs(deltas.falseCrisisDelta) * 100).toFixed(1)}%`});
   } else {
     degraded.push({
       metric: 'False Crisis Rate',
       direction: 'degraded',
       delta: deltas.falseCrisisDelta,
       deltaPercent: before.falseCrisisRate > 0 ? (deltas.falseCrisisDelta / before.falseCrisisRate) * 100 : 0,
-      explanation: `False crisis declarations increased by ${(deltas.falseCrisisDelta * 100).toFixed(1)}%`,
-    });
+      explanation: `False crisis declarations increased by ${(deltas.falseCrisisDelta * 100).toFixed(1)}%`});
   }
   
   // Accuracy
@@ -468,16 +449,14 @@ function generateTradeoffs(
       direction: 'improved',
       delta: deltas.accuracyDelta,
       deltaPercent: (deltas.accuracyDelta / before.accuracy) * 100,
-      explanation: `Overall accuracy improved by ${(deltas.accuracyDelta * 100).toFixed(1)}%`,
-    });
+      explanation: `Overall accuracy improved by ${(deltas.accuracyDelta * 100).toFixed(1)}%`});
   } else {
     degraded.push({
       metric: 'Accuracy',
       direction: 'degraded',
       delta: deltas.accuracyDelta,
       deltaPercent: (deltas.accuracyDelta / before.accuracy) * 100,
-      explanation: `Overall accuracy decreased by ${(Math.abs(deltas.accuracyDelta) * 100).toFixed(1)}%`,
-    });
+      explanation: `Overall accuracy decreased by ${(Math.abs(deltas.accuracyDelta) * 100).toFixed(1)}%`});
   }
   
   return { improved, degraded, unchanged };
@@ -578,15 +557,13 @@ export async function saveCalibrationAudit(
       tradeoffs: {
         improved: report.tradeoffs.improved.map(t => t.explanation),
         degraded: report.tradeoffs.degraded.map(t => t.explanation),
-        unchanged: report.tradeoffs.unchanged,
-      },
+        unchanged: report.tradeoffs.unchanged},
       release_gate_passed: report.releaseGatePassed,
       release_gate_details: report.releaseGateDetails,
       applied_to_staging: applyToStaging,
       synthetic_dataset_version: report.syntheticDatasetVersion,
       synthetic_sample_count: report.sampleCount,
-      persistence_window_count: report.windowCount,
-    } as any)
+      persistence_window_count: report.windowCount} as any)
     .select('id')
     .single();
   

@@ -13,8 +13,7 @@ import {
   TrendingUp,
   TrendingDown,
   Minus,
-  ChevronRight,
-} from 'lucide-react';
+  ChevronRight} from 'lucide-react';
 import type { PhysiologicalIntelligenceResult } from '@/types/physiologicalIntelligenceTypes';
 
 interface PhysiologicalIntelligenceSummaryProps {
@@ -26,8 +25,7 @@ interface PhysiologicalIntelligenceSummaryProps {
 export function PhysiologicalIntelligenceSummary({ 
   intelligence,
   onViewDetails,
-  compact = false,
-}: PhysiologicalIntelligenceSummaryProps) {
+  compact = false}: PhysiologicalIntelligenceSummaryProps) {
   if (!intelligence) {
     return null;
   }
@@ -37,8 +35,7 @@ export function PhysiologicalIntelligenceSummary({
     bpBand,
     instabilityDetection,
     adaptationWindow,
-    summary,
-  } = intelligence;
+    summary} = intelligence;
 
   const confidenceColor = 
     physiologicalConfidence.level === 'High' ? 'bg-green-500/10 text-green-600 border-green-500/30' :
@@ -124,8 +121,7 @@ export function BPBandIndicator({
   dbp,
   sbpRange,
   dbpRange,
-  variability,
-}: { 
+  variability}: { 
   sbp: number;
   dbp: number;
   sbpRange: { min: number; max: number };
@@ -159,8 +155,7 @@ export function BPBandIndicator({
  * Change explanation tooltip content
  */
 export function ChangeExplanationTooltip({
-  explanation,
-}: {
+  explanation}: {
   explanation: NonNullable<PhysiologicalIntelligenceResult['changeExplanation']>;
 }) {
   return (

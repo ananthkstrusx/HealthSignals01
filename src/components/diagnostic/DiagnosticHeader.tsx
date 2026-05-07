@@ -34,8 +34,7 @@ const DiagnosticHeader: React.FC<DiagnosticHeaderProps> = ({
   onStatusFilterChange,
   statusOptions,
   viewMode,
-  onViewModeChange,
-}) => {
+  onViewModeChange}) => {
   return (
     <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center space-y-2 sm:space-y-0">
       <h2 className="text-2xl font-bold text-united-navy dark:text-white">{title}</h2>

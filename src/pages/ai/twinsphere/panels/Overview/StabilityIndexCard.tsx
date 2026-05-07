@@ -36,8 +36,7 @@ export function StabilityIndexCard() {
     diagnostic: baseline.diagnosticContribution,
     prescreening: baseline.prescreeningContribution,
     scans: baseline.scanBasedConfidence,
-    emrBaseline: baseline.emrBaselineConfidence,
-  };
+    emrBaseline: baseline.emrBaselineConfidence};
 
   return (
     <Card className="rounded-2xl border-slate-200/50 dark:border-slate-700/50 bg-gradient-to-br from-slate-50/80 to-white dark:from-slate-900/80 dark:to-slate-950">

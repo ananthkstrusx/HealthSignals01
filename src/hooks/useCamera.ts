@@ -1,63 +1,103 @@
+// @deprecated UnifiedCameraProvider migration
+// Legacy compatibility wrapper around centralized camera provider
 
-import { useState, useRef, useCallback } from 'react';
+import {
+  useRef,
+  useEffect,
+  useCallback
+} from 'react';
 
-export const useCamera = () => {
-  const [hasCamera, setHasCamera] = useState(false);
-  const [isCameraActive, setIsCameraActive] = useState(false);
-  const [cameraError, setCameraError] = useState<string | null>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const streamRef = useRef<MediaStream | null>(null);
+import {
+  useUnifiedCamera as useProviderCamera
+} from '@/camera/useUnifiedCamera';
 
-  const startCamera = useCallback(async () => {
-    try {
-      setCameraError(null);
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: 'user' },
-        audio: false
-      });
-      
-      streamRef.current = stream;
-      setHasCamera(true);
-      
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
+export const useUnifiedCamera = () => {
+
+  const {
+    stream,
+    isActive,
+    startCamera: providerStartCamera,
+    stopCamera: providerStopCamera
+  } = useProviderCamera();
+
+  const videoRef =
+    useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+
+    if (
+      videoRef.current
+    ) {
+
+      videoRef.current.srcObject =
+        stream;
+
+    }
+
+  }, [stream]);
+
+  const startCamera =
+    useCallback(async () => {
+
+      await providerStartCamera(
+        'user'
+      );
+
+      if (
+        videoRef.current
+      ) {
+
         await videoRef.current.play();
-        setIsCameraActive(true);
+
       }
-    } catch (error) {
-      console.error('Camera access failed:', error);
-      setCameraError('Camera access denied. Please allow camera access and try again.');
-      setIsCameraActive(false);
-      setHasCamera(false);
-    }
-  }, []);
 
-  const stopCamera = useCallback(() => {
-    if (streamRef.current) {
-      streamRef.current.getTracks().forEach((track) => track.stop());
-      streamRef.current = null;
-    }
-    
-    if (videoRef.current) {
-      videoRef.current.srcObject = null;
-    }
-    
-    setIsCameraActive(false);
-    setCameraError(null);
-  }, []);
+    }, [
+      providerStartCamera
+    ]);
 
-  const handleVideo = useCallback(() => {
-    // Video handling logic can be implemented here
-    console.log('Video handling called');
-  }, []);
+  const stopCamera =
+    useCallback(() => {
+
+      providerStopCamera();
+
+      if (
+        videoRef.current
+      ) {
+
+        videoRef.current.srcObject =
+          null;
+
+      }
+
+    }, [
+      providerStopCamera
+    ]);
+
+  const handleVideo =
+    useCallback(() => {
+
+      console.log(
+        'Legacy handleVideo called'
+      );
+
+    }, []);
 
   return {
-    hasCamera,
+
+    hasCamera: !!stream,
+
     videoRef,
+
     startCamera,
+
     stopCamera,
-    isCameraActive,
+
+    isCameraActive: isActive,
+
     handleVideo,
-    cameraError
+
+    cameraError: null
+
   };
+
 };

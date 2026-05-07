@@ -59,8 +59,7 @@ export class CognitiveNode implements ProcessingNode<CognitiveInput, CognitiveOu
       sqiRppg: input.sqiGlobal,
       temporalStability: synchrony,
       physiologicConsistency: this.checkCognitiveConsistency(fatigue, attention, alertness),
-      crossRoiAgreement: input.sqiGlobal,
-    });
+      crossRoiAgreement: input.sqiGlobal});
     
     // Apply circadian dampening if available
     if (context.circadianDampening) {
@@ -75,8 +74,7 @@ export class CognitiveNode implements ProcessingNode<CognitiveInput, CognitiveOu
         attention: { value: attention, confidence: confidence * 0.85 },
         stressCognitiveLoad: { value: stressCognitiveLoad, confidence: confidence * 0.85 },
         alertness: { value: alertness, confidence: confidence * 0.9 },
-        cognitiveReserve: { value: cognitiveReserve, confidence: confidence * 0.8 },
-      },
+        cognitiveReserve: { value: cognitiveReserve, confidence: confidence * 0.8 }},
       confidence,
       uncertainty: 1 - confidence,
       metadata: {
@@ -85,9 +83,7 @@ export class CognitiveNode implements ProcessingNode<CognitiveInput, CognitiveOu
         suppressed: confidence < nodeConfidenceThresholds.cognitive,
         suppressionReason: confidence < nodeConfidenceThresholds.cognitive 
           ? 'Insufficient facial-autonomic synchrony' 
-          : undefined,
-      },
-    };
+          : undefined}};
   }
 
   getRequiredInputs(): string[] {

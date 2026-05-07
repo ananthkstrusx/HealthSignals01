@@ -156,8 +156,7 @@ export const RESPIRATORY_CONFIDENCE_RULES = {
   maxWithBaseline: 0.65,
   
   /** Maximum confidence with longitudinal evidence */
-  maxWithLongitudinal: 0.80,
-} as const;
+  maxWithLongitudinal: 0.80} as const;
 
 // ═══════════════════════════════════════════════════════════════════════════
 // UI TOOLTIP DEFINITIONS
@@ -168,7 +167,6 @@ export const RESPIRATORY_CUE_TOOLTIPS = {
   autonomicFlexibility: "Indicates how well breathing and heart rhythm adapt together over time, helping reinforce or discount neuro and cognitive signals.",
   respiratoryStressLoad: "Captures breathing patterns commonly associated with physical or mental stress and helps contextualize changes seen in facial or pulse signals.",
   physiologicalResilience: "Measures how quickly breathing and pulse patterns return to baseline over time, supporting interpretation of long-term trends.",
-  globalRespiratory: "A longitudinal summary of respiratory patterns that helps contextualize other risk cues over time.",
-} as const;
+  globalRespiratory: "A longitudinal summary of respiratory patterns that helps contextualize other risk cues over time."} as const;
 
 export const RESPIRATORY_SECTION_HELPER = "These risk cues are derived from natural breathing observed during the scan and learned over time in your Twinsphere digital twin.";

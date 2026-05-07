@@ -16,8 +16,7 @@ const organIcons: Record<string, React.ReactNode> = {
   metabolic: <Activity className="h-5 w-5" />,
   neurological: <Brain className="h-5 w-5" />,
   renal: <Droplets className="h-5 w-5" />,
-  hepatic: <Pill className="h-5 w-5" />,
-};
+  hepatic: <Pill className="h-5 w-5" />};
 
 const getScoreColor = (score: number) => {
   if (score >= 80) return "text-green-500";

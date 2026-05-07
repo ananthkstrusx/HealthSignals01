@@ -31,9 +31,7 @@ export function NCEHMSOverview({ userId }: NCEHMSOverviewProps) {
       spO2: 97,
       respiratoryRate: 16,
       hrvSDNN: 42,
-      signalQualityScore: 0.88,
-    },
-  }), [userId]);
+      signalQualityScore: 0.88}}), [userId]);
 
   return (
     <div className="space-y-6">

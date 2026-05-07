@@ -1,8 +1,10 @@
+// @deprecated UnifiedCameraProvider migration
 import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
+import { useUnifiedCamera } from '@/camera/useUnifiedCamera';
 import { 
   Video, 
   Mic, 
@@ -36,7 +38,10 @@ export const RespiratoryCapture: React.FC<RespiratoryCaptureProps> = ({
   patientId,
   onCaptureComplete
 }) => {
+  const { acquireCameraStream } = useUnifiedCamera();
+
   const { user } = useAuth();
+
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
@@ -61,7 +66,7 @@ export const RespiratoryCapture: React.FC<RespiratoryCaptureProps> = ({
   // Initialize camera and microphone
   const initializeMedia = useCallback(async () => {
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
+      const stream = await acquireCameraStream({
         video: { facingMode: 'user', width: 1280, height: 720 },
         audio: true
       });

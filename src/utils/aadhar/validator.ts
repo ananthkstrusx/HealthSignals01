@@ -31,8 +31,7 @@ export const validateAadharData = (data: AadharData): ValidationResult => {
     gender: false,
     dob: false,
     aadhar_number: false,
-    address: false,
-  };
+    address: false};
 
   // Validate Name
   if (!data.name || data.name.trim().length === 0) {
@@ -103,8 +102,7 @@ export const validateAadharData = (data: AadharData): ValidationResult => {
     isValid: errors.length === 0,
     errors,
     warnings,
-    fieldValidation,
-  };
+    fieldValidation};
 };
 
 /**
@@ -235,8 +233,7 @@ const validateDateOfBirth = (dob: string): { isValid: boolean; errors: string[];
   return {
     isValid: errors.length === 0,
     errors,
-    warnings: warnings.length > 0 ? warnings : undefined,
-  };
+    warnings: warnings.length > 0 ? warnings : undefined};
 };
 
 /**
@@ -282,8 +279,7 @@ const validateAadharNumber = (aadharNumber: string): { isValid: boolean; errors:
   return {
     isValid: true,
     errors,
-    warnings: warnings.length > 0 ? warnings : undefined,
-  };
+    warnings: warnings.length > 0 ? warnings : undefined};
 };
 
 /**
@@ -336,8 +332,7 @@ export const normalizeAadharData = (data: AadharData): AadharData => {
     gender: normalizeGender(data.gender),
     dob: normalizeDateOfBirth(data.dob),
     aadhar_number: data.aadhar_number?.replace(/\s|-/g, '') || '',
-    address: data.address?.trim().replace(/\s+/g, ' ') || '',
-  };
+    address: data.address?.trim().replace(/\s+/g, ' ') || ''};
 };
 
 /**

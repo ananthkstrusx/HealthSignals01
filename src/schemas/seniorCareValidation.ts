@@ -22,8 +22,7 @@ export const seniorCareMessageSchema = z.object({
   
   priority: z.enum(['low', 'normal', 'high', 'urgent']).default('normal'),
   
-  recipient_id: z.string().uuid('Invalid recipient ID'),
-});
+  recipient_id: z.string().uuid('Invalid recipient ID')});
 
 // Senior enrollment validation
 export const seniorEnrollmentSchema = z.object({
@@ -87,8 +86,7 @@ export const seniorEnrollmentSchema = z.object({
     .string()
     .trim()
     .max(2000, 'Medications must be less than 2000 characters')
-    .optional(),
-});
+    .optional()});
 
 // Health update validation
 export const healthUpdateSchema = z.object({
@@ -117,8 +115,7 @@ export const healthUpdateSchema = z.object({
     .string()
     .trim()
     .max(2000, 'Notes must be less than 2000 characters')
-    .optional(),
-});
+    .optional()});
 
 // Communication log validation
 export const communicationLogSchema = z.object({
@@ -150,8 +147,7 @@ export const communicationLogSchema = z.object({
     .string()
     .trim()
     .max(3000, 'Notes must be less than 3000 characters')
-    .optional(),
-});
+    .optional()});
 
 // Wellness message validation
 export const wellnessMessageSchema = z.object({
@@ -175,8 +171,7 @@ export const wellnessMessageSchema = z.object({
   scheduled_time: z
     .string()
     .datetime()
-    .optional(),
-});
+    .optional()});
 
 // Type exports
 export type SeniorCareMessage = z.infer<typeof seniorCareMessageSchema>;

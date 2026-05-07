@@ -80,8 +80,7 @@ export async function loadDiseasePriors(
       condition: d.condition,
       priorMultiplier: Number(d.prior_multiplier),
       bmiThresholdOverride: d.bmi_threshold_override ? Number(d.bmi_threshold_override) : null,
-      metricWeights: (d.metric_weights as Record<string, number>) ?? {},
-    }));
+      metricWeights: (d.metric_weights as Record<string, number>) ?? {}}));
 
     priorsCache = { key: cacheKey, priors, expiresAt: new Date(Date.now() + CACHE_TTL_MS) };
     return priors;
@@ -132,8 +131,7 @@ export function applyDACLAdjustment(
       priorsApplied: [],
       bmiContext: classifyBMIContext(bmi, region, daclConfig),
       amplificationCapped: false,
-      enabled: daclConfig.enabled,
-    };
+      enabled: daclConfig.enabled};
   }
 
   // Compute combined multiplier from all matching priors
@@ -162,8 +160,7 @@ export function applyDACLAdjustment(
     priorsApplied: priors,
     bmiContext,
     amplificationCapped: capped,
-    enabled: true,
-  };
+    enabled: true};
 }
 
 // ─── Risk Level from Score ───

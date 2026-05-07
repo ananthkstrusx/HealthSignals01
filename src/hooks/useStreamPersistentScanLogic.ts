@@ -389,8 +389,7 @@ const enhancedRPPGRef = useRef<ReturnType<typeof createRPPGIntegration> | null>(
           R: currentOdValues.current.R,
           G: currentOdValues.current.G,
           B: currentOdValues.current.B,
-          Y: currentOdValues.current.Y,
-        }
+          Y: currentOdValues.current.Y}
       };
       
       setFinalScanResults(acuVitalResults);
@@ -1202,8 +1201,7 @@ const enhancedRPPGRef = useRef<ReturnType<typeof createRPPGIntegration> | null>(
             biomarkers: results.biomarkers || {},
             confidence: results.confidence || confidenceScore,
             synced: false,
-            createdAt: new Date().toISOString(),
-          });
+            createdAt: new Date().toISOString()});
           console.log('💾 Scan saved to offline data layer — will sync when online');
         } catch (err) {
           console.error('Failed to save scan offline:', err);

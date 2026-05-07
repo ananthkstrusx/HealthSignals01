@@ -71,8 +71,7 @@ export function NCEEEGInput({ onEEGData }: NCEEEGInputProps) {
         onEEGData?.({
           channels: data.channels,
           samplingRate: data.samplingRate || 256,
-          confidence: data.confidence || 0.8,
-        });
+          confidence: data.confidence || 0.8});
       }
     } catch (err: any) {
       setConnectionStatus('error');
@@ -112,8 +111,7 @@ export function NCEEEGInput({ onEEGData }: NCEEEGInputProps) {
     if (isNaN(num) || num < 0 || num > 100) return;
     setBandPowers(prev => ({
       ...prev,
-      [region]: { ...prev[region], [band]: num },
-    }));
+      [region]: { ...prev[region], [band]: num }}));
   };
 
   return (

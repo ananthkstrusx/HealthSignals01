@@ -43,8 +43,7 @@ const CancerMarkerForm: React.FC<CancerMarkerFormProps> = ({
       icd_code: initialData?.icd_code || '',
       description: initialData?.description || '',
       notes: initialData?.notes || '',
-      category: initialData?.category || '',
-    }
+      category: initialData?.category || ''}
   });
 
   // When category changes, update available markers

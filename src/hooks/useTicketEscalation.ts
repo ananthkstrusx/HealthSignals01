@@ -27,8 +27,7 @@ export const useTicketEscalation = () => {
         to_level: newLevel,
         reason,
         escalated_by: user.id,
-        auto_escalated: false,
-      } as any);
+        auto_escalated: false} as any);
 
       // Audit log
       await supabase.from('support_audit_log').insert({
@@ -38,8 +37,7 @@ export const useTicketEscalation = () => {
         old_value: String(currentLevel),
         new_value: String(newLevel),
         performed_by: user.id,
-        metadata: { reason },
-      } as any);
+        metadata: { reason }} as any);
 
       toast({ title: 'Escalated', description: `Ticket escalated to ${ESCALATION_LABELS[newLevel]}` });
     } catch (error) {

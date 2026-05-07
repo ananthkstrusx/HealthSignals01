@@ -51,8 +51,7 @@ const PHASE1_VOICE_LANGUAGES: Record<string, Array<{ code: string; name: string;
   ],
   FALLBACK: [
     { code: 'en', name: 'English', native: 'English' },
-  ],
-};
+  ]};
 
 // Supported country labels for the override dropdown
 const SUPPORTED_COUNTRIES: Array<{ code: string; name: string }> = [
@@ -86,8 +85,7 @@ function resolveCountry(profileCountry?: string): string {
     'INDONESIA': 'ID',
     'UNITED STATES': 'US',
     'USA': 'US',
-    'CANADA': 'CA',
-  };
+    'CANADA': 'CA'};
   
   return nameMap[upper] || 'FALLBACK';
 }

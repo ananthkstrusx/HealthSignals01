@@ -169,8 +169,7 @@ export function TherapySimulatorPanel({ twinId }: TherapySimulatorPanelProps) {
                     )}
                     style={{
                       backgroundColor: isSelected ? UA_NAVY : undefined,
-                      borderColor: isSelected ? UA_GOLD : UA_NAVY,
-                    }}
+                      borderColor: isSelected ? UA_GOLD : UA_NAVY}}
                   >
                     {isSelected && (
                       <div 

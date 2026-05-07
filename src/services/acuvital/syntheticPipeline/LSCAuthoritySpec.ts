@@ -27,8 +27,7 @@ export const LSC_TRAINING_AUTHORITY: SystemAuthority = {
         '⛔ It is NOT fatty liver diagnosis',
         '⛔ It is NOT fibrosis or staging',
         '⛔ It is NOT ALT/AST inference',
-      ],
-    },
+      ]},
     {
       id: 'lsc_training_data',
       title: 'Training Data',
@@ -40,8 +39,7 @@ export const LSC_TRAINING_AUTHORITY: SystemAuthority = {
         '• HR variability reduction',
         '• Reserve depletion trajectory',
         '• Longitudinal metabolic strain trends',
-      ],
-    },
+      ]},
     {
       id: 'lsc_exclusions',
       title: 'Explicit Exclusions (Mandatory)',
@@ -53,8 +51,7 @@ export const LSC_TRAINING_AUTHORITY: SystemAuthority = {
         '⛔ Alcohol attribution — FORBIDDEN',
         '⛔ Use disease labels — FORBIDDEN',
         'Missing inputs MUST reduce confidence rather than infer values',
-      ],
-    },
+      ]},
     {
       id: 'lsc_learning_objective',
       title: 'Learning Objective',
@@ -65,8 +62,7 @@ export const LSC_TRAINING_AUTHORITY: SystemAuthority = {
         '• Persistent metabolic stress behavior',
         'Longitudinal recovery behavior required',
         'Multi-context persistence required',
-      ],
-    },
+      ]},
     {
       id: 'lsc_internal_states',
       title: 'Allowed Internal States (Not Diagnostic)',
@@ -76,11 +72,9 @@ export const LSC_TRAINING_AUTHORITY: SystemAuthority = {
         'REDUCED_CLEARANCE',
         'PERSISTENT',
         '⚠️ These states are INTERNAL — never exposed as clinical diagnoses',
-      ],
-    },
+      ]},
   ],
-  finalRule: 'You are learning METABOLIC LOAD PATTERNS, not liver disease.',
-};
+  finalRule: 'You are learning METABOLIC LOAD PATTERNS, not liver disease.'};
 
 // ============= LSC CALIBRATION AUTHORITY =============
 
@@ -97,8 +91,7 @@ export const LSC_CALIBRATION_AUTHORITY: SystemAuthority = {
         '✓ Nighttime recovery must contribute',
         '✓ Single meal effects = informational only',
         '✓ Confidence decay when context is missing',
-      ],
-    },
+      ]},
     {
       id: 'lsc_calibration_prohibitions',
       title: 'You Must NOT',
@@ -108,8 +101,7 @@ export const LSC_CALIBRATION_AUTHORITY: SystemAuthority = {
         '⛔ Output probabilities or percentages',
         '⛔ Escalate EBRA states alone',
         '⛔ Introduce subgroup-specific thresholds',
-      ],
-    },
+      ]},
     {
       id: 'lsc_fairness',
       title: 'Fairness Enforcement',
@@ -119,19 +111,16 @@ export const LSC_CALIBRATION_AUTHORITY: SystemAuthority = {
         'Confidence mapping allowed',
         'Decision thresholds fixed',
         '⚠️ Fairness violations invalidate calibration gains',
-      ],
-    },
+      ]},
     {
       id: 'lsc_language_guard',
       title: 'Language Guard',
       content: [
         'Use phrasing: "metabolic patterns consistent with liver stress"',
         'Avoid disease terminology',
-      ],
-    },
+      ]},
   ],
-  finalRule: 'LSC context may INFLUENCE interpretation, but NEVER decide outcomes.',
-};
+  finalRule: 'LSC context may INFLUENCE interpretation, but NEVER decide outcomes.'};
 
 // ============= LSC RUN AUTHORITY =============
 
@@ -148,8 +137,7 @@ export const LSC_RUN_AUTHORITY: SystemAuthority = {
         'Confidence level',
         'Explanation tied to meals, recovery, rhythm',
         'Trend direction',
-      ],
-    },
+      ]},
     {
       id: 'lsc_run_rules',
       title: 'Runtime Rules',
@@ -159,8 +147,7 @@ export const LSC_RUN_AUTHORITY: SystemAuthority = {
         'Never imply liver disease',
         'Used to explain EBRA & MDC behavior',
         'Cannot escalate EBRA independently',
-      ],
-    },
+      ]},
     {
       id: 'lsc_approved_language',
       title: 'Approved UI Language',
@@ -168,8 +155,7 @@ export const LSC_RUN_AUTHORITY: SystemAuthority = {
         '"Metabolic patterns consistent with liver stress. Recovery appears slower after meals."',
         '"Hepatic load patterns appear stable."',
         '"Recent trends suggest improving metabolic clearance."',
-      ],
-    },
+      ]},
     {
       id: 'lsc_disallowed_language',
       title: 'Disallowed Language',
@@ -180,11 +166,9 @@ export const LSC_RUN_AUTHORITY: SystemAuthority = {
         '⛔ "ALT" or "AST"',
         '⛔ "Alcohol-related"',
         '⛔ Any lab value reference',
-      ],
-    },
+      ]},
   ],
-  finalRule: 'LSC provides hepatic context, not hepatic conclusions.',
-};
+  finalRule: 'LSC provides hepatic context, not hepatic conclusions.'};
 
 // ============= COMBINED EXPORT =============
 

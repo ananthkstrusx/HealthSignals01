@@ -18,8 +18,7 @@ export const IMMUTABLE_PARAMETERS = Object.freeze({
   harmonicHandling: Object.freeze({ enabled: true, maxHarmonics: 2, bandwidth: 0.15 }),
   psdMethod: 'welch' as const,
   signalExtractionAlgorithm: 'chrom' as const,
-  windowFunction: 'hann' as const,
-});
+  windowFunction: 'hann' as const});
 
 /** Semi-adaptive parameter defaults (may be adjusted one-at-a-time, must be reversible) */
 export interface SemiAdaptiveParams {
@@ -33,8 +32,7 @@ const DEFAULT_SEMI_ADAPTIVE: Readonly<SemiAdaptiveParams> = Object.freeze({
   temporalSmoothingWindow: 150,
   windowOverlap: 0.5,
   motionGatingThreshold: 0.4,
-  confidenceDisplaySmoothing: 0.3,
-});
+  confidenceDisplaySmoothing: 0.3});
 
 /** Observational (read-only) metrics — never written by supervisor */
 export interface ObservationalMetrics {
@@ -72,8 +70,7 @@ const DEFAULT_STABILITY_CRITERIA: StableWindowCriteria = {
   maxMotionIndex: 0.15,
   maxExposureDrift: 0.08,
   minConsistentFps: 25,
-  windowDurationMs: 3000,
-};
+  windowDurationMs: 3000};
 
 export class SNRStabilitySupervisor {
   // Configuration
@@ -216,8 +213,7 @@ export class SNRStabilitySupervisor {
         revertedFrom: this.currentParams[this.pendingChange.param],
         revertedTo: this.pendingChange.oldValue,
         snrBefore: currentSNR,
-        snrAfter: null,
-      };
+        snrAfter: null};
 
       // Revert parameter
       (this.currentParams as any)[this.pendingChange.param] = this.pendingChange.oldValue;
@@ -235,8 +231,7 @@ export class SNRStabilitySupervisor {
         revertedFrom: 0,
         revertedTo: 0,
         snrBefore: currentSNR,
-        snrAfter: null,
-      });
+        snrAfter: null});
 
       console.warn('🛡️ SNR Supervisor: ROLLBACK — full config restored to last known good');
     }
@@ -251,8 +246,7 @@ export class SNRStabilitySupervisor {
     return {
       action: 'rollback',
       reason: `SNR drift detected (${drop.toFixed(1)} dB). Rolled back and entering ${this.cooldownMs / 1000}s cooldown.`,
-      rolledBackParams: { ...this.currentParams },
-    };
+      rolledBackParams: { ...this.currentParams }};
   }
 
   // ── Layer 3: Parameter Governance ──
@@ -324,8 +318,7 @@ export class SNRStabilitySupervisor {
       cooldownRemainingMs: Math.max(0, this.cooldownUntil - Date.now()),
       pendingChange: this.pendingChange ? { ...this.pendingChange } : null,
       rollbackCount: this.rollbackLog.length,
-      currentParams: { ...this.currentParams },
-    };
+      currentParams: { ...this.currentParams }};
   }
 }
 
@@ -351,8 +344,7 @@ export function validateSNRStability(stableSNRs: number[], durationSeconds: numb
     results.push({
       passed: false,
       testName: 'Sufficient samples',
-      details: `Only ${stableSNRs.length} samples, need at least 10`,
-    });
+      details: `Only ${stableSNRs.length} samples, need at least 10`});
     return results;
   }
 
@@ -366,8 +358,7 @@ export function validateSNRStability(stableSNRs: number[], durationSeconds: numb
     testName: 'Mean SNR stability (±1 dB)',
     details: `Max deviation: ${maxDeviation.toFixed(2)} dB`,
     measured: maxDeviation,
-    threshold: 1.0,
-  });
+    threshold: 1.0});
 
   // Test 2: No sustained downward trend
   const halfIdx = Math.floor(stableSNRs.length / 2);
@@ -379,8 +370,7 @@ export function validateSNRStability(stableSNRs: number[], durationSeconds: numb
     testName: 'No sustained downward trend',
     details: `First half median: ${firstHalfMedian.toFixed(2)}, second half: ${secondHalfMedian.toFixed(2)}, drop: ${trendDrop.toFixed(2)} dB`,
     measured: trendDrop,
-    threshold: 0.5,
-  });
+    threshold: 0.5});
 
   // Test 3: Median SNR must not decay over extended period
   if (stableSNRs.length >= 20) {
@@ -392,8 +382,7 @@ export function validateSNRStability(stableSNRs: number[], durationSeconds: numb
       testName: 'Median SNR non-decay',
       details: `Early median: ${earlyMedian.toFixed(2)}, late: ${lateMedian.toFixed(2)}, decay: ${decay.toFixed(2)} dB`,
       measured: decay,
-      threshold: 1.0,
-    });
+      threshold: 1.0});
   }
 
   // Test 4: Stepwise improvement or flat (never degradation)
@@ -411,8 +400,7 @@ export function validateSNRStability(stableSNRs: number[], durationSeconds: numb
     testName: 'Stepwise non-degradation',
     details: `${degradationWindows} windows showed degradation (>0.5 dB drop)`,
     measured: degradationWindows,
-    threshold: 0,
-  });
+    threshold: 0});
 
   return results;
 }

@@ -56,8 +56,7 @@ export const useSeniorOnboarding = () => {
         .from('senior_profiles_extended')
         .insert([{
           ...data,
-          onboarding_date: new Date().toISOString(),
-        }] as any)
+          onboarding_date: new Date().toISOString()}] as any)
         .select()
         .single();
 
@@ -65,8 +64,7 @@ export const useSeniorOnboarding = () => {
 
       toast({
         title: 'Success',
-        description: 'Senior profile created successfully',
-      });
+        description: 'Senior profile created successfully'});
 
       return profile;
     } catch (error: any) {
@@ -74,8 +72,7 @@ export const useSeniorOnboarding = () => {
       toast({
         title: 'Error',
         description: 'Failed to create senior profile',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return null;
     } finally {
       setLoading(false);
@@ -96,8 +93,7 @@ export const useSeniorOnboarding = () => {
 
       toast({
         title: 'Success',
-        description: 'Senior profile updated successfully',
-      });
+        description: 'Senior profile updated successfully'});
 
       return profile;
     } catch (error: any) {
@@ -105,8 +101,7 @@ export const useSeniorOnboarding = () => {
       toast({
         title: 'Error',
         description: 'Failed to update senior profile',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return null;
     } finally {
       setLoading(false);
@@ -127,8 +122,7 @@ export const useSeniorOnboarding = () => {
 
       toast({
         title: 'Success',
-        description: 'Medication added successfully',
-      });
+        description: 'Medication added successfully'});
 
       return data;
     } catch (error: any) {
@@ -136,8 +130,7 @@ export const useSeniorOnboarding = () => {
       toast({
         title: 'Error',
         description: 'Failed to add medication',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return null;
     }
   }, [user, toast]);
@@ -172,8 +165,7 @@ export const useSeniorOnboarding = () => {
           file_path: fileName,
           file_size: file.size,
           uploaded_by: user.id,
-          notes,
-        })
+          notes})
         .select()
         .single();
 
@@ -181,8 +173,7 @@ export const useSeniorOnboarding = () => {
 
       toast({
         title: 'Success',
-        description: 'Health document uploaded successfully',
-      });
+        description: 'Health document uploaded successfully'});
 
       return data;
     } catch (error: any) {
@@ -190,8 +181,7 @@ export const useSeniorOnboarding = () => {
       toast({
         title: 'Error',
         description: 'Failed to upload health document',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return null;
     } finally {
       setLoading(false);
@@ -203,6 +193,5 @@ export const useSeniorOnboarding = () => {
     createSeniorProfile,
     updateSeniorProfile,
     addMedication,
-    uploadHealthDocument,
-  };
+    uploadHealthDocument};
 };

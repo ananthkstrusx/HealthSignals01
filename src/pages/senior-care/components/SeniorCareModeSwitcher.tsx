@@ -3,8 +3,7 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+  DropdownMenuTrigger} from '@/components/ui/dropdown-menu';
 import { User, Stethoscope, Shield, ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { ViewMode } from '../types/SeniorCareState';

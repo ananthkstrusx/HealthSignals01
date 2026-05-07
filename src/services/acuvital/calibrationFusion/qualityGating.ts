@@ -24,8 +24,7 @@ export const QUALITY_THRESHOLDS = {
   MIN_SQI_FOR_TREND: 0.5,
   MIN_TEMPORAL_STABILITY: 0.7,
   MIN_ROI_STABILITY: 0.6,
-  MIN_CALIBRATION_DEPTH: 0.3,
-} as const;
+  MIN_CALIBRATION_DEPTH: 0.3} as const;
 
 export function gateSignalQuality(sqi: number): QualityGate {
   if (sqi >= QUALITY_THRESHOLDS.MIN_SQI_FOR_NUMERIC) {
@@ -67,8 +66,7 @@ export function gateAllQuality(metrics: QualityMetrics): {
     signalQuality: gateSignalQuality(metrics.signalQuality),
     temporalStability: gateTemporalStability(metrics.temporalStability),
     roiStability: gateRoiStability(metrics.roiStability),
-    calibrationDepth: gateCalibrationDepth(metrics.calibrationDepth),
-  };
+    calibrationDepth: gateCalibrationDepth(metrics.calibrationDepth)};
 
   const overallPassed = Object.values(gates).every(g => g.passed);
 
@@ -114,8 +112,7 @@ export function assessScanQuality(scanId: string, metrics: QualityMetrics): Scan
     temporalStability: metrics.temporalStability,
     roiStability: metrics.roiStability,
     rejectionReasons,
-    timestamp: new Date().toISOString(),
-  };
+    timestamp: new Date().toISOString()};
 }
 
 // Compute quality metrics from context

@@ -30,8 +30,7 @@ export function extractCouplingFeatures(
     return {
       ...createEmptyCouplingFeatures(),
       stableRespiratoryPhase: false,
-      windowValid: false,
-    };
+      windowValid: false};
   }
 
   // Compute RSA strength
@@ -52,8 +51,7 @@ export function extractCouplingFeatures(
     rppgEnvelopeModulation,
     couplingScore,
     stableRespiratoryPhase,
-    windowValid: true,
-  };
+    windowValid: true};
 }
 
 function extractRespiratoryFromEnvelope(waveform: number[], sampleRate: number): number[] {
@@ -271,6 +269,5 @@ function createEmptyCouplingFeatures(): CouplingFeatures {
     rppgEnvelopeModulation: 0,
     couplingScore: 0,
     stableRespiratoryPhase: false,
-    windowValid: false,
-  };
+    windowValid: false};
 }

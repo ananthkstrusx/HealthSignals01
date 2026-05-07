@@ -1,3 +1,5 @@
+import { useUnifiedCamera } from '@/camera/useUnifiedCamera';
+// @deprecated UnifiedCameraProvider migration
 /**
  * VitalFusion AI - Camera Quality Diagnostic
  * Evaluates camera capabilities and calculates a 0-100 quality score.
@@ -39,8 +41,7 @@ export function diagnoseCameraQuality(stream: MediaStream): CameraQualityResult 
       fps: 0,
       sensorNoiseEstimate: 1,
       warnings: ['No video track found'],
-      capabilities: { canLockExposure: false, canLockWhiteBalance: false, canLockGain: false, maxResolution: null, maxFps: null, bitDepth: null },
-    };
+      capabilities: { canLockExposure: false, canLockWhiteBalance: false, canLockGain: false, maxResolution: null, maxFps: null, bitDepth: null }};
   }
 
   const settings = track.getSettings();
@@ -128,8 +129,7 @@ export function diagnoseCameraQuality(stream: MediaStream): CameraQualityResult 
     canLockExposure,
     canLockWhiteBalance,
     canLockGain,
-    warnings,
-  });
+    warnings});
 
   return {
     score,
@@ -144,8 +144,7 @@ export function diagnoseCameraQuality(stream: MediaStream): CameraQualityResult 
       maxResolution,
       maxFps,
       bitDepth: null, // Not available via standard Web APIs
-    },
-  };
+    }};
 }
 
 /**
@@ -157,18 +156,15 @@ export async function requestOptimalCameraStream(): Promise<MediaStream> {
       width: { ideal: PREFERRED_RESOLUTION_W, min: MIN_RESOLUTION_W },
       height: { ideal: PREFERRED_RESOLUTION_H, min: MIN_RESOLUTION_H },
       frameRate: { ideal: PREFERRED_FPS, min: MIN_FPS },
-      facingMode: 'user',
-    },
-    audio: false,
-  };
+      facingMode: 'user'},
+    audio: false};
 
   try {
-    return await navigator.mediaDevices.getUserMedia(constraints);
+    return await acquireCameraStream(constraints);
   } catch {
     // Fallback to less strict constraints
-    return await navigator.mediaDevices.getUserMedia({
+    return await acquireCameraStream({
       video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } },
-      audio: false,
-    });
+      audio: false});
   }
 }

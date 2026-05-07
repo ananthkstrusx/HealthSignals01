@@ -99,8 +99,7 @@ export const useAiSymptoms = () => {
 
       toast({
         title: "Analysis Complete",
-        description: `Analysis completed with ${mockAnalysis.confidence_score}% confidence`,
-      });
+        description: `Analysis completed with ${mockAnalysis.confidence_score}% confidence`});
 
       return mockAnalysis;
     } catch (error) {

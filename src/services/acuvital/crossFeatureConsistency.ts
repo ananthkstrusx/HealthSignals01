@@ -51,8 +51,7 @@ const DEFAULT_THRESHOLDS = {
   hrSignificant: 5,
   rrSignificant: 2,
   hrvSignificant: 10,
-  bpSignificant: 8,
-};
+  bpSignificant: 8};
 
 /**
  * Check cross-feature consistency and return per-metric weight multipliers.
@@ -134,6 +133,5 @@ export function checkCrossFeatureConsistency(input: CrossFeatureInput): CrossFea
     weights,
     isCoherent,
     pattern,
-    deviatingMetrics: deviating,
-  };
+    deviatingMetrics: deviating};
 }

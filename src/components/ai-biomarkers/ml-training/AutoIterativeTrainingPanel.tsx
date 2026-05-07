@@ -21,8 +21,7 @@ export const AutoIterativeTrainingPanel: React.FC = () => {
     
     toast({
       title: "🎯 Automated Training Started",
-      description: "Running in background: 95% sensitivity, 95% specificity, initial <15% RMSE (fine-tune to <10% later)",
-    });
+      description: "Running in background: 95% sensitivity, 95% specificity, initial <15% RMSE (fine-tune to <10% later)"});
 
     try {
       const result = await IterativeTrainingService.runIterativeTraining((progressStatus) => {
@@ -38,14 +37,12 @@ export const AutoIterativeTrainingPanel: React.FC = () => {
       if (result.success) {
         toast({
           title: "🎉 All Targets Achieved!",
-          description: `Successfully achieved 95% sensitivity, 95% specificity, and <15% RMSE in ${result.totalIterations} iterations. Ready for fine-tuning to <10%.`,
-        });
+          description: `Successfully achieved 95% sensitivity, 95% specificity, and <15% RMSE in ${result.totalIterations} iterations. Ready for fine-tuning to <10%.`});
       } else {
         toast({
           title: "⚠️ Training Complete - Partial Success",
           description: `Completed ${result.totalIterations} iterations. Most parameters meet initial targets. Fine-tuning available.`,
-          variant: "default",
-        });
+          variant: "default"});
       }
 
       // Dispatch event to sync with ML Training Dashboard
@@ -56,8 +53,7 @@ export const AutoIterativeTrainingPanel: React.FC = () => {
       toast({
         title: "❌ Training Failed",
         description: error instanceof Error ? error.message : "Failed to complete iterative training",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     } finally {
       setIsTraining(false);
     }

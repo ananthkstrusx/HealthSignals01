@@ -182,22 +182,19 @@ export const ScanResults: React.FC<ScanResultsProps> = ({
         spO2: Math.max(spo2Raw, 95),
         oxygenSaturation: Math.max(spo2Raw, 95),
         temperature: temperatureRaw,
-        hrv: Math.max(hrvRaw, 20),
-      };
+        hrv: Math.max(hrvRaw, 20)};
 
       const calibratedBiomarkers = {
         hemoglobin: clamp(hemoglobinRaw, 6.0, 22.0),
         hba1c: clamp(hba1cRaw, 3.5, 14.0), // Physiological range only, no artificial floor
         total_cholesterol: Math.max(totalCholRaw, 150),
         blood_glucose: Math.max(glucoseRaw, 70),
-        bilirubin: Math.max(bilirubinRaw, 0.2),
-      };
+        bilirubin: Math.max(bilirubinRaw, 0.2)};
 
       return {
         ...sr,
         vitals: { ...(sr.vitals || {}), ...calibratedVitals },
-        biomarkers: { ...(sr.biomarkers || {}), ...calibratedBiomarkers },
-      };
+        biomarkers: { ...(sr.biomarkers || {}), ...calibratedBiomarkers }};
     };
 
     setCalibratedResults(toCalibrated(scanResults));
@@ -250,8 +247,7 @@ export const ScanResults: React.FC<ScanResultsProps> = ({
             processing_time_ms: 0,
             abse_version: scanResults.abseStabilization.abse_version || '1.0.0',
             raw_values: scanResults.rawBiomarkers || {},
-            stabilized_values: scanResults.biomarkers || {},
-          }}
+            stabilized_values: scanResults.biomarkers || {}}}
           showDetailed={true}
           className="mb-4"
         />

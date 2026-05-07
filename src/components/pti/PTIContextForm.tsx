@@ -37,8 +37,7 @@ export function PTIContextForm({ value, onChange }: PTIContextFormProps) {
             style={{
               backgroundColor: value.travel ? NAVY : 'transparent',
               borderColor: value.travel ? GOLD : 'hsl(var(--border))',
-              color: value.travel ? 'white' : 'hsl(var(--foreground))',
-            }}
+              color: value.travel ? 'white' : 'hsl(var(--foreground))'}}
           >
             {value.travel ? 'Yes' : 'No'}
           </button>
@@ -83,8 +82,7 @@ export function PTIContextForm({ value, onChange }: PTIContextFormProps) {
               style={{
                 backgroundColor: value.workIntensity === level ? NAVY : 'transparent',
                 borderColor: value.workIntensity === level ? GOLD : 'hsl(var(--border))',
-                color: value.workIntensity === level ? 'white' : 'hsl(var(--foreground))',
-              }}
+                color: value.workIntensity === level ? 'white' : 'hsl(var(--foreground))'}}
             >
               {level}
             </button>
@@ -104,8 +102,7 @@ export function PTIContextForm({ value, onChange }: PTIContextFormProps) {
               style={{
                 backgroundColor: value.environmentalStress === level ? NAVY : 'transparent',
                 borderColor: value.environmentalStress === level ? GOLD : 'hsl(var(--border))',
-                color: value.environmentalStress === level ? 'white' : 'hsl(var(--foreground))',
-              }}
+                color: value.environmentalStress === level ? 'white' : 'hsl(var(--foreground))'}}
             >
               {level}
             </button>
@@ -125,8 +122,7 @@ export function PTIContextForm({ value, onChange }: PTIContextFormProps) {
               style={{
                 backgroundColor: value.scheduleIrregularity === level ? NAVY : 'transparent',
                 borderColor: value.scheduleIrregularity === level ? GOLD : 'hsl(var(--border))',
-                color: value.scheduleIrregularity === level ? 'white' : 'hsl(var(--foreground))',
-              }}
+                color: value.scheduleIrregularity === level ? 'white' : 'hsl(var(--foreground))'}}
             >
               {level}
             </button>

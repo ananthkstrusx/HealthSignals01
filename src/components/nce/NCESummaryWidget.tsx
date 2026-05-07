@@ -14,15 +14,13 @@ const RISK_COLORS: Record<RiskLevel, string> = {
   low: 'bg-green-100 text-green-800 border-green-300 dark:bg-green-900/30 dark:text-green-400',
   medium: 'bg-yellow-100 text-yellow-800 border-yellow-300 dark:bg-yellow-900/30 dark:text-yellow-400',
   high: 'bg-orange-100 text-orange-800 border-orange-300 dark:bg-orange-900/30 dark:text-orange-400',
-  critical: 'bg-red-100 text-red-800 border-red-300 dark:bg-red-900/30 dark:text-red-400',
-};
+  critical: 'bg-red-100 text-red-800 border-red-300 dark:bg-red-900/30 dark:text-red-400'};
 
 const RISK_GAUGE_COLORS: Record<RiskLevel, string> = {
   low: 'text-green-500',
   medium: 'text-yellow-500',
   high: 'text-orange-500',
-  critical: 'text-red-500',
-};
+  critical: 'text-red-500'};
 
 interface NCESummaryWidgetProps {
   input: NCEInput;

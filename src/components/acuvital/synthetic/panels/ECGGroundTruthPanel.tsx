@@ -49,8 +49,7 @@ export function ECGGroundTruthPanel({
   existingPopulationCount,
   ensureRunExists,
   getPopulationBatchCount,
-  loadPopulationBatch,
-}: ECGGroundTruthPanelProps) {
+  loadPopulationBatch}: ECGGroundTruthPanelProps) {
   const [progress, setProgress] = useState(0);
   const [processedCount, setProcessedCount] = useState(existingCount);
   const [rhythmStats, setRhythmStats] = useState<Record<string, number>>({});

@@ -27,8 +27,7 @@ export const useTeamCompliance = () => {
       console.log('Team data fetched:', data?.length || 0, 'profiles');
     },
     retry: 1,
-    retryDelay: 1000,
-  });
+    retryDelay: 1000});
 
   return {
     complianceSummaries,

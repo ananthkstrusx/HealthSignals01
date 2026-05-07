@@ -43,8 +43,7 @@ export const HealthSummaryPanel = ({
   stabilityState,
   confidence,
   lastUpdated,
-  className,
-}: HealthSummaryPanelProps) => {
+  className}: HealthSummaryPanelProps) => {
   const physicianGuidance = shouldShowPhysicianGuidance(confidence, stabilityState);
 
   return (

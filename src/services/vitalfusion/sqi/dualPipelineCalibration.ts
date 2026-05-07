@@ -30,29 +30,23 @@ const DEFAULT_COEFFICIENTS: Record<string, CalibrationCoefficients> = {
   hba1c: {
     biomarker: 'hba1c',
     rppg: { A: 1.05, B: -0.2 },
-    facial: { A: 0.98, B: 0.15 },
-  },
+    facial: { A: 0.98, B: 0.15 }},
   glucose: {
     biomarker: 'glucose',
     rppg: { A: 1.08, B: -5.0 },
-    facial: { A: 0.95, B: 8.0 },
-  },
+    facial: { A: 0.95, B: 8.0 }},
   cholesterol: {
     biomarker: 'cholesterol',
     rppg: { A: 1.02, B: -3.0 },
-    facial: { A: 1.01, B: 2.0 },
-  },
+    facial: { A: 1.01, B: 2.0 }},
   hemoglobin: {
     biomarker: 'hemoglobin',
     rppg: { A: 1.03, B: -0.5 },
-    facial: { A: 0.99, B: 0.3 },
-  },
+    facial: { A: 0.99, B: 0.3 }},
   creatinine: {
     biomarker: 'creatinine',
     rppg: { A: 1.00, B: 0.0 },
-    facial: { A: 1.00, B: 0.0 },
-  },
-};
+    facial: { A: 1.00, B: 0.0 }}};
 
 /**
  * Apply dual-pipeline calibration and fusion
@@ -66,8 +60,7 @@ export const calibrateAndFuse = (
   const coeff = coefficients || DEFAULT_COEFFICIENTS[predictions.biomarker.toLowerCase()] || {
     biomarker: predictions.biomarker,
     rppg: { A: 1.0, B: 0.0 },
-    facial: { A: 1.0, B: 0.0 },
-  };
+    facial: { A: 1.0, B: 0.0 }};
 
   // Apply calibration: Corrected = (Pred * A) + B
   const rppg_corrected = (predictions.rppg_raw * coeff.rppg.A) + coeff.rppg.B;
@@ -77,8 +70,7 @@ export const calibrateAndFuse = (
   const totalSQI = vfsqi.rppg.snr + vfsqi.facial.illumination;
   const weights = {
     rppg: totalSQI > 0 ? vfsqi.rppg.snr / totalSQI : 0.45,
-    facial: totalSQI > 0 ? vfsqi.facial.illumination / totalSQI : 0.55,
-  };
+    facial: totalSQI > 0 ? vfsqi.facial.illumination / totalSQI : 0.55};
 
   // Fusion: weighted average
   const fused_value = (weights.rppg * rppg_corrected) + (weights.facial * facial_corrected);
@@ -91,8 +83,7 @@ export const calibrateAndFuse = (
     rppg_corrected,
     facial_corrected,
     fused_value: clamped_value,
-    weights,
-  };
+    weights};
 };
 
 /**
@@ -104,8 +95,7 @@ const clampBiomarker = (biomarker: string, value: number): number => {
     glucose: { min: 50, max: 300 },
     cholesterol: { min: 90, max: 350 },
     hemoglobin: { min: 7.0, max: 20.0 },
-    creatinine: { min: 0.5, max: 5.0 },
-  };
+    creatinine: { min: 0.5, max: 5.0 }};
 
   const range = ranges[biomarker.toLowerCase()];
   if (!range) return value;
@@ -127,8 +117,7 @@ export const updateCalibrationCoefficients = (
     DEFAULT_COEFFICIENTS[key] = {
       biomarker,
       rppg: { A: 1.0, B: 0.0 },
-      facial: { A: 1.0, B: 0.0 },
-    };
+      facial: { A: 1.0, B: 0.0 }};
   }
   DEFAULT_COEFFICIENTS[key][channel] = { A, B };
 };

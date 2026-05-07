@@ -15,8 +15,7 @@ import type { HbIntelligenceResult } from '../hb/hbTypes';
 import type {
   MetabolicFeatureVector,
   CholesterolIntelligenceResult,
-  LipidRiskLevel,
-} from './metabolicTypes';
+  LipidRiskLevel} from './metabolicTypes';
 
 // ============================================================================
 // RISK CLASSIFICATION (uncalibrated)
@@ -64,8 +63,7 @@ export function estimateCholesterolIntelligence(
       mode: 'uncalibrated',
       riskLevel,
       // No value band — cholesterol cannot be optically inferred
-      confidence: Math.min(0.55, input.sqiScore * 0.45),
-    };
+      confidence: Math.min(0.55, input.sqiScore * 0.45)};
   }
 
   // ── Calibrated ──
@@ -98,8 +96,6 @@ export function estimateCholesterolIntelligence(
       value: clamped,
       valueRange: { min: band.bandMin, max: band.bandMax },
       displayRange: `${band.display} mg/dL`,
-      confidence: Math.min(modeConfig.weights.confidenceCap, input.sqiScore * 0.55),
-    },
-    confidence: Math.min(modeConfig.weights.confidenceCap, input.sqiScore * 0.55),
-  };
+      confidence: Math.min(modeConfig.weights.confidenceCap, input.sqiScore * 0.55)},
+    confidence: Math.min(modeConfig.weights.confidenceCap, input.sqiScore * 0.55)};
 }

@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+android/play-console-key.json
+
+# Production secrets
+android/play-console-key.json
+.env.production
+.env.local
+*.keystore
+*.jks

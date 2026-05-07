@@ -50,8 +50,7 @@ class AlertConfigLoaderService {
         lowConfidenceSuppressThreshold: Number(data.low_confidence_suppress_threshold ?? 0.6),
         escalationRules: (data.escalation_rules as Record<string, any>) ?? {},
         suppressionRules: (data.suppression_rules as Record<string, any>) ?? {},
-        configVersion: data.config_version,
-      };
+        configVersion: data.config_version};
 
       this.cache = { config, expiresAt: new Date(Date.now() + CACHE_TTL_MS) };
       return config;

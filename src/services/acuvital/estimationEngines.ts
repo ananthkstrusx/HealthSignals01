@@ -106,9 +106,7 @@ export const HARD_FUSION_HR_CONFIG = {
   timingComponents: {
     autocorrelation: 0.50,
     zeroCrossing: 0.30,
-    ibiConsistency: 0.20,
-  },
-} as const;
+    ibiConsistency: 0.20}} as const;
 
 /**
  * 🎥 HOT FIX: Create suppressed estimation result for optical instability
@@ -120,33 +118,28 @@ function createSuppressedEstimationResult(reason: string): AcuVitalEstimationRes
     displayRange: 'N/A',
     confidence: 0,
     calibrated: false,
-    suppressReason: reason,
-  };
+    suppressReason: reason};
   
   return {
     vitals: {
       heartRate: suppressedEstimate,
       bloodPressure: {
         systolic: suppressedEstimate,
-        diastolic: suppressedEstimate,
-      },
+        diastolic: suppressedEstimate},
       respiratoryRate: suppressedEstimate,
       hrv: suppressedEstimate,
       spo2Proxy: suppressedEstimate,
-      temperatureProxy: suppressedEstimate,
-    },
+      temperatureProxy: suppressedEstimate},
     metabolic: {
       hemoglobin: suppressedEstimate,
       hba1c: suppressedEstimate,
       glucose: suppressedEstimate,
-      cholesterol: suppressedEstimate,
-    },
+      cholesterol: suppressedEstimate},
     overallConfidence: 0,
     estimationTimestamp: new Date(),
     pipelineVersion: PIPELINE_VERSION,
     coefficientVersion: 'suppressed',
-    hemodynamicInterpretation: reason,
-  };
+    hemodynamicInterpretation: reason};
 }
 
 // Helper to get age group for coefficient lookup
@@ -318,8 +311,7 @@ function createEstimate(
     valueRange: { min, max },
     displayRange: `${min}-${max} ${unit}`,
     confidence,
-    calibrated,
-  };
+    calibrated};
 }
 
 // ============================================================================
@@ -597,8 +589,7 @@ function computeHardFusionHR(
     hrTiming: hrTiming.toFixed(1),
     hrModel: hrModel.toFixed(1),
     hrFinal: hrFinal.toFixed(1),
-    formula: `${(HARD_FUSION_HR_CONFIG.timingWeight * 100).toFixed(0)}% timing + ${(HARD_FUSION_HR_CONFIG.modelWeight * 100).toFixed(0)}% model`,
-  });
+    formula: `${(HARD_FUSION_HR_CONFIG.timingWeight * 100).toFixed(0)}% timing + ${(HARD_FUSION_HR_CONFIG.modelWeight * 100).toFixed(0)}% model`});
   
   return { hrFinal, hrTiming, fusionApplied: true };
 }
@@ -810,8 +801,7 @@ function estimateHeartRate(input: EstimationInput): RiskBandEstimate & { hrClamp
       rawBpm: (60000 / meanRR).toFixed(1),
       hrJitter: hrJitter.toFixed(1),
       rrVariance: rrVariance.toFixed(1),
-      finalBpm: hrBpm.toFixed(1),
-    });
+      finalBpm: hrBpm.toFixed(1)});
     
     // Apply multi-channel coherence boost
     if (bpvMulti.coherence > 0.7) {
@@ -1225,8 +1215,7 @@ function estimateBloodPressure(
       isDiaCalibrated,
       uncertaintyPct
     ),
-    hemodynamicState,
-  };
+    hemodynamicState};
 }
 
 function estimateRespiratoryRate(input: EstimationInput): RiskBandEstimate {
@@ -1252,8 +1241,7 @@ function estimateRespiratoryRate(input: EstimationInput): RiskBandEstimate {
       displayRange: 'N/A',
       confidence: 0,
       calibrated: false,
-      suppressReason: 'Insufficient data for RR estimation',
-    };
+      suppressReason: 'Insufficient data for RR estimation'};
   }
   
   // Count zero crossings in detrended signal
@@ -1289,8 +1277,7 @@ function estimateRespiratoryRate(input: EstimationInput): RiskBandEstimate {
       signalRR: rrPerMin.toFixed(1),
       rrJitter: rrJitter.toFixed(2),
       anchor: rrAnchor,
-      final: calibratedRR.toFixed(1),
-    });
+      final: calibratedRR.toFixed(1)});
   }
   
   // Add minimum floor if signal-derived is suspiciously low but anchor is normal
@@ -1324,8 +1311,7 @@ function estimateHRV(input: EstimationInput): RiskBandEstimate {
       displayRange: 'N/A',
       confidence: 0,
       calibrated: false,
-      suppressReason: 'Insufficient RR intervals for HRV',
-    };
+      suppressReason: 'Insufficient RR intervals for HRV'};
   }
   
   // RMSSD calculation
@@ -1358,8 +1344,7 @@ function estimateSpO2Proxy(input: EstimationInput): RiskBandEstimate {
       displayRange: 'N/A',
       confidence: 0,
       calibrated: false,
-      suppressReason: 'Ratio out of physiological range',
-    };
+      suppressReason: 'Ratio out of physiological range'};
   }
   
   // Proprietary ratio-to-SpO2 mapping using DB-loaded coefficients
@@ -1397,8 +1382,7 @@ function estimateTemperatureProxy(input: EstimationInput): RiskBandEstimate {
       displayRange: 'N/A',
       confidence: 0,
       calibrated: false,
-      suppressReason: 'Invalid OD data',
-    };
+      suppressReason: 'Invalid OD data'};
   }
   
   const rbRatio = meanR / meanB;
@@ -1430,8 +1414,7 @@ function estimateHemoglobin(input: EstimationInput): { estimate: RiskBandEstimat
     const result = runHbIntelligence(input);
     return {
       estimate: result.riskBandEstimate,
-      intelligence: result.intelligence,
-    };
+      intelligence: result.intelligence};
   } catch (error) {
     console.warn('⚠️ Hb Intelligence Stack failed, falling back to legacy:', error);
     // Legacy fallback
@@ -1453,8 +1436,7 @@ function estimateHemoglobin(input: EstimationInput): { estimate: RiskBandEstimat
         { low: 11, normal: [12, 16], elevated: 17, high: 18 },
         Math.max(0.40, sqiScore * 0.65),
         !!hbAnchor, 0.08
-      ),
-    };
+      )};
   }
 }
 
@@ -1632,8 +1614,7 @@ export function runEstimationEngines(
         roiShift > HEMODYNAMICS_THRESHOLDS.OPTICAL_ROI_SHIFT_MAX) {
       console.log('🎥 OPTICAL INSTABILITY: Freezing vitals for this scan', {
         luminanceChange: (luminanceChange * 100).toFixed(1) + '%',
-        roiShift: (roiShift * 100).toFixed(1) + '%',
-      });
+        roiShift: (roiShift * 100).toFixed(1) + '%'});
       
       // Return suppressed result with optical instability reason
       return createSuppressedEstimationResult('Optical instability - please hold steady');
@@ -1653,8 +1634,7 @@ export function runEstimationEngines(
     respiratoryRate: estimateRespiratoryRate(input),
     hrv: estimateHRV(input),
     spo2Proxy: estimateSpO2Proxy(input),
-    temperatureProxy: estimateTemperatureProxy(input),
-  };
+    temperatureProxy: estimateTemperatureProxy(input)};
   
   const hbResult = estimateHemoglobin(input);
   
@@ -1687,8 +1667,7 @@ export function runEstimationEngines(
     glucoseIntelligence: metabolicIntel?.glucose,
     hba1cIntelligence: metabolicIntel?.hba1c,
     cholesterolIntelligence: metabolicIntel?.cholesterol,
-    metabolicIntelligence: metabolicIntel,
-  };
+    metabolicIntelligence: metabolicIntel};
   
   // Calculate overall confidence
   const allConfidences = [
@@ -1751,8 +1730,7 @@ export function runEstimationEngines(
       bpBandWidth: physiologicalIntelligence.bpBand.systolic.bandWidth,
       adaptationActive: physiologicalIntelligence.adaptationWindow.isActive,
       instabilityDetected: physiologicalIntelligence.instabilityDetection.isDetected,
-      hemodynamicState: hemodynamicState.state,
-    });
+      hemodynamicState: hemodynamicState.state});
   } catch (error) {
     console.warn('⚠️ Physiological Intelligence analysis failed:', error);
   }
@@ -1767,8 +1745,7 @@ export function runEstimationEngines(
     // Master Prompt Pack integration
     physiologicalIntelligence,
     hemodynamicState,
-    hemodynamicInterpretation,
-  };
+    hemodynamicInterpretation};
 
   return result;
 }
@@ -1796,16 +1773,14 @@ export function triggerClinicalIntelligence(
     hba1c: midVal(result.metabolic.hba1c),
     cholesterol: midVal(result.metabolic.cholesterol),
     hemoglobin: midVal(result.metabolic.hemoglobin),
-    temperature: midVal(result.vitals.temperatureProxy),
-  };
+    temperature: midVal(result.vitals.temperatureProxy)};
 
   streamingInferenceService.processEvent({
     patientId,
     scanId,
     timestamp: result.estimationTimestamp.toISOString(),
     signals,
-    coefficientVersion: result.coefficientVersion,
-  }).catch(err => {
+    coefficientVersion: result.coefficientVersion}).catch(err => {
     console.warn('[ClinicalIntelligence] Pipeline trigger failed:', err);
   });
 }

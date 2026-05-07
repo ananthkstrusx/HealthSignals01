@@ -183,8 +183,7 @@ export const ConvertToUsersDialog: React.FC<ConvertToUsersDialogProps> = ({
                 first_name: member.name.split(' ')[0],
                 last_name: member.name.split(' ').slice(1).join(' '),
                 role: details.role,
-                organization_id: organizationId,
-              }
+                organization_id: organizationId}
             }
           });
 
@@ -230,8 +229,7 @@ export const ConvertToUsersDialog: React.FC<ConvertToUsersDialogProps> = ({
 
       toast({
         title: 'Success!',
-        description: `Created ${createdUsers.length} user accounts and assigned them to ${organizationName}`,
-      });
+        description: `Created ${createdUsers.length} user accounts and assigned them to ${organizationName}`});
 
       onSuccess();
       onOpenChange(false);

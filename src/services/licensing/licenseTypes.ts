@@ -117,8 +117,7 @@ export const FORECURA_MODULES = {
   AGENTIC_AI: 'agentic-ai',
   ENT_ANALYSIS: 'ent-analysis',
   CARDIO_BIO_AGE: 'cardio-bio-age',
-  REPORTS: 'agentic-reports',
-} as const;
+  REPORTS: 'agentic-reports'} as const;
 
 export type ForecuraModule = typeof FORECURA_MODULES[keyof typeof FORECURA_MODULES];
 
@@ -130,11 +129,9 @@ export const DEFAULT_DEV_LICENSE: Partial<LicenseValidationResult> = {
   enabledModules: Object.values(FORECURA_MODULES),
   restrictions: {
     maxUsers: 100,
-    maxConcurrentScans: 10,
-  },
+    maxConcurrentScans: 10},
   securityProfile: 'standard',
   daysRemaining: 365,
   inGracePeriod: false,
   errors: [],
-  warnings: [],
-};
+  warnings: []};

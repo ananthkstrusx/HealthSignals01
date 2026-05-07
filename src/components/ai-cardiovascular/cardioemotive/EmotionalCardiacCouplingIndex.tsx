@@ -42,8 +42,7 @@ export const EmotionalCardiacCouplingIndex: React.FC = () => {
     
     toast({
       title: "ECCI Analysis Complete",
-      description: "Your emotional-cardiac coupling profile has been updated",
-    });
+      description: "Your emotional-cardiac coupling profile has been updated"});
     
     setIsAnalyzing(false);
   };

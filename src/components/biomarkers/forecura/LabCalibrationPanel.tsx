@@ -24,8 +24,7 @@ const FITZ_PRESETS = {
   },
   VI: {
     label: "VI (Deeply Pigmented)", baselineMI: 0.44, gainBase: 1.36, calibrationCurveName: "curve_VI"
-  },
-};
+  }};
 
 function computeMelaninIndex(odRed: number[], odBlue: number[]): number {
   let miArr: number[] = [];
@@ -107,8 +106,7 @@ const LabCalibrationPanel: React.FC = () => {
     const { name, value } = e.target;
     setLocal((l) => ({
       ...l,
-      [name]: value !== "" ? Number(value) : undefined,
-    }));
+      [name]: value !== "" ? Number(value) : undefined}));
   };
 
   const handleFitzTypeChange = (selected: string) => {
@@ -119,13 +117,11 @@ const LabCalibrationPanel: React.FC = () => {
       fitzType: selected,
       fitz_mi: mi,
       fitz_gain: gain,
-      fitz_curve: curveName,
-    });
+      fitz_curve: curveName});
     toast({
       title: "Skin Tone Updated",
       description: `Fitzpatrick skin tone set to ${selected}`,
-      variant: "default",
-    });
+      variant: "default"});
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -147,8 +143,7 @@ const LabCalibrationPanel: React.FC = () => {
     toast({
       title: "Calibration Saved",
       description: "Your calibration values and skin tone (with adaptation) have been saved.",
-      variant: "default",
-    });
+      variant: "default"});
   };
 
   const physicalFields = CALIBRATION_FIELDS.filter(f => f.category === "physical");

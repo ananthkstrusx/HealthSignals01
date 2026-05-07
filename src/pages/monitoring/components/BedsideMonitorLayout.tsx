@@ -75,8 +75,7 @@ export function BedsideMonitorLayout({
   emrReady = false, discrepancies = [], lastAuditTimestamp,
   onEMRApprove, onEMRHold, emrSubmitting,
   degradation,
-  className,
-}: BedsideMonitorLayoutProps) {
+  className}: BedsideMonitorLayoutProps) {
   const sqiLabel = signalQuality >= 75 ? 'High' : signalQuality >= 50 ? 'Medium' : 'Low';
 
   return (

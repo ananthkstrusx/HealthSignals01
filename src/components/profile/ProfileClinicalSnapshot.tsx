@@ -88,8 +88,7 @@ const ProfileClinicalSnapshot: React.FC<ProfileClinicalSnapshotProps> = ({
       
       toast({
         title: "Success",
-        description: "Clinical snapshot updated successfully",
-      });
+        description: "Clinical snapshot updated successfully"});
     } catch (error) {
       console.error("Error updating clinical snapshot:", error);
       toast({

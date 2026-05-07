@@ -58,16 +58,14 @@ export function useSeniorHealthUpdates(seniorId?: string) {
         title: z.string().trim().min(1).max(200),
         description: z.string().trim().min(1).max(5000),
         update_type: z.enum(['vitals', 'medication', 'appointment', 'alert', 'milestone', 'general']),
-        severity: z.enum(['info', 'warning', 'critical']),
-      });
+        severity: z.enum(['info', 'warning', 'critical'])});
 
       try {
         validationSchema.parse({
           title: updateData.title,
           description: updateData.description,
           update_type: updateData.update_type,
-          severity: updateData.severity,
-        });
+          severity: updateData.severity});
       } catch (error) {
         if (error instanceof z.ZodError) {
           throw new Error(error.errors[0]?.message || 'Invalid input data');
@@ -111,8 +109,7 @@ export function useSeniorHealthUpdates(seniorId?: string) {
         .update({ 
           acknowledged_by: acknowledgedBy,
           resolved_at: new Date().toISOString(),
-          resolved_by: user!.id,
-        })
+          resolved_by: user!.id})
         .eq('id', updateId);
 
       if (error) throw error;

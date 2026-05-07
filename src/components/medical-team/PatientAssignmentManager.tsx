@@ -34,8 +34,7 @@ export const PatientAssignmentManager: React.FC<PatientAssignmentManagerProps> =
       toast({
         title: 'Error',
         description: 'Please select a team member and enter patient email',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 

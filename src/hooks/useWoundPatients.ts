@@ -83,12 +83,10 @@ export const useWoundPatients = () => {
           ...patient,
           lastSession: latestSession?.session_timestamp?.split('T')[0] || null,
           activeWounds: sessions.length,
-          riskLevel,
-        };
+          riskLevel};
       });
     },
-    enabled: !!user?.id,
-  });
+    enabled: !!user?.id});
 
   const addPatientMutation = useMutation({
     mutationFn: async (data: AddPatientData) => {
@@ -103,8 +101,7 @@ export const useWoundPatients = () => {
           sex: data.sex || null,
           mrn: data.mrn || null,
           comorbidities: data.comorbidities,
-          risk_scores: {},
-        })
+          risk_scores: {}})
         .select()
         .single();
 
@@ -115,17 +112,14 @@ export const useWoundPatients = () => {
       queryClient.invalidateQueries({ queryKey: ['wound-patients'] });
       toast({
         title: 'Patient added successfully',
-        description: 'The patient has been added to the system.',
-      });
+        description: 'The patient has been added to the system.'});
     },
     onError: (error: Error) => {
       toast({
         title: 'Failed to add patient',
         description: error.message,
-        variant: 'destructive',
-      });
-    },
-  });
+        variant: 'destructive'});
+    }});
 
   return {
     patients: patientsQuery.data || [],
@@ -133,6 +127,5 @@ export const useWoundPatients = () => {
     error: patientsQuery.error,
     addPatient: addPatientMutation.mutateAsync,
     isAdding: addPatientMutation.isPending,
-    refetch: patientsQuery.refetch,
-  };
+    refetch: patientsQuery.refetch};
 };

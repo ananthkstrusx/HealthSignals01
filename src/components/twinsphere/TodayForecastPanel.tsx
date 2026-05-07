@@ -32,27 +32,22 @@ const forecastConfig: Record<TimeOfDay, ForecastEmphasis> = {
     icon: Droplets,
     title: 'Hydration Focus',
     message: 'Your body responds well to consistent hydration in the morning hours. Consider starting with water before your first coffee.',
-    colorClass: 'text-info',
-  },
+    colorClass: 'text-info'},
   midday: {
     icon: Activity,
     title: 'Activity Window',
     message: 'Midday is often your peak activity period. Brief movement breaks can support your cardiovascular patterns.',
-    colorClass: 'text-success',
-  },
+    colorClass: 'text-success'},
   evening: {
     icon: Moon,
     title: 'Recovery Time',
     message: 'As evening approaches, your body begins transitioning toward recovery. Gentle activities support this natural rhythm.',
-    colorClass: 'text-primary',
-  },
+    colorClass: 'text-primary'},
   night: {
     icon: Sparkles,
     title: 'Rest & Restore',
     message: 'Nighttime is when your body does its deepest restoration work. Quality rest supports your overall health patterns.',
-    colorClass: 'text-muted-foreground',
-  },
-};
+    colorClass: 'text-muted-foreground'}};
 
 interface TodayForecastPanelProps {
   className?: string;

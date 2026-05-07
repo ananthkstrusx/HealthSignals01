@@ -207,8 +207,7 @@ const HRVTrendVisualization: React.FC<HRVTrendVisualizationProps> = ({ userId, t
           if (outputs && outputs.length > 0) {
             formattedData.push({
               date: new Date(scan.scan_timestamp).toLocaleDateString(),
-              SDNN: outputs[0].value,
-            });
+              SDNN: outputs[0].value});
           }
         }
       }

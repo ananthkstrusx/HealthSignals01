@@ -18,8 +18,7 @@ import type {
   RPPGContext,
   LongitudinalState,
   PersonalBaseline,
-  MultivariateDelta,
-} from './types';
+  MultivariateDelta} from './types';
 import type { CircadianSessionContext, CircadianConsistencyContext } from '../circadianContext/types';
 import { CircadianConsistencyEngine } from '../circadianContext/CircadianConsistencyEngine';
 
@@ -66,8 +65,7 @@ export class LongitudinalStrengtheningEngine {
       currentDeviation: null,
       deviationPersistence: 0,
       circadianSessions: [],
-      circadianConsistency: null,
-    };
+      circadianConsistency: null};
   }
   
   /**
@@ -91,8 +89,7 @@ export class LongitudinalStrengtheningEngine {
       facialFeatures: newSession.facialFeatures,
       rppgContext: newSession.rppgContext,
       timeOfDayBin,
-      hour: now.getHours(),
-    };
+      hour: now.getHours()};
     
     // Add to history
     const allSessions = [...sessionHistory, newRecord];
@@ -153,8 +150,7 @@ export class LongitudinalStrengtheningEngine {
       currentDeviation,
       deviationPersistence,
       circadianSessions,
-      circadianConsistency,
-    };
+      circadianConsistency};
   }
   
   /**
@@ -267,8 +263,7 @@ export class LongitudinalStrengtheningEngine {
       avgAutonomicBalance,
       sessionCountAtBaseline: baselineSessions.length,
       baselineConfidence,
-      baselineComputedAt: new Date().toISOString(),
-    };
+      baselineComputedAt: new Date().toISOString()};
   }
   
   private refineBaseline(
@@ -287,8 +282,7 @@ export class LongitudinalStrengtheningEngine {
       avgEyeOpenness: this.ema(currentBaseline.avgEyeOpenness, latestSession.facialFeatures.eyeOpenness, alpha),
       avgFacialAsymmetry: this.ema(currentBaseline.avgFacialAsymmetry, latestSession.facialFeatures.facialAsymmetry, alpha),
       avgTremor: this.ema(currentBaseline.avgTremor, latestSession.facialFeatures.tremor, alpha),
-      sessionCountAtBaseline: allSessions.length,
-    };
+      sessionCountAtBaseline: allSessions.length};
   }
   
   // ═══════════════════════════════════════════════════════════════════════
@@ -344,8 +338,7 @@ export class LongitudinalStrengtheningEngine {
       rppgDistance,
       fusedDistance,
       deviatingFeatures,
-      zScore,
-    };
+      zScore};
   }
   
   private computeDeviationPersistence(

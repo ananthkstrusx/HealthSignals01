@@ -20,8 +20,7 @@ import { AcuVitalRiskBandBadge } from '../ui/AcuVitalRiskBandDisplay';
 import { AcuVitalAIEstimateTooltip } from '../ui/AcuVitalAIEstimateTooltip';
 import { 
   RiskBandLevel,
-  RISK_BAND_COLORS,
-} from '@/config/acuvitalRiskBands.config';
+  RISK_BAND_COLORS} from '@/config/acuvitalRiskBands.config';
 import { cn } from '@/lib/utils';
 
 // ============================================================================
@@ -58,21 +57,17 @@ const UNLOCK_CRITERIA = {
   vsi: {
     minStableScans: 3,
     check: (history: ScanHistoryData) => history.stableScans >= 3,
-    criteria: '≥3 stable scans required',
-  },
+    criteria: '≥3 stable scans required'},
   mbi: {
     minScans: 7,
     minDays: 5,
     check: (history: ScanHistoryData) => 
       history.totalScans >= 7 && history.uniqueDays >= 5,
-    criteria: '≥7 scans across ≥5 days required',
-  },
+    criteria: '≥7 scans across ≥5 days required'},
   nrrc: {
     minHighQualityScans: 3,
     check: (history: ScanHistoryData) => history.highQualityScans >= 3,
-    criteria: '≥3 high-quality video scans required',
-  },
-};
+    criteria: '≥3 high-quality video scans required'}};
 
 // ============================================================================
 // FORMULAE (Proprietary AI-based computation)
@@ -178,8 +173,7 @@ const DEFAULT_SCAN_HISTORY: ScanHistoryData = {
   totalScans: 8,
   stableScans: 5,
   highQualityScans: 4,
-  uniqueDays: 6,
-};
+  uniqueDays: 6};
 
 // ============================================================================
 // TREND ICON COMPONENT
@@ -218,8 +212,7 @@ export function AcuCompositePanel({ scanHistory = DEFAULT_SCAN_HISTORY }: AcuCom
         trend: vsiResult.trend,
         confidence: vsiResult.confidence,
         isUnlocked: true,
-        unlockCriteria: UNLOCK_CRITERIA.vsi.criteria,
-      });
+        unlockCriteria: UNLOCK_CRITERIA.vsi.criteria});
     } else {
       results.push({
         id: 'vsi',
@@ -229,8 +222,7 @@ export function AcuCompositePanel({ scanHistory = DEFAULT_SCAN_HISTORY }: AcuCom
         trend: null,
         confidence: 'Insufficient',
         isUnlocked: false,
-        unlockCriteria: UNLOCK_CRITERIA.vsi.criteria,
-      });
+        unlockCriteria: UNLOCK_CRITERIA.vsi.criteria});
     }
     
     // MBI - Metabolic Balance Index
@@ -245,8 +237,7 @@ export function AcuCompositePanel({ scanHistory = DEFAULT_SCAN_HISTORY }: AcuCom
         trend: mbiResult.trend,
         confidence: mbiResult.confidence,
         isUnlocked: true,
-        unlockCriteria: UNLOCK_CRITERIA.mbi.criteria,
-      });
+        unlockCriteria: UNLOCK_CRITERIA.mbi.criteria});
     } else {
       results.push({
         id: 'mbi',
@@ -256,8 +247,7 @@ export function AcuCompositePanel({ scanHistory = DEFAULT_SCAN_HISTORY }: AcuCom
         trend: null,
         confidence: 'Insufficient',
         isUnlocked: false,
-        unlockCriteria: UNLOCK_CRITERIA.mbi.criteria,
-      });
+        unlockCriteria: UNLOCK_CRITERIA.mbi.criteria});
     }
     
     // NRRC - Neuro-Respiratory Recovery Capacity
@@ -272,8 +262,7 @@ export function AcuCompositePanel({ scanHistory = DEFAULT_SCAN_HISTORY }: AcuCom
         trend: nrrcResult.trend,
         confidence: nrrcResult.confidence,
         isUnlocked: true,
-        unlockCriteria: UNLOCK_CRITERIA.nrrc.criteria,
-      });
+        unlockCriteria: UNLOCK_CRITERIA.nrrc.criteria});
     } else {
       results.push({
         id: 'nrrc',
@@ -283,8 +272,7 @@ export function AcuCompositePanel({ scanHistory = DEFAULT_SCAN_HISTORY }: AcuCom
         trend: null,
         confidence: 'Insufficient',
         isUnlocked: false,
-        unlockCriteria: UNLOCK_CRITERIA.nrrc.criteria,
-      });
+        unlockCriteria: UNLOCK_CRITERIA.nrrc.criteria});
     }
     
     return results;

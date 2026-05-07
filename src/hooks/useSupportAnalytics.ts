@@ -97,8 +97,7 @@ export const useSupportAnalytics = () => {
         ticketsByPriority,
         ticketsByTeam,
         ticketsByStatus,
-        recentTrend,
-      });
+        recentTrend});
     } catch (error) {
       console.error('Error fetching support analytics:', error);
     } finally {

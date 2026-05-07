@@ -52,8 +52,7 @@ export async function createCareRequest(
       risk_score: triage.riskScore,
       sla_deadline_at: triage.slaDeadlineAt.toISOString(),
       escalation_level: 1,
-      ai_match_factors: triage.factors as any,
-    }])
+      ai_match_factors: triage.factors as any}])
     .select('id')
     .single();
 
@@ -73,8 +72,7 @@ export async function acceptRequest(requestId: string): Promise<{ success: boole
     .from('care_team_routing_requests')
     .update({
       status: 'accepted',
-      accepted_at: new Date().toISOString(),
-    })
+      accepted_at: new Date().toISOString()})
     .eq('id', requestId);
 
   if (error) {
@@ -97,8 +95,7 @@ export async function declineRequest(
     .update({
       status: 'declined',
       declined_at: new Date().toISOString(),
-      decline_reason: reason ?? null,
-    })
+      decline_reason: reason ?? null})
     .eq('id', requestId);
 
   if (error) {
@@ -154,8 +151,7 @@ export async function autoRoute(requestId: string): Promise<{ success: boolean; 
         id: p.id,
         name: p.first_name,
         pendingLoad: count ?? 0,
-        matchScore: Math.max(0, 1 - ((count ?? 0) / 10)),
-      };
+        matchScore: Math.max(0, 1 - ((count ?? 0) / 10))};
     })
   );
 
@@ -175,9 +171,7 @@ export async function autoRoute(requestId: string): Promise<{ success: boolean; 
         selectedPhysician: bestMatch.name,
         pendingLoad: bestMatch.pendingLoad,
         matchScore: bestMatch.matchScore,
-        candidatesEvaluated: scoredPhysicians.length,
-      },
-    })
+        candidatesEvaluated: scoredPhysicians.length}})
     .eq('id', requestId);
 
   if (updateError) {
@@ -195,8 +189,7 @@ export async function autoRoute(requestId: string): Promise<{ success: boolean; 
       priority: request.priority as TriagePriority,
       risk_score: request.risk_score,
       sla_deadline_at: triage.slaDeadlineAt.toISOString(),
-      escalation_level: (request.escalation_level ?? 1) + 1,
-    });
+      escalation_level: (request.escalation_level ?? 1) + 1});
 
   // Log escalation
   await escalateRequest(requestId, request.physician_id, bestMatch.id, (request.escalation_level ?? 1) + 1, 'Auto-routed after decline');
@@ -221,8 +214,7 @@ async function escalateRequest(
       from_physician_id: fromPhysicianId,
       to_physician_id: toPhysicianId,
       escalation_level: level,
-      reason,
-    });
+      reason});
 }
 
 /**
@@ -246,8 +238,7 @@ export async function checkEscalations(): Promise<number> {
         .from('care_team_routing_requests')
         .update({
           status: 'escalated',
-          escalation_level: newLevel,
-        })
+          escalation_level: newLevel})
         .eq('id', req.id);
 
       await escalateRequest(req.id, req.physician_id, null, newLevel, `SLA breach — escalation level ${newLevel}`);

@@ -166,16 +166,14 @@ export const useAIBVM = () => {
 
       toast({
         title: "Participant Created",
-        description: `Study ID: ${studyId}`,
-      });
+        description: `Study ID: ${studyId}`});
 
       return data;
     } catch (error: any) {
       toast({
         variant: "destructive",
         title: "Error",
-        description: error.message,
-      });
+        description: error.message});
       throw error;
     } finally {
       setIsLoading(false);
@@ -195,8 +193,7 @@ export const useAIBVM = () => {
       toast({
         variant: "destructive",
         title: "Error",
-        description: error.message,
-      });
+        description: error.message});
       return [];
     }
   }, [toast]);
@@ -224,16 +221,14 @@ export const useAIBVM = () => {
 
       toast({
         title: "Measurement Created",
-        description: `Biomarker: ${measurementData.biomarker_type}`,
-      });
+        description: `Biomarker: ${measurementData.biomarker_type}`});
 
       return data;
     } catch (error: any) {
       toast({
         variant: "destructive",
         title: "Error",
-        description: error.message,
-      });
+        description: error.message});
       throw error;
     } finally {
       setIsLoading(false);
@@ -258,8 +253,7 @@ export const useAIBVM = () => {
       toast({
         variant: "destructive",
         title: "Error",
-        description: error.message,
-      });
+        description: error.message});
       return [];
     }
   }, [toast]);
@@ -287,16 +281,14 @@ export const useAIBVM = () => {
 
       toast({
         title: "Lab Data Linked",
-        description: `Sample ID: ${labData.lab_sample_id}`,
-      });
+        description: `Sample ID: ${labData.lab_sample_id}`});
 
       return data;
     } catch (error: any) {
       toast({
         variant: "destructive",
         title: "Error",
-        description: error.message,
-      });
+        description: error.message});
       throw error;
     } finally {
       setIsLoading(false);
@@ -321,8 +313,7 @@ export const useAIBVM = () => {
       toast({
         variant: "destructive",
         title: "Error",
-        description: error.message,
-      });
+        description: error.message});
       return [];
     }
   }, [toast]);
@@ -368,15 +359,13 @@ export const useAIBVM = () => {
 
       toast({
         title: "Validation Metrics Calculated",
-        description: `Processed ${biomarkerMeasurements.length} measurements`,
-      });
+        description: `Processed ${biomarkerMeasurements.length} measurements`});
 
     } catch (error: any) {
       toast({
         variant: "destructive",
         title: "Error",
-        description: error.message,
-      });
+        description: error.message});
     }
   }, [toast, fetchMeasurements, fetchLabData]);
 
@@ -398,8 +387,7 @@ export const useAIBVM = () => {
       toast({
         variant: "destructive",
         title: "Error",
-        description: error.message,
-      });
+        description: error.message});
       return [];
     }
   }, [toast]);
@@ -419,8 +407,7 @@ export const useAIBVM = () => {
       toast({
         variant: "destructive",
         title: "Error",
-        description: error.message,
-      });
+        description: error.message});
       throw error;
     }
   }, [toast]);
@@ -439,8 +426,7 @@ export const useAIBVM = () => {
       toast({
         variant: "destructive",
         title: "Error",
-        description: error.message,
-      });
+        description: error.message});
       return [];
     }
   }, [toast]);
@@ -459,8 +445,7 @@ export const useAIBVM = () => {
       toast({
         variant: "destructive",
         title: "Error",
-        description: error.message,
-      });
+        description: error.message});
       return [];
     }
   }, [toast]);
@@ -484,8 +469,7 @@ export const useAIBVM = () => {
       toast({
         variant: "destructive",
         title: "Error",
-        description: error.message,
-      });
+        description: error.message});
       return [];
     }
   }, [toast]);
@@ -503,16 +487,14 @@ export const useAIBVM = () => {
 
       toast({
         title: "Lab Partner Created",
-        description: `${partnerData.name} added successfully`,
-      });
+        description: `${partnerData.name} added successfully`});
 
       return data;
     } catch (error: any) {
       toast({
         variant: "destructive",
         title: "Error",
-        description: error.message,
-      });
+        description: error.message});
       throw error;
     } finally {
       setIsLoading(false);
@@ -557,8 +539,7 @@ export const useAIBVM = () => {
       toast({
         variant: "destructive",
         title: "Error",
-        description: error.message,
-      });
+        description: error.message});
       return [];
     }
   }, [toast]);
@@ -593,8 +574,7 @@ export const useAIBVM = () => {
       toast({
         variant: "destructive",
         title: "Error",
-        description: error.message,
-      });
+        description: error.message});
       return [];
     }
   }, [toast]);
@@ -637,16 +617,14 @@ export const useAIBVM = () => {
 
       toast({
         title: "Comprehensive Biomarker Data Created",
-        description: `Study ID: ${biomarkerData.study_id}`,
-      });
+        description: `Study ID: ${biomarkerData.study_id}`});
 
       return data;
     } catch (error: any) {
       toast({
         variant: "destructive",
         title: "Error",
-        description: error.message,
-      });
+        description: error.message});
       throw error;
     } finally {
       setIsLoading(false);
@@ -671,8 +649,7 @@ export const useAIBVM = () => {
       toast({
         variant: "destructive",
         title: "Error",
-        description: error.message,
-      });
+        description: error.message});
       return [];
     }
   }, [toast]);
@@ -691,16 +668,14 @@ export const useAIBVM = () => {
 
       toast({
         title: "Biomarker Data Updated",
-        description: `Record ${id} updated successfully`,
-      });
+        description: `Record ${id} updated successfully`});
 
       return data;
     } catch (error: any) {
       toast({
         variant: "destructive",
         title: "Error",
-        description: error.message,
-      });
+        description: error.message});
       throw error;
     } finally {
       setIsLoading(false);
@@ -897,6 +872,5 @@ export const useAIBVM = () => {
     createBiomarkerValidationEntry,
     fetchBiomarkerValidationEntries,
     createBPValidationEntry,
-    fetchBPValidationEntries,
-  };
+    fetchBPValidationEntries};
 };

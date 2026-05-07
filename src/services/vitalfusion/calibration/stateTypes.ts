@@ -44,8 +44,7 @@ export const CALIBRATION_THRESHOLDS = {
   MIN_ANCHORS_FOR_PARTIAL: 1,
   MIN_ANCHORS_FOR_CALIBRATED: 5,
   CALIBRATION_EXPIRY_DAYS: 90,
-  CV_THRESHOLD: 0.12,
-} as const;
+  CV_THRESHOLD: 0.12} as const;
 
 // Legacy enum compatibility - using different name to avoid conflict with types.ts
 export enum CalibrationStateEnum {

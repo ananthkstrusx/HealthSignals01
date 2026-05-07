@@ -25,8 +25,7 @@ export function AcuVitalBPSpikeAlert({
   sysAnchor,
   diaAnchor,
   isCalibrated,
-  className,
-}: AcuVitalBPSpikeAlertProps) {
+  className}: AcuVitalBPSpikeAlertProps) {
   // Skip if no valid readings
   if (systolic <= 0 || diastolic <= 0) return null;
 
@@ -57,16 +56,14 @@ export function AcuVitalBPSpikeAlert({
       iconClass: 'text-red-600 animate-pulse',
       title: '⚠️ Hypertensive Urgency Detected',
       bgClass: 'border-red-500 bg-red-50 dark:bg-red-950/30',
-      recommendation: 'Contact your physician immediately. If you experience symptoms (headache, chest pain, vision changes), seek emergency care.',
-    },
+      recommendation: 'Contact your physician immediately. If you experience symptoms (headache, chest pain, vision changes), seek emergency care.'},
     stage2: {
       variant: 'destructive' as const,
       icon: TrendingUp,
       iconClass: 'text-red-500',
       title: 'Elevated Blood Pressure - Stage 2',
       bgClass: 'border-red-400 bg-red-50/80 dark:bg-red-950/20',
-      recommendation: 'Consider checking with your physician. Recheck in 15-30 minutes in a calm environment.',
-    },
+      recommendation: 'Consider checking with your physician. Recheck in 15-30 minutes in a calm environment.'},
     spike: {
       variant: 'default' as const,
       icon: TrendingUp,
@@ -75,17 +72,14 @@ export function AcuVitalBPSpikeAlert({
       bgClass: 'border-amber-400 bg-amber-50 dark:bg-amber-950/20',
       recommendation: isCalibrated 
         ? `Your reading is ${Math.round(sysDeviation)}% above your medicated baseline. Monitor and recheck in 15-30 minutes.`
-        : 'Consider calibrating with your normal BP for personalized spike detection.',
-    },
+        : 'Consider calibrating with your normal BP for personalized spike detection.'},
     elevated: {
       variant: 'default' as const,
       icon: Activity,
       iconClass: 'text-amber-500',
       title: 'Mildly Elevated Blood Pressure',
       bgClass: 'border-amber-300 bg-amber-50/70 dark:bg-amber-950/15',
-      recommendation: 'Consider resting and rechecking. Stress, caffeine, or recent activity may cause temporary elevation.',
-    },
-  };
+      recommendation: 'Consider resting and rechecking. Stress, caffeine, or recent activity may cause temporary elevation.'}};
 
   const config = alertConfig[severity];
   const Icon = config.icon;

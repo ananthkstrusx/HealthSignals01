@@ -33,12 +33,10 @@ import {
   CalibrationParameterDefinition,
   CALIBRATION_PARAMETERS,
   getParametersByCategory,
-  CauseEffectReport,
-} from '@/types/calibrationTypes';
+  CauseEffectReport} from '@/types/calibrationTypes';
 import {
   runWhatIfSimulation,
-  getCurrentThresholds,
-} from '@/services/acuvital/calibration/CalibrationSimulationService';
+  getCurrentThresholds} from '@/services/acuvital/calibration/CalibrationSimulationService';
 
 interface PostTrainingCalibrationPanelProps {
   runId: string;
@@ -49,8 +47,7 @@ const SUPER_USER_EMAIL = 'asubramanian@forecura.ai';
 
 export const PostTrainingCalibrationPanel: React.FC<PostTrainingCalibrationPanelProps> = ({
   runId,
-  onSimulationComplete,
-}) => {
+  onSimulationComplete}) => {
   const { user } = useAuth();
   const isSuperUser = user?.email === SUPER_USER_EMAIL;
   
@@ -85,8 +82,7 @@ export const PostTrainingCalibrationPanel: React.FC<PostTrainingCalibrationPanel
       currentValue: currentThresholds[paramName] ?? paramDef.defaultValue,
       proposedValue,
       unit: paramDef.unit,
-      description: paramDef.description,
-    };
+      description: paramDef.description};
   }, [modifiedParameters, currentThresholds]);
   
   // Handle parameter value change

@@ -53,8 +53,7 @@ const ContinuousLearningMode: React.FC = () => {
         title: enabled ? "Auto-Tune Enabled" : "Auto-Tune Disabled",
         description: enabled 
           ? `Continuous learning activated with ${learningFrequency} updates`
-          : "Manual calibration mode activated",
-      });
+          : "Manual calibration mode activated"});
     } catch (error) {
       toast({
         title: "Update Failed",
@@ -105,8 +104,7 @@ const ContinuousLearningMode: React.FC = () => {
       
       toast({
         title: "Fine-tuning Complete",
-        description: `Model updated using ${learningStats.totalSessions} feedback sessions. Accuracy improved by 2.1%`,
-      });
+        description: `Model updated using ${learningStats.totalSessions} feedback sessions. Accuracy improved by 2.1%`});
     } catch (error) {
       toast({
         title: "Fine-tuning Failed",

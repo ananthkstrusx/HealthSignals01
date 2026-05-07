@@ -59,8 +59,7 @@ const ConsultationBooking: React.FC<ConsultationBookingProps> = ({
     
     toast({
       title: 'Payment Successful',
-      description: 'You can now book your consultation appointment.',
-    });
+      description: 'You can now book your consultation appointment.'});
   };
 
   const handleBookConsultation = () => {
@@ -75,8 +74,7 @@ const ConsultationBooking: React.FC<ConsultationBookingProps> = ({
 
     toast({
       title: 'Consultation Booked',
-      description: `Your ${selectedService.consultation_type} is scheduled for ${selectedDate} at ${selectedTime}`,
-    });
+      description: `Your ${selectedService.consultation_type} is scheduled for ${selectedDate} at ${selectedTime}`});
   };
 
   const getCurrencySymbol = (currency: string) => {

@@ -17,8 +17,7 @@ export const BiometricSettings: React.FC = () => {
     disableBiometric,
     saveCredentials,
     getBiometricTypeName,
-    checkBiometricEnabled,
-  } = useBiometricAuth();
+    checkBiometricEnabled} = useBiometricAuth();
   const { toast } = useToast();
   const [showPasswordDialog, setShowPasswordDialog] = useState(false);
   const [password, setPassword] = useState('');
@@ -30,8 +29,7 @@ export const BiometricSettings: React.FC = () => {
       if (success) {
         toast({
           title: "Biometric Login Disabled",
-          description: "You will need to use your password to log in",
-        });
+          description: "You will need to use your password to log in"});
         // Refresh state to ensure consistency
         await checkBiometricEnabled();
       }
@@ -45,8 +43,7 @@ export const BiometricSettings: React.FC = () => {
       toast({
         title: "Password Required",
         description: "Please enter your password to enable biometric authentication",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return;
     }
 
@@ -65,24 +62,21 @@ export const BiometricSettings: React.FC = () => {
         
         toast({
           title: "Biometric Authentication Enabled",
-          description: `${getBiometricTypeName()} has been successfully enabled for quick login`,
-        });
+          description: `${getBiometricTypeName()} has been successfully enabled for quick login`});
         setShowPasswordDialog(false);
         setPassword('');
       } else {
         toast({
           title: "Failed to Enable Biometric",
           description: "Please check your password and try again",
-          variant: "destructive",
-        });
+          variant: "destructive"});
       }
     } catch (error) {
       console.error('Error enabling biometric:', error);
       toast({
         title: "Error",
         description: "Failed to enable biometric authentication",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     } finally {
       setIsEnabling(false);
     }

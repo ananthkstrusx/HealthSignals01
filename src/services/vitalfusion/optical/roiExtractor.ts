@@ -136,8 +136,7 @@ export function extractROIPixels(
     return {
       r: applyMedianFilter1D(r),
       g: applyMedianFilter1D(g),
-      b: applyMedianFilter1D(b),
-    };
+      b: applyMedianFilter1D(b)};
   }
   
   return { r, g, b };

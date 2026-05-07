@@ -17,8 +17,7 @@ const formSchema = z.object({
   metric_name: z.string().min(1, "Metric name is required"),
   target_value: z.number().min(0, "Target value must be positive"),
   period_start: z.string().min(1, "Start date is required"),
-  period_end: z.string().min(1, "End date is required"),
-});
+  period_end: z.string().min(1, "End date is required")});
 
 type FormValues = z.infer<typeof formSchema>;
 
@@ -41,9 +40,7 @@ const CreateGoalDialog: React.FC<CreateGoalDialogProps> = ({
       metric_name: '',
       target_value: 0,
       period_start: '',
-      period_end: '',
-    },
-  });
+      period_end: ''}});
 
   const { data: organizations = [] } = useQuery({
     queryKey: ['organizations-for-goals'],
@@ -58,8 +55,7 @@ const CreateGoalDialog: React.FC<CreateGoalDialogProps> = ({
         toast({
           variant: "destructive",
           title: "Error fetching organizations",
-          description: error.message,
-        });
+          description: error.message});
         return [];
       }
       
@@ -78,15 +74,13 @@ const CreateGoalDialog: React.FC<CreateGoalDialogProps> = ({
           target_value: values.target_value,
           current_value: 0,
           period_start: values.period_start,
-          period_end: values.period_end,
-        });
+          period_end: values.period_end});
       
       if (error) throw error;
       
       toast({
         title: "Goal created",
-        description: "The compliance goal has been created successfully",
-      });
+        description: "The compliance goal has been created successfully"});
       
       form.reset();
       onOpenChange(false);
@@ -96,8 +90,7 @@ const CreateGoalDialog: React.FC<CreateGoalDialogProps> = ({
       toast({
         variant: "destructive",
         title: "Error creating goal",
-        description: error.message,
-      });
+        description: error.message});
     }
   };
 

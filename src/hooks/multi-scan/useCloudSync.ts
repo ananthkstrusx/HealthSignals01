@@ -127,8 +127,7 @@ export const useCloudSync = () => {
 
       toast({
         title: 'Cloud Sync Successful',
-        description: `Data synced to ${destination.replace('_', ' ')}`,
-      });
+        description: `Data synced to ${destination.replace('_', ' ')}`});
 
       return true;
     } catch (error) {
@@ -167,8 +166,7 @@ export const useCloudSync = () => {
 
       toast({
         title: 'Retry Initiated',
-        description: 'Sync retry has been scheduled',
-      });
+        description: 'Sync retry has been scheduled'});
     } catch (error) {
       console.error('Error retrying sync:', error);
       toast({

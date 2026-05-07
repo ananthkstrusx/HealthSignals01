@@ -21,8 +21,7 @@ import type {
   RiskCueExplanation,
   FeatureContribution,
   LongitudinalState,
-  CONFIDENCE_RULES,
-} from './types';
+  CONFIDENCE_RULES} from './types';
 import { validateNoDiseaseLabelsPure } from './types';
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -37,8 +36,7 @@ export class NeuroRiskCueEngine {
     maxSingleSessionConfidence: 0.35,
     sessionsForBaseline: 5,
     maxWithBaseline: 0.70,
-    maxWithLongitudinal: 0.85,
-  };
+    maxWithLongitudinal: 0.85};
   
   /**
    * Compute all neuro risk cues from extracted features
@@ -111,8 +109,7 @@ export class NeuroRiskCueEngine {
       cognitiveLoadIndicator,
       alertnessIndicator,
       fatigueIndicator,
-      overallConfidence,
-    };
+      overallConfidence};
   }
   
   /**
@@ -128,11 +125,9 @@ export class NeuroRiskCueEngine {
         topContributors: [],
         confidenceRationale: 'STEP0_FROZEN: Neuro Risk Cues frozen during VitalFusion fix',
         longitudinalStrengthening: false,
-        signalQualityContext: 'System temporarily frozen',
-      },
+        signalQualityContext: 'System temporarily frozen'},
       computedAt: now,
-      sessionCount: 0,
-    };
+      sessionCount: 0};
     
     return {
       parkinsonianMotorRiskCue: frozenCue,
@@ -142,8 +137,7 @@ export class NeuroRiskCueEngine {
       cognitiveLoadIndicator: 0,
       alertnessIndicator: 0,
       fatigueIndicator: 0,
-      overallConfidence: 0,
-    };
+      overallConfidence: 0};
   }
 
   // ═══════════════════════════════════════════════════════════════════════
@@ -167,8 +161,7 @@ export class NeuroRiskCueEngine {
         feature: 'Motor Tremor',
         direction: 'increase',
         magnitude: facial.tremor,
-        source: 'facial_video',
-      });
+        source: 'facial_video'});
     }
     
     // Reduced motor fluidity
@@ -179,8 +172,7 @@ export class NeuroRiskCueEngine {
         feature: 'Motor Fluidity',
         direction: 'increase',
         magnitude: 1 - facial.motorFluidity,
-        source: 'facial_video',
-      });
+        source: 'facial_video'});
     }
     
     // Facial asymmetry
@@ -190,8 +182,7 @@ export class NeuroRiskCueEngine {
         feature: 'Facial Asymmetry',
         direction: 'increase',
         magnitude: facial.facialAsymmetry,
-        source: 'facial_video',
-      });
+        source: 'facial_video'});
     }
     
     // Reduced expression variability (masking)
@@ -201,8 +192,7 @@ export class NeuroRiskCueEngine {
         feature: 'Expression Range',
         direction: 'decrease',
         magnitude: 1 - facial.expressionVariability,
-        source: 'facial_video',
-      });
+        source: 'facial_video'});
     }
     
     // Cap score
@@ -243,8 +233,7 @@ export class NeuroRiskCueEngine {
         feature: 'Blink Pattern Regularity',
         direction: 'decrease',
         magnitude: facial.blinkVariability,
-        source: 'facial_video',
-      });
+        source: 'facial_video'});
     }
     
     // Reduced eye openness (sustained attention issues)
@@ -254,8 +243,7 @@ export class NeuroRiskCueEngine {
         feature: 'Sustained Visual Attention',
         direction: 'decrease',
         magnitude: 1 - facial.eyeOpenness,
-        source: 'facial_video',
-      });
+        source: 'facial_video'});
     }
     
     // Reduced saccade velocity (processing speed proxy)
@@ -265,8 +253,7 @@ export class NeuroRiskCueEngine {
         feature: 'Visual Processing Speed',
         direction: 'decrease',
         magnitude: 1 - facial.saccadeVelocity,
-        source: 'facial_video',
-      });
+        source: 'facial_video'});
     }
     
     // Micro-expression reduction (emotional processing)
@@ -276,8 +263,7 @@ export class NeuroRiskCueEngine {
         feature: 'Emotional Expression',
         direction: 'decrease',
         magnitude: 1 - facial.microExpressionIntensity,
-        source: 'facial_video',
-      });
+        source: 'facial_video'});
     }
     
     score = Math.min(100, Math.max(0, score));
@@ -317,8 +303,7 @@ export class NeuroRiskCueEngine {
         feature: 'Blink Rate Pattern',
         direction: blinkDeviation > 0 ? 'increase' : 'decrease',
         magnitude: Math.min(1, blinkDeviation / 15),
-        source: 'facial_video',
-      });
+        source: 'facial_video'});
     }
     
     // Overall expression variability reduction
@@ -328,8 +313,7 @@ export class NeuroRiskCueEngine {
         feature: 'Behavioral Expressiveness',
         direction: 'decrease',
         magnitude: 1 - facial.expressionVariability,
-        source: 'facial_video',
-      });
+        source: 'facial_video'});
     }
     
     // Autonomic imbalance (from rPPG as supporting context)
@@ -339,8 +323,7 @@ export class NeuroRiskCueEngine {
         feature: 'Autonomic Balance',
         direction: 'decrease',
         magnitude: 1 - rppg.autonomicBalance,
-        source: 'rppg',
-      });
+        source: 'rppg'});
     }
     
     score = Math.min(100, Math.max(0, score));
@@ -396,11 +379,9 @@ export class NeuroRiskCueEngine {
         topContributors: allContributors.slice(0, 5),
         confidenceRationale: `Composite of motor, cognitive, and behavioral cues. ${sessionCount} session(s) analyzed.`,
         longitudinalStrengthening: sessionCount >= this.confidenceRules.sessionsForBaseline,
-        signalQualityContext: 'Fused from multiple risk cue domains.',
-      },
+        signalQualityContext: 'Fused from multiple risk cue domains.'},
       computedAt: new Date().toISOString(),
-      sessionCount,
-    };
+      sessionCount};
   }
   
   // ═══════════════════════════════════════════════════════════════════════
@@ -559,11 +540,9 @@ export class NeuroRiskCueEngine {
         confidenceRationale,
         longitudinalStrengthening: cueType === 'longitudinal',
         baselineDeviation: longitudinal.currentDeviation?.fusedDistance,
-        signalQualityContext: qualityContext,
-      },
+        signalQualityContext: qualityContext},
       computedAt: new Date().toISOString(),
-      sessionCount,
-    };
+      sessionCount};
   }
   
   private createSuppressedOutput(reason: string): NeuroRiskCueOutput {
@@ -575,11 +554,9 @@ export class NeuroRiskCueEngine {
         topContributors: [],
         confidenceRationale: reason,
         longitudinalStrengthening: false,
-        signalQualityContext: 'Suppressed due to insufficient data.',
-      },
+        signalQualityContext: 'Suppressed due to insufficient data.'},
       computedAt: new Date().toISOString(),
-      sessionCount: 0,
-    };
+      sessionCount: 0};
     
     return {
       parkinsonianMotorRiskCue: emptyCue,
@@ -590,7 +567,6 @@ export class NeuroRiskCueEngine {
       alertnessIndicator: 0,
       fatigueIndicator: 0,
       overallConfidence: 0,
-      suppressionReason: reason,
-    };
+      suppressionReason: reason};
   }
 }

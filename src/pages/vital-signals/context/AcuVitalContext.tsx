@@ -114,8 +114,7 @@ export function AcuVitalProvider({ children }: AcuVitalProviderProps) {
     setError,
     isSuperUser,
     setIsSuperUser,
-    clearScanData,
-  };
+    clearScanData};
 
   return (
     <AcuVitalContext.Provider value={value}>

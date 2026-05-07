@@ -39,8 +39,7 @@ const MAX_SCANS = 5;
 // Module-level session buffer
 let sessionBuffer: SessionBuffer = {
   scans: [],
-  sessionStartTime: new Date(),
-};
+  sessionStartTime: new Date()};
 
 /**
  * Reset the session buffer (e.g., when starting a new scan session).
@@ -148,6 +147,5 @@ function aggregateScans(scans: ScanMetrics[]): AggregatedMetrics {
     spo2: aggregate((s) => s.spo2),
     aggregatedConfidence: Math.min(0.95, avgConfidence * 1.1), // Slight boost for aggregation
     scanCount: scans.length,
-    outliersRemoved,
-  };
+    outliersRemoved};
 }

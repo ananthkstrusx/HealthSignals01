@@ -138,8 +138,7 @@ export const useSyntheticDocumentTraining = () => {
 
       toast({
         title: "Training data generated",
-        description: `New ${documentType} for ${country} has been generated`,
-      });
+        description: `New ${documentType} for ${country} has been generated`});
 
       console.log('Generated new training entry:', newEntry.id);
     } catch (error) {

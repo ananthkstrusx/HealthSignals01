@@ -20,8 +20,7 @@ export interface AnchorAgingConfig {
 const DEFAULT_CONFIG: AnchorAgingConfig = {
   tau: 7,
   maxAnchorAgeDays: 30,
-  minAnchorWeight: 0.02,
-};
+  minAnchorWeight: 0.02};
 
 export interface AnchorWeightResult {
   anchorWeight: number;
@@ -53,8 +52,7 @@ export function computeAnchorWeight(
       signalWeight: 1 - baseAnchorWeight,
       daysSinceAnchor: 0,
       isExpired: false,
-      decayFactor: 1.0,
-    };
+      decayFactor: 1.0};
   }
 
   const anchorDate = typeof anchorTimestamp === 'string' ? new Date(anchorTimestamp) : anchorTimestamp;
@@ -68,8 +66,7 @@ export function computeAnchorWeight(
       signalWeight: 1 - cfg.minAnchorWeight,
       daysSinceAnchor,
       isExpired: true,
-      decayFactor: 0,
-    };
+      decayFactor: 0};
   }
 
   // Exponential decay: e^(-days / τ)
@@ -82,8 +79,7 @@ export function computeAnchorWeight(
     signalWeight,
     daysSinceAnchor,
     isExpired: false,
-    decayFactor,
-  };
+    decayFactor};
 }
 
 /**

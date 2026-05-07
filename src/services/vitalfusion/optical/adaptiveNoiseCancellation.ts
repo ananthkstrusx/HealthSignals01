@@ -98,8 +98,7 @@ export function applyLMSNoiseCancellation(
     stepSize,
     noiseReduction: noiseReduction_dB.toFixed(2) + ' dB',
     converged,
-    weightMagnitude: weightMagnitude.toFixed(4),
-  });
+    weightMagnitude: weightMagnitude.toFixed(4)});
 
   return { cleanedSignal: result, noiseReduction_dB, converged };
 }

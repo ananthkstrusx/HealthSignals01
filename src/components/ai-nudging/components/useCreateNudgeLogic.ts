@@ -29,9 +29,7 @@ export const useCreateNudgeLogic = (
       message: '',
       action_required: '',
       action_complexity: 'medium',
-      timing_preference: 'optimal',
-    },
-  });
+      timing_preference: 'optimal'}});
 
   // Check if user is super user
   const isSuperUser = hasRole('super_user');
@@ -56,8 +54,7 @@ export const useCreateNudgeLogic = (
             toast({
               variant: "destructive",
               title: "Error fetching seniors",
-              description: seniorsError.message,
-            });
+              description: seniorsError.message});
             return [];
           }
           
@@ -82,8 +79,7 @@ export const useCreateNudgeLogic = (
             toast({
               variant: "destructive",
               title: "Error fetching assigned seniors",
-              description: teamError.message,
-            });
+              description: teamError.message});
             return [];
           }
 
@@ -107,8 +103,7 @@ export const useCreateNudgeLogic = (
             toast({
               variant: "destructive",
               title: "Error fetching senior details",
-              description: seniorsError.message,
-            });
+              description: seniorsError.message});
             return [];
           }
           
@@ -164,8 +159,7 @@ export const useCreateNudgeLogic = (
         toast({
           variant: "destructive",
           title: "Validation Error",
-          description: "Please select a user",
-        });
+          description: "Please select a user"});
         return;
       }
 
@@ -173,8 +167,7 @@ export const useCreateNudgeLogic = (
         toast({
           variant: "destructive",
           title: "Validation Error", 
-          description: "Title and message are required",
-        });
+          description: "Title and message are required"});
         return;
       }
 
@@ -194,11 +187,8 @@ export const useCreateNudgeLogic = (
           parameters: {
             timing: values.timing_preference,
             complexity: values.action_complexity,
-            prompt_strategy: foggConfig?.strategy?.strategy || 'default',
-          },
-        },
-        status: 'pending' as const,
-      };
+            prompt_strategy: foggConfig?.strategy?.strategy || 'default'}},
+        status: 'pending' as const};
 
       console.log('Creating nudge with data:', nudgeData);
 
@@ -212,8 +202,7 @@ export const useCreateNudgeLogic = (
       
       toast({
         title: "Behavioral Nudge Created",
-        description: `${promptType.toUpperCase()} nudge created with ${behaviorProbability.toFixed(1)}% predicted effectiveness`,
-      });
+        description: `${promptType.toUpperCase()} nudge created with ${behaviorProbability.toFixed(1)}% predicted effectiveness`});
       
       form.reset();
       setFoggConfig(null);
@@ -225,8 +214,7 @@ export const useCreateNudgeLogic = (
       toast({
         variant: "destructive",
         title: "Failed to Create Nudge",
-        description: error.message || 'An unexpected error occurred while creating the nudge',
-      });
+        description: error.message || 'An unexpected error occurred while creating the nudge'});
     }
   };
 
@@ -238,6 +226,5 @@ export const useCreateNudgeLogic = (
     activeTab,
     setActiveTab,
     watchedValues,
-    onSubmit,
-  };
+    onSubmit};
 };

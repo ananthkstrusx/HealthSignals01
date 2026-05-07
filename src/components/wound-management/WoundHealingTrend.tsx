@@ -12,8 +12,7 @@ import {
   CartesianGrid,
   Tooltip,
   Legend,
-  ResponsiveContainer,
-} from 'recharts';
+  ResponsiveContainer} from 'recharts';
 
 interface WoundHealingTrendProps {
   patientName: string;
@@ -22,8 +21,7 @@ interface WoundHealingTrendProps {
 
 export const WoundHealingTrend: React.FC<WoundHealingTrendProps> = ({
   patientName,
-  woundLocation,
-}) => {
+  woundLocation}) => {
   // Mock data - replace with actual Supabase query
   const areaData = [
     { date: '11/20', area: 5.2, push: 14 },

@@ -186,8 +186,7 @@ export const PARAMETER_ANCHOR_MAP: Record<LabAnchoredParameter, string> = {
   MG: 'magnesium',
   CREATININE: 'creatinine',
   BUN: 'urea',
-  EGFR: 'egfr',
-};
+  EGFR: 'egfr'};
 
 /**
  * Parameter baseline key mapping (for baselines object)
@@ -204,8 +203,7 @@ export const PARAMETER_BASELINE_MAP: Record<LabAnchoredParameter, string> = {
   MG: 'magnesiumBaseline',
   CREATININE: 'creatinineBaseline',
   BUN: 'ureaBaseline',
-  EGFR: 'egfrBaseline',
-};
+  EGFR: 'egfrBaseline'};
 
 /**
  * All lab-anchored parameters list
@@ -231,5 +229,4 @@ export const PARAMETER_CATEGORY_MAP: Record<LabAnchoredParameter, 'metabolic' | 
   MG: 'electrolytes',
   CREATININE: 'renal',
   BUN: 'renal',
-  EGFR: 'renal',
-};
+  EGFR: 'renal'};

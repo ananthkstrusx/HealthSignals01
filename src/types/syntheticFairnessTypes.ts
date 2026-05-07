@@ -332,5 +332,4 @@ export const DEFAULT_SYNTHETIC_GUARDRAIL: SyntheticGuardrailConfig = {
   defaultVerdict: 'CONDITIONAL',
   passProhibitedForSynthetic: true,
   assumeBiasExistsUnlessDisproven: true,
-  requiredStressTests: ['MODE_COLLAPSE', 'PRIOR_LEARNING', 'POPULATION_COVERAGE'],
-} as const;
+  requiredStressTests: ['MODE_COLLAPSE', 'PRIOR_LEARNING', 'POPULATION_COVERAGE']} as const;

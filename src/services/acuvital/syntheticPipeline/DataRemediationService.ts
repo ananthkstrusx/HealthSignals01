@@ -15,8 +15,7 @@ import {
   SyntheticIndividual,
   RemediatedRPPGOutput,
   RemediationProgress,
-  RemediationResult,
-} from '@/types/syntheticPipelineTypes';
+  RemediationResult} from '@/types/syntheticPipelineTypes';
 
 // ============= AUDIT COMMITTEE CONSTANTS (FIXED, NON-CONFIGURABLE) =============
 
@@ -30,9 +29,7 @@ export const HARD_FUSION_CONFIG = {
   timingComponents: {
     autocorrelation: 0.50,
     zeroCrossing: 0.30,
-    ibiConsistency: 0.20,
-  },
-} as const;
+    ibiConsistency: 0.20}} as const;
 
 /**
  * ACTION 2: SQI Percentile Gating
@@ -40,8 +37,7 @@ export const HARD_FUSION_CONFIG = {
 export const SQI_PERCENTILE_CONFIG = {
   rollingWindowSize: 30,
   acceptablePercentile: 40,  // ≥ 40th percentile = acceptable
-  lowConfidencePercentile: 40,
-} as const;
+  lowConfidencePercentile: 40} as const;
 
 /**
  * ACTION 3: Explicit LSS/CCS Normalization Reference
@@ -49,8 +45,7 @@ export const SQI_PERCENTILE_CONFIG = {
  */
 export const BALANCED_REFERENCE_DISTRIBUTION = {
   luminance: { mean: 0.50, std: 0.15 },
-  chromatic: { mean: 0.50, std: 0.15 },
-} as const;
+  chromatic: { mean: 0.50, std: 0.15 }} as const;
 
 /**
  * ACTION 3: Updated SQI Weights
@@ -76,8 +71,7 @@ export const BP_AUTHORITY_CONFIG = {
   // Confidence calculation weights (timing-based, NOT amplitude)
   pulseRhythmWeight: 0.35,
   morphologyWeight: 0.35,
-  temporalCoherenceWeight: 0.30,
-} as const;
+  temporalCoherenceWeight: 0.30} as const;
 
 export const REMEDIATION_VERSION = '2.3.0-bp-authority-pattern';
 
@@ -142,8 +136,7 @@ export class DataRemediationService {
       phase: 'loading',
       errors: [],
       startedAt: new Date().toISOString(),
-      estimatedTimeRemaining: 0,
-    };
+      estimatedTimeRemaining: 0};
   }
 
   /**
@@ -236,8 +229,7 @@ export class DataRemediationService {
           const { error } = await supabase
             .from('acuvital_synthetic_rppg_data')
             .update({
-              rppg_outputs: JSON.parse(JSON.stringify(remediatedOutputs)),
-            })
+              rppg_outputs: JSON.parse(JSON.stringify(remediatedOutputs))})
             .eq('run_id', this.runId)
             .eq('batch_index', batchIdx);
 
@@ -281,8 +273,7 @@ export class DataRemediationService {
         postHRErrorDelta: 0, // Will be computed by re-audit
         priorSQIDelta: 7.97, // From failed audit
         postSQIDelta: 0, // Will be computed by re-audit
-        remediatedAt: new Date().toISOString(),
-      };
+        remediatedAt: new Date().toISOString()};
 
       console.log(`✅ DataRemediation complete: ${recordsRemediated} records in ${batchesRemediated} batches`);
       return result;
@@ -354,8 +345,7 @@ export class DataRemediationService {
       sqi: sqiRaw,
       // Audit trail
       remediatedAt: new Date().toISOString(),
-      remediationVersion: REMEDIATION_VERSION,
-    };
+      remediationVersion: REMEDIATION_VERSION};
   }
 
   /**
@@ -450,8 +440,7 @@ export class DataRemediationService {
       dbpTimingConfidence: confidence.dbp,
       pulseRhythmStability,
       pulseMorphologyConsistency,
-      pttProxy,
-    };
+      pttProxy};
   }
 
   /**
@@ -771,8 +760,7 @@ export class DataRemediationService {
       ccsNormalized,
       sqi: sqiRaw,
       remediatedAt: new Date().toISOString(),
-      remediationVersion: REMEDIATION_VERSION,
-    };
+      remediationVersion: REMEDIATION_VERSION};
   }
 }
 

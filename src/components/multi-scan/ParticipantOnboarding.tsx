@@ -34,8 +34,7 @@ export const ParticipantOnboarding: React.FC<ParticipantOnboardingProps> = ({
     city: '',
     state: '',
     pin_code: '',
-    aadhar_number_encrypted: '',
-  });
+    aadhar_number_encrypted: ''});
 
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
   const [selectedState, setSelectedState] = useState<string>('');
@@ -63,8 +62,7 @@ export const ParticipantOnboarding: React.FC<ParticipantOnboardingProps> = ({
       city: data.city || prev.city,
       state: data.state || prev.state,
       pin_code: data.pinCode || prev.pin_code,
-      aadhar_number_encrypted: data.aadhar_number || prev.aadhar_number_encrypted,
-    }));
+      aadhar_number_encrypted: data.aadhar_number || prev.aadhar_number_encrypted}));
     
     // Set date picker if DOB is available
     if (data.dob) {
@@ -83,8 +81,7 @@ export const ParticipantOnboarding: React.FC<ParticipantOnboardingProps> = ({
     setShowAadharScanner(false);
     toast({
       title: 'Aadhar Data Extracted',
-      description: 'Demographics auto-filled from Aadhar card',
-    });
+      description: 'Demographics auto-filled from Aadhar card'});
   };
 
   const handleAnthropometryCaptured = (data: AnthropometryData) => {
@@ -93,8 +90,7 @@ export const ParticipantOnboarding: React.FC<ParticipantOnboardingProps> = ({
       ...prev,
       height_cm: data.height_cm,
       weight_kg: data.weight_kg,
-      bmi: data.bmi,
-    }));
+      bmi: data.bmi}));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -136,16 +132,14 @@ export const ParticipantOnboarding: React.FC<ParticipantOnboardingProps> = ({
       profile_id: userId,
       aadhar_number_encrypted: aadharNumber || formData.aadhar_number_encrypted,
       aadhar_scan_method: aadharData ? 'ocr' : 'none',
-      status: 'active',
-    };
+      status: 'active'};
 
     const result = await createParticipant(participantData);
     
     if (result) {
       toast({
         title: 'Participant Onboarded',
-        description: `${formData.full_name} successfully registered`,
-      });
+        description: `${formData.full_name} successfully registered`});
       
       // Reset form
       setFormData({
@@ -156,8 +150,7 @@ export const ParticipantOnboarding: React.FC<ParticipantOnboardingProps> = ({
         city: '',
         state: '',
         pin_code: '',
-        aadhar_number_encrypted: '',
-      });
+        aadhar_number_encrypted: ''});
       setSelectedDate(undefined);
       setSelectedState('');
       setCityType('list');

@@ -18,19 +18,15 @@ const bannerConfig: Record<NonNullable<DegradationMode>, { icon: React.ElementTy
   'ai-unavailable': {
     icon: AlertTriangle,
     message: 'AI temporarily unavailable — showing device data only',
-    bgClass: 'bg-warning/10 border-warning text-warning-foreground',
-  },
+    bgClass: 'bg-warning/10 border-warning text-warning-foreground'},
   'stale-data': {
     icon: Clock,
     message: 'Data may be stale — last update exceeded threshold',
-    bgClass: 'bg-muted border-border text-muted-foreground',
-  },
+    bgClass: 'bg-muted border-border text-muted-foreground'},
   'offline': {
     icon: WifiOff,
     message: 'Offline — read-only mode, data will sync when connection is restored',
-    bgClass: 'bg-destructive/10 border-destructive text-destructive',
-  },
-};
+    bgClass: 'bg-destructive/10 border-destructive text-destructive'}};
 
 export function DegradationBanner({ mode, className }: DegradationBannerProps) {
   if (!mode) return null;

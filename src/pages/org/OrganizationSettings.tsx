@@ -97,7 +97,7 @@ export const OrganizationSettings: React.FC = () => {
     }
     
     // Basic domain validation - support subdomains too
-    const domainRegex = /^([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,}$/;
+    const domainRegex = /^([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2}$/;
     if (!domainRegex.test(newDomain.trim())) {
       toast.error('Please enter a valid domain name (e.g., example.com)');
       return;

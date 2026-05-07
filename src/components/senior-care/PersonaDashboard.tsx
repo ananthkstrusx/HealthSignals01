@@ -17,32 +17,28 @@ export function PersonaDashboard() {
       icon: UserCircle,
       description: 'Simple, accessible interface for seniors',
       features: ['Large text', 'Voice assistance', 'One-click actions', 'Wellness tracking'],
-      color: 'text-blue-500',
-    },
+      color: 'text-blue-500'},
     {
       id: 'caregiver' as Persona,
       name: 'Caregiver View',
       icon: Heart,
       description: 'Comprehensive care coordination tools',
       features: ['Multi-senior monitoring', 'Task management', 'Quick alerts', 'Care notes'],
-      color: 'text-green-500',
-    },
+      color: 'text-green-500'},
     {
       id: 'nurse' as Persona,
       name: 'Nurse View',
       icon: Stethoscope,
       description: 'Clinical insights and medical data',
       features: ['Vital trends', 'Medication tracking', 'Clinical notes', 'Risk assessments'],
-      color: 'text-purple-500',
-    },
+      color: 'text-purple-500'},
     {
       id: 'family' as Persona,
       name: 'Family View',
       icon: Users,
       description: 'Stay connected with loved ones',
       features: ['Health updates', 'Video calls', 'Messaging', 'Activity tracking'],
-      color: 'text-orange-500',
-    },
+      color: 'text-orange-500'},
   ];
 
   const seniorDashboard = (

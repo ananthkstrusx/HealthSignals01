@@ -19,8 +19,7 @@ const FlagBadge: React.FC<{ flag: ParameterComparison['flag'] }> = ({ flag }) =>
   const config = {
     'normal': { label: 'Stable', className: 'bg-green-100 text-green-700 border-green-200' },
     'drift': { label: 'Drift', className: 'bg-amber-100 text-amber-700 border-amber-200' },
-    'severe-drift': { label: 'Severe', className: 'bg-red-100 text-red-700 border-red-200' },
-  };
+    'severe-drift': { label: 'Severe', className: 'bg-red-100 text-red-700 border-red-200' }};
 
   return (
     <Badge variant="outline" className={cn('text-xs', config[flag].className)}>

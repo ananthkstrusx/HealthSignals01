@@ -100,16 +100,14 @@ export const fetchLaboratoryCatalog = async () => {
     return {
       categories: categoriesData || [],
       groups: groupsData || [],
-      tests: testsData || [],
-    };
+      tests: testsData || []};
     
   } catch (error) {
     console.error('Error fetching laboratory catalog:', error);
     return {
       categories: [],
       groups: [],
-      tests: [],
-    };
+      tests: []};
   }
 };
 

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { memo,  useEffect  } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Brain, Activity, FileText, CheckCircle } from 'lucide-react';
 import { useNeuropsychAssessments } from '@/hooks/ai-neuropsych/useNeuropsychAssessments';

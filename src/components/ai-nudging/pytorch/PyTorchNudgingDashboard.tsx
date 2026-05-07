@@ -71,8 +71,7 @@ const PyTorchNudgingDashboard: React.FC = () => {
       setCurrentPrediction(prediction);
       toast({
         title: "Effectiveness Prediction Complete",
-        description: `Predicted effectiveness: ${(prediction.effectivenessScore * 100).toFixed(1)}%`,
-      });
+        description: `Predicted effectiveness: ${(prediction.effectivenessScore * 100).toFixed(1)}%`});
     } catch (error) {
       toast({ title: "Prediction Error", description: "Failed to predict nudge effectiveness", variant: "destructive" });
     } finally {

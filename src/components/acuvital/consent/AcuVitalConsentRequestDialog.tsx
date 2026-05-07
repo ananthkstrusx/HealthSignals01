@@ -11,8 +11,7 @@ import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
+  DialogTitle} from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -23,8 +22,7 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+  SelectValue} from '@/components/ui/select';
 import { UserPlus, Send } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { VITAL_CATEGORIES } from '@/services/acuvital/rbacPermissions';
@@ -43,8 +41,7 @@ export function AcuVitalConsentRequestDialog({
   onOpenChange,
   requestorId,
   requestorRole,
-  onRequestSent,
-}: AcuVitalConsentRequestDialogProps) {
+  onRequestSent}: AcuVitalConsentRequestDialogProps) {
   const [patientId, setPatientId] = useState('');
   const [consentType, setConsentType] = useState<string>('read_only');
   const [selectedCategories, setSelectedCategories] = useState<string[]>(['vitals']);
@@ -82,19 +79,16 @@ export function AcuVitalConsentRequestDialog({
         requested_duration: duration,
         request_reason: reason || null,
         status: 'pending',
-        expires_at: expiresAt,
-      });
+        expires_at: expiresAt});
 
     setLoading(false);
 
     if (error) {
       toast.error('Failed to send request', {
-        description: error.message,
-      });
+        description: error.message});
     } else {
       toast.success('Consent request sent', {
-        description: 'The patient will be notified of your request.',
-      });
+        description: 'The patient will be notified of your request.'});
       onOpenChange(false);
       onRequestSent?.();
 

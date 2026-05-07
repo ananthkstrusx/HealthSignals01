@@ -8,8 +8,7 @@ import { useAuth } from '@/hooks/useAuth';
 import {
   LongitudinalBaselineEngine,
   LongitudinalBaselineResult,
-  BaselineStatus,
-} from '@/services/vitals/longitudinalBaselineEngine';
+  BaselineStatus} from '@/services/vitals/longitudinalBaselineEngine';
 
 interface UseLongitudinalBaselineReturn {
   result: LongitudinalBaselineResult | null;
@@ -52,6 +51,5 @@ export function useLongitudinalBaseline(): UseLongitudinalBaselineReturn {
     isLoading,
     error,
     baselineStatus: result?.baselineStatus ?? 'initializing',
-    refresh: runAnalysis,
-  };
+    refresh: runAnalysis};
 }

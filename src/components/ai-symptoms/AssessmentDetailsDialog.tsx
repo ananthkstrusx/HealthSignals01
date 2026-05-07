@@ -4,8 +4,7 @@ import {
   Dialog,
   DialogContent,
   DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+  DialogTitle} from "@/components/ui/dialog";
 import { format } from "date-fns";
 import { Badge } from "@/components/ui/badge";
 import { Brain, Stethoscope } from "lucide-react";
@@ -38,8 +37,7 @@ interface AssessmentDetailsDialogProps {
 const AssessmentDetailsDialog: React.FC<AssessmentDetailsDialogProps> = ({
   assessment,
   open,
-  onOpenChange,
-}) => {
+  onOpenChange}) => {
   const handleReset = () => {
     onOpenChange(false);
   };

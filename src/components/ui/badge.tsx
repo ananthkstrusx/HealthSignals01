@@ -24,13 +24,9 @@ const badgeVariants = cva(
         info:
           "border-transparent bg-info/10 text-info hover:bg-info/20",
         ai:
-          "border-transparent bg-ai-muted text-ai hover:bg-ai/20",
-      },
-    },
+          "border-transparent bg-ai-muted text-ai hover:bg-ai/20"}},
     defaultVariants: {
-      variant: "default",
-    },
-  }
+      variant: "default"}}
 )
 
 export interface BadgeProps

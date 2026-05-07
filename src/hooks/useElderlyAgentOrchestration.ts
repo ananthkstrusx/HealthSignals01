@@ -109,8 +109,7 @@ export function useElderlyAgentOrchestration() {
 
       toast({
         title: "Elderly AI Orchestration Complete",
-        description: "Multi-agent cognitive enhancement analysis finished successfully",
-      });
+        description: "Multi-agent cognitive enhancement analysis finished successfully"});
 
       return finalResults;
 

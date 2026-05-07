@@ -31,8 +31,7 @@ const TEST_NAME_TO_PARAMETER: Record<string, ElectrolyteParameter> = {
   'Calcium': 'CA',
   'Magnesium': 'MG',
   'Chloride': 'CL',
-  'Chlorides': 'CL',
-};
+  'Chlorides': 'CL'};
 
 // Default units for each electrolyte
 const DEFAULT_UNITS: Record<ElectrolyteParameter, string> = {
@@ -40,8 +39,7 @@ const DEFAULT_UNITS: Record<ElectrolyteParameter, string> = {
   'K': 'mEq/L',
   'CA': 'mg/dL',
   'MG': 'mg/dL',
-  'CL': 'mEq/L',
-};
+  'CL': 'mEq/L'};
 
 export function useElectrolyteBaselines(userId: string | undefined): ElectrolyteBaselinesResult {
   const { data, isLoading, error, refetch } = useQuery({
@@ -92,8 +90,7 @@ export function useElectrolyteBaselines(userId: string | undefined): Electrolyte
             unit: row.unit || DEFAULT_UNITS[parameter],
             testDate: row.test_date,
             sourceTable: 'laboratory_results',
-            isValid: true,
-          });
+            isValid: true});
         }
       }
 
@@ -108,8 +105,7 @@ export function useElectrolyteBaselines(userId: string | undefined): Electrolyte
     baselines: data || new Map(),
     isLoading,
     error: error as Error | null,
-    refetch,
-  };
+    refetch};
 }
 
 /**
@@ -158,8 +154,7 @@ export function calculateElectrolyteRisk(
     'K': { critLow: 2.5, low: 3.5, high: 5.0, critHigh: 6.5 },
     'CA': { critLow: 6.0, low: 8.5, high: 10.5, critHigh: 13.0 },
     'MG': { critLow: 1.0, low: 1.7, high: 2.4, critHigh: 3.0 },
-    'CL': { critLow: 85, low: 96, high: 106, critHigh: 115 },
-  };
+    'CL': { critLow: 85, low: 96, high: 106, critHigh: 115 }};
 
   const range = ranges[parameter];
   if (!range) return 'moderate';
@@ -183,7 +178,6 @@ export function getElectrolyteLabel(parameter: ElectrolyteParameter): string {
     'K': 'Potassium',
     'CA': 'Calcium',
     'MG': 'Magnesium',
-    'CL': 'Chloride',
-  };
+    'CL': 'Chloride'};
   return labels[parameter];
 }

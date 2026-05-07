@@ -22,8 +22,7 @@ import {
   Accordion,
   AccordionContent,
   AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
+  AccordionTrigger} from '@/components/ui/accordion';
 import { 
   Activity, 
   Beaker, 
@@ -34,8 +33,7 @@ import {
   Droplets,
   Wind,
   Thermometer,
-  Zap,
-} from 'lucide-react';
+  Zap} from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { useAuth } from '@/contexts/AuthContext';
@@ -54,8 +52,7 @@ const CALIBRATION_FIELDS = {
       { key: 'spo2', label: 'SpO₂', unit: '%', placeholder: '97' },
       { key: 'respiratory_rate', label: 'Respiratory Rate', unit: 'breaths/min', placeholder: '14' },
       { key: 'temperature', label: 'Temperature', unit: '°C', placeholder: '36.8' },
-    ],
-  },
+    ]},
   metabolic: {
     label: 'Metabolic Panel',
     icon: Droplets,
@@ -67,8 +64,7 @@ const CALIBRATION_FIELDS = {
       { key: 'ldl', label: 'LDL Cholesterol', unit: 'mg/dL', placeholder: '100' },
       { key: 'hdl', label: 'HDL Cholesterol', unit: 'mg/dL', placeholder: '55' },
       { key: 'triglycerides', label: 'Triglycerides', unit: 'mg/dL', placeholder: '120' },
-    ],
-  },
+    ]},
   electrolytes: {
     label: 'Electrolytes',
     icon: Zap,
@@ -78,8 +74,7 @@ const CALIBRATION_FIELDS = {
       { key: 'chloride', label: 'Chloride', unit: 'mEq/L', placeholder: '102' },
       { key: 'calcium', label: 'Calcium', unit: 'mg/dL', placeholder: '9.5' },
       { key: 'magnesium', label: 'Magnesium', unit: 'mg/dL', placeholder: '2.0' },
-    ],
-  },
+    ]},
   renal: {
     label: 'Renal Function',
     icon: Activity,
@@ -87,9 +82,7 @@ const CALIBRATION_FIELDS = {
       { key: 'creatinine', label: 'Creatinine', unit: 'mg/dL', placeholder: '0.9' },
       { key: 'bun', label: 'BUN', unit: 'mg/dL', placeholder: '15' },
       { key: 'egfr', label: 'eGFR', unit: 'mL/min/1.73m²', placeholder: '95' },
-    ],
-  },
-};
+    ]}};
 
 interface ClinicalCalibrationFormProps {
   onSaved?: () => void;
@@ -156,10 +149,8 @@ export function ClinicalCalibrationForm({ onSaved, onCancel }: ClinicalCalibrati
           reference_value: numValue,
           calibration_type: 'lab_confirmed',
           source: source,
-          created_at: new Date().toISOString(),
-        }, {
-          onConflict: 'user_id,metric_type',
-        });
+          created_at: new Date().toISOString()}, {
+          onConflict: 'user_id,metric_type'});
 
         if (error) {
           console.error(`[ClinicalCalibration] Error saving ${metricType}:`, error);

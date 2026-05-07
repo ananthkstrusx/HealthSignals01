@@ -108,8 +108,7 @@ export function useLabCalibration(): [
           fitz_curve:
             typeof data.fitz_curve === "string"
               ? data.fitz_curve
-              : undefined,
-        });
+              : undefined});
         setRowId(data.id);
         setLoading(false);
       } else {
@@ -153,8 +152,7 @@ export function useLabCalibration(): [
         fitztype: values.fitzType ?? null,
         fitz_mi: values.fitz_mi ?? null,
         fitz_gain: values.fitz_gain ?? null,
-        fitz_curve: values.fitz_curve ?? null,
-      };
+        fitz_curve: values.fitz_curve ?? null};
 
       try {
         if (rowId) {
@@ -209,14 +207,12 @@ export function useLabCalibration(): [
           fitzType: typeof newValues.fitztype === "string" ? newValues.fitztype : undefined,
           fitz_mi: typeof newValues.fitz_mi === "number" ? newValues.fitz_mi : undefined,
           fitz_gain: typeof newValues.fitz_gain === "number" ? newValues.fitz_gain : undefined,
-          fitz_curve: typeof newValues.fitz_curve === "string" ? newValues.fitz_curve : undefined,
-        });
+          fitz_curve: typeof newValues.fitz_curve === "string" ? newValues.fitz_curve : undefined});
         setLoading(false);
         if (window && typeof window.dispatchEvent === "function") {
           window.dispatchEvent(
             new CustomEvent("labCalibrationSaved", {
-              detail: { success: true },
-            })
+              detail: { success: true }})
           );
         }
         console.log("Calibration saved successfully", newValues);

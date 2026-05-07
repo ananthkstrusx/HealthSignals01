@@ -20,32 +20,27 @@ const tiles: Tile[] = [
     id: 'patient',
     label: 'Health Dashboard',
     description: 'Personal CPHI score & trends',
-    icon: HeartPulse,
-  },
+    icon: HeartPulse},
   {
     id: 'clinician',
     label: 'Clinician',
     description: 'Patient list & risk alerts',
-    icon: Stethoscope,
-  },
+    icon: Stethoscope},
   {
     id: 'population',
     label: 'Population',
     description: 'Risk distribution & cohorts',
-    icon: BarChart3,
-  },
+    icon: BarChart3},
   {
     id: 'command-control',
     label: 'Command & Control',
     description: 'Workforce screening & fleet',
-    icon: ShieldIcon,
-  },
+    icon: ShieldIcon},
   {
     id: 'consent',
     label: 'Consent',
     description: 'Data access permissions',
-    icon: ShieldCheck,
-  },
+    icon: ShieldCheck},
 ];
 
 interface CPHITileNavigatorProps {

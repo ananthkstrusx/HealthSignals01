@@ -10,8 +10,7 @@ import {
   SelectItem,
   SelectLabel,
   SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+  SelectValue} from '@/components/ui/select';
 
 interface LanguageSelectorProps {
   selectedLanguage: string | undefined;

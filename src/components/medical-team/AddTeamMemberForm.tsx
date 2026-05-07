@@ -37,8 +37,7 @@ const teamMemberSchema = z.object({
   license_state: z.string().max(50, 'License state must be less than 50 characters').optional(),
   years_of_experience: z.number().optional(),
   biography: z.string().max(2000, 'Biography must be less than 2000 characters').optional(),
-  education: z.string().max(1000, 'Education must be less than 1000 characters').optional(),
-});
+  education: z.string().max(1000, 'Education must be less than 1000 characters').optional()});
 
 type TeamMemberFormData = z.infer<typeof teamMemberSchema>;
 
@@ -53,8 +52,7 @@ export const AddTeamMemberForm: React.FC<AddTeamMemberFormProps> = ({
   onSubmit,
   onCancel,
   loading = false,
-  initialData,
-}) => {
+  initialData}) => {
   const form = useForm<TeamMemberFormData>({
     resolver: zodResolver(teamMemberSchema),
     defaultValues: {
@@ -81,9 +79,7 @@ export const AddTeamMemberForm: React.FC<AddTeamMemberFormProps> = ({
       license_state: initialData?.license_state || '',
       years_of_experience: initialData?.years_of_experience || undefined,
       biography: initialData?.biography || '',
-      education: initialData?.education || '',
-    },
-  });
+      education: initialData?.education || ''}});
 
   const handleSubmit = async (data: TeamMemberFormData) => {
     const cleanData: CreateMedicalTeamMember = {
@@ -110,8 +106,7 @@ export const AddTeamMemberForm: React.FC<AddTeamMemberFormProps> = ({
       license_state: data.license_state || undefined,
       years_of_experience: data.years_of_experience || undefined,
       biography: data.biography || undefined,
-      education: data.education || undefined,
-    };
+      education: data.education || undefined};
 
     await onSubmit(cleanData);
     

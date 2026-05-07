@@ -59,8 +59,7 @@ export const CreateOrganizationForm: React.FC<CreateOrganizationFormProps> = ({
       if (existingName) {
         toast({
           title: 'Organization Already Exists',
-          description: 'Trusx Digital Solutions Inc already exists.',
-        });
+          description: 'Trusx Digital Solutions Inc already exists.'});
         return;
       }
       
@@ -96,8 +95,7 @@ export const CreateOrganizationForm: React.FC<CreateOrganizationFormProps> = ({
       
       toast({
         title: 'Organization Created',
-        description: `Successfully created ${data.name}`,
-      });
+        description: `Successfully created ${data.name}`});
       
       // Reset form
       setFormData({ name: '', access_code: '' });

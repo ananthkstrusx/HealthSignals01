@@ -34,9 +34,7 @@ export class CalibrationStateMachine {
         vitals: false,
         metabolic: false,
         electrolytes: false,
-        renal: false,
-      },
-    };
+        renal: false}};
   }
 
   async initialize(): Promise<CalibrationStateData> {
@@ -61,8 +59,7 @@ export class CalibrationStateMachine {
         vitals: anchors?.some(a => a.metric_category === 'vitals') || false,
         metabolic: anchors?.some(a => a.metric_category === 'metabolic') || false,
         electrolytes: anchors?.some(a => a.metric_category === 'electrolytes') || false,
-        renal: anchors?.some(a => a.metric_category === 'renal') || false,
-      };
+        renal: anchors?.some(a => a.metric_category === 'renal') || false};
 
       // Determine phase
       let phase: CalibrationPhase = 'uncalibrated';
@@ -79,8 +76,7 @@ export class CalibrationStateMachine {
         scanCount: scanCount || 0,
         anchorCount,
         categories,
-        lastScanDate: anchors?.[0]?.source_date,
-      };
+        lastScanDate: anchors?.[0]?.source_date};
 
       return this.state;
     } catch (error) {
@@ -126,8 +122,7 @@ function getDefaultPersonalization(): UserCalibrationProfile['personalization'] 
   const defaultParams: PersonalizationParams = {
     alpha: 1.0,
     beta: 0,
-    gamma: 1.0,
-  };
+    gamma: 1.0};
   
   return {
     hr: { ...defaultParams },
@@ -151,8 +146,7 @@ function getDefaultPersonalization(): UserCalibrationProfile['personalization'] 
     creatinine: { ...defaultParams },
     bun: { ...defaultParams },
     egfr: { ...defaultParams },
-    uricAcid: { ...defaultParams },
-  };
+    uricAcid: { ...defaultParams }};
 }
 
 // Legacy compatibility functions
@@ -172,8 +166,7 @@ export function initializeCalibrationProfile(userId: string, deviceId: string): 
     baselines: {},
     lastUpdated: new Date().toISOString(),
     lastCalibrationAt: undefined,
-    personalization: getDefaultPersonalization(),
-  };
+    personalization: getDefaultPersonalization()};
 }
 
 export function storeCalibrationProfile(profile: UserCalibrationProfile): void {
@@ -185,8 +178,7 @@ export function getDefaultPersonalizationParams(): PersonalizationParams {
   return {
     alpha: 1.0,
     beta: 0,
-    gamma: 1.0,
-  };
+    gamma: 1.0};
 }
 
 export function getCalibrationStatusMessage(profile: UserCalibrationProfile): string {

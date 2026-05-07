@@ -48,8 +48,7 @@ const SocialHistoryForm: React.FC<SocialHistoryFormProps> = ({
       frequency: initialValues?.frequency || '',
       impact_level: initialValues?.impact_level || '',
       start_date: initialValues?.started_on || '',
-      end_date: initialValues?.ended_on || '',
-    }
+      end_date: initialValues?.ended_on || ''}
   });
 
   useEffect(() => {

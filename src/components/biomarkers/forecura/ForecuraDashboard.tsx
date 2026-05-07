@@ -28,8 +28,7 @@ const ForecuraDashboard: React.FC = () => {
     usedOds,
     currentLighting,
     lightingQuality,
-    handleLightingChange,
-  } = useRefinedBiomarkers(user, fitzType, undefined, lightingLux, realOds);
+    handleLightingChange} = useRefinedBiomarkers(user, fitzType, undefined, lightingLux, realOds);
 
   return (
     <div className="w-full px-0 sm:px-2 py-2 flex flex-col gap-4">

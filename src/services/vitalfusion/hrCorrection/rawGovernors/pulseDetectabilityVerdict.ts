@@ -122,8 +122,7 @@ export const PULSE_DETECTABILITY_CONFIG = {
   MAX_TIME_FREQ_DIFFERENCE_BPM: 10,
   
   // Phase 5: Baseline Consistency
-  MAX_BASELINE_DEVIATION_BPM: 20,
-} as const;
+  MAX_BASELINE_DEVIATION_BPM: 20} as const;
 
 export const PULSE_VERDICT_IDS = {
   PULSE_DETECTABILITY: 'spectrasense.hr.pulse_detectability_verdict',
@@ -131,8 +130,7 @@ export const PULSE_VERDICT_IDS = {
   PHYSIOLOGICAL_BOUNDS: 'spectrasense.hr.physiological_bounds',
   FREQUENCY_VALIDATION: 'spectrasense.hr.frequency_validation',
   BASELINE_CONSISTENCY: 'spectrasense.hr.baseline_consistency',
-  DISPLAY_LOGIC: 'spectrasense.hr.display_logic',
-} as const;
+  DISPLAY_LOGIC: 'spectrasense.hr.display_logic'} as const;
 
 export const PULSE_VERDICT_LOG_REASONS = {
   PULSE_NOT_DETECTABLE: 'pulse_not_detectable',
@@ -144,8 +142,7 @@ export const PULSE_VERDICT_LOG_REASONS = {
   HR_FREQUENCY_MISMATCH: 'hr_frequency_mismatch',
   HR_FREQUENCY_VALIDATED: 'hr_frequency_validated',
   HR_BASELINE_VIOLATION: 'hr_baseline_violation',
-  HR_BASELINE_CONSISTENT: 'hr_baseline_consistent',
-} as const;
+  HR_BASELINE_CONSISTENT: 'hr_baseline_consistent'} as const;
 
 // ═══════════════════════════════════════════════════════════════════════
 // PHASE 1: GATING — PULSE DETECTABILITY VERDICT

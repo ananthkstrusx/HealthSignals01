@@ -11,8 +11,7 @@ interface Props {
 export const SkinToneCalibratorModule: React.FC<Props> = ({
   odRed,
   odBlue,
-  fitzType,
-}) => (
+  fitzType}) => (
   <FitzpatrickScaleAdaptationModule
     odRed={odRed}
     odBlue={odBlue}

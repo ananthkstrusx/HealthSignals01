@@ -25,8 +25,7 @@ export const InferenceOutputTile: React.FC<InferenceOutputTileProps> = ({ data }
     eceDelta,
     outputsChanged,
     onlyConfidenceChanged,
-    explicitAnswer,
-  } = data;
+    explicitAnswer} = data;
 
   const eceImproved = eceDelta < 0;
 

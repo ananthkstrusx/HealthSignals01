@@ -19,8 +19,7 @@ export const WoundResultsViewer: React.FC<WoundResultsViewerProps> = ({
   result,
   imageUrl,
   onEdit,
-  onViewTrends,
-}) => {
+  onViewTrends}) => {
   const [overlayOpacity, setOverlayOpacity] = useState(70);
   const [activeOverlay, setActiveOverlay] = useState<'mask' | 'tissue' | 'infection' | null>('mask');
 

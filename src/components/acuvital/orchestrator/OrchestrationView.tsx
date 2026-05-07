@@ -40,8 +40,7 @@ const STATE_LABELS: Record<string, string> = {
   CALIBRATION: 'Calibration',
   SPECTRASENSE_SCAN: 'SpectraSense Scan',
   CLINICAL_OVERSIGHT: 'Clinical Oversight',
-  RESULTS_INSIGHTS: 'Results & Insights',
-};
+  RESULTS_INSIGHTS: 'Results & Insights'};
 
 const PRE_VOICE_STATES = new Set(['MODE_SELECTION', 'ROLE_DETECTION', 'CAREGIVER_ONBOARDING', 'VOICE_PREFERENCES']);
 

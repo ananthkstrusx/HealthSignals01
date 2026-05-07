@@ -44,8 +44,7 @@ const SQI_THRESHOLDS = {
   MOTION_MAX: 0.3,
   PEAK_REGULARITY_CV_MAX: 0.2,
   CONSECUTIVE_CLEAN_PULSES_MIN: 30,
-  AC_NOISE_RATIO_MIN: 1.5,
-} as const;
+  AC_NOISE_RATIO_MIN: 1.5} as const;
 
 /**
  * Validate PPG Signal Quality Index
@@ -102,8 +101,7 @@ export function validatePPGSQI(input: PPGSQIInput): PPGSQIResult {
     peakRegularityCV,
     consecutiveCleanPulses,
     acVsNoiseFloor: acNoiseResult,
-    failureReasons,
-  };
+    failureReasons};
 }
 
 /**
@@ -224,8 +222,7 @@ export function validateACAboveNoiseFloor(
   return {
     acComponent,
     noiseFloor,
-    passed,
-  };
+    passed};
 }
 
 /**

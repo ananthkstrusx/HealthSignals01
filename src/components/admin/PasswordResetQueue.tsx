@@ -50,8 +50,7 @@ export const PasswordResetQueue: React.FC<PasswordResetQueueProps> = ({ onPasswo
       toast({
         title: 'Error',
         description: 'Failed to load password reset requests',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }
@@ -66,16 +65,14 @@ export const PasswordResetQueue: React.FC<PasswordResetQueueProps> = ({ onPasswo
         .update({
           status: 'completed',
           completed_at: new Date().toISOString(),
-          notes: notes || null,
-        })
+          notes: notes || null})
         .eq('id', requestId);
 
       if (error) throw error;
 
       toast({
         title: 'Request Completed',
-        description: 'Password reset request marked as completed',
-      });
+        description: 'Password reset request marked as completed'});
 
       await fetchRequests();
     } catch (error: any) {
@@ -83,8 +80,7 @@ export const PasswordResetQueue: React.FC<PasswordResetQueueProps> = ({ onPasswo
       toast({
         title: 'Error',
         description: 'Failed to update request status',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setProcessingId(null);
     }
@@ -99,16 +95,14 @@ export const PasswordResetQueue: React.FC<PasswordResetQueueProps> = ({ onPasswo
         .update({
           status: 'rejected',
           rejected_at: new Date().toISOString(),
-          notes: notes || null,
-        })
+          notes: notes || null})
         .eq('id', requestId);
 
       if (error) throw error;
 
       toast({
         title: 'Request Rejected',
-        description: 'Password reset request marked as rejected',
-      });
+        description: 'Password reset request marked as rejected'});
 
       await fetchRequests();
     } catch (error: any) {
@@ -116,8 +110,7 @@ export const PasswordResetQueue: React.FC<PasswordResetQueueProps> = ({ onPasswo
       toast({
         title: 'Error',
         description: 'Failed to update request status',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setProcessingId(null);
     }

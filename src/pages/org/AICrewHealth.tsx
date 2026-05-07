@@ -142,8 +142,7 @@ const AICrewHealth: React.FC = () => {
         crewName || crewRole
           ? `${crewName || '—'} (${crewRole || '—'})`
           : (latestEncounter?.reason || '—'),
-      conditions: conditions || parsed.cond,
-    };
+      conditions: conditions || parsed.cond};
   }, [flightNumber, route, timeToDestination, crewName, crewRole, conditions, latestEncounter]);
 
   const handleSaveFlightContext = async () => {

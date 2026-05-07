@@ -31,8 +31,7 @@ const HandoffDialog = ({
   admissionId,
   pendingTasks = [],
   activeMedications = [],
-  criticalNotes = [],
-}: HandoffDialogProps) => {
+  criticalNotes = []}: HandoffDialogProps) => {
   const { toast } = useToast();
   const { user } = useAuth();
   const { teamMembers, isLoading: isLoadingStaff } = useMedicalTeamMembers();
@@ -58,8 +57,7 @@ const HandoffDialog = ({
       toast({
         title: "Error",
         description: "Please select receiving staff member",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return;
     }
 
@@ -100,24 +98,21 @@ const HandoffDialog = ({
             handed_over_by_name: currentUserName,
             tasks_transferred: selectedTasks,
             medications_active: selectedMeds,
-            critical_notes_count: criticalNotes.length,
-          }
+            critical_notes_count: criticalNotes.length}
         });
 
       if (handoffError) throw handoffError;
       
       toast({
         title: "Handoff Completed",
-        description: `Patient ${patientName} handed off to ${receivingStaffName}`,
-      });
+        description: `Patient ${patientName} handed off to ${receivingStaffName}`});
       onOpenChange(false);
     } catch (error) {
       console.error("Error completing handoff:", error);
       toast({
         title: "Error",
         description: "Failed to complete handoff",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     } finally {
       setIsSubmitting(false);
     }

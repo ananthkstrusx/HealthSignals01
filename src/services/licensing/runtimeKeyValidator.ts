@@ -100,17 +100,14 @@ export async function validateRuntimeKey(
       daysRemaining: 0,
       inGracePeriod: false,
       errors: ['No runtime key found. Please configure your API key.'],
-      warnings: [],
-    };
+      warnings: []};
   }
   
   try {
     // Call edge function for validation
     const { data, error } = await supabase.functions.invoke('validate-runtime-key', {
       headers: {
-        'X-Runtime-Key': key,
-      },
-    });
+        'X-Runtime-Key': key}});
     
     if (error) {
       console.error('Runtime key validation error:', error);
@@ -126,8 +123,7 @@ export async function validateRuntimeKey(
         daysRemaining: 0,
         inGracePeriod: false,
         errors: ['Failed to validate runtime key: ' + error.message],
-        warnings: [],
-      };
+        warnings: []};
     }
     
     // Store valid key
@@ -156,8 +152,7 @@ export async function validateRuntimeKey(
       daysRemaining: 0,
       inGracePeriod: false,
       errors: ['Network error during key validation'],
-      warnings: [],
-    };
+      warnings: []};
   }
 }
 
@@ -173,8 +168,7 @@ export async function checkQuotaAndRateLimit(keyId: string): Promise<{
 }> {
   try {
     const { data, error } = await supabase.functions.invoke('validate-runtime-key', {
-      body: { action: 'check_quota', keyId },
-    });
+      body: { action: 'check_quota', keyId }});
     
     if (error || !data) {
       return {
@@ -182,8 +176,7 @@ export async function checkQuotaAndRateLimit(keyId: string): Promise<{
         dailyRemaining: 1000,
         monthlyRemaining: 30000,
         rateLimitRemaining: 100,
-        resetAt: new Date().toISOString(),
-      };
+        resetAt: new Date().toISOString()};
     }
     
     return data;
@@ -193,8 +186,7 @@ export async function checkQuotaAndRateLimit(keyId: string): Promise<{
       dailyRemaining: 1000,
       monthlyRemaining: 30000,
       rateLimitRemaining: 100,
-      resetAt: new Date().toISOString(),
-    };
+      resetAt: new Date().toISOString()};
   }
 }
 
@@ -211,14 +203,11 @@ export async function recordUsage(
   try {
     await supabase.functions.invoke('validate-runtime-key', {
       headers: {
-        'X-Runtime-Key': key,
-      },
+        'X-Runtime-Key': key},
       body: { 
         action: 'record_usage', 
         endpoint,
-        metadata,
-      },
-    });
+        metadata}});
   } catch (error) {
     console.error('Failed to record usage:', error);
   }
@@ -236,8 +225,7 @@ export async function revokeRuntimeKey(
       .from('runtime_keys')
       .update({
         revoked_at: new Date().toISOString(),
-        revoked_reason: reason,
-      })
+        revoked_reason: reason})
       .eq('id', keyId);
     
     if (error) {
@@ -249,8 +237,7 @@ export async function revokeRuntimeKey(
       eventType: 'key_revoked',
       runtimeKeyId: keyId,
       details: { reason },
-      severity: 'warning',
-    });
+      severity: 'warning'});
     
     return { success: true };
   } catch (error) {
@@ -278,8 +265,7 @@ export async function rotateRuntimeKey(
       eventType: 'key_rotated',
       runtimeKeyId: oldKeyId,
       details: { newKeyPrefix: getKeyPrefix(newKey) },
-      severity: 'info',
-    });
+      severity: 'info'});
     
     // Revoke old key
     await revokeRuntimeKey(oldKeyId, 'Key rotation');
@@ -303,8 +289,7 @@ async function recordAuditEvent(event: LicenseAuditEvent): Promise<void> {
       user_id: event.userId,
       event_details: JSON.parse(JSON.stringify(event.details)),
       device_fingerprint: event.deviceFingerprint,
-      severity: event.severity,
-    }]);
+      severity: event.severity}]);
   } catch (error) {
     console.error('Failed to record audit event:', error);
   }
@@ -323,8 +308,7 @@ function getDevFallbackResult(): LicenseValidationResult {
     enabledModules: Object.values(FORECURA_MODULES),
     restrictions: {
       maxUsers: 100,
-      maxConcurrentScans: 10,
-    },
+      maxConcurrentScans: 10},
     securityProfile: 'standard',
     expiresAt: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString(),
     daysRemaining: 365,
@@ -333,9 +317,7 @@ function getDevFallbackResult(): LicenseValidationResult {
       dailyUsed: 0,
       dailyLimit: 10000,
       monthlyUsed: 0,
-      monthlyLimit: 300000,
-    },
+      monthlyLimit: 300000},
     errors: [],
-    warnings: ['Running in development mode'],
-  };
+    warnings: ['Running in development mode']};
 }

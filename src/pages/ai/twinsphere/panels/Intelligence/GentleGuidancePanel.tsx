@@ -44,8 +44,7 @@ export function GentleGuidancePanel() {
     activity: "🚶",
     nutrition: "🥗",
     stress: "🧘",
-    general: "💡",
-  };
+    general: "💡"};
 
   return (
     <TwinCard

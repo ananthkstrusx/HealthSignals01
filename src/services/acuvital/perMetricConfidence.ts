@@ -37,8 +37,7 @@ const WEIGHTS = {
   sqi: 0.35,
   psnr: 0.25,
   windowCoverage: 0.25,
-  motionPenalty: 0.15,
-} as const;
+  motionPenalty: 0.15} as const;
 
 // Minimum confidence for metric to be displayed
 const MIN_DISPLAY_CONFIDENCE = 0.40;
@@ -61,8 +60,7 @@ export function computeMetricConfidence(
     metric,
     confidence,
     factors,
-    displayEligible: confidence >= MIN_DISPLAY_CONFIDENCE,
-  };
+    displayEligible: confidence >= MIN_DISPLAY_CONFIDENCE};
 }
 
 /**
@@ -89,8 +87,7 @@ export function computeAllMetricConfidences(
       sqi,
       psnr,
       windowCoverage,
-      motionPenalty: motionScore,
-    });
+      motionPenalty: motionScore});
   }
 
   return result;
@@ -104,5 +101,4 @@ export const DEFAULT_REQUIRED_WINDOWS: Record<VitalMetricType, number> = {
   autonomic: 60,
   spo2: 15,
   bp: 30,
-  temperature: 15,
-};
+  temperature: 15};

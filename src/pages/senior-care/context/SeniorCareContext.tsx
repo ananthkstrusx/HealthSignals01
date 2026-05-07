@@ -111,8 +111,7 @@ export function SeniorCareProvider({ children }: SeniorCareProviderProps) {
         toast({
         title: "✨ AcuVital One Analysis Complete!",
         description: "All 12 nodes processed. Viewing your comprehensive health results now.",
-          duration: 6000,
-        });
+          duration: 6000});
       }, 500);
     };
 
@@ -126,8 +125,7 @@ export function SeniorCareProvider({ children }: SeniorCareProviderProps) {
         toast({
           title: "✨ Scan Complete!",
           description: "Pipeline analysis started automatically. Results will update across all panels.",
-          duration: 5000,
-        });
+          duration: 5000});
       }, 500);
 
       setTimeout(() => {
@@ -139,8 +137,7 @@ export function SeniorCareProvider({ children }: SeniorCareProviderProps) {
       toast({
         title: "🔬 AcuVital One Analysis Started",
         description: "Processing your health data across 12 analytical nodes. Results will appear shortly.",
-        duration: 5000,
-      });
+        duration: 5000});
     };
 
     window.addEventListener('vitalfusion-pipeline-complete', handlePipelineComplete);

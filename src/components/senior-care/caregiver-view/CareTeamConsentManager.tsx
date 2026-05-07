@@ -5,8 +5,7 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
-} from '@/components/ui/dialog';
+  DialogTrigger} from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
@@ -16,8 +15,7 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+  SelectValue} from '@/components/ui/select';
 import { Shield, Users } from 'lucide-react';
 import { useSeniorManagement } from '@/hooks/useSeniorManagement';
 import { useMedicalTeams } from '@/hooks/useMedicalTeams';
@@ -38,8 +36,7 @@ export const CareTeamConsentManager: React.FC = () => {
     medication_management: false,
     appointment_scheduling: false,
     emergency_access: false,
-    family_communication: false,
-  });
+    family_communication: false});
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -59,8 +56,7 @@ export const CareTeamConsentManager: React.FC = () => {
       medication_management: false,
       appointment_scheduling: false,
       emergency_access: false,
-      family_communication: false,
-    });
+      family_communication: false});
   };
 
   const getStatusColor = (status: string) => {

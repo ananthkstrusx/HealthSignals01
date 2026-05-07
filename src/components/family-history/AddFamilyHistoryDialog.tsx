@@ -4,8 +4,7 @@ import {
   Dialog,
   DialogContent,
   DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
+  DialogTitle} from '@/components/ui/dialog';
 import FamilyHistoryForm from './FamilyHistoryForm';
 import { FamilyHistoryEntry } from './data-models';
 

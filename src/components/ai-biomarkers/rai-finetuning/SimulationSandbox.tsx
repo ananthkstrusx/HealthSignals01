@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { memo,  useState  } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -115,8 +115,7 @@ const SimulationSandbox: React.FC = () => {
       
       toast({
         title: "Simulation Complete",
-        description: `Generated 24-hour RAI projection with new parameters`,
-      });
+        description: `Generated 24-hour RAI projection with new parameters`});
     } catch (error) {
       toast({
         title: "Simulation Failed",
@@ -135,8 +134,7 @@ const SimulationSandbox: React.FC = () => {
       
       toast({
         title: "Export Complete",
-        description: "Simulation scenario exported to PDF successfully",
-      });
+        description: "Simulation scenario exported to PDF successfully"});
     } catch (error) {
       toast({
         title: "Export Failed",

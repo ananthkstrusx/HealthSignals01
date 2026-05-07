@@ -24,8 +24,7 @@
 export const FAIRNESS_PRIORITY = {
   isFirstClassRequirement: true,
   appliesTo: ['estimation_accuracy', 'signal_quality_gating', 'confidence_assignment'],
-  subgroups: ['fitzpatrick_type', 'region', 'gender', 'age_band', 'bmi_category'],
-} as const;
+  subgroups: ['fitzpatrick_type', 'region', 'gender', 'age_band', 'bmi_category']} as const;
 
 // ============================================================================
 // 2️⃣ SQI DECOMPOSITION PROMPT
@@ -47,8 +46,7 @@ export const SQI_DECOMPOSITION = {
     'temporalCoherence',    // From temporalCoherence.ts
   ],
   minComponentsRequired: 4,
-  singleMetricForbidden: true,
-} as const;
+  singleMetricForbidden: true} as const;
 
 // ============================================================================
 // 3️⃣ TIMING-OVER-AMPLITUDE PROMPT
@@ -73,8 +71,7 @@ export const TIMING_OVER_AMPLITUDE = {
     'median_based_threshold',
     'ibi_outlier_rejection',
     'zero_crossing_fallback',
-  ],
-} as const;
+  ]} as const;
 
 // ============================================================================
 // 4️⃣ FAIRNESS-AWARE CONFIDENCE PROMPT
@@ -95,8 +92,7 @@ export const FAIRNESS_AWARE_CONFIDENCE = {
   confidenceMapping: 'may_be_calibrated',
   goal: 'minimize_subgroup_deltas',
   implementedIn: 'CoefficientLoaderService',
-  adjustmentTypes: ['demographic_adjustments', 'confidence_adjusters'],
-} as const;
+  adjustmentTypes: ['demographic_adjustments', 'confidence_adjusters']} as const;
 
 // ============================================================================
 // 5️⃣ FAIRNESS AUDIT GATE PROMPT (SECTION 12)
@@ -128,8 +124,7 @@ export const FAIRNESS_AUDIT_GATE = {
     preferred: {
       hrErrorDelta: 0.025,      // 2.5% - shows warning
       sqiDelta: 0.025,          // 2.5% - shows warning
-    },
-  },
+    }},
   blockDeploymentOnViolation: true,
   triggerRemediationOnFailure: true,
   implementedIn: [
@@ -137,8 +132,7 @@ export const FAIRNESS_AUDIT_GATE = {
     'FairnessAutoRemediationService',
     'FairnessEmergencyModeService',
     'FAIRNESS_THRESHOLDS',
-  ],
-} as const;
+  ]} as const;
 
 // ============================================================================
 // 6️⃣ FAIRNESS EMERGENCY MODE PROMPT (SECTION 13)
@@ -163,8 +157,7 @@ export const FAIRNESS_AUDIT_GATE = {
 export const FAIRNESS_EMERGENCY_MODE = {
   stateMachine: {
     normalToEmergency: 'on_audit_failure',
-    emergencyToNormal: 'on_all_deltas_within_threshold',
-  },
+    emergencyToNormal: 'on_all_deltas_within_threshold'},
   emergencyActions: [
     'block_deployment',
     'prioritize_sqi_normalization',
@@ -177,8 +170,7 @@ export const FAIRNESS_EMERGENCY_MODE = {
     hrTimingWeight: 0.75,              // Increased from 0.70
   },
   exitCondition: 'all_subgroup_deltas_within_threshold',
-  implementedIn: 'FairnessEmergencyModeService',
-} as const;
+  implementedIn: 'FairnessEmergencyModeService'} as const;
 
 // ============================================================================
 // 7️⃣ FINAL NON-OVERRIDABLE RULE (SECTION 1)
@@ -205,15 +197,13 @@ export const FINAL_FAIRNESS_RULE = {
   priority: 'HIGHEST',
   conflictResolution: {
     shortTermAccuracy: 'secondary',
-    fairnessSafetyTrust: 'primary',
-  },
+    fairnessSafetyTrust: 'primary'},
   enforcement: [
     'exportAllowed_requires_fairness_pass',
     'no_deployment_without_fairness_validation',
     'release_gate_blocks_on_delta_violation',
     'emergency_mode_on_any_violation',
-  ],
-} as const;
+  ]} as const;
 
 // ============================================================================
 // CONSOLIDATED FAIRNESS ENFORCEMENT CONFIG (ALL 15 SECTIONS)
@@ -239,8 +229,7 @@ export const FAIRNESS_ENFORCEMENT_CONFIG = {
   auditGate: FAIRNESS_AUDIT_GATE,
   
   // Section 13: Fairness Emergency Mode
-  emergencyMode: FAIRNESS_EMERGENCY_MODE,
-} as const;
+  emergencyMode: FAIRNESS_EMERGENCY_MODE} as const;
 
 /**
  * Validate that a proposed change satisfies fairness constraints
@@ -261,8 +250,7 @@ export function validateFairnessConstraint(
     threshold,
     violation: passed 
       ? undefined 
-      : `${metricName} delta ${(subgroupDelta * 100).toFixed(1)}% exceeds threshold ${(threshold * 100)}%`,
-  };
+      : `${metricName} delta ${(subgroupDelta * 100).toFixed(1)}% exceeds threshold ${(threshold * 100)}%`};
 }
 
 /**
@@ -277,13 +265,11 @@ export function isAccuracyImprovementValid(
   if (accuracyDelta > 0 && fairnessDeltaAfter > fairnessDeltaBefore) {
     return {
       valid: false,
-      reason: 'Accuracy improvement that increases unfairness is INVALID per Final Rule',
-    };
+      reason: 'Accuracy improvement that increases unfairness is INVALID per Final Rule'};
   }
   
   // If fairness improved or stayed same, VALID
   return {
     valid: true,
-    reason: 'Change maintains or improves fairness',
-  };
+    reason: 'Change maintains or improves fairness'};
 }

@@ -47,14 +47,12 @@ export function PredictionsPanel({ patientId }: PredictionsPanelProps) {
       if (error) throw error;
       return data;
     },
-    enabled: !!patientId,
-  });
+    enabled: !!patientId});
 
   const generateMutation = useMutation({
     mutationFn: async () => {
       const { data, error } = await supabase.functions.invoke("twinsphere-predictions", {
-        body: { action: "generate_predictions", patient_id: patientId },
-      });
+        body: { action: "generate_predictions", patient_id: patientId }});
       if (error) throw error;
       return data;
     },
@@ -64,8 +62,7 @@ export function PredictionsPanel({ patientId }: PredictionsPanelProps) {
     },
     onError: (error: any) => {
       toast({ title: "Generation Failed", description: error.message, variant: "destructive" });
-    },
-  });
+    }});
 
   const horizons = ["6h", "12h", "24h", "48h", "7d"];
   const activePrediction = predictions?.find(p => p.prediction_horizon === activeHorizon);

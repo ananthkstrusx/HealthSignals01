@@ -52,26 +52,22 @@ export const useBiomarkerReadings = (userId?: string) => {
             oxygen_saturation: reading.vitals.oxygen_saturation ?? undefined,
             respiration_rate: reading.vitals.respiration_rate ?? undefined,
             hrv: reading.vitals.hrv ?? undefined,
-            temperature: reading.vitals.temperature ?? undefined,
-          },
+            temperature: reading.vitals.temperature ?? undefined},
           biomarkers: {
             hemoglobin: reading.biomarkers.hemoglobin ?? undefined,
             hbA1c: reading.biomarkers.hba1c ?? undefined,
             blood_glucose: reading.biomarkers.blood_glucose ?? undefined,
             total_cholesterol: reading.biomarkers.total_cholesterol ?? undefined,
-            bilirubin: reading.biomarkers.bilirubin ?? undefined,
-          },
+            bilirubin: reading.biomarkers.bilirubin ?? undefined},
           risk_scores: {
             cardiovascular: reading.risk_scores.cardiovascular_risk ?? undefined,
             diabetes: reading.risk_scores.diabetes_risk ?? undefined,
             overall: reading.risk_scores.overall_health_risk ?? undefined,
             cardiac_risk: reading.risk_scores.cardiac_risk ?? undefined,
-            metabolic_risk: reading.risk_scores.metabolic_risk ?? undefined,
-          },
+            metabolic_risk: reading.risk_scores.metabolic_risk ?? undefined},
           confidence_score: reading.confidence_score,
           od_values: reading.od_values,
-          notes: reading.notes,
-        };
+          notes: reading.notes};
         setLatestReading(convertedData);
       } else {
         setLatestReading(null);
@@ -102,26 +98,22 @@ export const useBiomarkerReadings = (userId?: string) => {
           oxygen_saturation: reading.vitals.oxygen_saturation ?? undefined,
           respiration_rate: reading.vitals.respiration_rate ?? undefined,
           hrv: reading.vitals.hrv ?? undefined,
-          temperature: reading.vitals.temperature ?? undefined,
-        },
+          temperature: reading.vitals.temperature ?? undefined},
         biomarkers: {
           hemoglobin: reading.biomarkers.hemoglobin ?? undefined,
           hbA1c: reading.biomarkers.hba1c ?? undefined,
           blood_glucose: reading.biomarkers.blood_glucose ?? undefined,
           total_cholesterol: reading.biomarkers.total_cholesterol ?? undefined,
-          bilirubin: reading.biomarkers.bilirubin ?? undefined,
-        },
+          bilirubin: reading.biomarkers.bilirubin ?? undefined},
         risk_scores: {
           cardiovascular: reading.risk_scores.cardiovascular_risk ?? undefined,
           diabetes: reading.risk_scores.diabetes_risk ?? undefined,
           overall: reading.risk_scores.overall_health_risk ?? undefined,
           cardiac_risk: reading.risk_scores.cardiac_risk ?? undefined,
-          metabolic_risk: reading.risk_scores.metabolic_risk ?? undefined,
-        },
+          metabolic_risk: reading.risk_scores.metabolic_risk ?? undefined},
         confidence_score: reading.confidence_score,
         od_values: reading.od_values,
-        notes: reading.notes,
-      }));
+        notes: reading.notes}));
       
       setHistoricalReadings(convertedData);
     } catch (error) {

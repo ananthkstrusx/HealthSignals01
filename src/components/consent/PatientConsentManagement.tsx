@@ -15,8 +15,7 @@ import {
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
-  AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
+  AlertDialogTitle} from '@/components/ui/alert-dialog';
 
 interface PatientConsentManagementProps {
   title?: string;
@@ -98,8 +97,7 @@ export const PatientConsentManagement: React.FC<PatientConsentManagementProps> =
       await revokeConsent(consent.medical_team_member_id);
       toast({
         title: 'Consent Revoked',
-        description: 'Physician access has been successfully revoked.',
-      });
+        description: 'Physician access has been successfully revoked.'});
       await refetch();
     } catch (error) {
       console.error('Error revoking consent:', error);

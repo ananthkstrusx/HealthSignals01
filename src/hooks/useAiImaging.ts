@@ -75,8 +75,7 @@ export function useAiImaging() {
       aiImagingAnalysisSchema.parse({
         imageType,
         bodyPart,
-        aiModel,
-      });
+        aiModel});
       
       const analysis = await analyzeImage(safeUserId, imageUrl, imageType, bodyPart, aiModel);
       if (analysis) {
@@ -104,6 +103,5 @@ export function useAiImaging() {
     analyzing,
     handleImageUpload,
     handleImageAnalysis,
-    refreshAnalyses: fetchAnalyses,
-  };
+    refreshAnalyses: fetchAnalyses};
 }

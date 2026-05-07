@@ -180,8 +180,7 @@ const NeuroPsychSummaryResultsTable: React.FC<Props> = ({ cli, esi, ssi, fmi, np
           {[{
             key: "NPRS",
             label: "Neuropsychiatric Risk Score (NPRS)",
-            value: nprs,
-          }].map((idx) => {
+            value: nprs}].map((idx) => {
             const ref = refMap[idx.key];
             const val = idx.value;
             const normalMin = (ref && ref.normal_min !== null) ? ref.normal_min : 50;

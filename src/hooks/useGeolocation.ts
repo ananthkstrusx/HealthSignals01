@@ -20,23 +20,20 @@ export const useGeolocation = (options: GeolocationOptions = {}) => {
     longitude: null,
     accuracy: null,
     error: null,
-    loading: true,
-  });
+    loading: true});
 
   const defaultOptions = {
     enableHighAccuracy: true,
     timeout: 15000,
     maximumAge: 60000, // 1 minute
-    ...options,
-  };
+    ...options};
 
   useEffect(() => {
     if (!navigator.geolocation) {
       setLocation(prev => ({
         ...prev,
         error: 'Geolocation is not supported by this browser',
-        loading: false,
-      }));
+        loading: false}));
       return;
     }
 
@@ -46,8 +43,7 @@ export const useGeolocation = (options: GeolocationOptions = {}) => {
         longitude: position.coords.longitude,
         accuracy: position.coords.accuracy,
         error: null,
-        loading: false,
-      });
+        loading: false});
     };
 
     const handleError = (error: GeolocationPositionError) => {
@@ -68,8 +64,7 @@ export const useGeolocation = (options: GeolocationOptions = {}) => {
       setLocation(prev => ({
         ...prev,
         error: errorMessage,
-        loading: false,
-      }));
+        loading: false}));
     };
 
     const watchId = navigator.geolocation.watchPosition(
@@ -93,8 +88,7 @@ export const useGeolocation = (options: GeolocationOptions = {}) => {
           longitude: position.coords.longitude,
           accuracy: position.coords.accuracy,
           error: null,
-          loading: false,
-        });
+          loading: false});
       },
       (error) => {
         let errorMessage = 'An unknown error occurred';
@@ -114,8 +108,7 @@ export const useGeolocation = (options: GeolocationOptions = {}) => {
         setLocation(prev => ({
           ...prev,
           error: errorMessage,
-          loading: false,
-        }));
+          loading: false}));
       },
       defaultOptions
     );
@@ -123,6 +116,5 @@ export const useGeolocation = (options: GeolocationOptions = {}) => {
 
   return {
     ...location,
-    refetch,
-  };
+    refetch};
 };

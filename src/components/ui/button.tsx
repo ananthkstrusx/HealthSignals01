@@ -21,8 +21,7 @@ const buttonVariants = cva(
         // New variants
         success: "bg-success text-success-foreground hover:bg-success/90 hover:shadow-md",
         warning: "bg-warning text-warning-foreground hover:bg-warning/90 hover:shadow-md",
-        ai: "bg-ai text-ai-foreground hover:bg-ai/90 hover:shadow-ai-glow",
-      },
+        ai: "bg-ai text-ai-foreground hover:bg-ai/90 hover:shadow-ai-glow"},
       size: {
         default: "h-10 px-4 py-2",
         sm: "h-9 rounded-md px-3",
@@ -30,14 +29,10 @@ const buttonVariants = cva(
         xl: "h-12 rounded-lg px-10 text-base",
         icon: "h-10 w-10",
         "icon-sm": "h-8 w-8",
-        "icon-lg": "h-12 w-12",
-      },
-    },
+        "icon-lg": "h-12 w-12"}},
     defaultVariants: {
       variant: "default",
-      size: "default",
-    },
-  }
+      size: "default"}}
 )
 
 export interface ButtonProps

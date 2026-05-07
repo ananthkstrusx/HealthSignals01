@@ -178,16 +178,14 @@ export async function performBiometricAuth(reason?: string): Promise<{ success: 
           reason: reason || 'Authenticate to continue',
           cancelTitle: 'Cancel',
           allowDeviceCredential: true,
-          iosFallbackTitle: 'Use Passcode',
-        }
+          iosFallbackTitle: 'Use Passcode'}
       : {
           reason: reason || 'Authenticate to continue',
           cancelTitle: 'Cancel',
           allowDeviceCredential: true,
           androidTitle: 'Authentication Required',
           androidSubtitle: 'Verify your identity to continue',
-          androidConfirmationRequired: false,
-        };
+          androidConfirmationRequired: false};
     
     await BiometricAuth.authenticate(config);
     

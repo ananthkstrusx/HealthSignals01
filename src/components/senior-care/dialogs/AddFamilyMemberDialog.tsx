@@ -19,8 +19,7 @@ interface AddFamilyMemberDialogProps {
 export const AddFamilyMemberDialog: React.FC<AddFamilyMemberDialogProps> = ({
   open,
   onOpenChange,
-  seniorId,
-}) => {
+  seniorId}) => {
   const { user } = useAuth();
   const { toast } = useToast();
   const { users, isLoading: loadingUsers } = useRegisteredUsers('family_member');
@@ -31,8 +30,7 @@ export const AddFamilyMemberDialog: React.FC<AddFamilyMemberDialogProps> = ({
     can_view_medical_records: false,
     can_book_appointments: false,
     can_receive_updates: true,
-    emergency_contact: false,
-  });
+    emergency_contact: false});
 
   const selectedUser = React.useMemo(() => {
     return users.find(u => u.id === selectedUserId);
@@ -44,8 +42,7 @@ export const AddFamilyMemberDialog: React.FC<AddFamilyMemberDialogProps> = ({
       toast({
         title: 'Error',
         description: 'Please select a registered user',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -67,16 +64,13 @@ export const AddFamilyMemberDialog: React.FC<AddFamilyMemberDialogProps> = ({
             can_view_medical_records: formData.can_view_medical_records,
             can_book_appointments: formData.can_book_appointments,
             can_receive_updates: formData.can_receive_updates,
-            emergency_contact: formData.emergency_contact,
-          },
-        });
+            emergency_contact: formData.emergency_contact}});
 
       if (error) throw error;
 
       toast({
         title: 'Success',
-        description: 'Family member approval request sent to senior',
-      });
+        description: 'Family member approval request sent to senior'});
 
       onOpenChange(false);
       setSelectedUserId('');
@@ -85,15 +79,13 @@ export const AddFamilyMemberDialog: React.FC<AddFamilyMemberDialogProps> = ({
         can_view_medical_records: false,
         can_book_appointments: false,
         can_receive_updates: true,
-        emergency_contact: false,
-      });
+        emergency_contact: false});
     } catch (error: any) {
       console.error('Error requesting family member approval:', error);
       toast({
         title: 'Error',
         description: `Failed to send approval request: ${error.message}`,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }

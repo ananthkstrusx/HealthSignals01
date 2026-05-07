@@ -161,8 +161,7 @@ const HRVMLTrainingPanel: React.FC = () => {
       
       toast({
         title: "Synthetic Data Generated",
-        description: `Generated ${newData.length} synthetic HRV samples across all demographic groups.`,
-      });
+        description: `Generated ${newData.length} synthetic HRV samples across all demographic groups.`});
       
     } catch (error) {
       console.error('Failed to generate synthetic data:', error);
@@ -210,8 +209,7 @@ const HRVMLTrainingPanel: React.FC = () => {
       
       toast({
         title: "Training Started",
-        description: `HRV model training initiated with ${calculateTotalSamples()} samples.`,
-      });
+        description: `HRV model training initiated with ${calculateTotalSamples()} samples.`});
       
     } catch (error) {
       console.error('Failed to start training:', error);
@@ -250,8 +248,7 @@ const HRVMLTrainingPanel: React.FC = () => {
     setIsTraining(false);
     toast({
       title: "Training Complete",
-      description: "HRV model training completed successfully.",
-    });
+      description: "HRV model training completed successfully."});
   };
 
   const calculateTotalSamples = () => {

@@ -67,8 +67,7 @@ function ScoreRing({ score, size = 80, strokeWidth = 6 }: { score: number; size?
           className={cn("transition-all duration-500", getScoreRingColor(score))}
           style={{
             strokeDasharray: circumference,
-            strokeDashoffset: offset,
-          }}
+            strokeDashoffset: offset}}
         />
       </svg>
       <div className="absolute inset-0 flex items-center justify-center">
@@ -257,8 +256,7 @@ export function HealthStateBanner({ userName, forecastMessage }: HealthStateBann
     diagnostic: baseline.diagnosticContribution,
     prescreening: baseline.prescreeningContribution,
     scans: baseline.scanBasedConfidence,
-    emrBaseline: baseline.emrBaselineConfidence,
-  };
+    emrBaseline: baseline.emrBaselineConfidence};
   
   // Use safe defaults when no real data available
   const displayHealthScore = healthScore ?? 0;

@@ -19,8 +19,7 @@ import { SeededRandom } from '@/services/vitalfusion/syntheticSeededRandom';
 import type {
   SyntheticIndividual,
   FitzpatrickType,
-  BMICategory,
-} from '@/types/syntheticPipelineTypes';
+  BMICategory} from '@/types/syntheticPipelineTypes';
 
 // ═══════════════════════════════════════════════════════════════
 // Noise Profile Types (DB-loaded)
@@ -88,8 +87,7 @@ const DEFAULT_OPTIONS: NoiseInjectionOptions = {
   enableRespiratoryModulation: true,
   enableHemodynamicVariation: true,
   enableSkinContactDrift: true,
-  enableDiseaseNoise: true,
-};
+  enableDiseaseNoise: true};
 
 // Neutral fallback if DB is unreachable
 const NEUTRAL_PROFILES: NoiseProfiles = {
@@ -98,26 +96,22 @@ const NEUTRAL_PROFILES: NoiseProfiles = {
   ambient_light: { powerline_50hz_amplitude: 0.004, powerline_60hz_amplitude: 0.004, broadband_amplitude: 0.002 },
   respiratory_modulation: { frequency_min_hz: 0.15, frequency_max_hz: 0.4, modulation_depth: 0.08 },
   hemodynamic_variation: { mayer_wave_frequency_hz: 0.1, mayer_wave_amplitude: 0.05 },
-  skin_contact_drift: { random_walk_scale: 0.001, max_drift: 0.05 },
-};
+  skin_contact_drift: { random_walk_scale: 0.001, max_drift: 0.05 }};
 
 // Phenotype scaling factors (causal coupling)
 const FITZPATRICK_NOISE_SCALE: Record<FitzpatrickType, number> = {
-  I: 1.0, II: 1.15, III: 1.35, IV: 1.6, V: 1.9, VI: 2.3,
-};
+  I: 1.0, II: 1.15, III: 1.35, IV: 1.6, V: 1.9, VI: 2.3};
 
 const BMI_MOTION_SCALE: Record<BMICategory, number> = {
   underweight: 0.7,
   normal: 1.0,
   overweight: 1.4,
   obese_i: 1.9,
-  obese_ii_plus: 2.5,
-};
+  obese_ii_plus: 2.5};
 
 const AGE_HEMODYNAMIC_SCALE: Record<string, number> = {
   '18-24': 0.8, '25-34': 0.9, '35-44': 1.0,
-  '45-54': 1.2, '55-64': 1.5, '65-74': 1.8, '75+': 2.2,
-};
+  '45-54': 1.2, '55-64': 1.5, '65-74': 1.8, '75+': 2.2};
 
 export class RealisticNoiseInjectionService {
   private profiles: NoiseProfiles | null = null;

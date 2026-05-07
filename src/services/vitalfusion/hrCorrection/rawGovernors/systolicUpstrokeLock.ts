@@ -53,8 +53,7 @@ export const SYSTOLIC_UPSTROKE_CONFIG = {
 export const SYSTOLIC_UPSTROKE_GOVERNOR_IDS = {
   SYSTOLIC_UPSTROKE_LOCK: 'spectrasense.hr.systolic_upstroke_lock',
   COMPUTE_FROM_UPSTROKES: 'spectrasense.hr.compute_from_upstrokes',
-  FFT_SECONDARY_VALIDATION: 'spectrasense.hr.frequency_secondary_validation',
-} as const;
+  FFT_SECONDARY_VALIDATION: 'spectrasense.hr.frequency_secondary_validation'} as const;
 
 // Log reasons
 export const SYSTOLIC_UPSTROKE_LOG_REASONS = {
@@ -62,8 +61,7 @@ export const SYSTOLIC_UPSTROKE_LOG_REASONS = {
   INSUFFICIENT_SYSTOLIC_EVENTS: 'insufficient_systolic_events',
   FFT_REJECTED_NOT_PULSE_LOCKED: 'fft_rejected_not_pulse_locked',
   UPSTROKE_DETECTION_SUCCESS: 'upstroke_detection_success',
-  FFT_VALIDATED_PULSE_LOCKED: 'fft_validated_pulse_locked',
-} as const;
+  FFT_VALIDATED_PULSE_LOCKED: 'fft_validated_pulse_locked'} as const;
 
 // ════════════════════════════════════════════════════════════════════════
 // TYPES
@@ -279,8 +277,7 @@ export function detectSystolicUpstrokes(
       reason,
       logReason: SYSTOLIC_UPSTROKE_LOG_REASONS.INSUFFICIENT_SYSTOLIC_EVENTS,
       derivativeSignal: derivative,
-      filteredSignal: cardiacSignal,
-    };
+      filteredSignal: cardiacSignal};
   }
   
   // Step 6: Compute inter-upstroke intervals (IUI)
@@ -308,8 +305,7 @@ export function detectSystolicUpstrokes(
       reason,
       logReason: SYSTOLIC_UPSTROKE_LOG_REASONS.INSUFFICIENT_SYSTOLIC_EVENTS,
       derivativeSignal: derivative,
-      filteredSignal: cardiacSignal,
-    };
+      filteredSignal: cardiacSignal};
   }
   
   // Step 7: Compute HR from median IUI
@@ -328,8 +324,7 @@ export function detectSystolicUpstrokes(
     reason: `hr_locked_${upstrokeIndices.length}_systolic_upstrokes`,
     logReason: SYSTOLIC_UPSTROKE_LOG_REASONS.HR_LOCKED_TO_SYSTOLIC_UPSTROKES,
     derivativeSignal: derivative,
-    filteredSignal: cardiacSignal,
-  };
+    filteredSignal: cardiacSignal};
 }
 
 /**
@@ -353,8 +348,7 @@ export function validateFFTSecondary(
       deviation: 0,
       tolerance: config.FFT_TOLERANCE_BPM,
       reason: 'no_fft_available',
-      logReason: SYSTOLIC_UPSTROKE_LOG_REASONS.UPSTROKE_DETECTION_SUCCESS,
-    };
+      logReason: SYSTOLIC_UPSTROKE_LOG_REASONS.UPSTROKE_DETECTION_SUCCESS};
   }
   
   const deviation = Math.abs(hrFromFFT - hrFromUpstrokes);
@@ -377,8 +371,7 @@ export function validateFFTSecondary(
       : `fft_rejected_deviation_${deviation.toFixed(1)}_bpm`,
     logReason: passed
       ? SYSTOLIC_UPSTROKE_LOG_REASONS.FFT_VALIDATED_PULSE_LOCKED
-      : SYSTOLIC_UPSTROKE_LOG_REASONS.FFT_REJECTED_NOT_PULSE_LOCKED,
-  };
+      : SYSTOLIC_UPSTROKE_LOG_REASONS.FFT_REJECTED_NOT_PULSE_LOCKED};
 }
 
 /**
@@ -410,8 +403,7 @@ export function runSystolicUpstrokePipeline(
       fftValidation: null,
       suppressionMessage: 'Not available at this time, please scan again',
       governorsFired,
-      logReasons,
-    };
+      logReasons};
   }
   
   // Phase 2: Compute HR from upstrokes (estimation) - already done in detectSystolicUpstrokes
@@ -433,8 +425,7 @@ export function runSystolicUpstrokePipeline(
     fftValidation,
     suppressionMessage: null,
     governorsFired,
-    logReasons,
-  };
+    logReasons};
 }
 
 // ════════════════════════════════════════════════════════════════════════

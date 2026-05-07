@@ -7,16 +7,14 @@ import {
   DialogContent,
   DialogDescription,
   DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
+  DialogTitle} from '@/components/ui/dialog';
 import {
   Form,
   FormControl,
   FormField,
   FormItem,
   FormLabel,
-  FormMessage,
-} from '@/components/ui/form';
+  FormMessage} from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -25,8 +23,7 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+  SelectValue} from '@/components/ui/select';
 import { Loader2 } from 'lucide-react';
 import { useWoundPatients } from '@/hooks/useWoundPatients';
 
@@ -38,8 +35,7 @@ const patientSchema = z.object({
   diabetes: z.boolean().default(false),
   pad: z.boolean().default(false),
   neuropathy: z.boolean().default(false),
-  immunocompromised: z.boolean().default(false),
-});
+  immunocompromised: z.boolean().default(false)});
 
 type PatientFormValues = z.infer<typeof patientSchema>;
 
@@ -52,8 +48,7 @@ interface AddPatientDialogProps {
 export const AddPatientDialog: React.FC<AddPatientDialogProps> = ({
   open,
   onOpenChange,
-  onPatientAdded,
-}) => {
+  onPatientAdded}) => {
   const { addPatient, isAdding } = useWoundPatients();
   
   const form = useForm<PatientFormValues>({
@@ -63,9 +58,7 @@ export const AddPatientDialog: React.FC<AddPatientDialogProps> = ({
       diabetes: false,
       pad: false,
       neuropathy: false,
-      immunocompromised: false,
-    },
-  });
+      immunocompromised: false}});
 
   const onSubmit = async (values: PatientFormValues) => {
     try {
@@ -78,9 +71,7 @@ export const AddPatientDialog: React.FC<AddPatientDialogProps> = ({
           diabetes: values.diabetes,
           pad: values.pad,
           neuropathy: values.neuropathy,
-          immunocompromised: values.immunocompromised,
-        },
-      });
+          immunocompromised: values.immunocompromised}});
       
       form.reset();
       onPatientAdded?.();

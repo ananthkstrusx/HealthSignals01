@@ -64,6 +64,5 @@ export function readCoefficientDeltas(
     ethnicityHrOffset: ethnicityAdj.hr_offset,
     ethnicityBpOffset: ethnicityAdj.bp_offset,
     bmiMetabolicDelta: bmiAdj.metabolic_factor - 1.0,
-    coeffVersion: coefficientLoaderService.getCoefficientVersion(),
-  };
+    coeffVersion: coefficientLoaderService.getCoefficientVersion()};
 }

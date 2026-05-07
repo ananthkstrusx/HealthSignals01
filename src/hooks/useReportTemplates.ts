@@ -15,8 +15,7 @@ export const useReportTemplates = (reportType?: ReportType) => {
       toast({
         title: "Error",
         description: "Failed to load templates",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     } finally {
       setLoading(false);
     }
@@ -33,16 +32,14 @@ export const useReportTemplates = (reportType?: ReportType) => {
       
       toast({
         title: "Template Saved",
-        description: "Your custom template has been saved.",
-      });
+        description: "Your custom template has been saved."});
       
       return saved;
     } catch (error: any) {
       toast({
         title: "Error",
         description: "Failed to save template",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       throw error;
     }
   };
@@ -54,16 +51,14 @@ export const useReportTemplates = (reportType?: ReportType) => {
       
       toast({
         title: "Template Updated",
-        description: "Your template has been updated.",
-      });
+        description: "Your template has been updated."});
       
       return updated;
     } catch (error: any) {
       toast({
         title: "Error",
         description: "Failed to update template",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       throw error;
     }
   };
@@ -75,14 +70,12 @@ export const useReportTemplates = (reportType?: ReportType) => {
       
       toast({
         title: "Template Deleted",
-        description: "Your template has been deleted.",
-      });
+        description: "Your template has been deleted."});
     } catch (error: any) {
       toast({
         title: "Error",
         description: "Failed to delete template",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       throw error;
     }
   };

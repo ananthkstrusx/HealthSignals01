@@ -38,8 +38,7 @@ export function CaregiverOnboardingStep({ onComplete, onBack, saving }: Caregive
     comfortablePositioning: false,
     comfortableStopping: false,
     safetyAcknowledged: false,
-    consentBoundaryAcknowledged: false,
-  });
+    consentBoundaryAcknowledged: false});
 
   const update = (partial: Partial<CaregiverOnboardingData>) =>
     setData(d => ({ ...d, ...partial }));

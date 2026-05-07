@@ -82,8 +82,7 @@ export const FairnessReverificationTile: React.FC<FairnessReverificationTileProp
     fairnessCollapseDetected,
     collapseDetails,
     maxErrorDelta,
-    maxConfidenceDelta,
-  } = data;
+    maxConfidenceDelta} = data;
 
   const fitzpatrickResults = subgroupResults.filter(s => s.category === 'fitzpatrick');
   const ageResults = subgroupResults.filter(s => s.category === 'age');

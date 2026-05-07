@@ -63,8 +63,7 @@ export function HRDiagnosticsPanel({
               style={{
                 height: `${Math.max(2, ((val - min) / range) * 100)}%`,
                 backgroundColor: color,
-                opacity: 0.7 + (i / 50) * 0.3,
-              }}
+                opacity: 0.7 + (i / 50) * 0.3}}
             />
           ))}
         </div>
@@ -92,8 +91,7 @@ export function HRDiagnosticsPanel({
                 style={{
                   height: `${Math.max(2, (val / (max || 1)) * 100)}%`,
                   backgroundColor: isCardiacRange ? '#22c55e' : '#64748b',
-                  opacity: isCardiacRange ? 1 : 0.5,
-                }}
+                  opacity: isCardiacRange ? 1 : 0.5}}
                 title={`${freq.toFixed(2)} Hz = ${(freq * 60).toFixed(0)} BPM`}
               />
             );

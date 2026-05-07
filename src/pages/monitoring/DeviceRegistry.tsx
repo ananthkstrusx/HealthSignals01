@@ -34,8 +34,7 @@ const DeviceRegistry = () => {
     device_type: '',
     udi: '',
     calibration_date: '',
-    certificate_expiry: '',
-  });
+    certificate_expiry: ''});
 
   useEffect(() => {
     loadDevices();
@@ -64,8 +63,7 @@ const DeviceRegistry = () => {
       await registerDevice({
         ...newDevice,
         calibration_date: newDevice.calibration_date || undefined,
-        certificate_expiry: newDevice.certificate_expiry || undefined,
-      });
+        certificate_expiry: newDevice.certificate_expiry || undefined});
       toast.success("Device registered successfully");
       setDialogOpen(false);
       setNewDevice({
@@ -76,8 +74,7 @@ const DeviceRegistry = () => {
         device_type: '',
         udi: '',
         calibration_date: '',
-        certificate_expiry: '',
-      });
+        certificate_expiry: ''});
       loadDevices();
     } catch (error) {
       console.error("Error registering device:", error);
@@ -130,8 +127,7 @@ const DeviceRegistry = () => {
     online: devices.filter(d => d.status === 'online').length,
     offline: devices.filter(d => d.status === 'offline').length,
     maintenance: devices.filter(d => d.status === 'maintenance').length,
-    calibrationOverdue: devices.filter(d => isCalibrationOverdue(d.calibration_date)).length,
-  };
+    calibrationOverdue: devices.filter(d => isCalibrationOverdue(d.calibration_date)).length};
 
   return (
     <div className="space-y-6">

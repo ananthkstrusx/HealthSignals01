@@ -144,8 +144,7 @@ export const useCancerLLMTuning = () => {
 
       toast({
         title: 'Training Started',
-        description: `LLM tuning session "${config.sessionName}" has been initiated`,
-      });
+        description: `LLM tuning session "${config.sessionName}" has been initiated`});
 
       await loadSessions(); // Refresh sessions list
     } catch (error) {
@@ -174,8 +173,7 @@ export const useCancerLLMTuning = () => {
 
       toast({
         title: 'Training Stopped',
-        description: 'LLM tuning session has been stopped',
-      });
+        description: 'LLM tuning session has been stopped'});
 
       await loadSessions();
     } catch (error) {

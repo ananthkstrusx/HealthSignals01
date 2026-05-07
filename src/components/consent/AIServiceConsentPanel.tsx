@@ -28,8 +28,7 @@ export const AIServiceConsentPanel: React.FC<AIServiceConsentPanelProps> = ({
   aiServiceKey,
   aiServiceName,
   description,
-  showComplianceBanner = true,
-}) => {
+  showComplianceBanner = true}) => {
   return (
     <div className="space-y-4">
       {showComplianceBanner && (
@@ -80,7 +79,6 @@ export const AI_SERVICE_KEYS = {
   AI_OPHTHALMOLOGY: 'ai_ophthalmology',
   AI_ENT: 'ai_ent',
   SENIOR_CARE_HUB: 'senior_care_hub',
-  FORECURA_MONITORING: 'forecura_monitoring',
-} as const;
+  FORECURA_MONITORING: 'forecura_monitoring'} as const;
 
 export type AIServiceKey = typeof AI_SERVICE_KEYS[keyof typeof AI_SERVICE_KEYS];

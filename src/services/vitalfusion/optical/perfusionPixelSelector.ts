@@ -88,8 +88,7 @@ export function selectPerfusionPixels(
     totalPixels,
     selected: keepCount,
     ratio: (selectionRatio * 100).toFixed(0) + '%',
-    meanScore: meanPerfusionScore.toFixed(4),
-  });
+    meanScore: meanPerfusionScore.toFixed(4)});
 
   return { selectedIndices, totalPixels, selectionRatio, meanPerfusionScore };
 }

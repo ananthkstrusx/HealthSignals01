@@ -61,8 +61,7 @@ export const ConfidenceReliabilityPanel = ({
   consistency = 65,
   dataRecency = 'recent',
   scanCount = 24,
-  className,
-}: ConfidenceReliabilityPanelProps) => {
+  className}: ConfidenceReliabilityPanelProps) => {
   // Apply 90% cap to all confidence values
   const cappedConfidence = capConfidence(overallConfidence);
   const cappedSignalQuality = capConfidence(signalQuality);

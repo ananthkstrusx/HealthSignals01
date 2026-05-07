@@ -136,17 +136,14 @@ export default async function computeRDT(input: TechniqueInput): Promise<RDTResu
         computedAt: new Date(),
         inputsUsed: ['normalizedOD.G', 'sqiScore', 'hrvProxy'],
         version: '1.0.0',
-        computeTimeMs,
-      },
+        computeTimeMs},
       internal: {
         reserveIndex: adjustedReserveIndex,
         trajectoryDirection,
         windowDays: 1, // Single scan = 1 day window
         scansInWindow: 1, // Single scan baseline
         varianceTrendCoeff,
-        compensationFrequency,
-      },
-    };
+        compensationFrequency}};
   } catch (error) {
     return createFailedRDTResult(error instanceof Error ? error.message : 'Unknown error');
   }
@@ -258,9 +255,7 @@ function calculateRDTModifiers(reserveIndex: number, trajectory: string): Techni
     scanGateWeight: 1.0,
     riskBandInfluence: {
       vitals: reserveIndex < 0.3 ? 0.9 : 1.0,
-      metabolic: reserveIndex < 0.3 ? 0.95 : 1.0,
-    },
-  };
+      metabolic: reserveIndex < 0.3 ? 0.95 : 1.0}};
 }
 
 /**
@@ -275,15 +270,12 @@ function createFailedRDTResult(error: string): RDTResult {
       computedAt: new Date(),
       inputsUsed: [],
       version: '1.0.0',
-      computeTimeMs: 0,
-    },
+      computeTimeMs: 0},
     internal: {
       reserveIndex: 0,
       trajectoryDirection: 'stable',
       windowDays: 0,
       scansInWindow: 0,
       varianceTrendCoeff: 0,
-      compensationFrequency: 0,
-    },
-  };
+      compensationFrequency: 0}};
 }

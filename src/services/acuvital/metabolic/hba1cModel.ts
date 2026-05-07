@@ -16,8 +16,7 @@ import type {
   MetabolicFeatureVector,
   HbA1cIntelligenceResult,
   HbA1cRiskLevel,
-  GlucoseIntelligenceResult,
-} from './metabolicTypes';
+  GlucoseIntelligenceResult} from './metabolicTypes';
 
 // ============================================================================
 // RISK CLASSIFICATION (uncalibrated)
@@ -67,8 +66,7 @@ export function estimateHbA1cIntelligence(
       mode: 'uncalibrated',
       riskLevel,
       // No value band in uncalibrated — 90-day average from inference is unreliable
-      confidence: Math.min(0.60, input.sqiScore * 0.50),
-    };
+      confidence: Math.min(0.60, input.sqiScore * 0.50)};
   }
 
   // ── Calibrated ──
@@ -93,8 +91,6 @@ export function estimateHbA1cIntelligence(
       value: clamped,
       valueRange: { min: band.bandMin, max: band.bandMax },
       displayRange: `${band.display} %`,
-      confidence: Math.min(modeConfig.weights.confidenceCap, input.sqiScore * 0.65),
-    },
-    confidence: Math.min(modeConfig.weights.confidenceCap, input.sqiScore * 0.65),
-  };
+      confidence: Math.min(modeConfig.weights.confidenceCap, input.sqiScore * 0.65)},
+    confidence: Math.min(modeConfig.weights.confidenceCap, input.sqiScore * 0.65)};
 }

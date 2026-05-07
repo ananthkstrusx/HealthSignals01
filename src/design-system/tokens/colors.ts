@@ -7,8 +7,7 @@ export const colors = {
   // Brand Colors
   primary: {
     DEFAULT: '262 83% 58%',      // Forecura Purple
-    foreground: '210 40% 98%',
-  },
+    foreground: '210 40% 98%'},
   
   // Semantic Colors
   success: {
@@ -31,8 +30,7 @@ export const colors = {
   
   info: {
     DEFAULT: '199 89% 48%',
-    foreground: '210 40% 98%',
-  },
+    foreground: '210 40% 98%'},
   
   // AI/Digital Twin Accent (Indigo)
   ai: {
@@ -55,22 +53,19 @@ export const colors = {
       600: '262 52% 56%',
       700: '263 69% 50%',
       800: '220 39% 21%',
-      900: '220 50% 12%',
-    },
+      900: '220 50% 12%'},
     blue: {
       50: '214 100% 97%',
       100: '214 87% 91%',
       400: '199 89% 48%',
-      600: '200 98% 39%',
-    },
+      600: '200 98% 39%'},
     indigo: {
       50: '240 80% 97%',
       100: '240 80% 95%',
       200: '240 70% 90%',
       500: '240 65% 50%',
       600: '240 60% 45%',
-      700: '240 55% 40%',
-    },
+      700: '240 55% 40%'},
     // Clinical-modern palette (navy + teal) for Forecura AI
     navy: {
       50: '222 47% 97%',
@@ -82,8 +77,7 @@ export const colors = {
       600: '222 47% 20%',
       700: '222 47% 15%',
       800: '222 47% 12%',
-      900: '222 47% 8%',
-    },
+      900: '222 47% 8%'},
     teal: {
       50: '174 62% 97%',
       100: '174 62% 90%',
@@ -92,8 +86,7 @@ export const colors = {
       400: '174 62% 45%',    // Primary teal accent
       500: '174 62% 38%',
       600: '174 62% 32%',
-      700: '174 62% 25%',
-    },
+      700: '174 62% 25%'},
     offWhite: '220 14% 96%',   // Light background
     softGrey: '220 13% 91%',   // Card backgrounds
   },
@@ -112,9 +105,7 @@ export const colors = {
     low: '142 50% 45%',
     moderate: '38 70% 50%',
     high: '0 60% 55%',
-    critical: '0 70% 45%',
-  },
-} as const;
+    critical: '0 70% 45%'}} as const;
 
 // Light theme semantic mappings
 export const lightTheme = {
@@ -146,8 +137,7 @@ export const lightTheme = {
   'info-foreground': '210 40% 98%',
   ai: '240 65% 50%',
   'ai-foreground': '210 40% 98%',
-  'ai-muted': '240 80% 95%',
-} as const;
+  'ai-muted': '240 80% 95%'} as const;
 
 // Dark theme semantic mappings
 export const darkTheme = {
@@ -179,8 +169,7 @@ export const darkTheme = {
   'info-foreground': '210 40% 98%',
   ai: '240 60% 60%',
   'ai-foreground': '210 40% 98%',
-  'ai-muted': '240 30% 20%',
-} as const;
+  'ai-muted': '240 30% 20%'} as const;
 
 export type ColorToken = keyof typeof colors;
 export type ThemeColors = typeof lightTheme;

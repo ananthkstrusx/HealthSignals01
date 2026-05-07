@@ -15,8 +15,7 @@ import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
+  DialogTitle} from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -26,15 +25,13 @@ import {
   FormField,
   FormItem,
   FormLabel,
-  FormMessage,
-} from '@/components/ui/form';
+  FormMessage} from '@/components/ui/form';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+  SelectValue} from '@/components/ui/select';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { ObservationWindow, TrialProtocol } from '@/hooks/useCTMData';
 
@@ -45,8 +42,7 @@ const windowFormSchema = z.object({
     .max(100, 'Window name must be less than 100 characters'),
   protocol_id: z.string().min(1, 'Protocol is required'),
   window_start_date: z.string().min(1, 'Start date is required'),
-  window_end_date: z.string().min(1, 'End date is required'),
-}).refine(
+  window_end_date: z.string().min(1, 'End date is required')}).refine(
   (data) => {
     if (data.window_start_date && data.window_end_date) {
       return new Date(data.window_end_date) > new Date(data.window_start_date);
@@ -55,8 +51,7 @@ const windowFormSchema = z.object({
   },
   {
     message: 'End date must be after start date',
-    path: ['window_end_date'],
-  }
+    path: ['window_end_date']}
 );
 
 type WindowFormValues = z.infer<typeof windowFormSchema>;
@@ -78,8 +73,7 @@ export const ObservationWindowConfigDialog = ({
   protocols,
   existingWindows,
   onSave,
-  isSaving = false,
-}: ObservationWindowConfigDialogProps) => {
+  isSaving = false}: ObservationWindowConfigDialogProps) => {
   const isEditMode = !!existingWindow;
   
   const form = useForm<WindowFormValues>({
@@ -88,9 +82,7 @@ export const ObservationWindowConfigDialog = ({
       window_name: '',
       protocol_id: '',
       window_start_date: '',
-      window_end_date: '',
-    },
-  });
+      window_end_date: ''}});
 
   const selectedProtocolId = form.watch('protocol_id');
   const startDate = form.watch('window_start_date');
@@ -146,15 +138,13 @@ export const ObservationWindowConfigDialog = ({
         window_name: existingWindow.window_name,
         protocol_id: existingWindow.protocol_id,
         window_start_date: existingWindow.window_start_date?.split('T')[0] || '',
-        window_end_date: existingWindow.window_end_date?.split('T')[0] || '',
-      });
+        window_end_date: existingWindow.window_end_date?.split('T')[0] || ''});
     } else {
       form.reset({
         window_name: '',
         protocol_id: availableProtocols[0]?.id || '',
         window_start_date: new Date().toISOString().split('T')[0],
-        window_end_date: '',
-      });
+        window_end_date: ''});
     }
   }, [existingWindow, open, form, availableProtocols]);
 

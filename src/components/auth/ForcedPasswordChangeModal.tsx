@@ -4,8 +4,7 @@ import {
   DialogContent,
   DialogDescription,
   DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
+  DialogTitle} from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
@@ -114,8 +113,7 @@ const ForcedPasswordChangeModal: React.FC<ForcedPasswordChangeModalProps> = ({
     try {
       // Update password
       const { error: updateError } = await supabase.auth.updateUser({
-        password: newPassword,
-      });
+        password: newPassword});
       
       if (updateError) throw updateError;
       

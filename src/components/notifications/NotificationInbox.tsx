@@ -11,8 +11,7 @@ import { cn } from '@/lib/utils';
 const severityConfig: Record<string, { label: string; class: string }> = {
   info: { label: 'Info', class: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-200' },
   warning: { label: 'Warning', class: 'bg-yellow-500/10 text-yellow-600 dark:text-yellow-400 border-yellow-200' },
-  critical: { label: 'Critical', class: 'bg-red-500/10 text-red-600 dark:text-red-400 border-red-200' },
-};
+  critical: { label: 'Critical', class: 'bg-red-500/10 text-red-600 dark:text-red-400 border-red-200' }};
 
 const typeLabels: Record<string, string> = {
   vital_alert: 'Vital Alert',
@@ -21,8 +20,7 @@ const typeLabels: Record<string, string> = {
   ai_anomaly: 'AI Anomaly',
   consent_request: 'Consent',
   care_message: 'Care Team',
-  custom: 'General',
-};
+  custom: 'General'};
 
 export const NotificationInbox: React.FC = () => {
   const { notifications, unreadCount, markAsRead, markAllRead, loading } = usePatientNotifications();

@@ -18,8 +18,7 @@ const DEFAULT_CONFIG: StabilizationConfig = {
   enableMedianFiltering: true,
   enableWeightDecay: true,
   maxChangePercent: 20,
-  medianWindowSize: 5,
-};
+  medianWindowSize: 5};
 
 // Historical values for median filtering
 const valueHistory: Record<string, number[]> = {};
@@ -157,8 +156,7 @@ const applyHardLimits = (biomarker: string, value: number): number => {
     // BP limits for training-free stabilization
     systolic: { floor: 70, ceiling: 200 },
     diastolic: { floor: 40, ceiling: 120 },
-    hr: { floor: 40, ceiling: 180 },
-  };
+    hr: { floor: 40, ceiling: 180 }};
 
   const limit = limits[biomarker.toLowerCase()];
   if (!limit) return value;

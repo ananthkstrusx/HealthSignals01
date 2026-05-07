@@ -39,8 +39,7 @@ const SEVERITY_CONFIG = {
     color: 'text-red-600', 
     bg: 'bg-red-100 dark:bg-red-900/30',
     border: 'border-red-200 dark:border-red-800'
-  },
-};
+  }};
 
 export function SymptomsPanel({ symptoms }: SymptomsPanelProps) {
   // Group symptoms by date
@@ -59,8 +58,7 @@ export function SymptomsPanel({ symptoms }: SymptomsPanelProps) {
   const severityCounts = {
     mild: symptoms.filter(s => s.severity === 'mild').length,
     moderate: symptoms.filter(s => s.severity === 'moderate').length,
-    severe: symptoms.filter(s => s.severity === 'severe').length,
-  };
+    severe: symptoms.filter(s => s.severity === 'severe').length};
 
   return (
     <div className="space-y-4">

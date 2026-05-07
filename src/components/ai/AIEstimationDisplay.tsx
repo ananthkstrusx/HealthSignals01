@@ -26,8 +26,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
-  TooltipTrigger,
-} from '@/components/ui/tooltip';
+  TooltipTrigger} from '@/components/ui/tooltip';
 import { 
   AIEstimationData, 
   AI_ESTIMATION_DISCLAIMER,

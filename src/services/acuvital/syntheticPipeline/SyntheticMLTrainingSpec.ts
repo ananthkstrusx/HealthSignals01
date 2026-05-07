@@ -41,33 +41,27 @@ export const SYNTHETIC_DATA_TYPOLOGY: Record<SyntheticDataType, {
     description: 'Mirrors real population distribution',
     allowedUses: ['pretraining', 'augmentation', 'warmup'],
     forbiddenUses: ['sole_training_source', 'clinical_validation'],
-    maxRatioInBatch: 0.80,
-  },
+    maxRatioInBatch: 0.80},
   edge_case_amplified: {
     description: 'Rare but physiologically plausible patterns',
     allowedUses: ['robustness_training', 'edge_case_coverage', 'stress_testing'],
     forbiddenUses: ['sole_training_source', 'unseen_pathology_creation'],
-    maxRatioInBatch: 0.30,
-  },
+    maxRatioInBatch: 0.30},
   noise_perturbed: {
     description: 'Sensor, motion, lighting variation',
     allowedUses: ['generalization', 'noise_robustness', 'sensor_dropout_recovery'],
     forbiddenUses: ['sole_training_source', 'signal_fabrication'],
-    maxRatioInBatch: 0.25,
-  },
+    maxRatioInBatch: 0.25},
   fairness_balanced: {
     description: 'Controlled subgroup parity for bias stabilization',
     allowedUses: ['bias_stabilization', 'fairness_calibration', 'subgroup_parity'],
     forbiddenUses: ['sole_subgroup_representation', 'demographic_fabrication'],
-    maxRatioInBatch: 0.40,
-  },
+    maxRatioInBatch: 0.40},
   counterfactual: {
     description: 'Same signal with altered context for attribution testing',
     allowedUses: ['attribution_testing', 'model_interpretability'],
     forbiddenUses: ['training', 'validation', 'performance_claims'],
-    maxRatioInBatch: 0.10,
-  },
-};
+    maxRatioInBatch: 0.10}};
 
 // ============================================================================
 // 2️⃣ PRECONDITIONS (HARD GATES)
@@ -143,8 +137,7 @@ export function validatePreconditions(
 
   return {
     passed: violations.length === 0,
-    violations,
-  };
+    violations};
 }
 
 // ============================================================================
@@ -180,13 +173,11 @@ export const MODEL_TRAINING_SPECS: Record<ModelArchitecture, ModelTrainingSpec> 
     inputRequirements: {
       resolution: 'identical_to_real_pipeline',
       dynamicRange: 'identical_normalization',
-      compressionArtifacts: 'matched_to_device_profile',
-    },
+      compressionArtifacts: 'matched_to_device_profile'},
     syntheticRatioRules: {
       pretraining: { max: 0.80, description: 'Up to 80% synthetic allowed' },
       fineTuning: { max: 0.30, description: '≤ 30% synthetic allowed' },
-      finalModel: { minReal: 0.70, description: '≥ 70% real data required' },
-    },
+      finalModel: { minReal: 0.70, description: '≥ 70% real data required' }},
     constraints: [
       'Synthetic samples must not dominate class boundaries',
       'Gradients monitored to prevent synthetic overfitting',
@@ -200,8 +191,7 @@ export const MODEL_TRAINING_SPECS: Record<ModelArchitecture, ModelTrainingSpec> 
     forbiddenActions: [
       'Synthetic-only class boundary definition',
       'Amplitude-based gradient dominance',
-    ],
-  },
+    ]},
 
   vision_transformer: {
     architecture: 'vision_transformer',
@@ -209,13 +199,11 @@ export const MODEL_TRAINING_SPECS: Record<ModelArchitecture, ModelTrainingSpec> 
     inputRequirements: {
       patchStatistics: 'contrast_texture_illumination_matched',
       textureEntropy: 'distribution_matched',
-      globalIllumination: 'matched_to_real',
-    },
+      globalIllumination: 'matched_to_real'},
     syntheticRatioRules: {
       pretraining: { max: 0.80, description: 'Pretraining only (recommended)' },
       fineTuning: { max: 0.0, description: 'Real data only for fine-tuning' },
-      finalModel: { minReal: 1.0, description: '100% real data for final model' },
-    },
+      finalModel: { minReal: 1.0, description: '100% real data for final model' }},
     constraints: [
       'ViTs are more sensitive to distribution shifts',
       'Synthetic patch statistics must match contrast/texture/illumination',
@@ -229,8 +217,7 @@ export const MODEL_TRAINING_SPECS: Record<ModelArchitecture, ModelTrainingSpec> 
     forbiddenActions: [
       'Synthetic fine-tuning',
       'Distribution-shifted patch injection',
-    ],
-  },
+    ]},
 
   '1d_cnn': {
     architecture: '1d_cnn',
@@ -238,13 +225,11 @@ export const MODEL_TRAINING_SPECS: Record<ModelArchitecture, ModelTrainingSpec> 
     inputRequirements: {
       powerSpectralDensity: 'preserved',
       interBeatVariability: 'preserved',
-      smoothingArtifacts: 'none_allowed',
-    },
+      smoothingArtifacts: 'none_allowed'},
     syntheticRatioRules: {
       pretraining: { max: 0.60, description: 'Up to 60% synthetic allowed' },
       fineTuning: { max: 0.25, description: '≤ 25% synthetic allowed' },
-      finalModel: { minReal: 0.75, description: '≥ 75% real data required' },
-    },
+      finalModel: { minReal: 0.75, description: '≥ 75% real data required' }},
     constraints: [
       'Power spectral density must be preserved',
       'Inter-beat/inter-event variability preserved',
@@ -258,8 +243,7 @@ export const MODEL_TRAINING_SPECS: Record<ModelArchitecture, ModelTrainingSpec> 
     forbiddenActions: [
       'Creating unseen pathological signatures',
       'Smoothing-induced temporal artifacts',
-    ],
-  },
+    ]},
 
   rnn_lstm: {
     architecture: 'rnn_lstm',
@@ -267,13 +251,11 @@ export const MODEL_TRAINING_SPECS: Record<ModelArchitecture, ModelTrainingSpec> 
     inputRequirements: {
       temporalCausality: 'strictly_preserved',
       sequenceContinuity: 'physiologically_valid',
-      stateTransitions: 'realistic',
-    },
+      stateTransitions: 'realistic'},
     syntheticRatioRules: {
       pretraining: { max: 0.50, description: 'Up to 50% synthetic allowed' },
       fineTuning: { max: 0.20, description: '≤ 20% synthetic allowed' },
-      finalModel: { minReal: 0.80, description: '≥ 80% real data required' },
-    },
+      finalModel: { minReal: 0.80, description: '≥ 80% real data required' }},
     constraints: [
       'Synthetic sequences must preserve temporal causality',
       'No time-warped labels allowed',
@@ -288,8 +270,7 @@ export const MODEL_TRAINING_SPECS: Record<ModelArchitecture, ModelTrainingSpec> 
       'Time-warped label creation',
       'Artificially extended stable periods',
       'Causality-violating sequences',
-    ],
-  },
+    ]},
 
   temporal_transformer: {
     architecture: 'temporal_transformer',
@@ -297,13 +278,11 @@ export const MODEL_TRAINING_SPECS: Record<ModelArchitecture, ModelTrainingSpec> 
     inputRequirements: {
       temporalCausality: 'strictly_preserved',
       attentionPatterns: 'physiologically_valid',
-      positionEncoding: 'matched_to_real_duration',
-    },
+      positionEncoding: 'matched_to_real_duration'},
     syntheticRatioRules: {
       pretraining: { max: 0.50, description: 'Up to 50% synthetic allowed' },
       fineTuning: { max: 0.15, description: '≤ 15% synthetic allowed' },
-      finalModel: { minReal: 0.85, description: '≥ 85% real data required' },
-    },
+      finalModel: { minReal: 0.85, description: '≥ 85% real data required' }},
     constraints: [
       'Temporal attention patterns must be physiologically valid',
       'Position encoding must match real data duration profiles',
@@ -317,8 +296,7 @@ export const MODEL_TRAINING_SPECS: Record<ModelArchitecture, ModelTrainingSpec> 
     forbiddenActions: [
       'Attention pattern fabrication',
       'Unrealistic long-range correlations',
-    ],
-  },
+    ]},
 
   multimodal_fusion: {
     architecture: 'multimodal_fusion',
@@ -326,13 +304,11 @@ export const MODEL_TRAINING_SPECS: Record<ModelArchitecture, ModelTrainingSpec> 
     inputRequirements: {
       modalityAlignment: 'temporally_synchronized',
       crossModalConsistency: 'physiologically_valid',
-      metadataAccuracy: 'verified',
-    },
+      metadataAccuracy: 'verified'},
     syntheticRatioRules: {
       pretraining: { max: 0.40, description: 'Up to 40% synthetic allowed' },
       fineTuning: { max: 0.15, description: '≤ 15% synthetic allowed' },
-      finalModel: { minReal: 0.85, description: '≥ 85% real data required' },
-    },
+      finalModel: { minReal: 0.85, description: '≥ 85% real data required' }},
     constraints: [
       'Never fully synthetic across all modalities simultaneously',
       'At least one modality must be real in any sample',
@@ -347,9 +323,7 @@ export const MODEL_TRAINING_SPECS: Record<ModelArchitecture, ModelTrainingSpec> 
       'Fully synthetic multimodal samples',
       'Spurious cross-modal correlation injection',
       'Modality shortcut exploitation',
-    ],
-  },
-};
+    ]}};
 
 // ============================================================================
 // 4️⃣ LABEL HANDLING RULES
@@ -359,18 +333,14 @@ export const LABEL_HANDLING_RULES = {
   groundTruthLabels: {
     rule: 'Labels must originate from real data',
     enforcement: 'Synthetic transformations inherit labels, no invention',
-    interpolation: 'FORBIDDEN',
-  },
+    interpolation: 'FORBIDDEN'},
   confidenceLabels: {
     rule: 'Synthetic data must not inflate confidence',
     purpose: 'Used to regularize uncertainty, not sharpen it',
-    inflationPrevention: 'MANDATORY',
-  },
+    inflationPrevention: 'MANDATORY'},
   softLabels: {
     rule: 'Soft labels may be propagated but not sharpened',
-    maxConfidenceFromSynthetic: 0.85,
-  },
-} as const;
+    maxConfidenceFromSynthetic: 0.85}} as const;
 
 // ============================================================================
 // 5️⃣ TRAINING PIPELINE CONTROLS
@@ -524,34 +494,27 @@ export const EXPLICIT_RED_LINES = {
   syntheticAsSoleSource: {
     rule: 'Synthetic data as sole training source',
     status: 'FORBIDDEN',
-    enforcement: 'HARD_BLOCK',
-  },
+    enforcement: 'HARD_BLOCK'},
   syntheticOnlySubgroup: {
     rule: 'Synthetic-only subgroup representation',
     status: 'FORBIDDEN',
-    enforcement: 'HARD_BLOCK',
-  },
+    enforcement: 'HARD_BLOCK'},
   syntheticLabelsWithoutAnchors: {
     rule: 'Synthetic labels without real anchors',
     status: 'FORBIDDEN',
-    enforcement: 'HARD_BLOCK',
-  },
+    enforcement: 'HARD_BLOCK'},
   performanceClaimsFromSynthetic: {
     rule: 'Performance claims derived from synthetic test sets',
     status: 'FORBIDDEN',
-    enforcement: 'HARD_BLOCK',
-  },
+    enforcement: 'HARD_BLOCK'},
   unseenPathologyCreation: {
     rule: 'Creating unseen pathological signatures via synthetic data',
     status: 'FORBIDDEN',
-    enforcement: 'HARD_BLOCK',
-  },
+    enforcement: 'HARD_BLOCK'},
   fullySyntheticMultimodal: {
     rule: 'Fully synthetic samples across all modalities simultaneously',
     status: 'FORBIDDEN',
-    enforcement: 'HARD_BLOCK',
-  },
-} as const;
+    enforcement: 'HARD_BLOCK'}} as const;
 
 export function checkRedLineViolation(
   action: keyof typeof EXPLICIT_RED_LINES
@@ -559,8 +522,7 @@ export function checkRedLineViolation(
   const redLine = EXPLICIT_RED_LINES[action];
   return {
     violated: true,
-    message: `RED LINE VIOLATION: ${redLine.rule} is ${redLine.status} with ${redLine.enforcement} enforcement`,
-  };
+    message: `RED LINE VIOLATION: ${redLine.rule} is ${redLine.status} with ${redLine.enforcement} enforcement`};
 }
 
 // ============================================================================
@@ -627,8 +589,7 @@ export function validateSyntheticUsage(
   return {
     valid: violations.length === 0,
     violations,
-    warnings,
-  };
+    warnings};
 }
 
 // ============================================================================
@@ -649,5 +610,4 @@ export const EXECUTIVE_SUMMARY = {
   explicitNonGoals: [
     'Synthetic data must not introduce new clinical claims',
     'Synthetic data must not replace real data for final clinical validation',
-  ],
-} as const;
+  ]} as const;

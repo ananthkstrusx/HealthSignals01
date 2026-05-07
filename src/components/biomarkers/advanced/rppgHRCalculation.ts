@@ -356,8 +356,7 @@ export function calculateAdvancedHeartRate(
     VPQ: vpq,
     LQI: lqi,
     fps: fs,
-    Age: params.age,
-  };
+    Age: params.age};
   
   // Apply production calibration
   const calibrationResult = correctHeartRate(rawHR, previousHR, calibrationFeatures);
@@ -374,7 +373,6 @@ export function calculateAdvancedHeartRate(
       corrected: calibrationResult.hr_corrected,
       vpq,
       lqi,
-      confidence: calibrationResult.confidence,
-    }
+      confidence: calibrationResult.confidence}
   };
 }

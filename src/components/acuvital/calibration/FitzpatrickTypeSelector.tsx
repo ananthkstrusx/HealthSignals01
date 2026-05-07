@@ -24,43 +24,37 @@ const FITZPATRICK_TYPES = [
     label: 'Type I', 
     description: 'Very fair, always burns, never tans',
     color: 'bg-[#FFE5D9]',
-    textColor: 'text-gray-900',
-  },
+    textColor: 'text-gray-900'},
   { 
     type: 'II', 
     label: 'Type II', 
     description: 'Fair, usually burns, tans minimally',
     color: 'bg-[#FFD4C4]',
-    textColor: 'text-gray-900',
-  },
+    textColor: 'text-gray-900'},
   { 
     type: 'III', 
     label: 'Type III', 
     description: 'Medium, sometimes burns, tans uniformly',
     color: 'bg-[#E0B89D]',
-    textColor: 'text-gray-900',
-  },
+    textColor: 'text-gray-900'},
   { 
     type: 'IV', 
     label: 'Type IV', 
     description: 'Olive, rarely burns, tans easily',
     color: 'bg-[#C99B72]',
-    textColor: 'text-white',
-  },
+    textColor: 'text-white'},
   { 
     type: 'V', 
     label: 'Type V', 
     description: 'Brown, very rarely burns, tans very easily',
     color: 'bg-[#8D5524]',
-    textColor: 'text-white',
-  },
+    textColor: 'text-white'},
   { 
     type: 'VI', 
     label: 'Type VI', 
     description: 'Dark brown/black, never burns',
     color: 'bg-[#3D2314]',
-    textColor: 'text-white',
-  },
+    textColor: 'text-white'},
 ];
 
 interface FitzpatrickTypeSelectorProps {
@@ -122,10 +116,8 @@ export function FitzpatrickTypeSelector({ onSaved }: FitzpatrickTypeSelectorProp
            selectedType === 'IV' ? 4 : selectedType === 'V' ? 5 : 6).toString() : '1'),
         calibration_type: 'skin_type',
         source: 'user_selection',
-        created_at: new Date().toISOString(),
-      }, {
-        onConflict: 'user_id,metric_type',
-      });
+        created_at: new Date().toISOString()}, {
+        onConflict: 'user_id,metric_type'});
 
       if (error) throw error;
 

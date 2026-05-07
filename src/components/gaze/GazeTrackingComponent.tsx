@@ -1,9 +1,11 @@
+// @deprecated UnifiedCameraProvider migration
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Eye, Play, Square, Upload } from 'lucide-react';
 import { GazeTrackingData, GazeAnalysisResult } from '@/types/gaze';
+import { useUnifiedCamera } from '@/camera/useUnifiedCamera';
 
 interface GazeTrackingComponentProps {
   onDataCollected: (data: GazeAnalysisResult) => void;
@@ -37,7 +39,7 @@ const GazeTrackingComponent: React.FC<GazeTrackingComponentProps> = ({
 
   const startGazeTracking = async () => {
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+      const stream = await acquireCameraStream({ video: true });
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
       }

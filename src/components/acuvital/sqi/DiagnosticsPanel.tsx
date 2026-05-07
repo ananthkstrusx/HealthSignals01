@@ -37,8 +37,7 @@ export const DiagnosticsPanel: React.FC = () => {
 
     toast({
       title: "Report Downloaded",
-      description: "Diagnostic report has been saved.",
-    });
+      description: "Diagnostic report has been saved."});
   };
 
   return (

@@ -21,8 +21,7 @@ export const CallInitiator: React.FC<CallInitiatorProps> = ({
   recipientName,
   recipientId,
   patientId,
-  onCallStarted,
-}) => {
+  onCallStarted}) => {
   const { toast } = useToast();
   const { createTeamsMeeting, loading, isConnected } = useTeamsIntegration();
   const [enableRecording, setEnableRecording] = useState(callType !== 'patient-to-family');
@@ -53,8 +52,7 @@ export const CallInitiator: React.FC<CallInitiatorProps> = ({
       toast({
         title: 'Teams Not Configured',
         description: 'Please configure Microsoft Teams credentials in settings first',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -76,8 +74,7 @@ export const CallInitiator: React.FC<CallInitiatorProps> = ({
         transcriptionEnabled: enableTranscription,
         callType,
         recipientId,
-        patientId,
-      };
+        patientId};
 
       onCallStarted?.(callData);
 

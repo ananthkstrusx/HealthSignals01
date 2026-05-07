@@ -17,8 +17,7 @@ import type {
   HbStressLoadResult,
   HbDeviationResult,
   HbRiskAssessment,
-  HbRiskLevel,
-} from './hbTypes';
+  HbRiskLevel} from './hbTypes';
 
 // ============================================================================
 // RISK ENGINE
@@ -80,6 +79,5 @@ export function assessHbRisk(
     riskTrajectory: trend.direction,
     riskCase,
     hbBand: proxy,
-    confidence: parseFloat(confidence.toFixed(2)),
-  };
+    confidence: parseFloat(confidence.toFixed(2))};
 }

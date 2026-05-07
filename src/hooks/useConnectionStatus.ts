@@ -13,8 +13,7 @@ export const useConnectionStatus = () => {
     isOnline: navigator.onLine,
     isSlowConnection: false,
     connectionType: 'unknown',
-    lastOnline: navigator.onLine ? new Date() : null,
-  });
+    lastOnline: navigator.onLine ? new Date() : null});
 
   useEffect(() => {
     const handleOnline = () => {
@@ -22,16 +21,14 @@ export const useConnectionStatus = () => {
       setConnectionStatus(prev => ({
         ...prev,
         isOnline: true,
-        lastOnline: new Date(),
-      }));
+        lastOnline: new Date()}));
     };
 
     const handleOffline = () => {
       console.log('Connection lost');
       setConnectionStatus(prev => ({
         ...prev,
-        isOnline: false,
-      }));
+        isOnline: false}));
     };
 
     const checkConnectionQuality = async () => {
@@ -41,8 +38,7 @@ export const useConnectionStatus = () => {
         const startTime = Date.now();
         const response = await fetch('/favicon.ico', { 
           method: 'HEAD',
-          cache: 'no-cache',
-        });
+          cache: 'no-cache'});
         const endTime = Date.now();
         const responseTime = endTime - startTime;
         
@@ -54,8 +50,7 @@ export const useConnectionStatus = () => {
         console.log('Connection quality check failed:', error);
         setConnectionStatus(prev => ({
           ...prev,
-          isSlowConnection: true,
-        }));
+          isSlowConnection: true}));
       }
     };
 
@@ -68,8 +63,7 @@ export const useConnectionStatus = () => {
       if (connection) {
         setConnectionStatus(prev => ({
           ...prev,
-          connectionType: connection.effectiveType || connection.type || 'unknown',
-        }));
+          connectionType: connection.effectiveType || connection.type || 'unknown'}));
       }
     };
 

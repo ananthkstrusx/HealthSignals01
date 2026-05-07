@@ -44,8 +44,7 @@ const RemindersTab: React.FC = () => {
       if (result) {
         toast({
           title: "Success",
-          description: "Reminder added successfully",
-        });
+          description: "Reminder added successfully"});
         setIsAddDialogOpen(false);
         await loadReminders();
       }
@@ -54,8 +53,7 @@ const RemindersTab: React.FC = () => {
       toast({
         title: "Error",
         description: "Failed to add reminder",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     } finally {
       setIsSubmitting(false);
     }

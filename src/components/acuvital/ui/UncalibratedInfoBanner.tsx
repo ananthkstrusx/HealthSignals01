@@ -26,16 +26,14 @@ export function UncalibratedInfoBanner({
   category = 'general',
   compact = false,
   onLearnMore,
-  className,
-}: UncalibratedInfoBannerProps) {
+  className}: UncalibratedInfoBannerProps) {
   // Don't show if fully calibrated
   if (isCalibrated) return null;
   
   const categoryMessages = {
     vitals: 'Vital sign ranges are based on healthy adult reference values.',
     metabolic: 'Metabolic biomarker ranges are derived from population norms.',
-    general: 'Values shown are reference ranges for healthy adults.',
-  };
+    general: 'Values shown are reference ranges for healthy adults.'};
   
   if (compact) {
     return (

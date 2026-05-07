@@ -47,8 +47,7 @@ export function compressToLatent(
     dimensionality: LATENT_DIMENSIONALITY,
     temporalSmoothing: TEMPORAL_SMOOTHING_ALPHA,
     collapsePenalty,
-    reconstructionError,
-  };
+    reconstructionError};
 }
 
 /**

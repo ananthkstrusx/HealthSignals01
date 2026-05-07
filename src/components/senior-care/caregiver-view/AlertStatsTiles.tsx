@@ -7,8 +7,7 @@ import {
   DialogContent,
   DialogDescription,
   DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
+  DialogTitle} from '@/components/ui/dialog';
 import { supabase } from '@/integrations/supabase/client';
 import { Badge } from '@/components/ui/badge';
 import { formatDistanceToNow } from 'date-fns';
@@ -85,8 +84,7 @@ export const AlertStatsTiles: React.FC<AlertStatsTilesProps> = ({ patientId, onT
       color: 'text-rose-600 dark:text-rose-400',
       bgColor: 'bg-rose-50 dark:bg-rose-950',
       borderColor: 'border-rose-200 dark:border-rose-800',
-      filter: 'critical' as const,
-    },
+      filter: 'critical' as const},
     {
       label: 'High Priority',
       count: warningCount,
@@ -94,8 +92,7 @@ export const AlertStatsTiles: React.FC<AlertStatsTilesProps> = ({ patientId, onT
       color: 'text-amber-600 dark:text-amber-400',
       bgColor: 'bg-amber-50 dark:bg-amber-950',
       borderColor: 'border-amber-200 dark:border-amber-800',
-      filter: 'warning' as const,
-    },
+      filter: 'warning' as const},
     {
       label: 'Active Alerts',
       count: activeCount,
@@ -103,8 +100,7 @@ export const AlertStatsTiles: React.FC<AlertStatsTilesProps> = ({ patientId, onT
       color: 'text-blue-600 dark:text-blue-400',
       bgColor: 'bg-blue-50 dark:bg-blue-950',
       borderColor: 'border-blue-200 dark:border-blue-800',
-      filter: 'active' as const,
-    },
+      filter: 'active' as const},
     {
       label: 'Resolved Today',
       count: resolvedTodayCount,
@@ -112,8 +108,7 @@ export const AlertStatsTiles: React.FC<AlertStatsTilesProps> = ({ patientId, onT
       color: 'text-emerald-600 dark:text-emerald-400',
       bgColor: 'bg-emerald-50 dark:bg-emerald-950',
       borderColor: 'border-emerald-200 dark:border-emerald-800',
-      filter: 'resolved' as const,
-    },
+      filter: 'resolved' as const},
   ];
 
   const handleTileClick = (filter: 'critical' | 'warning' | 'active' | 'resolved') => {

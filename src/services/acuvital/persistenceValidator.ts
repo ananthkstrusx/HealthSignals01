@@ -44,8 +44,7 @@ export function validatePersistence(input: PersistenceInput): PersistenceResult 
       persistenceRatio: 0,
       scansMatched: presence.filter(Boolean).length,
       totalScansEvaluated: total,
-      satisfiedRule: 'none',
-    };
+      satisfiedRule: 'none'};
   }
 
   // Check 2-of-3 rule (last 3 scans)
@@ -69,8 +68,7 @@ export function validatePersistence(input: PersistenceInput): PersistenceResult 
     persistenceRatio: total > 0 ? allMatches / total : 0,
     scansMatched: allMatches,
     totalScansEvaluated: total,
-    satisfiedRule: passes2of3 ? '2_of_3' : passes3of5 ? '3_of_5' : 'none',
-  };
+    satisfiedRule: passes2of3 ? '2_of_3' : passes3of5 ? '3_of_5' : 'none'};
 }
 
 /**

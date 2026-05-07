@@ -154,24 +154,19 @@ const NARRATIVES: Record<LSCState, Record<LSCDirection, string>> = {
   LOW: {
     Improving: 'Metabolic clearance patterns appear favorable and continue to improve.',
     Stable: 'Hepatic load patterns appear low and stable.',
-    Worsening: 'Hepatic patterns are currently low, though recent trends show slight changes worth observing.',
-  },
+    Worsening: 'Hepatic patterns are currently low, though recent trends show slight changes worth observing.'},
   TRANSIENT: {
     Improving: 'Transient metabolic load signals are trending toward resolution.',
     Stable: 'Some metabolic patterns consistent with transient liver stress were observed. Continued observation recommended.',
-    Worsening: 'Metabolic patterns consistent with increasing hepatic load are emerging.',
-  },
+    Worsening: 'Metabolic patterns consistent with increasing hepatic load are emerging.'},
   REDUCED_CLEARANCE: {
     Improving: 'Although clearance efficiency has been reduced, recent patterns suggest gradual improvement.',
     Stable: 'Metabolic patterns consistent with liver stress. Recovery appears slower after meals.',
-    Worsening: 'Metabolic patterns consistent with liver stress continue to persist and show worsening trends.',
-  },
+    Worsening: 'Metabolic patterns consistent with liver stress continue to persist and show worsening trends.'},
   PERSISTENT: {
     Improving: 'Persistent hepatic load patterns are observed, though recent trends show early improvement.',
     Stable: 'Sustained metabolic patterns suggest persistent hepatic load.',
-    Worsening: 'Persistent and worsening metabolic patterns consistent with increasing hepatic load.',
-  },
-};
+    Worsening: 'Persistent and worsening metabolic patterns consistent with increasing hepatic load.'}};
 
 // ============= MAIN COMPUTATION =============
 
@@ -181,8 +176,7 @@ export function computeLSCContext(input: LSCInput): LSCResult {
     return {
       state: 'LOW', direction: 'Stable', confidence: 0, ebraVigilanceModifier: 0,
       narrative: 'Insufficient data for liver stress context assessment.',
-      gatingPassed: false, gatingReason: gating.reason,
-    };
+      gatingPassed: false, gatingReason: gating.reason};
   }
 
   // Persistence validation

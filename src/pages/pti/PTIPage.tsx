@@ -8,8 +8,7 @@
 import { useState, lazy, Suspense } from 'react';
 import {
   Navigation, TrendingUp, Activity, GitBranch, Battery, RefreshCw, Compass,
-  Layers, Clock, Gauge, ArrowLeftRight, AlertTriangle, Radio, MapPin, BookOpen, Users, Shield, ShieldCheck,
-} from 'lucide-react';
+  Layers, Clock, Gauge, ArrowLeftRight, AlertTriangle, Radio, MapPin, BookOpen, Users, Shield, ShieldCheck} from 'lucide-react';
 
 const ConsentDashboard = lazy(() => import('@/components/consent/ConsentDashboard').then(m => ({ default: m.ConsentDashboard })));
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
@@ -21,8 +20,7 @@ import {
   TrajectoryPathsPanel,
   ReserveStatusPanel,
   ReversibilityPanel,
-  ActionGuidancePanel,
-} from '@/components/pti/PTISubPanels';
+  ActionGuidancePanel} from '@/components/pti/PTISubPanels';
 import {
   TrajectoryConfidencePanel,
   PhysiologicalMemoryPanel,
@@ -33,8 +31,7 @@ import {
   ContextualLoadPanel,
   TrajectoryLiteracyPanel,
   PopulationFieldsPanel,
-  LanguageGovernancePanel,
-} from '@/components/pti/PTIAdvancedPanels';
+  LanguageGovernancePanel} from '@/components/pti/PTIAdvancedPanels';
 
 type PTITileId =
   | 'overview' | 'idi' | 'paths' | 'reserves' | 'reversibility' | 'guidance'
@@ -68,8 +65,7 @@ export default function PTIPage() {
   const {
     ptiState, idiResult, trajectories, loading, hasData, scanCount,
     tceResult, pmdResult, aciResult, cltResult, rteResult, modeResult, populationResult,
-    contextualInput, setContextualInput,
-  } = usePTIData();
+    contextualInput, setContextualInput} = usePTIData();
 
   if (loading) {
     return (
@@ -114,8 +110,7 @@ export default function PTIPage() {
                     }`}
                     style={{
                       backgroundColor: isActive ? NAVY : undefined,
-                      borderColor: isActive ? GOLD : undefined,
-                    }}
+                      borderColor: isActive ? GOLD : undefined}}
                   >
                     <Icon className={`h-5 w-5 ${isActive ? '' : 'text-united-navy dark:text-white'}`} style={{ color: isActive ? GOLD : undefined }} />
                     <span className="text-xs font-semibold leading-tight">{tile.label}</span>

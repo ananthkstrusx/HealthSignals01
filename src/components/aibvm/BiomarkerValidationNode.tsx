@@ -160,8 +160,7 @@ export const BiomarkerValidationNode: React.FC<BiomarkerValidationNodeProps> = (
 
       toast({
         title: 'Validation Data Saved',
-        description: `Accuracy: ${accuracyScore.toFixed(1)}%. Data persisted to database.`,
-      });
+        description: `Accuracy: ${accuracyScore.toFixed(1)}%. Data persisted to database.`});
 
       setNewEntry({
         forecura_value: '',

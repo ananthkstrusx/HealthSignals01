@@ -25,21 +25,17 @@ const severityConfig: Record<
     icon: Info,
     bgClass: 'bg-ai-muted',
     borderClass: 'border-l-ai',
-    iconClass: 'text-ai',
-  },
+    iconClass: 'text-ai'},
   attention: {
     icon: AlertTriangle,
     bgClass: 'bg-warning/5',
     borderClass: 'border-l-warning',
-    iconClass: 'text-warning',
-  },
+    iconClass: 'text-warning'},
   urgent: {
     icon: AlertTriangle,
     bgClass: 'bg-destructive/5',
     borderClass: 'border-l-destructive',
-    iconClass: 'text-destructive',
-  },
-};
+    iconClass: 'text-destructive'}};
 
 export function AIInsightCard({
   title,
@@ -49,8 +45,7 @@ export function AIInsightCard({
   onLearnMore,
   learnMoreUrl,
   className,
-  compact = false,
-}: AIInsightCardProps) {
+  compact = false}: AIInsightCardProps) {
   const config = severityConfig[severity];
   const SeverityIcon = config.icon;
 

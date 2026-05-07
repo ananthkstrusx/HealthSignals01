@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { memo } from 'react';
 import { HealthMobileLayout } from '@/components/health/HealthMobileLayout';
 import HealthDataForm from '@/components/healthData/HealthDataForm';
 import { Activity, Smartphone } from 'lucide-react';

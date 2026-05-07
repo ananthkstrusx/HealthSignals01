@@ -191,8 +191,7 @@ export async function createMedicationOrder(
     .from('monitoring_medication_orders')
     .insert([{
       ...order,
-      ordered_at: new Date().toISOString(),
-    }])
+      ordered_at: new Date().toISOString()}])
     .select()
     .single();
 
@@ -237,8 +236,7 @@ export async function fetchMedicationOrders(
 
       return {
         ...order,
-        medication_info: med || undefined,
-      } as MedicationOrder;
+        medication_info: med || undefined} as MedicationOrder;
     })
   );
 
@@ -258,8 +256,7 @@ export async function discontinueMedicationOrder(
       discontinued_by: discontinuedBy,
       discontinued_at: new Date().toISOString(),
       discontinue_reason: reason,
-      updated_at: new Date().toISOString(),
-    })
+      updated_at: new Date().toISOString()})
     .eq('id', orderId);
 
   if (error) {
@@ -305,8 +302,7 @@ export async function fetchMedicationAdministrations(
 
       return {
         ...admin,
-        medication_info: med || undefined,
-      } as MedicationAdministration;
+        medication_info: med || undefined} as MedicationAdministration;
     })
   );
 
@@ -382,8 +378,7 @@ export async function getUpcomingMedications(
 
       return {
         ...admin,
-        medication_info: med || undefined,
-      } as MedicationAdministration;
+        medication_info: med || undefined} as MedicationAdministration;
     })
   );
 

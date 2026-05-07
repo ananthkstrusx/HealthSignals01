@@ -11,8 +11,7 @@ const statusColor: Record<EMSUnit['status'], string> = {
   'en-route': 'bg-info/20 text-info border-info/30',
   arriving: 'bg-warning/20 text-warning border-warning/30',
   arrived: 'bg-success/20 text-success border-success/30',
-  transferring: 'bg-primary/20 text-primary border-primary/30',
-};
+  transferring: 'bg-primary/20 text-primary border-primary/30'};
 
 const EMSTelemetryPage: React.FC = () => {
   const navigate = useNavigate();

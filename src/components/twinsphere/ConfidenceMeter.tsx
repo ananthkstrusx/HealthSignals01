@@ -12,8 +12,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
-  TooltipTrigger,
-} from '@/components/ui/tooltip';
+  TooltipTrigger} from '@/components/ui/tooltip';
 import { Progress } from '@/components/ui/progress';
 
 interface ConfidenceMetrics {
@@ -52,26 +51,22 @@ export const ConfidenceMeter = ({
   metrics,
   showLabel = true,
   size = 'md',
-  className,
-}: ConfidenceMeterProps) => {
+  className}: ConfidenceMeterProps) => {
   const sizeClasses = {
     sm: 'h-1.5',
     md: 'h-2',
-    lg: 'h-3',
-  };
+    lg: 'h-3'};
 
   const defaultMetrics: ConfidenceMetrics = metrics ?? {
     dataCoverage: Math.min(100, confidence + Math.random() * 10 - 5),
     scanConsistency: Math.min(100, confidence + Math.random() * 15 - 7),
-    signalQuality: Math.min(100, confidence + Math.random() * 10 - 5),
-  };
+    signalQuality: Math.min(100, confidence + Math.random() * 10 - 5)};
 
   const cappedConfidence = capConfidence(confidence);
   const cappedMetrics: ConfidenceMetrics = {
     dataCoverage: capConfidence(defaultMetrics.dataCoverage),
     scanConsistency: capConfidence(defaultMetrics.scanConsistency),
-    signalQuality: capConfidence(defaultMetrics.signalQuality),
-  };
+    signalQuality: capConfidence(defaultMetrics.signalQuality)};
 
   return (
     <TooltipProvider>

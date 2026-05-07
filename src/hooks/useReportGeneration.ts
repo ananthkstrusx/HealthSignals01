@@ -22,8 +22,7 @@ export const useReportGeneration = () => {
       
       toast({
         title: "Report Generated",
-        description: "Your report has been successfully generated.",
-      });
+        description: "Your report has been successfully generated."});
 
       return result.report;
     } catch (err: any) {
@@ -33,8 +32,7 @@ export const useReportGeneration = () => {
       toast({
         title: "Generation Failed",
         description: errorMessage,
-        variant: "destructive",
-      });
+        variant: "destructive"});
       
       throw err;
     } finally {

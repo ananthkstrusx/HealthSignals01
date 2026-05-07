@@ -43,8 +43,7 @@ export const RoleChangeAuditLog: React.FC = () => {
       toast({
         title: 'Error',
         description: 'Failed to load audit logs',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }
@@ -104,8 +103,7 @@ export const RoleChangeAuditLog: React.FC = () => {
     const styles = {
       pending: 'bg-yellow-100 text-yellow-800 border-yellow-200',
       approved: 'bg-green-100 text-green-800 border-green-200',
-      rejected: 'bg-red-100 text-red-800 border-red-200',
-    };
+      rejected: 'bg-red-100 text-red-800 border-red-200'};
     return <Badge variant="outline" className={styles[status as keyof typeof styles]}>{status}</Badge>;
   };
 

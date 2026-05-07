@@ -36,8 +36,7 @@ const HRV_THRESHOLDS = {
   OUTLIER_PERCENT: 0.20, // ±20% from median
   MIN_RMSSD_MS: 10,
   MAX_RMSSD_MS: 149,  // CHANGED: Using 149 as max so >= 150 is blocked
-  CONFIDENCE_BASE: 0.80,
-} as const;
+  CONFIDENCE_BASE: 0.80} as const;
 
 /**
  * Compute validated HRV (RMSSD) from RR intervals
@@ -54,8 +53,7 @@ export function computeValidatedHRV(input: HRVValidationInput): ValidatedHRVResu
       reason: `SQI validation failed: ${sqiResult.failureReasons.join('; ')}`,
       intervalsUsed: 0,
       outliersRemoved: 0,
-      confidence: 0,
-    };
+      confidence: 0};
   }
   
   // Gate 2: Signal duration must be ≥60 seconds for HRV
@@ -66,8 +64,7 @@ export function computeValidatedHRV(input: HRVValidationInput): ValidatedHRVResu
       reason: `Signal duration ${signalDurationSeconds}s < ${HRV_THRESHOLDS.MIN_SIGNAL_DURATION_SECONDS}s required for HRV`,
       intervalsUsed: 0,
       outliersRemoved: 0,
-      confidence: 0,
-    };
+      confidence: 0};
   }
   
   // Gate 3: Sufficient RR intervals
@@ -78,8 +75,7 @@ export function computeValidatedHRV(input: HRVValidationInput): ValidatedHRVResu
       reason: `Only ${rrIntervalsMs?.length || 0} RR intervals < ${HRV_THRESHOLDS.MIN_RR_COUNT} required for HRV`,
       intervalsUsed: rrIntervalsMs?.length || 0,
       outliersRemoved: 0,
-      confidence: 0,
-    };
+      confidence: 0};
   }
   
   // Remove outliers: ±20% from median
@@ -98,8 +94,7 @@ export function computeValidatedHRV(input: HRVValidationInput): ValidatedHRVResu
       reason: `Only ${cleanRR.length} RR intervals after outlier removal`,
       intervalsUsed: cleanRR.length,
       outliersRemoved,
-      confidence: 0,
-    };
+      confidence: 0};
   }
   
   // Compute RMSSD: Root Mean Square of Successive Differences
@@ -116,8 +111,7 @@ export function computeValidatedHRV(input: HRVValidationInput): ValidatedHRVResu
       reason: 'Unable to compute successive differences',
       intervalsUsed: cleanRR.length,
       outliersRemoved,
-      confidence: 0,
-    };
+      confidence: 0};
   }
   
   const meanSquaredDiff = successiveDiffs.reduce((a, b) => a + b, 0) / successiveDiffs.length;
@@ -132,8 +126,7 @@ export function computeValidatedHRV(input: HRVValidationInput): ValidatedHRVResu
       reason: `RMSSD ${rmssd.toFixed(1)} ms below ${HRV_THRESHOLDS.MIN_RMSSD_MS} ms minimum - physiologically implausible`,
       intervalsUsed: cleanRR.length,
       outliersRemoved,
-      confidence: 0,
-    };
+      confidence: 0};
   }
   
   // HARD BLOCK: HRV >= 150 ms (values like 200ms are artifacts)
@@ -145,8 +138,7 @@ export function computeValidatedHRV(input: HRVValidationInput): ValidatedHRVResu
       reason: `RMSSD ${rmssd.toFixed(1)} ms exceeds ${HRV_THRESHOLDS.MAX_RMSSD_MS} ms ceiling - physiologically implausible (artifact)`,
       intervalsUsed: cleanRR.length,
       outliersRemoved,
-      confidence: 0,
-    };
+      confidence: 0};
   }
   
   // Calculate confidence based on data quality
@@ -162,8 +154,7 @@ export function computeValidatedHRV(input: HRVValidationInput): ValidatedHRVResu
     status: 'available',
     intervalsUsed: cleanRR.length,
     outliersRemoved,
-    confidence,
-  };
+    confidence};
 }
 
 /**

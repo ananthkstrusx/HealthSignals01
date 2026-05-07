@@ -24,8 +24,7 @@ const WoundCapturePage: React.FC = () => {
       
       toast({
         title: 'Image captured successfully',
-        description: 'Processing AI analysis...',
-      });
+        description: 'Processing AI analysis...'});
       
       // Navigate to results (mock session ID)
       navigate('/wound-management/session/mock-session-1');
@@ -33,8 +32,7 @@ const WoundCapturePage: React.FC = () => {
       toast({
         title: 'Upload failed',
         description: 'Please try again.',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setIsUploading(false);
     }

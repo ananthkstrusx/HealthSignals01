@@ -23,26 +23,22 @@ const getContextConfig = (state: ContextState) => {
       return {
         label: 'Mature',
         color: 'text-emerald-600 dark:text-emerald-400',
-        bgColor: 'bg-emerald-500/10',
-      };
+        bgColor: 'bg-emerald-500/10'};
     case 'maturing':
       return {
         label: 'Maturing',
         color: 'text-blue-600 dark:text-blue-400',
-        bgColor: 'bg-blue-500/10',
-      };
+        bgColor: 'bg-blue-500/10'};
     case 'building':
       return {
         label: 'Building',
         color: 'text-amber-600 dark:text-amber-400',
-        bgColor: 'bg-amber-500/10',
-      };
+        bgColor: 'bg-amber-500/10'};
     default:
       return {
         label: 'Initializing',
         color: 'text-muted-foreground',
-        bgColor: 'bg-muted/30',
-      };
+        bgColor: 'bg-muted/30'};
   }
 };
 
@@ -50,24 +46,20 @@ const contextFactors = [
   {
     icon: Calendar,
     label: 'More observations',
-    result: 'Better context',
-  },
+    result: 'Better context'},
   {
     icon: Clock,
     label: 'Longer history',
-    result: 'Stronger baseline',
-  },
+    result: 'Stronger baseline'},
   {
     icon: CheckCircle2,
     label: 'Consistent data',
-    result: 'Higher confidence',
-  },
+    result: 'Higher confidence'},
 ];
 
 export const AcuVitalContextPanel = ({
   currentContext = 'building',
-  className,
-}: AcuVitalContextPanelProps) => {
+  className}: AcuVitalContextPanelProps) => {
   const config = getContextConfig(currentContext);
 
   return (

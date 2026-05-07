@@ -13,8 +13,7 @@ import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
+  DialogTitle} from '@/components/ui/dialog';
 import { useSecurePermissions } from '@/hooks/useSecurePermissions';
 
 interface ConsentRequest {
@@ -111,8 +110,7 @@ export const MyConsentsTab: React.FC = () => {
         title: action === 'approved' ? "Consent Approved" : "Consent Declined",
         description: action === 'approved' 
           ? "Care team now has access to your data" 
-          : "Access request has been declined",
-      });
+          : "Access request has been declined"});
 
       setShowDialog(false);
       setSelectedConsent(null);

@@ -79,8 +79,7 @@ export async function loadBatchesInParallel<T>(
     delayBetweenChunks = 300,
     continueOnChunkFailure = true,
     onProgress,
-    onChunkComplete,
-  } = config;
+    onChunkComplete} = config;
 
   // Use explicit indices if provided, otherwise generate sequential 0..N-1
   const indicesToLoad = batchIndices ?? Array.from({ length: totalBatches }, (_, i) => i);
@@ -94,8 +93,7 @@ export async function loadBatchesInParallel<T>(
       completedBatches: 0,
       totalBatches: 0,
       timedOut: false,
-      failedChunks: 0,
-    };
+      failedChunks: 0};
   }
 
   const results: T[] = [];
@@ -182,8 +180,7 @@ export async function loadBatchesInParallel<T>(
       completedBatches,
       totalBatches: actualTotalBatches,
       timedOut: timedOut || hardTimeoutTriggered,
-      failedChunks,
-    };
+      failedChunks};
     
   } catch (error) {
     clearTimeout(hardTimeoutHandle);
@@ -195,8 +192,7 @@ export async function loadBatchesInParallel<T>(
       totalBatches,
       timedOut: true,
       failedChunks,
-      error: error instanceof Error ? error.message : 'Unknown error',
-    };
+      error: error instanceof Error ? error.message : 'Unknown error'};
   }
 }
 

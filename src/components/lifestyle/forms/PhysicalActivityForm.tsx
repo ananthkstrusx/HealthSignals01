@@ -44,12 +44,10 @@ const PhysicalActivityForm: React.FC<PhysicalActivityFormProps> = ({
       heart_rate_avg: initialData.heart_rate_avg || undefined,
       calories_burned: initialData.calories_burned || undefined,
       intensity_level: initialData.intensity_level || undefined,
-      notes: initialData.notes || undefined,
-    } : {
+      notes: initialData.notes || undefined} : {
       activity_date: new Date().toISOString().split('T')[0],
       activity_type: '',
-      duration_minutes: 30,
-    }
+      duration_minutes: 30}
   });
 
   const handleFormSubmit = async (data: PhysicalActivityFormData) => {

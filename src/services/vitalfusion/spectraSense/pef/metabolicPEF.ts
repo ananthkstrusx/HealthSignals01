@@ -75,8 +75,7 @@ export function PEF_Glucose(
       hydrationIndex: input.hydrationIndex ?? 75,
       spo2: input.spo2 ?? 97,
       spo2Variability: input.spo2Variability ?? 0.01,
-      sqiGlobal: input.sqiGlobal,
-    });
+      sqiGlobal: input.sqiGlobal});
     
     return {
       tier: 3,
@@ -86,8 +85,7 @@ export function PEF_Glucose(
       source: 'SIGNAL_DERIVED',
       assessedAt: now,
       message: 'Lab baseline required for numeric estimate',
-      isEstimate: true,
-    };
+      isEstimate: true};
   }
   
   // ═══════════════════════════════════════════════════════════════════════════
@@ -132,8 +130,7 @@ export function PEF_Glucose(
       source: 'DIAGNOSTIC_MEASURED',
       measuredAt: now,
       baselineMeasured: baselineDate,
-      isEstimate: true,
-    };
+      isEstimate: true};
   }
   
   if (tier === 1.5) {
@@ -146,8 +143,7 @@ export function PEF_Glucose(
       measuredAt: now,
       baselineMeasured: baselineDate,
       advisory: 'Recalibrate for best accuracy',
-      isEstimate: true,
-    };
+      isEstimate: true};
   }
   
   // Tier 2
@@ -161,8 +157,7 @@ export function PEF_Glucose(
     baselineMeasured: baselineDate,
     warning: 'Recalibration recommended',
     daysSinceBaseline: context.baselineAge ?? 0,
-    isEstimate: true,
-  };
+    isEstimate: true};
 }
 
 // ============================================================================
@@ -185,8 +180,7 @@ export function PEF_HbA1c(
       hydrationIndex: input.hydrationIndex ?? 75,
       spo2: input.spo2 ?? 97,
       spo2Variability: input.spo2Variability ?? 0.01,
-      sqiGlobal: input.sqiGlobal,
-    });
+      sqiGlobal: input.sqiGlobal});
     
     return {
       tier: 3,
@@ -196,8 +190,7 @@ export function PEF_HbA1c(
       source: 'SIGNAL_DERIVED',
       assessedAt: now,
       message: 'Lab baseline required for numeric estimate',
-      isEstimate: true,
-    };
+      isEstimate: true};
   }
   
   // AI/ML Enhanced HbA1c Estimation
@@ -226,8 +219,7 @@ export function PEF_HbA1c(
       source: 'DIAGNOSTIC_MEASURED',
       measuredAt: now,
       baselineMeasured: baselineDate,
-      isEstimate: true,
-    };
+      isEstimate: true};
   }
   
   if (tier === 1.5) {
@@ -240,8 +232,7 @@ export function PEF_HbA1c(
       measuredAt: now,
       baselineMeasured: baselineDate,
       advisory: 'Recalibrate for best accuracy',
-      isEstimate: true,
-    };
+      isEstimate: true};
   }
   
   return {
@@ -254,8 +245,7 @@ export function PEF_HbA1c(
     baselineMeasured: baselineDate,
     warning: 'Recalibration recommended',
     daysSinceBaseline: context.baselineAge ?? 0,
-    isEstimate: true,
-  };
+    isEstimate: true};
 }
 
 // ============================================================================
@@ -278,8 +268,7 @@ export function PEF_Hemoglobin(
       hydrationIndex: input.hydrationIndex ?? 75,
       spo2: input.spo2 ?? 97,
       spo2Variability: input.spo2Variability ?? 0.01,
-      sqiGlobal: input.sqiGlobal,
-    });
+      sqiGlobal: input.sqiGlobal});
     
     return {
       tier: 3,
@@ -289,8 +278,7 @@ export function PEF_Hemoglobin(
       source: 'SIGNAL_DERIVED',
       assessedAt: now,
       message: 'Lab baseline required for numeric estimate',
-      isEstimate: true,
-    };
+      isEstimate: true};
   }
   
   // AI/ML Enhanced Hemoglobin Estimation
@@ -318,8 +306,7 @@ export function PEF_Hemoglobin(
       source: 'DIAGNOSTIC_MEASURED',
       measuredAt: now,
       baselineMeasured: baselineDate,
-      isEstimate: true,
-    };
+      isEstimate: true};
   }
   
   if (tier === 1.5) {
@@ -332,8 +319,7 @@ export function PEF_Hemoglobin(
       measuredAt: now,
       baselineMeasured: baselineDate,
       advisory: 'Recalibrate for best accuracy',
-      isEstimate: true,
-    };
+      isEstimate: true};
   }
   
   return {
@@ -346,8 +332,7 @@ export function PEF_Hemoglobin(
     baselineMeasured: baselineDate,
     warning: 'Recalibration recommended',
     daysSinceBaseline: context.baselineAge ?? 0,
-    isEstimate: true,
-  };
+    isEstimate: true};
 }
 
 // ============================================================================
@@ -370,8 +355,7 @@ export function PEF_Cholesterol(
       hydrationIndex: input.hydrationIndex ?? 75,
       spo2: input.spo2 ?? 97,
       spo2Variability: input.spo2Variability ?? 0.01,
-      sqiGlobal: input.sqiGlobal,
-    });
+      sqiGlobal: input.sqiGlobal});
     
     return {
       tier: 3,
@@ -381,8 +365,7 @@ export function PEF_Cholesterol(
       source: 'SIGNAL_DERIVED',
       assessedAt: now,
       message: 'Lab baseline required for numeric estimate',
-      isEstimate: true,
-    };
+      isEstimate: true};
   }
   
   // AI/ML Enhanced Cholesterol Estimation  
@@ -410,8 +393,7 @@ export function PEF_Cholesterol(
       source: 'DIAGNOSTIC_MEASURED',
       measuredAt: now,
       baselineMeasured: baselineDate,
-      isEstimate: true,
-    };
+      isEstimate: true};
   }
   
   if (tier === 1.5) {
@@ -424,8 +406,7 @@ export function PEF_Cholesterol(
       measuredAt: now,
       baselineMeasured: baselineDate,
       advisory: 'Recalibrate for best accuracy',
-      isEstimate: true,
-    };
+      isEstimate: true};
   }
   
   return {
@@ -438,8 +419,7 @@ export function PEF_Cholesterol(
     baselineMeasured: baselineDate,
     warning: 'Recalibration recommended',
     daysSinceBaseline: context.baselineAge ?? 0,
-    isEstimate: true,
-  };
+    isEstimate: true};
 }
 
 // ============================================================================

@@ -74,11 +74,9 @@ export function logDeterministicExecution(
       hr: outputs.hr,
       hrv: outputs.hrv,
       spo2: outputs.spo2,
-      hydration: outputs.hydration,
-    },
+      hydration: outputs.hydration},
     blockedVitals: outputs.blockedVitals || [],
-    stabilizationApplied: outputs.stabilizationApplied || false,
-  };
+    stabilizationApplied: outputs.stabilizationApplied || false};
   
   // Add to history
   executionHistory.push(log);
@@ -95,8 +93,7 @@ export function logDeterministicExecution(
     hrv: outputs.hrv,
     spo2: outputs.spo2,
     hydration: outputs.hydration,
-    blocked: outputs.blockedVitals?.join(', ') || 'none',
-  });
+    blocked: outputs.blockedVitals?.join(', ') || 'none'});
   
   return log;
 }
@@ -121,15 +118,13 @@ export function verifyDeterminism(
   if (!isDeterministic && outputHashes.size > 1) {
     console.error('[Determinism] DRIFT DETECTED: Same input produced different outputs!', {
       inputHash,
-      outputHashes: Array.from(outputHashes),
-    });
+      outputHashes: Array.from(outputHashes)});
   }
   
   return {
     isDeterministic,
     matchingExecutions: matchingInputs.length,
-    driftDetected: outputHashes.size > 1,
-  };
+    driftDetected: outputHashes.size > 1};
 }
 
 /**

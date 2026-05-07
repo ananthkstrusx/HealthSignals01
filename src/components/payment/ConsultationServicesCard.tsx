@@ -170,8 +170,7 @@ const ConsultationServicesCard: React.FC<ConsultationServicesCardProps> = ({ onP
 
       toast({
         title: 'Success',
-        description: 'Consultation service added successfully',
-      });
+        description: 'Consultation service added successfully'});
 
       setNewService({ consultation_type: '', price: 0, currency: settings?.currency || 'USD' });
       setShowAddForm(false);
@@ -205,8 +204,7 @@ const ConsultationServicesCard: React.FC<ConsultationServicesCardProps> = ({ onP
 
       toast({
         title: 'Success',
-        description: 'Price updated successfully',
-      });
+        description: 'Price updated successfully'});
 
       setEditingService(null);
     } catch (error: any) {

@@ -135,8 +135,7 @@ export function CalibrationStep({ onComplete, isCalibrated, calibrationAgeDays }
             parameter: param,
             value: Number(val),
             unit: field?.unit,
-            source: 'manual',
-          });
+            source: 'manual'});
         }
       }
       onComplete(filledCount >= 3);

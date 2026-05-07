@@ -16,8 +16,7 @@ import type {
   LongitudinalState,
   validateNoDiseaseLabelsPure,
   FORBIDDEN_DISEASE_LABELS,
-  CircadianConsistencyContext,
-} from './types';
+  CircadianConsistencyContext} from './types';
 
 interface OrchestratorInput {
   videoData?: {
@@ -113,8 +112,7 @@ export class NeuroRiskCueOrchestrator {
         sessionId: `session-${longitudinalState.sessionCount}`,
         timestamp: new Date().toISOString(),
         facialFeatures,
-        rppgContext,
-      },
+        rppgContext},
     ];
     
     // Store updated state
@@ -158,8 +156,7 @@ export class NeuroRiskCueOrchestrator {
       rppgContext,
       longitudinalState,
       circadianConsistency,
-      governanceValidation,
-    };
+      governanceValidation};
   }
   
   /**
@@ -229,7 +226,6 @@ export class NeuroRiskCueOrchestrator {
     
     return {
       passed: violations.length === 0,
-      violations,
-    };
+      violations};
   }
 }

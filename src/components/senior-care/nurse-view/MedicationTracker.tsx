@@ -61,8 +61,7 @@ export const MedicationTracker: React.FC<MedicationTrackerProps> = ({ seniorId }
     const today = format(new Date(), 'yyyy-MM-dd');
     recordCompliance({
       medication_id: medicationId,
-      scheduled_time: `${today}T${scheduledTime}:00`,
-    });
+      scheduled_time: `${today}T${scheduledTime}:00`});
   };
 
   if (isLoading) {

@@ -55,8 +55,7 @@ export function useTwinMemory(): TwinMemory {
           metric: "Heart Rate",
           reason: `HR ${Math.round(hrDeviation)}% above your baseline of ${Math.round(hrBaseline)} bpm`,
           priority: hrDeviation > 25 ? "high" : "medium",
-          daysSinceNoticed: 1,
-        });
+          daysSinceNoticed: 1});
       }
     }
 
@@ -66,8 +65,7 @@ export function useTwinMemory(): TwinMemory {
         metric: "Recovery Indicators",
         reason: "HRV suggests increased physiological load",
         priority: vitals.hrv < 25 ? "high" : "medium",
-        daysSinceNoticed: 1,
-      });
+        daysSinceNoticed: 1});
     }
 
     if (vitals.spo2 !== null && vitals.spo2 < 95) {
@@ -76,8 +74,7 @@ export function useTwinMemory(): TwinMemory {
         metric: "Oxygen Saturation",
         reason: `SpO2 at ${vitals.spo2}% - below optimal ${spo2Baseline}%`,
         priority: vitals.spo2 < 92 ? "high" : "medium",
-        daysSinceNoticed: 1,
-      });
+        daysSinceNoticed: 1});
     }
 
     if (biomarkers.glucose !== null && glucoseBaseline) {
@@ -88,8 +85,7 @@ export function useTwinMemory(): TwinMemory {
           metric: "Blood Glucose",
           reason: `Glucose elevated ${Math.round(glucoseDeviation)}% above baseline`,
           priority: glucoseDeviation > 35 ? "high" : "medium",
-          daysSinceNoticed: 2,
-        });
+          daysSinceNoticed: 2});
       }
     }
 
@@ -106,8 +102,7 @@ export function useTwinMemory(): TwinMemory {
         message: `Heart rate trending ${Math.round(((vitals.heartRate - hrBaseline) / hrBaseline) * 100)}% above your longitudinal baseline`,
         category: "stress",
         confidence: 0.85,
-        source: hasTrendData ? "Longitudinal analysis" : "Current reading",
-      });
+        source: hasTrendData ? "Longitudinal analysis" : "Current reading"});
     }
 
     if (vitals.hrv !== null && vitals.hrv < 45) {
@@ -116,8 +111,7 @@ export function useTwinMemory(): TwinMemory {
         message: "Recovery indicators suggest your body may benefit from rest",
         category: "sleep",
         confidence: 0.8,
-        source: "HRV pattern analysis",
-      });
+        source: "HRV pattern analysis"});
     }
 
     if (biomarkers.glucose !== null && glucoseBaseline && biomarkers.glucose > glucoseBaseline * 1.15) {
@@ -126,8 +120,7 @@ export function useTwinMemory(): TwinMemory {
         message: "Glucose above your lab baseline - consider timing of last meal",
         category: "nutrition",
         confidence: 0.75,
-        source: baselines.glucoseSource === 'LAB_BASELINE' ? "Lab-verified baseline" : "Historical average",
-      });
+        source: baselines.glucoseSource === 'LAB_BASELINE' ? "Lab-verified baseline" : "Historical average"});
     }
 
     // Calculate recovery score from HRV + HR trend (using longitudinal baselines)
@@ -194,8 +187,7 @@ export function useTwinMemory(): TwinMemory {
       morning: [65, 80],
       afternoon: [70, 85],
       evening: [60, 75],
-      night: [55, 70],
-    };
+      night: [55, 70]};
     const range = expectedHRRange[circadianPhase];
     let circadianAlignment = 75;
     if (vitals.heartRate !== null) {
@@ -239,7 +231,6 @@ export function useTwinMemory(): TwinMemory {
       circadianAlignment,
       circadianPhase,
       twinStatus,
-      statusExplanation,
-    };
+      statusExplanation};
   }, [twinState, healthScore, longitudinalData]);
 }

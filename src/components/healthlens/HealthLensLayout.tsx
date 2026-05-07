@@ -22,8 +22,7 @@ const STEP_LABELS: Record<FlowStep, string> = {
   consent: 'Consent',
   profile: 'Profile',
   calibration: 'Calibration',
-  scan: 'Scan',
-};
+  scan: 'Scan'};
 
 export function HealthLensLayout() {
   const { user } = useAuth();

@@ -63,8 +63,7 @@ const FITZPATRICK_CORRECTIONS: Record<FitzpatrickType, { R: number; G: number; B
 const DEFAULT_DEVICE_CALIBRATION: DeviceCalibration = {
   sensorGamma: 2.2,
   whiteBalance: { R: 1.0, G: 1.0, B: 1.0 },
-  exposureNormalization: 1.0,
-};
+  exposureNormalization: 1.0};
 
 /**
  * Apply inverse gamma correction
@@ -124,16 +123,14 @@ export function normalizeOpticalDensity(
     R: applyInverseGamma(rawOD.R, sensorGamma) * whiteBalance.R * exposureNormalization,
     G: applyInverseGamma(rawOD.G, sensorGamma) * whiteBalance.G * exposureNormalization,
     B: applyInverseGamma(rawOD.B, sensorGamma) * whiteBalance.B * exposureNormalization,
-    Y: applyInverseGamma(rawOD.Y, sensorGamma) * exposureNormalization,
-  };
+    Y: applyInverseGamma(rawOD.Y, sensorGamma) * exposureNormalization};
   
   // Step 2: Lighting compensation
   const lightingCorrected = {
     R: deviceCorrected.R * lightingFactor,
     G: deviceCorrected.G * lightingFactor,
     B: deviceCorrected.B * lightingFactor,
-    Y: deviceCorrected.Y * lightingFactor,
-  };
+    Y: deviceCorrected.Y * lightingFactor};
   
   // Step 3: Skin tone normalization (Fitzpatrick-aware)
   const normalized = {
@@ -153,9 +150,7 @@ export function normalizeOpticalDensity(
     normalizationFactors: {
       device: exposureNormalization,
       lighting: lightingFactor,
-      skinTone: (skinCorrection.R + skinCorrection.G + skinCorrection.B) / 3,
-    },
-  };
+      skinTone: (skinCorrection.R + skinCorrection.G + skinCorrection.B) / 3}};
 }
 
 /**
@@ -180,10 +175,8 @@ export function normalizeSignalArray(
       meanOD: {
         R: 0, G: 0, B: 0, Y: 0,
         normalizationApplied: false,
-        normalizationFactors: { device: 1, lighting: 1, skinTone: 1 },
-      },
-      normalizationQuality: 0,
-    };
+        normalizationFactors: { device: 1, lighting: 1, skinTone: 1 }},
+      normalizationQuality: 0};
   }
   
   // Normalize each sample
@@ -226,8 +219,7 @@ export function normalizeSignalArray(
       lighting,
       fitzpatrickType
     ),
-    normalizationQuality: Math.min(1, normalizationQuality),
-  };
+    normalizationQuality: Math.min(1, normalizationQuality)};
 }
 
 /**
@@ -276,8 +268,7 @@ export function estimateLightingFromSignals(
   return {
     ambientLux: Math.min(10000, Math.max(100, estimatedLux)),
     colorTemperature: colorTemp,
-    stabilityScore,
-  };
+    stabilityScore};
 }
 
 function calculateVariance(arr: number[]): number {

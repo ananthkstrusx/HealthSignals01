@@ -95,8 +95,7 @@ export const SecurityTokenManager: React.FC = () => {
 
       toast({
         title: "Security Hardening Applied",
-        description: `${data.policies_count} security policies have been updated`,
-      });
+        description: `${data.policies_count} security policies have been updated`});
 
       // Clear insecure tokens from localStorage
       tokens.forEach(token => {
@@ -127,8 +126,7 @@ export const SecurityTokenManager: React.FC = () => {
     
     toast({
       title: "Token Removed",
-      description: `Insecure token "${tokenName}" has been removed`,
-    });
+      description: `Insecure token "${tokenName}" has been removed`});
 
     secureLog.info('Manually removed insecure token', { tokenName });
   };

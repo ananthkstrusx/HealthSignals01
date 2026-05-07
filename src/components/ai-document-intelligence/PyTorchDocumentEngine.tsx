@@ -107,8 +107,7 @@ const PyTorchDocumentEngine: React.FC = () => {
       
       toast({
         title: "PyTorch processing completed",
-        description: `Document processed with ${(enhancedResults.confidence * 100).toFixed(1)}% confidence using ${config.modelType} model.`,
-      });
+        description: `Document processed with ${(enhancedResults.confidence * 100).toFixed(1)}% confidence using ${config.modelType} model.`});
 
     } catch (error) {
       console.error('PyTorch processing error:', error);

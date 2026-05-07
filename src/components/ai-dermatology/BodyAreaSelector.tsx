@@ -44,8 +44,7 @@ export const BodyAreaSelector: React.FC<BodyAreaSelectorProps> = ({
       coordinates,
       area_description: areaDescription || undefined,
       lesion_count: lesionCount,
-      area_size_cm2: areaSize ? parseFloat(areaSize) : undefined,
-    };
+      area_size_cm2: areaSize ? parseFloat(areaSize) : undefined};
 
     onAreaSelected(areaData);
   };

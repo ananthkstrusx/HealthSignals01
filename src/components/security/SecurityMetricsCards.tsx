@@ -15,8 +15,7 @@ export default function SecurityMetricsCards() {
     totalEvents24h: 0,
     rateLimitBlocks24h: 0,
     corsRejections24h: 0,
-    suspiciousActivity24h: 0,
-  });
+    suspiciousActivity24h: 0});
 
   useEffect(() => {
     fetchMetrics();
@@ -56,8 +55,7 @@ export default function SecurityMetricsCards() {
         totalEvents24h: securityEvents?.length || 0,
         rateLimitBlocks24h: authCount || 0,
         corsRejections24h: corsRejections,
-        suspiciousActivity24h: suspiciousActivity,
-      });
+        suspiciousActivity24h: suspiciousActivity});
     } catch (error) {
       console.error("Error fetching security metrics:", error);
     }

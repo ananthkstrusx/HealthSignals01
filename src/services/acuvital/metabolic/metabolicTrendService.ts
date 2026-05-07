@@ -18,8 +18,7 @@ interface ScanEntry { value: number; timestamp: string }
 const historyMap: Record<string, ScanEntry[]> = {
   glucose: [],
   hba1c: [],
-  cholesterol: [],
-};
+  cholesterol: []};
 
 const MAX_HISTORY = 30;
 const MIN_SCANS = 3;
@@ -88,6 +87,5 @@ export function updateMetabolicTrend(
       : 'Insufficient data',
     scanCount: values.length,
     ewmaValue,
-    confidence: Math.min(0.9, values.length / 10),
-  };
+    confidence: Math.min(0.9, values.length / 10)};
 }

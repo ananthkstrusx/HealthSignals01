@@ -36,8 +36,7 @@ const incidentReportSchema = z.object({
   immediate_action_taken: z.string()
     .max(2000, 'Action description must be less than 2000 characters')
     .optional(),
-  incident_time: z.string(),
-});
+  incident_time: z.string()});
 
 export const useNurseIncidentReports = (seniorId?: string) => {
   const { user } = useAuth();
@@ -68,8 +67,7 @@ export const useNurseIncidentReports = (seniorId?: string) => {
       toast({
         title: 'Error',
         description: 'Failed to load incident reports',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }
@@ -80,8 +78,7 @@ export const useNurseIncidentReports = (seniorId?: string) => {
       toast({
         title: 'Error',
         description: 'You must be logged in to create an incident report',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return null;
     }
 
@@ -106,8 +103,7 @@ export const useNurseIncidentReports = (seniorId?: string) => {
           description: incident.description.trim(),
           immediate_action_taken: incident.immediate_action_taken?.trim(),
           reported_by: user.id,
-          reporter_name: reporterName,
-        })
+          reporter_name: reporterName})
         .select()
         .single();
 
@@ -115,8 +111,7 @@ export const useNurseIncidentReports = (seniorId?: string) => {
 
       toast({
         title: 'Success',
-        description: 'Incident report created successfully',
-      });
+        description: 'Incident report created successfully'});
 
       await fetchIncidents();
       return data;
@@ -127,14 +122,12 @@ export const useNurseIncidentReports = (seniorId?: string) => {
         toast({
           title: 'Validation Error',
           description: error.errors[0]?.message || 'Invalid input data',
-          variant: 'destructive',
-        });
+          variant: 'destructive'});
       } else {
         toast({
           title: 'Error',
           description: error.message || 'Failed to create incident report',
-          variant: 'destructive',
-        });
+          variant: 'destructive'});
       }
       return null;
     }
@@ -153,8 +146,7 @@ export const useNurseIncidentReports = (seniorId?: string) => {
 
       toast({
         title: 'Success',
-        description: 'Incident report updated successfully',
-      });
+        description: 'Incident report updated successfully'});
 
       await fetchIncidents();
       return data;
@@ -163,8 +155,7 @@ export const useNurseIncidentReports = (seniorId?: string) => {
       toast({
         title: 'Error',
         description: 'Failed to update incident report',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return null;
     }
   };
@@ -178,6 +169,5 @@ export const useNurseIncidentReports = (seniorId?: string) => {
     loading,
     addIncident,
     updateIncident,
-    refetch: fetchIncidents,
-  };
+    refetch: fetchIncidents};
 };

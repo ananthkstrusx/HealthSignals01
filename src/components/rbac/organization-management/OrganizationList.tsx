@@ -19,8 +19,7 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogTrigger,
-} from '@/components/ui/alert-dialog';
+  AlertDialogTrigger} from '@/components/ui/alert-dialog';
 
 interface Organization {
   id: string;
@@ -107,8 +106,7 @@ export const OrganizationList: React.FC<OrganizationListProps> = ({
 
       toast({
         title: 'Organization Updated',
-        description: `Successfully updated ${editFormData.name}`,
-      });
+        description: `Successfully updated ${editFormData.name}`});
 
       setIsEditDialogOpen(false);
       setEditingOrg(null);
@@ -155,8 +153,7 @@ export const OrganizationList: React.FC<OrganizationListProps> = ({
 
       toast({
         title: 'Organization Deleted',
-        description: `Successfully deleted ${org.name}`,
-      });
+        description: `Successfully deleted ${org.name}`});
 
       onOrganizationUpdate();
 

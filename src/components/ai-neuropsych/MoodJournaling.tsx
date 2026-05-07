@@ -155,8 +155,7 @@ const MoodJournaling: React.FC = () => {
       
       toast({
         title: "Mood Entry Saved",
-        description: "Your mood journal entry has been saved successfully!",
-      });
+        description: "Your mood journal entry has been saved successfully!"});
 
       resetForm();
       loadMoodEntries();
@@ -246,8 +245,7 @@ const MoodJournaling: React.FC = () => {
 
       toast({
         title: "Feedback Recorded",
-        description: "Thank you for rating this content!",
-      });
+        description: "Thank you for rating this content!"});
 
       loadMotivationalContent();
     } catch (error) {

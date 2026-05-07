@@ -46,8 +46,7 @@ export function FamilySeniorList({ onSelectSenior }: Props) {
               id: profile.id,
               fullName,
               consentGrantedAt: consent.created_at || '',
-              email: profile.contact_email || undefined,
-            });
+              email: profile.contact_email || undefined});
           }
         }
         setSeniors(seniorList);

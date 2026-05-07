@@ -15,8 +15,7 @@ jest.mock('@/integrations/supabase/client', () => ({
             unsubscribe: jest.fn() 
           } 
         } 
-      }),
-    }
+      })}
   }
 }));
 
@@ -27,8 +26,7 @@ jest.mock('@/contexts/auth/useUserPermissions', () => ({
     fetchUserPermissions: jest.fn(),
     hasPermission: jest.fn().mockReturnValue(true),
     checkFeatureAccess: jest.fn().mockReturnValue(true),
-    setUserPermissions: jest.fn(),
-  })
+    setUserPermissions: jest.fn()})
 }));
 
 // Mock authService
@@ -36,8 +34,7 @@ jest.mock('@/contexts/auth/authService', () => ({
   authService: {
     signIn: jest.fn().mockResolvedValue(true),
     signOut: jest.fn().mockResolvedValue(undefined),
-    updateUserProfileImage: jest.fn().mockResolvedValue(true),
-  }
+    updateUserProfileImage: jest.fn().mockResolvedValue(true)}
 }));
 
 // Test component using the auth context

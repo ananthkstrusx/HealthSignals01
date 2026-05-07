@@ -16,9 +16,7 @@ export class PyTorchMedalpacaService {
           symptoms: request.symptoms,
           additionalInfo: request.additionalInfo,
           analysisType: 'pytorch_enhanced_comprehensive',
-          enablePyTorchEnhancement: true,
-        },
-      });
+          enablePyTorchEnhancement: true}});
 
       if (error) {
         console.error('Supabase function error:', error);
@@ -82,8 +80,7 @@ export class PyTorchMedalpacaService {
           confidence_score: enhancedResult.confidence_score,
           guidance_provided: enhancedResult.self_care_guidance || [],
           pytorch_enhanced: enhancedResult.pytorch_enhanced,
-          neural_correlates: enhancedResult.neural_correlates,
-        });
+          neural_correlates: enhancedResult.neural_correlates});
       }
 
       return enhancedResult;
@@ -121,9 +118,7 @@ export class PyTorchMedalpacaService {
             neural_correlates: analysis.neural_correlates,
             enhanced_analysis: true,
             medalpaca_version: "2.1",
-            analysis_timestamp: new Date().toISOString(),
-          },
-        });
+            analysis_timestamp: new Date().toISOString()}});
 
       if (error) {
         console.error('Error storing PyTorch enhanced analysis:', error);
@@ -145,21 +140,17 @@ export class PyTorchMedalpacaService {
           symptoms,
           userProfile,
           guidanceType: 'pytorch_enhanced_self_care',
-          enableNeuralPatterns: true,
-        },
-      });
+          enableNeuralPatterns: true}});
 
       if (error) throw error;
       return {
         guidance: data?.guidance || [],
-        neural_insights: data?.neural_insights || {},
-      };
+        neural_insights: data?.neural_insights || {}};
     } catch (error) {
       console.error('Error getting PyTorch enhanced guidance:', error);
       return {
         guidance: [],
-        neural_insights: {},
-      };
+        neural_insights: {}};
     }
   }
 }

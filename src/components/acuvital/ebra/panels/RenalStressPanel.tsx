@@ -14,8 +14,7 @@ import { cn } from '@/lib/utils';
 import {
   type RSCResult,
   getRSCStateLabel,
-  getRSCStateConfig,
-} from '@/services/acuvital/renalStressService';
+  getRSCStateConfig} from '@/services/acuvital/renalStressService';
 
 interface RenalStressPanelProps {
   className?: string;
@@ -27,8 +26,7 @@ const getSimulatedRSC = (): RSCResult => ({
   confidence: 0.62,
   ebraVigilanceModifier: 0,
   narrative: 'Cardio-renal load patterns appear low and stable.',
-  gatingPassed: true,
-});
+  gatingPassed: true});
 
 export function RenalStressPanel({ className }: RenalStressPanelProps) {
   const data = getSimulatedRSC();

@@ -19,8 +19,7 @@ import {
   BarChart3, 
   AlertCircle,
   CheckCircle,
-  Info,
-} from 'lucide-react';
+  Info} from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface ExplainabilityData {

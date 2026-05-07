@@ -133,8 +133,7 @@ export const CSSCalculator: React.FC = () => {
       
       toast({
         title: "CSS Calculation Complete",
-        description: `Risk category: ${riskCategory}`,
-      });
+        description: `Risk category: ${riskCategory}`});
     }, 1500);
   };
 

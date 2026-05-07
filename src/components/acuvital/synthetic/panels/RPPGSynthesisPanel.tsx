@@ -73,8 +73,7 @@ export function RPPGSynthesisPanel({
   loadECGBatch,
   getLastRPPGBatchIndex,
   getRPPGRecordCount,
-  clearModuleData,
-}: RPPGSynthesisPanelProps) {
+  clearModuleData}: RPPGSynthesisPanelProps) {
   const { toast } = useToast();
   const { user } = useAuth();
   const [progress, setProgress] = useState(0);
@@ -162,8 +161,7 @@ export function RPPGSynthesisPanel({
           event: 'UPDATE',
           schema: 'public',
           table: 'acuvital_synthetic_remediation_jobs',
-          filter: `id=eq.${activeJobId}`,
-        },
+          filter: `id=eq.${activeJobId}`},
         (payload) => {
           const job = payload.new as {
             status: string;
@@ -181,8 +179,7 @@ export function RPPGSynthesisPanel({
             currentBatch: job.current_batch,
             totalBatches: job.total_batches,
             recordsProcessed: job.records_processed,
-            status: job.status,
-          });
+            status: job.status});
 
           // Calculate progress percentage
           if (job.total_batches > 0) {
@@ -191,8 +188,7 @@ export function RPPGSynthesisPanel({
             setRemediationProgress({
               step: job.status === 'completed' ? 'complete' : 'regenerating',
               percent: Math.round(percent),
-              message: `Batch ${job.current_batch}/${job.total_batches} (${job.records_processed.toLocaleString()} records)`,
-            });
+              message: `Batch ${job.current_batch}/${job.total_batches} (${job.records_processed.toLocaleString()} records)`});
           }
 
           // Handle completion
@@ -201,13 +197,11 @@ export function RPPGSynthesisPanel({
             setActiveJobId(null);
             setLastRemediationResult({
               passed: job.passed_threshold ?? false,
-              hrDelta: (job.hr_error_delta ?? 0) * 100,
-            });
+              hrDelta: (job.hr_error_delta ?? 0) * 100});
             toast({
               title: job.passed_threshold ? "Fairness Audit PASSED ✓" : "Fairness Audit FAILED",
               description: `HR Error Delta: ${((job.hr_error_delta ?? 0) * 100).toFixed(2)}% (threshold: 3%)`,
-              variant: job.passed_threshold ? "default" : "destructive",
-            });
+              variant: job.passed_threshold ? "default" : "destructive"});
           }
 
           // Handle failure
@@ -217,8 +211,7 @@ export function RPPGSynthesisPanel({
             toast({
               title: "Server-Side Remediation Failed",
               description: job.error_message || "An error occurred during processing.",
-              variant: "destructive",
-            });
+              variant: "destructive"});
           }
         }
       )
@@ -268,8 +261,7 @@ export function RPPGSynthesisPanel({
 
             toast({
               title: "Auto-Recovery",
-              description: `Resuming stalled job from batch ${typedJob.current_batch}/${typedJob.total_batches}`,
-            });
+              description: `Resuming stalled job from batch ${typedJob.current_batch}/${typedJob.total_batches}`});
           } else {
             console.log(`[RPPGSynthesisPanel] Health check: job is healthy (heartbeat ${Math.round(staleDuration / 1000)}s ago)`);
           }
@@ -308,8 +300,7 @@ export function RPPGSynthesisPanel({
           currentBatch: job.current_batch,
           totalBatches: job.total_batches,
           recordsProcessed: job.records_processed,
-          status: job.status,
-        });
+          status: job.status});
       }
     };
 
@@ -377,8 +368,7 @@ export function RPPGSynthesisPanel({
         III: { count: 0, totalSQI: 0, totalSNR: 0 },
         IV: { count: 0, totalSQI: 0, totalSNR: 0 },
         V: { count: 0, totalSQI: 0, totalSNR: 0 },
-        VI: { count: 0, totalSQI: 0, totalSNR: 0 },
-      };
+        VI: { count: 0, totalSQI: 0, totalSNR: 0 }};
 
       const microBatchSize = 200; // Yield less frequently for speed (was 10)
       const saveBatchSize = 500; // Larger batches = fewer DB writes (was 100)
@@ -395,11 +385,9 @@ export function RPPGSynthesisPanel({
           rgbSignal: {
             red: downsample(rppg.rgbSignal.red),
             green: downsample(rppg.rgbSignal.green),
-            blue: downsample(rppg.rgbSignal.blue),
-          },
+            blue: downsample(rppg.rgbSignal.blue)},
           cheekSignal: downsample(rppg.cheekSignal),
-          foreheadSignal: downsample(rppg.foreheadSignal),
-        };
+          foreheadSignal: downsample(rppg.foreheadSignal)};
       };
       // Variable moved above for resume support
 
@@ -557,8 +545,7 @@ export function RPPGSynthesisPanel({
             toast({
               title: "Persistence Degraded",
               description: `Database saves are slow. Generated: ${totalProcessed.toLocaleString()}, Saved: ${totalPersistedRecords.toLocaleString()}. Generation continues.`,
-              variant: "destructive",
-            });
+              variant: "destructive"});
             lastPersistTime = Date.now(); // Reset to avoid spam
           }
 
@@ -630,8 +617,7 @@ export function RPPGSynthesisPanel({
                     avgStats[fitzKey as FitzpatrickType] = {
                       count: stats.count,
                       avgSQI: stats.count > 0 ? stats.totalSQI / stats.count : 0,
-                      avgSNR: stats.count > 0 ? stats.totalSNR / stats.count : 0,
-                    };
+                      avgSNR: stats.count > 0 ? stats.totalSNR / stats.count : 0};
                   }
                   setFitzpatrickStats(avgStats);
                   
@@ -728,8 +714,7 @@ export function RPPGSynthesisPanel({
               avgStats[fitzKey as FitzpatrickType] = {
                 count: stats.count,
                 avgSQI: stats.count > 0 ? stats.totalSQI / stats.count : 0,
-                avgSNR: stats.count > 0 ? stats.totalSNR / stats.count : 0,
-              };
+                avgSNR: stats.count > 0 ? stats.totalSNR / stats.count : 0};
             }
             setFitzpatrickStats(avgStats);
 
@@ -769,8 +754,7 @@ export function RPPGSynthesisPanel({
           toast({
             title: "Some batches failed to save",
             description: `${permanentlyFailed.length} batches (~${lostRecords.toLocaleString()} records) could not be saved. Click Resume to retry.`,
-            variant: "destructive",
-          });
+            variant: "destructive"});
         } else {
           console.log(`✅ All ${failedBatches.length} failed batches recovered successfully`);
         }
@@ -789,8 +773,7 @@ export function RPPGSynthesisPanel({
         toast({
           title: "Data verification warning",
           description: `${lostCount.toLocaleString()} records failed to persist. Click Resume to retry from where it left off.`,
-          variant: "destructive",
-        });
+          variant: "destructive"});
       }
 
       // Update persisted count from DB — this is the authoritative value
@@ -831,8 +814,7 @@ export function RPPGSynthesisPanel({
     
     toast({
       title: "Regenerating rPPG Data",
-      description: "Overwriting existing data with fairness-compensated synthesis...",
-    });
+      description: "Overwriting existing data with fairness-compensated synthesis..."});
     
     // Reset state - no deletion needed, upsert will overwrite existing batches
     setForceRegenerate(true);
@@ -861,8 +843,7 @@ export function RPPGSynthesisPanel({
       setServerJobProgress(null);
       toast({
         title: "Job Cancelled",
-        description: "The server-side remediation job has been cancelled.",
-      });
+        description: "The server-side remediation job has been cancelled."});
     } catch (error) {
       console.error('Failed to cancel job:', error);
     }
@@ -878,8 +859,7 @@ export function RPPGSynthesisPanel({
 
     toast({
       title: "Server-Side Remediation Started",
-      description: "Processing will continue even if you close the browser or your device sleeps.",
-    });
+      description: "Processing will continue even if you close the browser or your device sleeps."});
 
     try {
       // Get total batch count
@@ -894,8 +874,7 @@ export function RPPGSynthesisPanel({
           run_id: runId,
           user_id: user.id,
           total_batches: totalBatches,
-          status: 'pending',
-        } as never)
+          status: 'pending'} as never)
         .select()
         .single();
 
@@ -909,8 +888,7 @@ export function RPPGSynthesisPanel({
 
       // Trigger the processor edge function
       const { error: invokeError } = await supabase.functions.invoke('synthetic-remediation-processor', {
-        body: { action: 'poll' },
-      });
+        body: { action: 'poll' }});
 
       if (invokeError) {
         console.warn('Edge function trigger failed (will be picked up by cron):', invokeError);
@@ -919,8 +897,7 @@ export function RPPGSynthesisPanel({
       setRemediationProgress({
         step: 'regenerating',
         percent: 0,
-        message: 'Job queued - waiting for server to start processing...',
-      });
+        message: 'Job queued - waiting for server to start processing...'});
 
     } catch (error) {
       console.error('Server-side remediation failed:', error);
@@ -928,8 +905,7 @@ export function RPPGSynthesisPanel({
       toast({
         title: "Failed to Start Server Job",
         description: error instanceof Error ? error.message : "An error occurred.",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     }
   }, [canGenerate, user, runId, getPopulationBatchCount, getECGBatchCount, toast]);
 
@@ -943,8 +919,7 @@ export function RPPGSynthesisPanel({
 
     toast({
       title: "Auto-Remediation Started (Client-Side)",
-      description: "⚠️ Keep this tab open - processing will stop if you close or switch tabs.",
-    });
+      description: "⚠️ Keep this tab open - processing will stop if you close or switch tabs."});
 
     try {
       const remediationService = createFairnessAutoRemediationService();
@@ -970,14 +945,12 @@ export function RPPGSynthesisPanel({
 
         setLastRemediationResult({
           passed: result.passedThreshold,
-          hrDelta: result.hrErrorDelta * 100,
-        });
+          hrDelta: result.hrErrorDelta * 100});
 
         toast({
           title: result.passedThreshold ? "Fairness Audit PASSED ✓" : "Fairness Audit FAILED",
           description: `HR Error Delta: ${(result.hrErrorDelta * 100).toFixed(2)}% (threshold: 3%)`,
-          variant: result.passedThreshold ? "default" : "destructive",
-        });
+          variant: result.passedThreshold ? "default" : "destructive"});
       } else {
         // Memory mode
         const result = await remediationService.runAutoRemediation(
@@ -995,22 +968,19 @@ export function RPPGSynthesisPanel({
 
         setLastRemediationResult({
           passed: result.passedThreshold,
-          hrDelta: result.hrErrorDelta * 100,
-        });
+          hrDelta: result.hrErrorDelta * 100});
 
         toast({
           title: result.passedThreshold ? "Fairness Audit PASSED ✓" : "Fairness Audit FAILED",
           description: `HR Error Delta: ${(result.hrErrorDelta * 100).toFixed(2)}% (threshold: 3%)`,
-          variant: result.passedThreshold ? "default" : "destructive",
-        });
+          variant: result.passedThreshold ? "default" : "destructive"});
       }
     } catch (error) {
       console.error('Auto-remediation failed:', error);
       toast({
         title: "Auto-Remediation Failed",
         description: "An error occurred during the remediation process.",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     } finally {
       setIsRemediating(false);
     }

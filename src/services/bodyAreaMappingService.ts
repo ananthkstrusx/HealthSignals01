@@ -46,8 +46,7 @@ export class BodyAreaMappingService {
         area_size_cm2: data.area_size_cm2,
         anatomical_landmarks: data.anatomical_landmarks || {},
         previous_conditions: data.previous_conditions || {},
-        dermatology_analysis_id: data.dermatology_analysis_id,
-      })
+        dermatology_analysis_id: data.dermatology_analysis_id})
       .select()
       .single();
 
@@ -56,8 +55,7 @@ export class BodyAreaMappingService {
       ...result,
       coordinates: result.coordinates as Record<string, any>,
       anatomical_landmarks: result.anatomical_landmarks as Record<string, any>,
-      previous_conditions: result.previous_conditions as Record<string, any>,
-    };
+      previous_conditions: result.previous_conditions as Record<string, any>};
   }
 
   static async getUserBodyAreaMappings(userId: string): Promise<BodyAreaMapping[]> {
@@ -72,8 +70,7 @@ export class BodyAreaMappingService {
       ...item,
       coordinates: item.coordinates as Record<string, any>,
       anatomical_landmarks: item.anatomical_landmarks as Record<string, any>,
-      previous_conditions: item.previous_conditions as Record<string, any>,
-    }));
+      previous_conditions: item.previous_conditions as Record<string, any>}));
   }
 
   static async updateBodyAreaMapping(
@@ -92,8 +89,7 @@ export class BodyAreaMappingService {
       ...data,
       coordinates: data.coordinates as Record<string, any>,
       anatomical_landmarks: data.anatomical_landmarks as Record<string, any>,
-      previous_conditions: data.previous_conditions as Record<string, any>,
-    };
+      previous_conditions: data.previous_conditions as Record<string, any>};
   }
 
   static async deleteBodyAreaMapping(id: string): Promise<void> {

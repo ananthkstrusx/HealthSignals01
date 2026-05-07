@@ -47,8 +47,7 @@ const POPULATION_BASELINES: Record<string, Omit<PopulationBaselineValue, 'metric
     riskBand: 'Low',
     valueRange: '60-100 bpm',
     source: 'WHO',
-    ageAdjusted: true,
-  },
+    ageAdjusted: true},
   systolic_bp: {
     label: 'Systolic BP',
     populationMean: 120,
@@ -58,8 +57,7 @@ const POPULATION_BASELINES: Record<string, Omit<PopulationBaselineValue, 'metric
     riskBand: 'Low',
     valueRange: '90-120 mmHg',
     source: 'WHO',
-    ageAdjusted: true,
-  },
+    ageAdjusted: true},
   diastolic_bp: {
     label: 'Diastolic BP',
     populationMean: 80,
@@ -69,8 +67,7 @@ const POPULATION_BASELINES: Record<string, Omit<PopulationBaselineValue, 'metric
     riskBand: 'Low',
     valueRange: '60-80 mmHg',
     source: 'WHO',
-    ageAdjusted: true,
-  },
+    ageAdjusted: true},
   spo2: {
     label: 'SpO2',
     populationMean: 97,
@@ -80,8 +77,7 @@ const POPULATION_BASELINES: Record<string, Omit<PopulationBaselineValue, 'metric
     riskBand: 'Low',
     valueRange: '95-100%',
     source: 'WHO',
-    ageAdjusted: false,
-  },
+    ageAdjusted: false},
   temperature: {
     label: 'Temperature',
     populationMean: 36.6,
@@ -91,8 +87,7 @@ const POPULATION_BASELINES: Record<string, Omit<PopulationBaselineValue, 'metric
     riskBand: 'Low',
     valueRange: '36.1-37.2°C',
     source: 'WHO',
-    ageAdjusted: false,
-  },
+    ageAdjusted: false},
   hrv_rmssd: {
     label: 'HRV RMSSD',
     populationMean: 42,
@@ -102,8 +97,7 @@ const POPULATION_BASELINES: Record<string, Omit<PopulationBaselineValue, 'metric
     riskBand: 'Low',
     valueRange: '20-80 ms',
     source: 'ML_DERIVED',
-    ageAdjusted: true,
-  },
+    ageAdjusted: true},
   respiratory_rate: {
     label: 'Respiratory Rate',
     populationMean: 16,
@@ -113,8 +107,7 @@ const POPULATION_BASELINES: Record<string, Omit<PopulationBaselineValue, 'metric
     riskBand: 'Low',
     valueRange: '12-20 br/min',
     source: 'WHO',
-    ageAdjusted: false,
-  },
+    ageAdjusted: false},
 
   // ==================== METABOLIC ====================
   hemoglobin: {
@@ -126,8 +119,7 @@ const POPULATION_BASELINES: Record<string, Omit<PopulationBaselineValue, 'metric
     riskBand: 'Low',
     valueRange: '12.0-16.0 g/dL',
     source: 'WHO',
-    ageAdjusted: true,
-  },
+    ageAdjusted: true},
   hba1c: {
     label: 'HbA1c',
     populationMean: 5.4,
@@ -137,8 +129,7 @@ const POPULATION_BASELINES: Record<string, Omit<PopulationBaselineValue, 'metric
     riskBand: 'Low',
     valueRange: '4.0-5.7%',
     source: 'NHANES',
-    ageAdjusted: true,
-  },
+    ageAdjusted: true},
   blood_glucose: {
     label: 'Blood Glucose',
     populationMean: 95,
@@ -148,8 +139,7 @@ const POPULATION_BASELINES: Record<string, Omit<PopulationBaselineValue, 'metric
     riskBand: 'Low',
     valueRange: '70-100 mg/dL',
     source: 'WHO',
-    ageAdjusted: false,
-  },
+    ageAdjusted: false},
   total_cholesterol: {
     label: 'Total Cholesterol',
     populationMean: 190,
@@ -159,8 +149,7 @@ const POPULATION_BASELINES: Record<string, Omit<PopulationBaselineValue, 'metric
     riskBand: 'Low',
     valueRange: '<200 mg/dL',
     source: 'NHANES',
-    ageAdjusted: true,
-  },
+    ageAdjusted: true},
   ldl_cholesterol: {
     label: 'LDL',
     populationMean: 100,
@@ -170,8 +159,7 @@ const POPULATION_BASELINES: Record<string, Omit<PopulationBaselineValue, 'metric
     riskBand: 'Low',
     valueRange: '<100 mg/dL',
     source: 'NHANES',
-    ageAdjusted: true,
-  },
+    ageAdjusted: true},
   hdl_cholesterol: {
     label: 'HDL',
     populationMean: 55,
@@ -181,8 +169,7 @@ const POPULATION_BASELINES: Record<string, Omit<PopulationBaselineValue, 'metric
     riskBand: 'Low',
     valueRange: '>40 mg/dL',
     source: 'NHANES',
-    ageAdjusted: true,
-  },
+    ageAdjusted: true},
   triglycerides: {
     label: 'Triglycerides',
     populationMean: 120,
@@ -192,8 +179,7 @@ const POPULATION_BASELINES: Record<string, Omit<PopulationBaselineValue, 'metric
     riskBand: 'Low',
     valueRange: '<150 mg/dL',
     source: 'NHANES',
-    ageAdjusted: true,
-  },
+    ageAdjusted: true},
 
   // ==================== ELECTROLYTES ====================
   sodium: {
@@ -205,8 +191,7 @@ const POPULATION_BASELINES: Record<string, Omit<PopulationBaselineValue, 'metric
     riskBand: 'Low',
     valueRange: '136-145 mEq/L',
     source: 'WHO',
-    ageAdjusted: false,
-  },
+    ageAdjusted: false},
   potassium: {
     label: 'Potassium',
     populationMean: 4.2,
@@ -216,8 +201,7 @@ const POPULATION_BASELINES: Record<string, Omit<PopulationBaselineValue, 'metric
     riskBand: 'Low',
     valueRange: '3.5-5.0 mEq/L',
     source: 'WHO',
-    ageAdjusted: false,
-  },
+    ageAdjusted: false},
   chloride: {
     label: 'Chloride',
     populationMean: 102,
@@ -227,8 +211,7 @@ const POPULATION_BASELINES: Record<string, Omit<PopulationBaselineValue, 'metric
     riskBand: 'Low',
     valueRange: '98-106 mEq/L',
     source: 'WHO',
-    ageAdjusted: false,
-  },
+    ageAdjusted: false},
   calcium: {
     label: 'Calcium',
     populationMean: 9.5,
@@ -238,8 +221,7 @@ const POPULATION_BASELINES: Record<string, Omit<PopulationBaselineValue, 'metric
     riskBand: 'Low',
     valueRange: '8.5-10.5 mg/dL',
     source: 'WHO',
-    ageAdjusted: false,
-  },
+    ageAdjusted: false},
   magnesium: {
     label: 'Magnesium',
     populationMean: 2.0,
@@ -249,8 +231,7 @@ const POPULATION_BASELINES: Record<string, Omit<PopulationBaselineValue, 'metric
     riskBand: 'Low',
     valueRange: '1.7-2.4 mg/dL',
     source: 'WHO',
-    ageAdjusted: false,
-  },
+    ageAdjusted: false},
 
   // ==================== RENAL ====================
   creatinine: {
@@ -262,8 +243,7 @@ const POPULATION_BASELINES: Record<string, Omit<PopulationBaselineValue, 'metric
     riskBand: 'Low',
     valueRange: '0.6-1.2 mg/dL',
     source: 'NHANES',
-    ageAdjusted: true,
-  },
+    ageAdjusted: true},
   bun: {
     label: 'BUN',
     populationMean: 15,
@@ -273,8 +253,7 @@ const POPULATION_BASELINES: Record<string, Omit<PopulationBaselineValue, 'metric
     riskBand: 'Low',
     valueRange: '7-20 mg/dL',
     source: 'NHANES',
-    ageAdjusted: true,
-  },
+    ageAdjusted: true},
   egfr: {
     label: 'eGFR',
     populationMean: 95,
@@ -284,8 +263,7 @@ const POPULATION_BASELINES: Record<string, Omit<PopulationBaselineValue, 'metric
     riskBand: 'Low',
     valueRange: '>90 mL/min/1.73m²',
     source: 'NHANES',
-    ageAdjusted: true,
-  },
+    ageAdjusted: true},
 
   // ==================== NEURO & CIRCADIAN ====================
   circadian_rai: {
@@ -297,8 +275,7 @@ const POPULATION_BASELINES: Record<string, Omit<PopulationBaselineValue, 'metric
     riskBand: 'Low',
     valueRange: '0.7-1.0',
     source: 'ML_DERIVED',
-    ageAdjusted: true,
-  },
+    ageAdjusted: true},
   stress_level: {
     label: 'Stress Level',
     populationMean: 3.5,
@@ -308,8 +285,7 @@ const POPULATION_BASELINES: Record<string, Omit<PopulationBaselineValue, 'metric
     riskBand: 'Low',
     valueRange: '0-5',
     source: 'ML_DERIVED',
-    ageAdjusted: false,
-  },
+    ageAdjusted: false},
   fatigue: {
     label: 'Fatigue',
     populationMean: 3.0,
@@ -319,8 +295,7 @@ const POPULATION_BASELINES: Record<string, Omit<PopulationBaselineValue, 'metric
     riskBand: 'Low',
     valueRange: '0-4',
     source: 'ML_DERIVED',
-    ageAdjusted: true,
-  },
+    ageAdjusted: true},
   fall_risk: {
     label: 'Fall Risk',
     populationMean: 1.5,
@@ -330,8 +305,7 @@ const POPULATION_BASELINES: Record<string, Omit<PopulationBaselineValue, 'metric
     riskBand: 'Low',
     valueRange: '0-3',
     source: 'ML_DERIVED',
-    ageAdjusted: true,
-  },
+    ageAdjusted: true},
   parkinsonian_cue: {
     label: 'Parkinsonian Cue',
     populationMean: 0.5,
@@ -341,8 +315,7 @@ const POPULATION_BASELINES: Record<string, Omit<PopulationBaselineValue, 'metric
     riskBand: 'Low',
     valueRange: '0-2',
     source: 'ML_DERIVED',
-    ageAdjusted: true,
-  },
+    ageAdjusted: true},
 
   // ==================== RESPIRATORY ====================
   respiration_rate: {
@@ -354,8 +327,7 @@ const POPULATION_BASELINES: Record<string, Omit<PopulationBaselineValue, 'metric
     riskBand: 'Low',
     valueRange: '12-20 br/min',
     source: 'WHO',
-    ageAdjusted: false,
-  },
+    ageAdjusted: false},
   breathing_pattern: {
     label: 'Breathing Pattern',
     populationMean: 0.9,
@@ -365,8 +337,7 @@ const POPULATION_BASELINES: Record<string, Omit<PopulationBaselineValue, 'metric
     riskBand: 'Low',
     valueRange: '0.8-1.0',
     source: 'ML_DERIVED',
-    ageAdjusted: false,
-  },
+    ageAdjusted: false},
   respiratory_strain: {
     label: 'Respiratory Strain',
     populationMean: 1.5,
@@ -376,9 +347,7 @@ const POPULATION_BASELINES: Record<string, Omit<PopulationBaselineValue, 'metric
     riskBand: 'Low',
     valueRange: '0-3',
     source: 'ML_DERIVED',
-    ageAdjusted: false,
-  },
-};
+    ageAdjusted: false}};
 
 // ============================================================================
 // CATEGORY METRICS MAPPING
@@ -390,8 +359,7 @@ export const CATEGORY_METRICS: Record<string, string[]> = {
   electrolytes: ['sodium', 'potassium', 'chloride', 'calcium', 'magnesium'],
   renal: ['creatinine', 'bun', 'egfr'],
   neuro: ['circadian_rai', 'stress_level', 'fatigue', 'fall_risk', 'parkinsonian_cue'],
-  respiratory: ['respiration_rate', 'breathing_pattern', 'respiratory_strain'],
-};
+  respiratory: ['respiration_rate', 'breathing_pattern', 'respiratory_strain']};
 
 // ============================================================================
 // MAIN API
@@ -576,8 +544,7 @@ function applyAgeAdjustment(
     egfr: { meanShift: -Math.max(0, (age - 40) * 0.8), stdDevIncrease: age > 60 ? 0.2 : 0 },
     hemoglobin: { meanShift: age > 65 ? -0.5 : 0, stdDevIncrease: 0 },
     hba1c: { meanShift: age > 60 ? 0.2 : 0, stdDevIncrease: age > 60 ? 0.1 : 0 },
-    fall_risk: { meanShift: age > 65 ? 1.5 : age > 50 ? 0.5 : 0, stdDevIncrease: age > 65 ? 0.3 : 0 },
-  };
+    fall_risk: { meanShift: age > 65 ? 1.5 : age > 50 ? 0.5 : 0, stdDevIncrease: age > 65 ? 0.3 : 0 }};
 
   const factor = ageFactors[baseline.metricType];
   if (!factor) return baseline;
@@ -585,8 +552,7 @@ function applyAgeAdjustment(
   return {
     ...baseline,
     populationMean: baseline.populationMean + factor.meanShift,
-    populationStdDev: baseline.populationStdDev * (1 + factor.stdDevIncrease),
-  };
+    populationStdDev: baseline.populationStdDev * (1 + factor.stdDevIncrease)};
 }
 
 /**
@@ -596,7 +562,6 @@ export function formatBaselineSource(source: PopulationBaselineValue['source']):
   const labels: Record<PopulationBaselineValue['source'], string> = {
     WHO: 'WHO Guidelines',
     NHANES: 'NHANES Reference',
-    ML_DERIVED: 'ML Inference',
-  };
+    ML_DERIVED: 'ML Inference'};
   return labels[source];
 }

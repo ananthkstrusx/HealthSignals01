@@ -672,8 +672,7 @@ export function processRealCameraODWithIntegrity(
         hba1c_adjustment: mlCalibration.hba1c_adjustment,
         hemoglobin_adjustment: mlCalibration.hemoglobin_adjustment,
         cholesterol_adjustment: mlCalibration.cholesterol_adjustment,
-        bilirubin_adjustment: mlCalibration.bilirubin_adjustment,
-      } : undefined,
+        bilirubin_adjustment: mlCalibration.bilirubin_adjustment} : undefined,
       // NEW: Pass device-specific calibration factor
       deviceCalibrationFactor: deviceCalibrationFactor || 1.0
     }

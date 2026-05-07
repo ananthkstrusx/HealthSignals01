@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { memo,  useState  } from 'react';
 import { useWearableData } from '@/hooks/useWearableData';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -26,8 +26,7 @@ const chartColors = {
   blood_pressure_diastolic: '#2563eb',
   temperature: '#f59e0b',
   blood_glucose: '#8b5cf6',
-  oxygen_saturation: '#3b82f6',
-};
+  oxygen_saturation: '#3b82f6'};
 
 const DeviceDataPage = () => {
   const {
@@ -41,8 +40,7 @@ const DeviceDataPage = () => {
     setSelectedDataTypes,
     availableDataTypes,
     addMockData,
-    refreshData,
-  } = useWearableData();
+    refreshData} = useWearableData();
 
   const [chartType, setChartType] = useState<'line' | 'bar'>('line');
 

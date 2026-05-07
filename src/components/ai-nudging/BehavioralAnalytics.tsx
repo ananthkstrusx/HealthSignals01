@@ -88,8 +88,7 @@ const BehavioralAnalytics: React.FC = () => {
       avgAbility,
       avgTrigger,
       completionRate,
-      responseTypes,
-    };
+      responseTypes};
   };
 
   const insights = getInsights();

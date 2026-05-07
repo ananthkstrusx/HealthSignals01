@@ -37,8 +37,7 @@ const HR_THRESHOLDS = {
   // EMERGENCY STABILIZATION: Resting HR ceiling per specification
   // IF context == "resting" AND HR > 90: HR = NULL
   HR_RESTING_MAX: 90,
-  CONFIDENCE_BASE: 0.85,
-} as const;
+  CONFIDENCE_BASE: 0.85} as const;
 
 /**
  * Compute validated Heart Rate from RR intervals
@@ -55,8 +54,7 @@ export function computeValidatedHR(input: HRValidationInput): ValidatedHRResult 
       reason: `SQI validation failed: ${sqiResult.failureReasons.join('; ')}`,
       computationMethod: 'none',
       rrCount: 0,
-      confidence: 0,
-    };
+      confidence: 0};
   }
   
   // Gate 2: Motion state must be LOW
@@ -67,8 +65,7 @@ export function computeValidatedHR(input: HRValidationInput): ValidatedHRResult 
       reason: `Motion state "${motionState}" is not "low" - HR requires resting state`,
       computationMethod: 'none',
       rrCount: 0,
-      confidence: 0,
-    };
+      confidence: 0};
   }
   
   // Gate 3: Signal duration must be ≥30 seconds
@@ -79,8 +76,7 @@ export function computeValidatedHR(input: HRValidationInput): ValidatedHRResult 
       reason: `Signal duration ${signalDurationSeconds}s < ${HR_THRESHOLDS.MIN_SIGNAL_DURATION_SECONDS}s required`,
       computationMethod: 'none',
       rrCount: 0,
-      confidence: 0,
-    };
+      confidence: 0};
   }
   
   // Gate 4: Sufficient RR intervals
@@ -91,8 +87,7 @@ export function computeValidatedHR(input: HRValidationInput): ValidatedHRResult 
       reason: `Only ${rrIntervalsMs?.length || 0} RR intervals < ${HR_THRESHOLDS.MIN_RR_COUNT} required`,
       computationMethod: 'none',
       rrCount: rrIntervalsMs?.length || 0,
-      confidence: 0,
-    };
+      confidence: 0};
   }
   
   // All gates passed - compute HR using median of IBI-derived HR
@@ -120,8 +115,7 @@ export function computeValidatedHR(input: HRValidationInput): ValidatedHRResult 
       reason: `Resting HR ${Math.round(computedMedian)} bpm exceeds ${HR_THRESHOLDS.HR_RESTING_MAX} bpm threshold - motion artifact suspected`,
       computationMethod: 'none',
       rrCount: validHRs.length,
-      confidence: 0,
-    };
+      confidence: 0};
   }
   
   if (validHRs.length < HR_THRESHOLDS.MIN_RR_COUNT / 2) {
@@ -131,8 +125,7 @@ export function computeValidatedHR(input: HRValidationInput): ValidatedHRResult 
       reason: `Insufficient valid HR values after filtering (${validHRs.length})`,
       computationMethod: 'none',
       rrCount: rrIntervalsMs.length,
-      confidence: 0,
-    };
+      confidence: 0};
   }
   
   // Compute MEDIAN (not mean) per specification
@@ -154,8 +147,7 @@ export function computeValidatedHR(input: HRValidationInput): ValidatedHRResult 
     status: 'available',
     computationMethod: 'ibi_median',
     rrCount: validHRs.length,
-    confidence,
-  };
+    confidence};
 }
 
 /**

@@ -57,8 +57,7 @@ export const useBloodWork = (timeframe?: TimeframeFilter, targetUserId?: string)
       toast({
         title: "Error",
         description: `Failed to fetch blood work: ${error.message}`,
-        variant: "destructive",
-      });
+        variant: "destructive"});
     } finally {
       setIsLoading(false);
     }
@@ -80,15 +79,13 @@ export const useBloodWork = (timeframe?: TimeframeFilter, targetUserId?: string)
       
       const { error } = await supabase.from('blood_work').insert({
         ...formData,
-        user_id: userId,
-      });
+        user_id: userId});
       
       if (error) throw error;
       
       toast({
         title: "Success",
-        description: "Blood work data saved successfully",
-      });
+        description: "Blood work data saved successfully"});
       
       // Dispatch event for AcuVital panels to auto-refresh
       window.dispatchEvent(new CustomEvent('acuvital-calibration-updated', { 
@@ -102,8 +99,7 @@ export const useBloodWork = (timeframe?: TimeframeFilter, targetUserId?: string)
       toast({
         title: "Error",
         description: `Failed to save blood work data: ${error.message}`,
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return false;
     } finally {
       setIsLoading(false);

@@ -95,8 +95,7 @@ export class CircadianNode implements ProcessingNode<CircadianInput, CircadianOu
       sqiRppg: input.sqiGlobal,
       temporalStability: hasMultipleDays ? 0.8 : 0.4,
       physiologicConsistency: phaseAlignment.value,
-      crossRoiAgreement: input.sqiGlobal,
-    }) * (dataPoints > 10 ? 1 : 0.6);
+      crossRoiAgreement: input.sqiGlobal}) * (dataPoints > 10 ? 1 : 0.6);
     
     const processingTimeMs = performance.now() - startTime;
     
@@ -107,8 +106,7 @@ export class CircadianNode implements ProcessingNode<CircadianInput, CircadianOu
         autonomicPhaseAlignment: { value: phaseAlignment.value, confidence: phaseAlignment.confidence * confidence },
         chronotype,
         dampingFactors,
-        currentPhase,
-      },
+        currentPhase},
       confidence,
       uncertainty: 1 - confidence,
       metadata: {
@@ -117,9 +115,7 @@ export class CircadianNode implements ProcessingNode<CircadianInput, CircadianOu
         suppressed: confidence < nodeConfidenceThresholds.circadian,
         suppressionReason: dataPoints < 5 
           ? 'Insufficient historical data for circadian analysis' 
-          : undefined,
-      },
-    };
+          : undefined}};
   }
   
   /**
@@ -133,8 +129,7 @@ export class CircadianNode implements ProcessingNode<CircadianInput, CircadianOu
     const neutralDampening: CircadianDampening = {
       stress: 1.0,
       cognitive: 1.0,
-      cardiometabolic: 1.0,
-    };
+      cardiometabolic: 1.0};
     
     return {
       data: {
@@ -145,17 +140,14 @@ export class CircadianNode implements ProcessingNode<CircadianInput, CircadianOu
         dampingFactors: neutralDampening,
         currentPhase: this.getPhaseFromHour(currentHour),
         frozen: true,
-        frozenAt: now,
-      },
+        frozenAt: now},
       confidence: 0,
       uncertainty: 1,
       metadata: {
         processingTimeMs: performance.now() - startTime,
         signalQuality: 0,
         suppressed: true,
-        suppressionReason: 'STEP0_FROZEN: Circadian Node frozen during VitalFusion fix',
-      },
-    };
+        suppressionReason: 'STEP0_FROZEN: Circadian Node frozen during VitalFusion fix'}};
   }
   
   /**
@@ -302,8 +294,7 @@ export class CircadianNode implements ProcessingNode<CircadianInput, CircadianOu
       midday: { hrRange: [65, 85], hrvMin: 35, lfHfRange: [1.0, 2.0] },
       afternoon: { hrRange: [65, 80], hrvMin: 35, lfHfRange: [1.0, 2.0] },
       evening: { hrRange: [60, 75], hrvMin: 40, lfHfRange: [0.8, 1.5] },
-      night: { hrRange: [55, 70], hrvMin: 50, lfHfRange: [0.5, 1.2] },
-    };
+      night: { hrRange: [55, 70], hrvMin: 50, lfHfRange: [0.5, 1.2] }};
     
     let period: string;
     if (currentHour >= 6 && currentHour < 10) period = 'morning';
@@ -391,8 +382,7 @@ export class CircadianNode implements ProcessingNode<CircadianInput, CircadianOu
     return {
       stress: clamp(0.5, 1, baseDampening * 0.9),
       cognitive: clamp(0.5, 1, baseDampening * 0.85),
-      cardiometabolic: clamp(0.5, 1, baseDampening * 0.95),
-    };
+      cardiometabolic: clamp(0.5, 1, baseDampening * 0.95)};
   }
 
   private hasMultipleDays(timestamps: number[]): boolean {

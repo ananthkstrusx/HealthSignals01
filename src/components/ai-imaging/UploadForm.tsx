@@ -21,9 +21,7 @@ export function UploadForm({ onSubmit, isLoading }: UploadFormProps) {
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      aiModel: "TorchXRayVision",
-    },
-  });
+      aiModel: "TorchXRayVision"}});
   
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];

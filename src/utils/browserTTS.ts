@@ -16,8 +16,7 @@ const LANG_TO_BCP47: Record<string, string[]> = {
   id: ['id-ID', 'id'],
   fr: ['fr-CA', 'fr-FR', 'fr'],
   es: ['es-US', 'es-MX', 'es-ES', 'es'],
-  ar: ['ar-SA', 'ar'],
-};
+  ar: ['ar-SA', 'ar']};
 
 export interface BrowserTTSOptions {
   lang?: string;

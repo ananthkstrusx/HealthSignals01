@@ -70,8 +70,7 @@ export class TemperatureNode implements ProcessingNode<TemperatureInput, Tempera
       sqiRppg: input.sqiGlobal,
       temporalStability: colorStability,
       physiologicConsistency: this.checkThermalConsistency(coreTemp, skinTemp, input.hr),
-      crossRoiAgreement: this.computeRoiThermalAgreement(input.roiTimeSeries),
-    }) * perfusionQuality;
+      crossRoiAgreement: this.computeRoiThermalAgreement(input.roiTimeSeries)}) * perfusionQuality;
     
     const processingTimeMs = performance.now() - startTime;
     
@@ -80,8 +79,7 @@ export class TemperatureNode implements ProcessingNode<TemperatureInput, Tempera
         coreTemperature: { value: coreTemp, confidence: confidence * 0.85 },
         skinTemperature: { value: skinTemp, confidence: confidence * 0.9 },
         thermalVariability: { value: thermalVariability, confidence: confidence * 0.8 },
-        feverRisk,
-      },
+        feverRisk},
       confidence,
       uncertainty: 1 - confidence,
       metadata: {
@@ -90,9 +88,7 @@ export class TemperatureNode implements ProcessingNode<TemperatureInput, Tempera
         suppressed: confidence < nodeConfidenceThresholds.temperature,
         suppressionReason: confidence < nodeConfidenceThresholds.temperature 
           ? 'Insufficient thermal signal quality' 
-          : undefined,
-      },
-    };
+          : undefined}};
   }
 
   getRequiredInputs(): string[] {
@@ -122,8 +118,7 @@ export class TemperatureNode implements ProcessingNode<TemperatureInput, Tempera
       cheeksRBRatio: cheeksRatios.length > 0 
         ? cheeksRatios.reduce((a, b) => a + b, 0) / cheeksRatios.length 
         : 0, // NO static fallback
-      stability: (foreheadStability + cheeksStability) / 2,
-    };
+      stability: (foreheadStability + cheeksStability) / 2};
   }
 
   private computeRBRatios(roiData: number[][]): number[] {

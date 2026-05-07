@@ -49,28 +49,24 @@ export function evaluateFrameQuality(
     return {
       accept: false,
       reason: 'low_sharpness',
-      metrics: { sharpness, brightnessChange, colorDeviation },
-    };
+      metrics: { sharpness, brightnessChange, colorDeviation }};
   }
   if (brightnessChange > BRIGHTNESS_SPIKE_THRESHOLD) {
     return {
       accept: false,
       reason: 'brightness_spike',
-      metrics: { sharpness, brightnessChange, colorDeviation },
-    };
+      metrics: { sharpness, brightnessChange, colorDeviation }};
   }
   if (colorDeviation > COLOR_DEVIATION_THRESHOLD) {
     return {
       accept: false,
       reason: 'color_deviation',
-      metrics: { sharpness, brightnessChange, colorDeviation },
-    };
+      metrics: { sharpness, brightnessChange, colorDeviation }};
   }
 
   return {
     accept: true,
-    metrics: { sharpness, brightnessChange, colorDeviation },
-  };
+    metrics: { sharpness, brightnessChange, colorDeviation }};
 }
 
 /**
@@ -211,6 +207,5 @@ function computeAverageColor(
     r: count > 0 ? rSum / count : 0,
     g: count > 0 ? gSum / count : 0,
     b: count > 0 ? bSum / count : 0,
-    total: count,
-  };
+    total: count};
 }

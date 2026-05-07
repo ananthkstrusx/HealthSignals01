@@ -75,8 +75,7 @@ export const TwinMaturityPanel = ({
   daysSinceCreation = 21,
   totalScans = 18,
   milestones = defaultMilestones,
-  className,
-}: TwinMaturityPanelProps) => {
+  className}: TwinMaturityPanelProps) => {
   const config = getMaturityConfig(maturityLevel);
   const achievedCount = milestones.filter(m => m.achieved).length;
 

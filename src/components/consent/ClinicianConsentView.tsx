@@ -45,11 +45,9 @@ export const ClinicianConsentView: React.FC = () => {
 
       return (data || []).map(consent => ({
         ...consent,
-        patient: profiles?.find(p => p.id === consent.patient_id) || null,
-      }));
+        patient: profiles?.find(p => p.id === consent.patient_id) || null}));
     },
-    enabled: !!user,
-  });
+    enabled: !!user});
 
   const { sentRequests } = useConsentRequests(user?.id);
 

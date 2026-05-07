@@ -14,8 +14,7 @@ const ConsultationTab: React.FC = () => {
     // In a real implementation, this would save to user preferences
     toast({
       title: 'Preference Saved',
-      description: `${selectedPlatform === 'teams' ? 'Microsoft Teams' : 'Google Meet'} set as preferred platform`,
-    });
+      description: `${selectedPlatform === 'teams' ? 'Microsoft Teams' : 'Google Meet'} set as preferred platform`});
   };
 
   return (

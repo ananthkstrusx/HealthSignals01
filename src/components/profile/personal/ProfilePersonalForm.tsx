@@ -148,8 +148,7 @@ const ProfilePersonalForm: React.FC<ProfilePersonalFormProps> = ({
       
       toast({
         title: "Success",
-        description: "Profile updated successfully",
-      });
+        description: "Profile updated successfully"});
     } catch (error) {
       console.error("Error updating profile:", error);
       toast({

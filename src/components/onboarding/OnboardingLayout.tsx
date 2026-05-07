@@ -15,8 +15,7 @@ export const OnboardingLayout: React.FC<OnboardingLayoutProps> = ({
   title,
   subtitle,
   currentStep,
-  totalSteps,
-}) => {
+  totalSteps}) => {
   const progress = (currentStep / totalSteps) * 100;
 
   return (

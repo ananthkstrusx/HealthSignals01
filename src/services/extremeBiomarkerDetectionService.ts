@@ -47,13 +47,11 @@ export class ExtremeBiomarkerDetectionService {
         critical_low: 6.0,
         severe_low: 8.0,
         normal_min: demographic.gender === 'female' ? 12.0 : 13.5,
-        normal_max: demographic.gender === 'female' ? 15.5 : 17.5,
-      },
+        normal_max: demographic.gender === 'female' ? 15.5 : 17.5},
       hba1c: {
         normal_max: 5.7,
         severe_high: 9.0,
-        critical_high: 12.0,
-      }
+        critical_high: 12.0}
     };
 
     // Adjust for age and ethnicity
@@ -150,8 +148,7 @@ export class ExtremeBiomarkerDetectionService {
       demographic_context: demographic,
       clinical_recommendations: recommendations,
       follow_up_required: true,
-      alert_triggered_at: new Date().toISOString(),
-    };
+      alert_triggered_at: new Date().toISOString()};
   }
 
   private static checkHbA1cExtremes(
@@ -196,8 +193,7 @@ export class ExtremeBiomarkerDetectionService {
       demographic_context: demographic,
       clinical_recommendations: recommendations,
       follow_up_required: true,
-      alert_triggered_at: new Date().toISOString(),
-    };
+      alert_triggered_at: new Date().toISOString()};
   }
 
   static async saveExtremeAlert(alert: ExtremeBiomarkerAlert): Promise<boolean> {
@@ -213,8 +209,7 @@ export class ExtremeBiomarkerDetectionService {
           alert_severity: alert.alert_severity,
           demographic_context: alert.demographic_context,
           clinical_recommendations: alert.clinical_recommendations,
-          follow_up_required: alert.follow_up_required,
-        });
+          follow_up_required: alert.follow_up_required});
 
       if (error) {
         console.error('Error saving extreme alert:', error);
@@ -255,8 +250,7 @@ export class ExtremeBiomarkerDetectionService {
           : [],
         follow_up_required: item.follow_up_required,
         alert_triggered_at: item.alert_triggered_at,
-        acknowledged_at: item.acknowledged_at || undefined,
-      }));
+        acknowledged_at: item.acknowledged_at || undefined}));
     } catch (error) {
       console.error('Error in getUserExtremeAlerts:', error);
       return [];
@@ -348,19 +342,15 @@ export class ExtremeBiomarkerDetectionService {
           R: baseOdR * melaninFactor,
           G: baseOdG * melaninFactor,
           B: baseOdB * melaninFactor,
-          Y: baseOdY * melaninFactor,
-        },
+          Y: baseOdY * melaninFactor},
         synthetic_metadata: {
           generation_method: 'extreme_case_augmentation',
           melanin_factor: melaninFactor,
-          target_biomarkers: ['hemoglobin', 'hba1c'],
-        },
+          target_biomarkers: ['hemoglobin', 'hba1c']},
         is_extreme_case: isExtreme,
         pathological_context: isExtreme ? {
           hemoglobin_severity: hemoglobin < 8 ? 'severe_anemia' : 'normal',
-          hba1c_severity: hba1c > 9 ? 'severe_diabetes' : 'normal',
-        } : null,
-      });
+          hba1c_severity: hba1c > 9 ? 'severe_diabetes' : 'normal'} : null});
     }
 
     // Save in batches

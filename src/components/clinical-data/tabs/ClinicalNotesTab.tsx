@@ -18,8 +18,7 @@ const ClinicalNotesTab: React.FC<ClinicalNotesTabProps> = ({ clinicalNotes }) =>
   const handleNewNoteSuccess = () => {
     toast({
       title: "Success",
-      description: "Clinical note added successfully",
-    });
+      description: "Clinical note added successfully"});
   };
 
   return (

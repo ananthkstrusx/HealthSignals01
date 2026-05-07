@@ -32,8 +32,7 @@ const TEST_NAME_TO_PARAMETER: Record<string, MetabolicParameter> = {
   'Fasting Glucose': 'GLUCOSE',
   'HbA1c': 'HBA1C',
   'Cholesterol': 'CHOLESTEROL',
-  'Total Cholesterol': 'CHOLESTEROL',
-};
+  'Total Cholesterol': 'CHOLESTEROL'};
 
 const METABOLIC_TEST_NAMES = Object.keys(TEST_NAME_TO_PARAMETER);
 
@@ -81,8 +80,7 @@ export function useClinicalLabBaselines(userId: string | undefined): ClinicalLab
             unit: row.unit || getDefaultUnit(parameter),
             testDate: row.test_date,
             sourceTable: 'laboratory_results',
-            isValid: true,
-          });
+            isValid: true});
         }
       }
 
@@ -106,8 +104,7 @@ export function useClinicalLabBaselines(userId: string | undefined): ClinicalLab
               unit: row.unit,
               testDate: row.test_date,
               sourceTable: row.source_table,
-              isValid: row.is_valid,
-            });
+              isValid: row.is_valid});
           }
         }
       }
@@ -123,8 +120,7 @@ export function useClinicalLabBaselines(userId: string | undefined): ClinicalLab
     baselines: data || new Map(),
     isLoading,
     error: error as Error | null,
-    refetch,
-  };
+    refetch};
 }
 
 function getDefaultUnit(parameter: MetabolicParameter): string {

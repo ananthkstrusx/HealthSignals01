@@ -27,15 +27,13 @@ import {
   Lock,
   Eye,
   RefreshCw,
-  LayoutGrid,
-} from 'lucide-react';
+  LayoutGrid} from 'lucide-react';
 import { TrainingDataProvenance, type TrainingDataComplianceSummary } from '@/services/acuvital/trainingDataProvenance';
 import { ACUVITAL_AI_CONFIG, AI_DISCLAIMERS } from '@/config/acuvitalAI.config';
 import { 
   ACUVITAL_ALLOWED_TRAINING_SOURCES, 
   ACUVITAL_FORBIDDEN_DATA_SOURCES,
-  BORROWED_BEHAVIORAL_PATTERNS,
-} from '@/config/acuvitalTrainingData.config';
+  BORROWED_BEHAVIORAL_PATTERNS} from '@/config/acuvitalTrainingData.config';
 import { cn } from '@/lib/utils';
 
 interface AcuVitalAIPanelProps {

@@ -136,8 +136,7 @@ export const ComprehensiveRBACManager: React.FC = () => {
   const handleRefresh = () => {
     toast({
       title: 'Refreshing Data',
-      description: 'Updating organizations and users...',
-    });
+      description: 'Updating organizations and users...'});
     fetchAllData();
   };
 

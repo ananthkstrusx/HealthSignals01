@@ -259,8 +259,7 @@ const BedsideLiveView = () => {
       await submitClinicianEvent({
         validation_record_id: selectedValidation.id,
         event_type: eventType,
-        ...data,
-      });
+        ...data});
       toast.success(`Validation ${eventType}ed successfully`);
       loadPendingValidations();
       setValidationDialogOpen(false);
@@ -294,8 +293,7 @@ const BedsideLiveView = () => {
           alert_type: 'manual_escalation',
           severity: 'warning',
           message: `Manual alert raised for patient ${patientName}`,
-          patient_admission_id: selectedAdmissionId,
-        });
+          patient_admission_id: selectedAdmissionId});
       
       if (error) throw error;
       toast.success("Alert raised successfully - care team notified");
@@ -419,9 +417,7 @@ const BedsideLiveView = () => {
                   timestamp: new Date().toISOString(),
                   physio: {
                     heartRate: observations.find(o => o.observation_type === 'heart_rate')?.value ? Number(observations.find(o => o.observation_type === 'heart_rate')?.value) : undefined,
-                    spO2: observations.find(o => o.observation_type === 'spo2')?.value ? Number(observations.find(o => o.observation_type === 'spo2')?.value) : undefined,
-                  },
-                } as NCEInput}
+                    spO2: observations.find(o => o.observation_type === 'spo2')?.value ? Number(observations.find(o => o.observation_type === 'spo2')?.value) : undefined}} as NCEInput}
                 compact
                 showLink
               />

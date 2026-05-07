@@ -48,8 +48,7 @@ const formatActionType = (actionType: string) => {
 export const AuditExportPanel = ({
   auditLogs,
   onExportRequest,
-  className,
-}: AuditExportPanelProps) => {
+  className}: AuditExportPanelProps) => {
   const exportOptions = [
     { type: 'protocol_data', label: 'Protocol Data', icon: FileOutput },
     { type: 'cohort_summary', label: 'Cohort Summary', icon: Filter },

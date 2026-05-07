@@ -93,8 +93,7 @@ export function LlmFineTuningPanel() {
       batch_size: newSession.batch_size,
       metrics_history: [],
       model_artifacts: {},
-      deployment_config: newSession.deployment_config,
-    });
+      deployment_config: newSession.deployment_config});
 
     if (session) {
       setNewSession(prev => ({ ...prev, session_name: '' }));

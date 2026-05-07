@@ -3,7 +3,7 @@
  * Displays a single B-A plot with bias, LoA lines, and annotations
  */
 
-import React from 'react';
+import React, { memo } from 'react';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -15,8 +15,7 @@ import {
   CartesianGrid,
   Tooltip,
   ReferenceLine,
-  ReferenceArea,
-} from 'recharts';
+  ReferenceArea} from 'recharts';
 import { cn } from '@/lib/utils';
 import { BlandAltmanParameterData } from '@/types/syntheticImpactAnalyzer';
 import { CheckCircle, AlertTriangle, XCircle } from 'lucide-react';
@@ -45,8 +44,7 @@ const flagConfig = {
     color: 'text-red-600', 
     bgColor: 'bg-red-50 border-red-200',
     badgeClass: 'bg-red-100 text-red-700 border-red-300'
-  },
-};
+  }};
 
 const subgroupColors: Record<string, string> = {
   'Fitzpatrick I-II': '#3B82F6',
@@ -54,14 +52,12 @@ const subgroupColors: Record<string, string> = {
   'Fitzpatrick V-VI': '#8B5CF6',
   'Age 18-35': '#F59E0B',
   'Age 36-55': '#EC4899',
-  'Age 56+': '#6366F1',
-};
+  'Age 56+': '#6366F1'};
 
 export const BlandAltmanParameterChart: React.FC<BlandAltmanParameterChartProps> = ({
   data,
   compact = false,
-  showSubgroups = false,
-}) => {
+  showSubgroups = false}) => {
   const { icon: FlagIcon, color: flagColor, badgeClass } = flagConfig[data.flag];
 
   // Prepare data with colors
@@ -70,8 +66,7 @@ export const BlandAltmanParameterChart: React.FC<BlandAltmanParameterChartProps>
     fill: showSubgroups && point.subgroup 
       ? subgroupColors[point.subgroup] || '#6B7280'
       : '#6366F1',
-    idx,
-  }));
+    idx}));
 
   // Calculate axis domains with padding
   const meanValues = data.plotData.map(p => p.mean);

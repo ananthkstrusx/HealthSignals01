@@ -51,8 +51,7 @@ export class MotorBaselineEngine {
       baselinePosturalSway: this.average(baselineWindow.map(o => o.posturalSwayTrend * 10)), // Convert to cm
       sessionCount: baselineWindow.length,
       baselineConfidence: this.computeBaselineConfidence(baselineWindow),
-      computedAt: new Date().toISOString(),
-    };
+      computedAt: new Date().toISOString()};
     
     console.log(`[${FALL_RISK_GOVERNOR_IDS.BASELINE_MOTOR_SIGNATURE}] Baseline computed from ${baselineWindow.length} observations, confidence=${baseline.baselineConfidence.toFixed(2)}`);
     

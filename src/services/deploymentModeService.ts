@@ -16,8 +16,7 @@ import {
   isOfflineMode as checkOfflineMode,
   enforceLicense,
   getEffectiveConfig,
-  getLicenseStatusSummary,
-} from './licensing';
+  getLicenseStatusSummary} from './licensing';
 
 export type { DeploymentMode, DeploymentConfig, SecurityProfile, ForecuraModule };
 export { FORECURA_MODULES };
@@ -70,14 +69,11 @@ class DeploymentModeServiceClass {
           localFusionEngine: false,
           localLLM: false,
           localStorage: true,
-          syncWhenOnline: false,
-        },
+          syncWhenOnline: false},
         licenseInfo: {
           type: 'runtime_subscription',
           validUntil: '',
-          enabledModules: [],
-        },
-      };
+          enabledModules: []}};
     }
   }
   
@@ -146,8 +142,7 @@ class DeploymentModeServiceClass {
       valid: license.valid,
       mode: license.mode,
       errors: license.errors,
-      warnings: license.warnings,
-    };
+      warnings: license.warnings};
   }
   
   /**
@@ -233,8 +228,7 @@ class DeploymentModeServiceClass {
       localFusionEngine: false,
       localLLM: false,
       localStorage: true,
-      syncWhenOnline: false,
-    };
+      syncWhenOnline: false};
   }
   
   /**

@@ -159,6 +159,5 @@ export function useAiDermatology() {
     analysisStatus,
     handleSkinImageUpload,
     handleSkinImageAnalysis,
-    refreshAnalyses: fetchAnalyses,
-  };
+    refreshAnalyses: fetchAnalyses};
 }

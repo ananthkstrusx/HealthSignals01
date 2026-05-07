@@ -31,8 +31,7 @@ export const BiomarkerMLOrchestrator: React.FC = () => {
         includeRiskScores: true,
         fitzpatrickTypes: ['I', 'II', 'III', 'IV', 'V', 'VI'],
         includeNcdConditions: true,
-        includeEnhancedBiomarkers: true,
-      });
+        includeEnhancedBiomarkers: true});
       
       await SyntheticBiomarkerTrainingService.saveSyntheticDataset(dataset);
       
@@ -61,15 +60,13 @@ export const BiomarkerMLOrchestrator: React.FC = () => {
       
       toast({
         title: "Dataset Generated & Training Started",
-        description: `Successfully generated ${dataset.length} samples and initiated ML training.`,
-      });
+        description: `Successfully generated ${dataset.length} samples and initiated ML training.`});
     } catch (error) {
       clearInterval(progressInterval);
       toast({
         title: "Generation Failed",
         description: error instanceof Error ? error.message : "Failed to generate dataset",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     } finally {
       setIsGenerating(false);
       setTimeout(() => setGenerationProgress(0), 2000);

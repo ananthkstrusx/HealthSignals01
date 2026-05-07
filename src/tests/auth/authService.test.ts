@@ -8,8 +8,7 @@ jest.mock('@/integrations/supabase/client', () => ({
     auth: {
       signInWithPassword: jest.fn(),
       signOut: jest.fn(),
-      updateUser: jest.fn(),
-    }
+      updateUser: jest.fn()}
   }
 }));
 

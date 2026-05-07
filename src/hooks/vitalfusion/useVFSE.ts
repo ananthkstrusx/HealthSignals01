@@ -63,8 +63,7 @@ export function useVFSE(options: UseVFSEOptions = {}): UseVFSEReturn {
       if (result) {
         setLastResult(result);
         secureLog.log('✅ useVFSE: Stabilization complete', {
-          confidence: result.qualityScores.overallConfidence,
-        });
+          confidence: result.qualityScores.overallConfidence});
       } else {
         setError('Stabilization returned no result');
       }
@@ -100,8 +99,7 @@ export function useVFSE(options: UseVFSEOptions = {}): UseVFSEReturn {
     error,
     baseline,
     fetchBaseline,
-    checkCalibration,
-  };
+    checkCalibration};
 }
 
 export default useVFSE;

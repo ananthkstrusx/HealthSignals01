@@ -79,6 +79,5 @@ export function useCOAGovernanceGate(): UseCOAGovernanceGateReturn {
     setPeriodSelection,
     requestValidation,
     isValidating: oversight.isValidating,
-    hasValidated,
-  };
+    hasValidated};
 }

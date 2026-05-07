@@ -9,8 +9,7 @@ import {
   applyCircadianAdjustment,
   validateCircadianInput,
   CircadianInput,
-  CircadianAdjustmentResult,
-} from './circadianAdjustment';
+  CircadianAdjustmentResult} from './circadianAdjustment';
 
 export interface ProfileLocation {
   city?: string;
@@ -89,8 +88,7 @@ export async function adjustBiomarkersForCircadianRhythm(
       longitude: coords.longitude,
       timestamp,
       timezone: location.timezone || 'UTC',
-      biomarkers,
-    };
+      biomarkers};
 
     // 4. Validate input
     if (!validateCircadianInput(circadianInput)) {
@@ -108,8 +106,7 @@ export async function adjustBiomarkersForCircadianRhythm(
       coordinates: { lat: coords.latitude, lng: coords.longitude },
       CAF: result.metadata.circadianAdjustmentFactor.toFixed(3),
       daylightHours: result.metadata.daylightHours.toFixed(2),
-      timeOfDay: result.metadata.timeOfDay,
-    });
+      timeOfDay: result.metadata.timeOfDay});
 
     return result;
   } catch (error) {
@@ -136,12 +133,10 @@ export async function hasCompleteLocationData(userId: string): Promise<boolean> 
  */
 export type {
   CircadianInput,
-  CircadianAdjustmentResult,
-};
+  CircadianAdjustmentResult};
 
 export {
   applyCircadianAdjustment,
   validateCircadianInput,
   geocodeLocation,
-  validateCoordinates,
-};
+  validateCoordinates};

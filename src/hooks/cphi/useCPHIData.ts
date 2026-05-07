@@ -11,8 +11,7 @@ import {
   getPopulationCPHI,
   getWorkforceCPHI,
   CPHIPatientRecord,
-  CPHIWorkerRecord,
-} from '@/services/cphi/cphiDataService';
+  CPHIWorkerRecord} from '@/services/cphi/cphiDataService';
 import { LongitudinalBaselineResult } from '@/services/vitals/longitudinalBaselineEngine';
 import { PTIState, getDefaultPTIState } from '@/services/pti/ptiReasoningEngine';
 
@@ -22,8 +21,7 @@ function getDemoPatientResult(): CPHIPipelineResult {
   return runCPHIPipeline({
     heartRate: 74, hrvSDNN: 52, hrvRMSSD: 38,
     respirationRate: 16, pulseAmplitude: 2.1,
-    perfusionIndex: 0.9, baselineDeviationMagnitude: 0.12,
-  });
+    perfusionIndex: 0.9, baselineDeviationMagnitude: 0.12});
 }
 
 function getDemoPatientRecords(): CPHIPatientRecord[] {
@@ -40,9 +38,7 @@ function getDemoPatientRecords(): CPHIPatientRecord[] {
     scanTimestamp: new Date(Date.now() - i * 3600000).toISOString(),
     pipelineResult: runCPHIPipeline({
       heartRate: v.hr, hrvSDNN: v.hrv, hrvRMSSD: v.hrv * 0.7,
-      respirationRate: v.rr, pulseAmplitude: v.amp, perfusionIndex: v.pi,
-    }),
-  }));
+      respirationRate: v.rr, pulseAmplitude: v.amp, perfusionIndex: v.pi})}));
 }
 
 function getDemoPopulation(): CPHIPipelineResult[] {
@@ -54,8 +50,7 @@ function getDemoPopulation(): CPHIPipelineResult[] {
       heartRate: hr, hrvSDNN: sdnn, hrvRMSSD: sdnn * 0.7,
       respirationRate: 10 + Math.random() * 16,
       pulseAmplitude: 0.5 + Math.random() * 3,
-      perfusionIndex: 0.3 + Math.random() * 1.5,
-    }));
+      perfusionIndex: 0.3 + Math.random() * 1.5}));
   }
   return results;
 }
@@ -67,8 +62,7 @@ function getDemoWorkers(): CPHIWorkerRecord[] {
     ...r,
     role: roles[i % 3],
     shift: shifts[i % 4],
-    cleared: r.pipelineResult.cphi.score >= 55,
-  }));
+    cleared: r.pipelineResult.cphi.score >= 55}));
 }
 
 // ── Hooks ──

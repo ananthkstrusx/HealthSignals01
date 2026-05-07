@@ -44,8 +44,7 @@ export function fuseROISignals(
       G: [...first.G],
       B: [...first.B],
       fusionQuality: 0,
-      roiContributions: { [first.region]: 1.0 },
-    };
+      roiContributions: { [first.region]: 1.0 }};
   }
 
   // Normalize weights

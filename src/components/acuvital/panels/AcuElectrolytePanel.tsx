@@ -101,8 +101,7 @@ export function AcuElectrolytePanel() {
         isCalibrated,
         riskBand,
         displayValueRange: valueRange,
-        approxValue: value,
-      };
+        approxValue: value};
     });
   }, [getAnchor, hasValidResults, isSuppressed]);
 

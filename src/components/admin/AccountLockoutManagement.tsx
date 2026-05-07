@@ -11,8 +11,7 @@ import {
   TableCell,
   TableHead,
   TableHeader,
-  TableRow,
-} from '@/components/ui/table';
+  TableRow} from '@/components/ui/table';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { format } from 'date-fns';
@@ -61,8 +60,7 @@ export default function AccountLockoutManagement() {
       toast({
         title: 'Error',
         description: 'Failed to load locked accounts',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }
@@ -73,8 +71,7 @@ export default function AccountLockoutManagement() {
       toast({
         title: 'Error',
         description: 'You must be logged in to unlock accounts',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -82,31 +79,27 @@ export default function AccountLockoutManagement() {
     try {
       const { data, error } = await supabase.rpc('admin_unlock_account', {
         p_email: email,
-        p_admin_user_id: user.id,
-      });
+        p_admin_user_id: user.id});
 
       if (error) throw error;
 
       if (data === true) {
         toast({
           title: 'Success',
-          description: `Account ${email} has been unlocked`,
-        });
+          description: `Account ${email} has been unlocked`});
         fetchLockedAccounts(); // Refresh the list
       } else {
         toast({
           title: 'Not Found',
           description: `No active lockout found for ${email}`,
-          variant: 'destructive',
-        });
+          variant: 'destructive'});
       }
     } catch (error: any) {
       secureLog.error('Error unlocking account', error);
       toast({
         title: 'Error',
         description: error.message || 'Failed to unlock account',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setUnlockingEmail(null);
     }

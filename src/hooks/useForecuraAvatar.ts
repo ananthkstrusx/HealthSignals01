@@ -59,10 +59,8 @@ export const useForecuraAvatar = () => {
         {
           method: 'POST',
           headers: {
-            Authorization: `Bearer ${session.access_token}`,
-          },
-          body: formData,
-        }
+            Authorization: `Bearer ${session.access_token}`},
+          body: formData}
       );
 
       if (!response.ok) {
@@ -127,9 +125,7 @@ export const useForecuraAvatar = () => {
         body: {
           biomarker_reading_id: biomarkerReadingId,
           avatar_id: avatarId,
-          language: 'en-US',
-        },
-      });
+          language: 'en-US'}});
 
       if (error) throw error;
 
@@ -151,8 +147,7 @@ export const useForecuraAvatar = () => {
   ): Promise<string | null> => {
     try {
       const { data, error } = await supabase.functions.invoke('generate-avatar-speech', {
-        body: { text, voiceTone },
-      });
+        body: { text, voiceTone }});
 
       if (error) throw error;
       if (data?.error) throw new Error(data.error);
@@ -193,6 +188,5 @@ export const useForecuraAvatar = () => {
     loadAvatarProfile,
     generateBiomarkerSummary,
     generateSpeech,
-    updateAvatarProfile,
-  };
+    updateAvatarProfile};
 };

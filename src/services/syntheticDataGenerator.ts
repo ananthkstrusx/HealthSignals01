@@ -360,8 +360,7 @@ export function generateSyntheticBiomarkerData(options: SyntheticDataGeneratorOp
     ethnicity: selectedEthnicity,
     gender,
     ncdConditions,
-    fitzpatrickType: fitzpatrickType || ['I', 'II', 'III', 'IV', 'V', 'VI'][Math.floor(Math.random() * 6)],
-  };
+    fitzpatrickType: fitzpatrickType || ['I', 'II', 'III', 'IV', 'V', 'VI'][Math.floor(Math.random() * 6)]};
 
   if (includeVitals) {
     syntheticData.vitals = {

@@ -78,8 +78,7 @@ export const useSyntheticImagingTraining = () => {
 
       toast({
         title: "Training data generated",
-        description: `New ${conditionType} ${imageType} for ${ethnicity} ethnicity has been generated`,
-      });
+        description: `New ${conditionType} ${imageType} for ${ethnicity} ethnicity has been generated`});
 
       await loadTrainingData();
     } catch (error) {

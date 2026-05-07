@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { memo,  useState, useEffect  } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -79,8 +79,7 @@ const AdminAnalyticsDashboard = () => {
       toast({
         title: 'Error',
         description: 'Failed to load analytics data',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }
@@ -98,8 +97,7 @@ const AdminAnalyticsDashboard = () => {
         avgDuration: Math.round(
           (totals.avgDuration * totals.days + (day.average_consultation_duration || 0)) / (totals.days + 1)
         ),
-        days: totals.days + 1,
-      }),
+        days: totals.days + 1}),
       {
         totalAppointments: 0,
         virtualAppointments: 0,
@@ -108,8 +106,7 @@ const AdminAnalyticsDashboard = () => {
         noShowAppointments: 0,
         totalRevenue: 0,
         avgDuration: 0,
-        days: 0,
-      }
+        days: 0}
     );
   };
 

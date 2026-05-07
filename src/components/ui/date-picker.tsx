@@ -7,8 +7,7 @@ import { Calendar } from "@/components/ui/calendar";
 import {
   Popover,
   PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
+  PopoverTrigger} from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 
 interface DatePickerProps {
@@ -26,8 +25,7 @@ export function DatePicker({
   disabled,
   placeholder = "Pick a date",
   fromYear = 1900,
-  toYear = new Date().getFullYear(),
-}: DatePickerProps) {
+  toYear = new Date().getFullYear()}: DatePickerProps) {
   return (
     <Popover>
       <PopoverTrigger asChild>

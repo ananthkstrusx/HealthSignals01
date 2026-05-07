@@ -44,32 +44,28 @@ export const SourceContributionPanel = ({ className }: SourceContributionPanelPr
       type: 'primary',
       contribution: baseline.baselineHR !== null ? 85 : 0,
       available: baseline.baselineHR !== null,
-      agreementScore: baseline.hasMinimumData ? 92 : null,
-    },
+      agreementScore: baseline.hasMinimumData ? 92 : null},
     {
       id: 'spectral-biomarkers',
       name: 'Spectral Biomarkers',
       type: 'primary',
       contribution: baseline.baselineHemoglobin !== null ? 80 : 0,
       available: baseline.baselineHemoglobin !== null,
-      agreementScore: baseline.hasMinimumData ? 88 : null,
-    },
+      agreementScore: baseline.hasMinimumData ? 88 : null},
     {
       id: 'temporal-patterns',
       name: 'Temporal Patterns',
       type: 'secondary',
       contribution: baseline.daysSinceFirstScan >= 7 ? 65 : Math.min(60, baseline.daysSinceFirstScan * 8),
       available: baseline.daysSinceFirstScan >= 3,
-      agreementScore: baseline.baselineConfidence >= 50 ? 85 : null,
-    },
+      agreementScore: baseline.baselineConfidence >= 50 ? 85 : null},
     {
       id: 'environmental-context',
       name: 'Environmental Context',
       type: 'supplementary',
       contribution: baseline.scanCount >= 5 ? 45 : baseline.scanCount * 8,
       available: baseline.scanCount >= 2,
-      agreementScore: baseline.scanCount >= 5 ? 78 : null,
-    },
+      agreementScore: baseline.scanCount >= 5 ? 78 : null},
   ];
 
   const activeSources = sources.filter(s => s.available);

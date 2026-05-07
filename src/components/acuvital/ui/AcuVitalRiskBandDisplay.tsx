@@ -22,8 +22,7 @@ import {
   ConfidenceState, 
   RiskBandOutput,
   RISK_BAND_COLORS,
-  CONFIDENCE_STATE_COLORS,
-} from '@/config/acuvitalRiskBands.config';
+  CONFIDENCE_STATE_COLORS} from '@/config/acuvitalRiskBands.config';
 import type { UnifiedAnchor } from '@/services/acuvital/unifiedAnchorReconciler';
 import { formatSourceType, formatSourceDate } from '@/services/acuvital/unifiedAnchorReconciler';
 
@@ -84,8 +83,7 @@ export function AcuVitalRiskBandDisplay({
   anchor,
   hasScanData = false,
   className,
-  compact = false,
-}: AcuVitalRiskBandDisplayProps) {
+  compact = false}: AcuVitalRiskBandDisplayProps) {
   const colors = RISK_BAND_COLORS[riskBandOutput.riskBand];
   const confidenceColors = CONFIDENCE_STATE_COLORS[riskBandOutput.confidence];
 
@@ -260,8 +258,7 @@ export function AcuVitalRiskBandBadge({
   riskBand,
   confidence,
   showConfidence = false,
-  isAnchorBased = false,
-}: {
+  isAnchorBased = false}: {
   riskBand: RiskBandLevel;
   confidence: ConfidenceState;
   showConfidence?: boolean;
@@ -314,8 +311,7 @@ export function AcuVitalRiskBandLegend() {
 export function AcuVitalAwaitingCalibration({
   label,
   icon,
-  className,
-}: {
+  className}: {
   label: string;
   icon?: React.ReactNode;
   className?: string;

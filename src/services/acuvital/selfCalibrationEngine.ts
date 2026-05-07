@@ -98,10 +98,8 @@ export function applySelfCalibration(
       respiratoryRate: metricKey === 'respiratoryRate' ? baseline : null,
       spo2: metricKey === 'spo2' ? baseline : null,
       scanCount: scanHistories[metricKey]?.length || 0,
-      lastUpdated: new Date(),
-    },
-    blendedValue,
-  };
+      lastUpdated: new Date()},
+    blendedValue};
 }
 
 /**
@@ -116,8 +114,7 @@ export function getSelfCalibrationProgress(metricKey: string): {
   return {
     scansRecorded: count,
     threshold: SELF_CALIBRATION_THRESHOLD,
-    isReady: count >= SELF_CALIBRATION_THRESHOLD,
-  };
+    isReady: count >= SELF_CALIBRATION_THRESHOLD};
 }
 
 /**

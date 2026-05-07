@@ -25,8 +25,7 @@ export const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
   regionFilter,
   setRegionFilter,
   uniqueSpecialties,
-  uniqueRegions,
-}) => {
+  uniqueRegions}) => {
   const handleClearFilters = () => {
     setSearchTerm('');
     setSpecialtyFilter('all');

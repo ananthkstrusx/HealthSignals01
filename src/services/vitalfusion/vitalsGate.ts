@@ -261,8 +261,7 @@ export function validateHRV(
       value: null,
       isValid: false,
       confidence_score: 0,
-      suppressionReason: 'SQI validation failed - HRV blocked',
-    };
+      suppressionReason: 'SQI validation failed - HRV blocked'};
   }
 
   // Gate 2: Value must exist
@@ -271,8 +270,7 @@ export function validateHRV(
       value: null,
       isValid: false,
       confidence_score: 0,
-      suppressionReason: 'HRV value is missing',
-    };
+      suppressionReason: 'HRV value is missing'};
   }
 
   // Gate 3: Range validation (10-150 ms)
@@ -281,8 +279,7 @@ export function validateHRV(
       value: null,
       isValid: false,
       confidence_score: 0,
-      suppressionReason: `HRV ${hrv.toFixed(1)} ms outside valid range (10-150 ms)`,
-    };
+      suppressionReason: `HRV ${hrv.toFixed(1)} ms outside valid range (10-150 ms)`};
   }
 
   // Gate 4: Confidence must be ≥ 0.8
@@ -291,16 +288,14 @@ export function validateHRV(
       value: null,
       isValid: false,
       confidence_score: confidence,
-      suppressionReason: `HRV confidence ${(confidence * 100).toFixed(0)}% below 80% threshold`,
-    };
+      suppressionReason: `HRV confidence ${(confidence * 100).toFixed(0)}% below 80% threshold`};
   }
 
   // VALID HRV
   return {
     value: Number(hrv.toFixed(1)),
     isValid: true,
-    confidence_score: confidence,
-  };
+    confidence_score: confidence};
 }
 
 // ======================================

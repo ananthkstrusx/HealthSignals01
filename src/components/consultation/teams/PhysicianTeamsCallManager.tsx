@@ -17,8 +17,7 @@ export const PhysicianTeamsCallManager: React.FC<PhysicianTeamsCallManagerProps>
   appointmentId,
   patientName,
   patientEmail,
-  appointmentDateTime,
-}) => {
+  appointmentDateTime}) => {
   const { loading, callState, startCall, startRecording, stopRecording, endCall } = useTeamsVideoCall();
   const [showConsentAlert, setShowConsentAlert] = useState(false);
 

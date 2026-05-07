@@ -115,8 +115,7 @@ export const TwinSphereGovernancePanel = () => {
                 : 'bg-white text-[hsl(210,100%,13%)] border-[hsl(210,100%,13%)] hover:border-[hsl(45,50%,52%)] hover:bg-[hsl(210,100%,13%)]/5'
             }`}
             style={{
-              backgroundColor: activeTab === value ? 'hsl(210, 100%, 13%)' : undefined,
-            }}
+              backgroundColor: activeTab === value ? 'hsl(210, 100%, 13%)' : undefined}}
           >
             <Icon className="h-4 w-4" />
             <span className="text-xs font-medium">{label}</span>

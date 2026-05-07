@@ -80,9 +80,7 @@ export async function startPhenotypeInjection(
     body: {
       run_id: runId,
       user_id: userId,
-      action: 'start',
-    },
-  });
+      action: 'start'}});
 
   if (error) {
     console.error('❌ Failed to start phenotype injection:', error);
@@ -93,8 +91,7 @@ export async function startPhenotypeInjection(
   return {
     success: true,
     job_id: data?.job_id,
-    total_batches: data?.total_batches,
-  };
+    total_batches: data?.total_batches};
 }
 
 /**
@@ -106,9 +103,7 @@ export async function getInjectionStatus(
   const { data, error } = await supabase.functions.invoke('inject-phenotype-labels', {
     body: {
       run_id: runId,
-      action: 'status',
-    },
-  });
+      action: 'status'}});
 
   if (error) {
     console.error('❌ Failed to get injection status:', error);
@@ -133,8 +128,7 @@ export function subscribeToInjectionUpdates(
         event: 'UPDATE',
         schema: 'public',
         table: 'acuvital_phenotype_injection_jobs',
-        filter: `run_id=eq.${runId}`,
-      },
+        filter: `run_id=eq.${runId}`},
       (payload) => {
         console.log('📊 Injection update:', payload.new);
         onUpdate(payload.new as PhenotypeInjectionJobStatus);
@@ -206,8 +200,7 @@ export function estimateInjectionTimeRemaining(
 
   return {
     minutes: Math.floor(remainingSeconds / 60),
-    seconds: Math.round(remainingSeconds % 60),
-  };
+    seconds: Math.round(remainingSeconds % 60)};
 }
 
 /**
@@ -279,8 +272,7 @@ export const COMPLETE_PHENOTYPE_REGISTRY: PhenotypeFieldDefinition[] = [
     non_null: true,
     eligible_for_fairness: true,
     valid_values: ['I', 'II', 'III', 'IV', 'V', 'VI'],
-    aliases: ['fitzpatrick_type', 'fitzpatrickType', 'skinType', 'skin_type', 'skinTone', 'skin_tone'],
-  },
+    aliases: ['fitzpatrick_type', 'fitzpatrickType', 'skinType', 'skin_type', 'skinTone', 'skin_tone']},
   {
     field_name: 'bmiCategory',
     source: 'original_synthetic',
@@ -288,8 +280,7 @@ export const COMPLETE_PHENOTYPE_REGISTRY: PhenotypeFieldDefinition[] = [
     non_null: true,
     eligible_for_fairness: true,
     valid_values: ['underweight', 'normal', 'overweight', 'obese_i', 'obese_ii_plus'],
-    aliases: ['bmi_category', 'bmi_class', 'bmi', 'bmiValue', 'bmi_value'],
-  },
+    aliases: ['bmi_category', 'bmi_class', 'bmi', 'bmiValue', 'bmi_value']},
   {
     field_name: 'ageBand',
     source: 'original_synthetic',
@@ -297,8 +288,7 @@ export const COMPLETE_PHENOTYPE_REGISTRY: PhenotypeFieldDefinition[] = [
     non_null: true,
     eligible_for_fairness: true,
     valid_values: ['18-24', '25-34', '35-44', '45-54', '55-64', '65-74', '75+'],
-    aliases: ['age_band', 'ageGroup', 'age_group', 'ageExact', 'age_exact'],
-  },
+    aliases: ['age_band', 'ageGroup', 'age_group', 'ageExact', 'age_exact']},
   {
     field_name: 'sex',
     source: 'original_synthetic',
@@ -306,8 +296,7 @@ export const COMPLETE_PHENOTYPE_REGISTRY: PhenotypeFieldDefinition[] = [
     non_null: true,
     eligible_for_fairness: true,
     valid_values: ['male', 'female'],
-    aliases: ['gender'],
-  },
+    aliases: ['gender']},
   {
     field_name: 'vascularCompliance',
     source: 'derived_synthetic',
@@ -315,8 +304,7 @@ export const COMPLETE_PHENOTYPE_REGISTRY: PhenotypeFieldDefinition[] = [
     non_null: true,
     eligible_for_fairness: true,
     valid_values: ['low', 'medium', 'high'],
-    aliases: ['vascular_compliance', 'vascular_compliance_level', 'arterialCompliance', 'arterial_compliance'],
-  },
+    aliases: ['vascular_compliance', 'vascular_compliance_level', 'arterialCompliance', 'arterial_compliance']},
 ];
 
 /**
@@ -341,8 +329,7 @@ export function registerInjectedPhenotypes(runId: string): PhenotypeRegistration
     run_id: runId,
     injected_fields: COMPLETE_PHENOTYPE_REGISTRY,
     registered_at: new Date().toISOString(),
-    schema_changed: true,
-  };
+    schema_changed: true};
 
   console.log('📋 Registering ALL phenotype fields for run:', runId);
   console.log('   - fitzpatrick_type (source: original_synthetic)');

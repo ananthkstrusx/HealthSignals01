@@ -16,8 +16,7 @@ import {
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
-  AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
+  AlertDialogTitle} from '@/components/ui/alert-dialog';
 import { FileCheck, Pause, ShieldCheck, AlertTriangle } from 'lucide-react';
 
 export interface EMRApprovalPanelProps {
@@ -37,8 +36,7 @@ export function EMRApprovalPanel({
   onApprove,
   onHold,
   isSubmitting = false,
-  className,
-}: EMRApprovalPanelProps) {
+  className}: EMRApprovalPanelProps) {
   const [confirmOpen, setConfirmOpen] = useState(false);
 
   const handleApprove = () => {

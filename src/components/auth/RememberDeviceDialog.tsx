@@ -7,8 +7,7 @@ import {
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
-  AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
+  AlertDialogTitle} from '@/components/ui/alert-dialog';
 import { Shield, Clock } from 'lucide-react';
 
 interface RememberDeviceDialogProps {
@@ -20,8 +19,7 @@ interface RememberDeviceDialogProps {
 export const RememberDeviceDialog: React.FC<RememberDeviceDialogProps> = ({
   open,
   onRemember,
-  onSkip,
-}) => {
+  onSkip}) => {
   return (
     <AlertDialog open={open}>
       <AlertDialogContent className="max-w-md">

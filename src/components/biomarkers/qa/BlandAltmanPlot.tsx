@@ -11,8 +11,7 @@ function getBlandAltmanData(pred: number[], ref: number[]) {
   // Bland–Altman: mean = (pred + ref) / 2, diff = pred - ref
   return pred.map((p, i) => ({
     mean: (p + ref[i]) / 2,
-    diff: p - ref[i],
-  }));
+    diff: p - ref[i]}));
 }
 
 export const BlandAltmanPlot: React.FC<Props> = ({ predictions, references }) => {

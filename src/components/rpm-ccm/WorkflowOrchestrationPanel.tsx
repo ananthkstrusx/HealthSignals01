@@ -54,8 +54,7 @@ export const WorkflowOrchestrationPanel: React.FC = () => {
         toast({
           title: 'No referrals available',
           description: 'Please process a referral first',
-          variant: 'destructive',
-        });
+          variant: 'destructive'});
         return;
       }
 
@@ -79,8 +78,7 @@ export const WorkflowOrchestrationPanel: React.FC = () => {
 
       toast({
         title: 'Success',
-        description: 'New workflow created successfully',
-      });
+        description: 'New workflow created successfully'});
 
       loadWorkflows();
     } catch (error) {
@@ -88,8 +86,7 @@ export const WorkflowOrchestrationPanel: React.FC = () => {
       toast({
         title: 'Error',
         description: 'Failed to create workflow',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setIsCreatingWorkflow(false);
     }
@@ -124,8 +121,7 @@ export const WorkflowOrchestrationPanel: React.FC = () => {
 
       toast({
         title: 'Node Executed',
-        description: `Successfully executed ${currentNode}`,
-      });
+        description: `Successfully executed ${currentNode}`});
 
       loadWorkflows();
     } catch (error) {
@@ -133,8 +129,7 @@ export const WorkflowOrchestrationPanel: React.FC = () => {
       toast({
         title: 'Error',
         description: 'Failed to execute node',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 

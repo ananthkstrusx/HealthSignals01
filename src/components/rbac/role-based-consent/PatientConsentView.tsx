@@ -25,8 +25,7 @@ export const PatientConsentView: React.FC<PatientConsentViewProps> = ({
   pagesByCategory,
   hasConsent,
   getConsentStatus,
-  onConsentChange,
-}) => {
+  onConsentChange}) => {
   const [showConsentDialog, setShowConsentDialog] = useState(false);
   const [selectedTeamMember, setSelectedTeamMember] = useState<string>('');
   const [selectedPage, setSelectedPage] = useState<string>('');

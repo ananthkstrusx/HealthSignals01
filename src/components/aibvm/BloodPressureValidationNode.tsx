@@ -226,8 +226,7 @@ export const BloodPressureValidationNode: React.FC = () => {
 
       toast({
         title: 'Validation Data Saved',
-        description: `Accuracy: ${accuracyScore.toFixed(1)}%. Data persisted to database.`,
-      });
+        description: `Accuracy: ${accuracyScore.toFixed(1)}%. Data persisted to database.`});
 
       // Reset form
       setNewEntry({

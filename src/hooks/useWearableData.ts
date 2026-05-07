@@ -96,8 +96,7 @@ export const useWearableData = () => {
       toast({
         title: 'Error fetching wearable data',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }
@@ -150,8 +149,7 @@ export const useWearableData = () => {
       toast({
         title: 'Error fetching device data',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }
@@ -240,8 +238,7 @@ export const useWearableData = () => {
       toast({
         title: 'Error adding mock data',
         description: error.message,
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   }, [user, fetchWearableData, fetchDeviceData, toast]);
 

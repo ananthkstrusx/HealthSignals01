@@ -25,29 +25,24 @@ export const DataExport: React.FC<DataExportProps> = ({ userId, userEmail }) => 
       icon: FileJson,
       title: 'JSON (Machine-Readable)',
       description: 'Complete data export including all structured information. Best for importing into other systems or technical analysis.',
-      fileSize: '~1-5 MB',
-    },
+      fileSize: '~1-5 MB'},
     csv: {
       icon: FileSpreadsheet,
       title: 'CSV (Spreadsheet)',
       description: 'Health metrics, appointments, and test results in spreadsheet format. Open in Excel, Google Sheets, etc.',
-      fileSize: '~500 KB - 2 MB',
-    },
+      fileSize: '~500 KB - 2 MB'},
     pdf: {
       icon: FileText,
       title: 'PDF (Human-Readable)',
       description: 'Formatted medical records summary with charts and visualizations. Best for sharing with doctors or personal records.',
-      fileSize: '~2-10 MB',
-    },
-  };
+      fileSize: '~2-10 MB'}};
 
   const handleExport = async () => {
     if (!confirmPassword) {
       toast({
         title: 'Password Required',
         description: 'Please enter your password to confirm data export',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -57,15 +52,13 @@ export const DataExport: React.FC<DataExportProps> = ({ userId, userEmail }) => 
       // Verify password first
       const { error: authError } = await supabase.auth.signInWithPassword({
         email: userEmail,
-        password: confirmPassword,
-      });
+        password: confirmPassword});
 
       if (authError) {
         toast({
           title: 'Authentication Failed',
           description: 'Incorrect password. Please try again.',
-          variant: 'destructive',
-        });
+          variant: 'destructive'});
         setIsExporting(false);
         return;
       }
@@ -74,9 +67,7 @@ export const DataExport: React.FC<DataExportProps> = ({ userId, userEmail }) => 
       const { data, error } = await supabase.functions.invoke('export-user-data', {
         body: {
           userId,
-          format: exportFormat,
-        },
-      });
+          format: exportFormat}});
 
       if (error) throw error;
 
@@ -93,8 +84,7 @@ export const DataExport: React.FC<DataExportProps> = ({ userId, userEmail }) => 
 
       toast({
         title: 'Export Successful',
-        description: `Your ${exportFormat.toUpperCase()} data export has been downloaded.`,
-      });
+        description: `Your ${exportFormat.toUpperCase()} data export has been downloaded.`});
 
       setConfirmPassword('');
     } catch (error) {
@@ -102,8 +92,7 @@ export const DataExport: React.FC<DataExportProps> = ({ userId, userEmail }) => 
       toast({
         title: 'Export Failed',
         description: error instanceof Error ? error.message : 'Failed to export data',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setIsExporting(false);
     }

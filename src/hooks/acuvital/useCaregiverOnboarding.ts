@@ -18,8 +18,7 @@ export function useCaregiverOnboarding() {
     isOnboarded: false,
     data: null,
     loading: false,
-    error: null,
-  });
+    error: null});
 
   const checkOnboardingStatus = useCallback(async (userId: string) => {
     setStatus(s => ({ ...s, loading: true, error: null }));
@@ -49,11 +48,9 @@ export function useCaregiverOnboarding() {
             comfortablePositioning: data.comfortable_positioning ?? false,
             comfortableStopping: data.comfortable_stopping ?? false,
             safetyAcknowledged: data.safety_acknowledged ?? false,
-            consentBoundaryAcknowledged: data.consent_boundary_acknowledged ?? false,
-          },
+            consentBoundaryAcknowledged: data.consent_boundary_acknowledged ?? false},
           loading: false,
-          error: null,
-        });
+          error: null});
         return true;
       }
 
@@ -91,8 +88,7 @@ export function useCaregiverOnboarding() {
           consent_boundary_acknowledged_at: data.consentBoundaryAcknowledged ? now : null,
           onboarding_status: 'complete',
           onboarding_completed_at: now,
-          updated_at: now,
-        }, { onConflict: 'user_id' });
+          updated_at: now}, { onConflict: 'user_id' });
 
       if (error) throw error;
 
@@ -100,8 +96,7 @@ export function useCaregiverOnboarding() {
         isOnboarded: true,
         data,
         loading: false,
-        error: null,
-      });
+        error: null});
       return true;
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Failed to save onboarding';
@@ -113,6 +108,5 @@ export function useCaregiverOnboarding() {
   return {
     ...status,
     checkOnboardingStatus,
-    saveOnboarding,
-  };
+    saveOnboarding};
 }

@@ -58,8 +58,7 @@ export const searchFood = async (query: string): Promise<NutritionData[]> => {
       nf_dietary_fiber: food.foodNutrients?.find((n: any) => n.nutrientName === 'Fiber, total dietary')?.value || 0,
       nf_sugars: food.foodNutrients?.find((n: any) => n.nutrientName === 'Sugars, total including NLEA')?.value || 0,
       nf_protein: food.foodNutrients?.find((n: any) => n.nutrientName === 'Protein')?.value || 0,
-      nf_potassium: food.foodNutrients?.find((n: any) => n.nutrientName === 'Potassium, K')?.value || 0,
-    })) || [];
+      nf_potassium: food.foodNutrients?.find((n: any) => n.nutrientName === 'Potassium, K')?.value || 0})) || [];
   } catch (error) {
     console.error('Error fetching nutrition data:', error);
     return [];

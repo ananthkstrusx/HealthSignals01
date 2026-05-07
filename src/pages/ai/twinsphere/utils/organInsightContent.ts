@@ -89,8 +89,7 @@ export function generateOrganExpandedContent(
           'Consider stress reduction techniques',
         ],
         relatedSystems: ['Cardiovascular', 'Metabolic', 'Endocrine'],
-        lastUpdated: twinState.cognitive?.lastUpdated,
-      };
+        lastUpdated: twinState.cognitive?.lastUpdated};
 
     case 'cardiovascular':
       const hr = twinState.vitals?.heartRate;
@@ -152,8 +151,7 @@ export function generateOrganExpandedContent(
           'Consider regular blood pressure monitoring',
         ],
         relatedSystems: ['Respiratory', 'Neurological', 'Renal'],
-        lastUpdated: twinState.vitals?.lastUpdated,
-      };
+        lastUpdated: twinState.vitals?.lastUpdated};
 
     case 'respiratory':
       return {
@@ -198,8 +196,7 @@ export function generateOrganExpandedContent(
           'Monitor for any breathing difficulties',
         ],
         relatedSystems: ['Cardiovascular', 'Immune'],
-        lastUpdated: twinState.vitals?.lastUpdated,
-      };
+        lastUpdated: twinState.vitals?.lastUpdated};
 
     case 'metabolic':
       return {
@@ -243,8 +240,7 @@ export function generateOrganExpandedContent(
           'Increase physical activity gradually',
         ],
         relatedSystems: ['Endocrine', 'Hepatic', 'Cardiovascular'],
-        lastUpdated: twinState.biomarkers?.lastUpdated,
-      };
+        lastUpdated: twinState.biomarkers?.lastUpdated};
 
     case 'renal':
       return {
@@ -281,8 +277,7 @@ export function generateOrganExpandedContent(
           'Increase water intake',
           'Review medications with healthcare provider',
         ],
-        relatedSystems: ['Cardiovascular', 'Metabolic'],
-      };
+        relatedSystems: ['Cardiovascular', 'Metabolic']};
 
     case 'hepatic':
       return {
@@ -314,8 +309,7 @@ export function generateOrganExpandedContent(
           'Review diet and alcohol intake',
           'Consult hepatologist if needed',
         ],
-        relatedSystems: ['Metabolic', 'Gastrointestinal'],
-      };
+        relatedSystems: ['Metabolic', 'Gastrointestinal']};
 
     default:
       return {
@@ -336,7 +330,6 @@ export function generateOrganExpandedContent(
         recommendations: isHealthy 
           ? ['Continue current health maintenance', 'Schedule regular check-ups']
           : ['Consult healthcare provider for evaluation', 'Monitor for any changes'],
-        relatedSystems: [],
-      };
+        relatedSystems: []};
   }
 }

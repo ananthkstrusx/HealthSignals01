@@ -222,8 +222,7 @@ export function getDefaultCoefficientBundle(): LearnedCoefficientBundle {
     demographic_adjustments: demo.bmi ? demo : { ethnicity: {}, bmi: {} },
     fairness_validated: false,
     max_subgroup_delta: 0,
-    is_active: false,
-  };
+    is_active: false};
 }
 
 /** @deprecated Use getDefaultCoefficientBundle() instead */
@@ -251,8 +250,7 @@ class SyntheticToCoefficientsService {
     const factors: HRCorrectionFactors = {
       fitzpatrick: { I: 1.0, II: 1.0, III: 1.0, IV: 1.0, V: 1.0, VI: 1.0 },
       age: { young: 1.0, middle: 1.0, senior: 1.0 },
-      gender: { male: 1.0, female: 1.0 },
-    };
+      gender: { male: 1.0, female: 1.0 }};
     
     const fitzGroups: Record<string, { estimated: number; actual: number }[]> = {};
     
@@ -312,8 +310,7 @@ class SyntheticToCoefficientsService {
       systolic_base: defaults.systolic_base || 95,
       systolic_factor: defaults.systolic_factor || 15,
       diastolic_base: defaults.diastolic_base || 60,
-      diastolic_factor: defaults.diastolic_factor || 8,
-    };
+      diastolic_factor: defaults.diastolic_factor || 8};
     
     if (bpData.length < 1000) {
       console.log('⚠️ Insufficient BP data for coefficient derivation');
@@ -351,8 +348,7 @@ class SyntheticToCoefficientsService {
       normal: { sbpValues: [], dbpValues: [] },
       overweight: { sbpValues: [], dbpValues: [] },
       obese_i: { sbpValues: [], dbpValues: [] },
-      obese_ii_plus: { sbpValues: [], dbpValues: [] },
-    };
+      obese_ii_plus: { sbpValues: [], dbpValues: [] }};
     
     for (let i = 0; i < Math.min(individuals.length, bpData.length); i++) {
       const ind = individuals[i];
@@ -393,8 +389,7 @@ class SyntheticToCoefficientsService {
       
       result[category] = {
         bp_offset: Math.max(-10, Math.min(15, bpOffset)),
-        metabolic_factor: Math.round(metabolicFactor * 100) / 100,
-      };
+        metabolic_factor: Math.round(metabolicFactor * 100) / 100};
     }
     
     console.log('📊 Derived BMI Coefficients:', result);
@@ -425,8 +420,7 @@ class SyntheticToCoefficientsService {
       sqi_weight: defaults.sqi_weight || 0.9,
       anchor_weight: defaults.anchor_weight || 0.6,
       demographic_weight: defaults.demographic_weight || 0.15,
-      coherence_bonus: defaults.coherence_bonus || 0.05,
-    };
+      coherence_bonus: defaults.coherence_bonus || 0.05};
     
     const maxDelta = Math.max(
       fairnessReport.maxHRErrorDelta,
@@ -494,8 +488,7 @@ class SyntheticToCoefficientsService {
       glucose_hrv_weight: defaults.glucose_hrv_weight || 30.0,
       glucose_spectral_weight: defaults.glucose_spectral_weight || 50.0,
       cholesterol_base: defaults.cholesterol_base || 150.0,
-      cholesterol_scatter_scale: defaults.cholesterol_scatter_scale || 50.0,
-    };
+      cholesterol_scatter_scale: defaults.cholesterol_scatter_scale || 50.0};
   }
 
   /**
@@ -546,8 +539,7 @@ class SyntheticToCoefficientsService {
     return {
       ratio_intercept: defaults.ratio_intercept || 110.0,
       ratio_slope: defaults.ratio_slope || -20.0,
-      fitzpatrick_corrections: corrections,
-    };
+      fitzpatrick_corrections: corrections};
   }
 
   /**
@@ -582,8 +574,7 @@ class SyntheticToCoefficientsService {
     return {
       crossing_scale: Math.max(0.5, Math.min(2.0, 1.0 / avgCrossingRate)),
       slow_component_weight: defaults.slow_component_weight || 1.0,
-      anchor_weight: defaults.anchor_weight || 0.55,
-    };
+      anchor_weight: defaults.anchor_weight || 0.55};
   }
 
   /**
@@ -616,8 +607,7 @@ class SyntheticToCoefficientsService {
     return {
       rmssd_scale: Math.max(0.5, Math.min(2.0, rmssdScale)),
       sdnn_correction: defaults.sdnn_correction || 1.0,
-      min_rr_intervals: defaults.min_rr_intervals || 5,
-    };
+      min_rr_intervals: defaults.min_rr_intervals || 5};
   }
 
   /**
@@ -632,8 +622,7 @@ class SyntheticToCoefficientsService {
 
     // Analyze HR variability distribution to calibrate IBI jitter
     const hrValues: { normal: number[]; senior: number[]; withConditions: number[] } = {
-      normal: [], senior: [], withConditions: [],
-    };
+      normal: [], senior: [], withConditions: []};
 
     for (let i = 0; i < Math.min(individuals.length, ecgLabels.length); i++) {
       const hr = ecgLabels[i].rollingHR || 72;
@@ -674,8 +663,7 @@ class SyntheticToCoefficientsService {
       waveform_noise_normal: defaults.waveform_noise_normal || 0,
       waveform_noise_irregular: defaults.waveform_noise_irregular || 10,
       waveform_noise_afib: defaults.waveform_noise_afib || 20,
-      confidence_weights: defaults.confidence_weights || { modelProbability: 0.5, signalQuality: 0.3, featureStability: 0.2 },
-    };
+      confidence_weights: defaults.confidence_weights || { modelProbability: 0.5, signalQuality: 0.3, featureStability: 0.2 }};
   }
 
   /**
@@ -716,19 +704,16 @@ class SyntheticToCoefficientsService {
         metabolic: defaults.weights?.metabolic || 0.20,
         autonomic: defaults.weights?.autonomic || 0.20,
         risk: defaults.weights?.risk || 0.20,
-        baseline: Math.max(0.10, (defaults.weights?.baseline || 0.15) - stabilityBoost),
-      },
+        baseline: Math.max(0.10, (defaults.weights?.baseline || 0.15) - stabilityBoost)},
       reference_ranges: defaults.reference_ranges || {
         hr: { mean: 72, std: 12 },
         hrvSDNN: { min: 20, max: 120 },
         rr: { mean: 16, std: 4 },
         pulseAmp: { min: 0.5, max: 5.0 },
-        perfusion: { min: 0.1, max: 2.0 },
-      },
+        perfusion: { min: 0.1, max: 2.0 }},
       vsi_weights: defaults.vsi_weights || { hrv: 0.4, hr_deviation: 0.3, rr_variability: 0.3 },
       mbi_weights: defaults.mbi_weights || { perfusion: 0.5, hrv: 0.3, pulse_amplitude: 0.2 },
-      nrc_weights: defaults.nrc_weights || { coherence: 0.6, respiration_coupling: 0.4 },
-    };
+      nrc_weights: defaults.nrc_weights || { coherence: 0.6, respiration_coupling: 0.4 }};
   }
 
   deriveDemographicAdjustments(
@@ -743,8 +728,7 @@ class SyntheticToCoefficientsService {
     
     const adjustments: DemographicAdjustments = {
       ethnicity: {},
-      bmi: bmiCoefficients,
-    };
+      bmi: bmiCoefficients};
     
     const regionGroups: Record<string, { hrDiffs: number[]; bpDiffs: number[] }> = {};
     
@@ -774,8 +758,7 @@ class SyntheticToCoefficientsService {
         
         adjustments.ethnicity[region] = {
           hr_offset: Math.round(meanHrDiff * 10) / 10,
-          bp_offset: Math.round(meanBpDiff * 10) / 10,
-        };
+          bp_offset: Math.round(meanBpDiff * 10) / 10};
       }
     }
     
@@ -864,8 +847,7 @@ class SyntheticToCoefficientsService {
         variance_enforced: cr.varianceEnforced,
         correction_strategies: cr.correctionLog.flatMap(l => l.strategiesApplied)
           .filter((v, i, a) => a.indexOf(v) === i), // unique
-        correction_log: cr.correctionLog,
-      } as any;
+        correction_log: cr.correctionLog} as any;
     }
 
     // Block deployment if composite verdict is FAIL (even after correction)
@@ -883,8 +865,7 @@ class SyntheticToCoefficientsService {
       ...fairnessReport.fitzpatrickPerformance,
       ...fairnessReport.regionPerformance,
       ...fairnessReport.genderPerformance,
-      ...(fairnessReport.bmiPerformance || {}),
-    });
+      ...(fairnessReport.bmiPerformance || {})});
     const edgeGroups = groupValues
       .filter(([, m]) => m.count > 0)
       .map(([name, m]) => ({ name, value: m.hrError }));
@@ -896,8 +877,7 @@ class SyntheticToCoefficientsService {
         metric: 'HR_error',
         model_version: version,
         run_id: runId,
-        group_axis: 'all_axes',
-      }).then(edgeResult => {
+        group_axis: 'all_axes'}).then(edgeResult => {
         console.log(`🔐 Edge function fairness audit: ${edgeResult.status} (persisted: ${edgeResult.persisted})`);
         if (edgeResult.status === 'FAIL' && compositeResult.compositeVerdict !== 'FAIL') {
           console.warn('⚠️ Edge function detected FAIL not caught by client-side audit');
@@ -926,8 +906,7 @@ class SyntheticToCoefficientsService {
       rhythm_coefficients: rhythmCoeffs,
       cphi_weights: cphiWeights,
       // Circadian defaults (overridden when circadian data available)
-      circadian_coefficients: this.deriveCircadianCoefficients(individuals),
-    };
+      circadian_coefficients: this.deriveCircadianCoefficients(individuals)};
     
     console.log('✅ Generated Extended Coefficient Bundle:', version);
     console.log('   📊 Domains: HR, BP, Confidence, Demographics, Metabolic, SpO2, RR, HRV, Rhythm, CPHI, Circadian');
@@ -945,8 +924,7 @@ class SyntheticToCoefficientsService {
       non_dipping_threshold: 0.10,
       amplitude_ratio_baseline: 1.15,
       rhythm_consistency_weight: 0.25,
-      disruption_decay_rate: 0.08,
-    };
+      disruption_decay_rate: 0.08};
 
     if (individuals.length < 1000) return defaults;
 
@@ -965,8 +943,7 @@ class SyntheticToCoefficientsService {
       non_dipping_threshold: Math.max(0.08, Math.min(0.18, nonDippingThreshold)),
       amplitude_ratio_baseline: defaults.amplitude_ratio_baseline,
       rhythm_consistency_weight: defaults.rhythm_consistency_weight,
-      disruption_decay_rate: defaults.disruption_decay_rate,
-    };
+      disruption_decay_rate: defaults.disruption_decay_rate};
   }
 
   async storeCoefficients(userId: string, bundle: LearnedCoefficientBundle): Promise<string | null> {
@@ -992,8 +969,7 @@ class SyntheticToCoefficientsService {
       trajectory_thresholds: bundle.trajectory_thresholds || {},
       noise_profiles: bundle.noise_profiles || {},
       circadian_coefficients: bundle.circadian_coefficients || {},
-      nce_coefficients: bundle.nce_coefficients || {},
-    };
+      nce_coefficients: bundle.nce_coefficients || {}};
     
     const { data, error } = await supabase
       .from('acuvital_learned_coefficients')
@@ -1033,8 +1009,7 @@ class SyntheticToCoefficientsService {
       .update({
         is_active: true,
         deployed_at: new Date().toISOString(),
-        deployed_by: userId,
-      })
+        deployed_by: userId})
       .eq('id', coefficientId);
     
     if (error) {
@@ -1083,8 +1058,7 @@ class SyntheticToCoefficientsService {
       trajectory_thresholds: (row as any).trajectory_thresholds || undefined,
       noise_profiles: (row as any).noise_profiles || undefined,
       circadian_coefficients: (row as any).circadian_coefficients || undefined,
-      nce_coefficients: (row as any).nce_coefficients || undefined,
-    }));
+      nce_coefficients: (row as any).nce_coefficients || undefined}));
   }
 }
 

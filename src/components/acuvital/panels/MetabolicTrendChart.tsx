@@ -15,8 +15,7 @@ import {
   CartesianGrid,
   Tooltip,
   ResponsiveContainer,
-  ReferenceLine,
-} from 'recharts';
+  ReferenceLine} from 'recharts';
 import { format, subDays, subMonths, subYears } from 'date-fns';
 import { TrendingUp, TrendingDown, Minus } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -46,8 +45,7 @@ export function MetabolicTrendChart({
   normalRange,
   color = 'hsl(var(--united-gold))',
   period,
-  className,
-}: MetabolicTrendChartProps) {
+  className}: MetabolicTrendChartProps) {
 
   // Filter data by selected time period
   const filteredData = useMemo(() => {
@@ -79,8 +77,7 @@ export function MetabolicTrendChart({
           new Date(d.timestamp),
           period === 'week' ? 'EEE' : period === 'month' ? 'MMM d' : 'MMM d, yy'
         ),
-        displayValue: d.value,
-      }))
+        displayValue: d.value}))
       .sort((a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime());
   }, [data, period]);
 
@@ -188,8 +185,7 @@ export function MetabolicTrendChart({
                   fontSize: 11,
                   backgroundColor: 'hsl(var(--background))',
                   border: '1px solid hsl(var(--border))',
-                  borderRadius: 6,
-                }}
+                  borderRadius: 6}}
                 formatter={(value: number) => [`~${value?.toFixed(1)} ${unit}`, label]}
                 labelFormatter={(lbl) => `Date: ${lbl}`}
               />

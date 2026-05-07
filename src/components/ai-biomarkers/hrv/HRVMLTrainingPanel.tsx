@@ -110,8 +110,7 @@ const HRVMLTrainingPanel: React.FC = () => {
 
       toast({
         title: "Success",
-        description: `Generated ${syntheticData.length} synthetic HRV training samples`,
-      });
+        description: `Generated ${syntheticData.length} synthetic HRV training samples`});
 
       loadTrainingData();
     } catch (error) {
@@ -155,8 +154,7 @@ const HRVMLTrainingPanel: React.FC = () => {
           setIsTraining(false);
           toast({
             title: "Training Complete",
-            description: `Model ${selectedModel} trained on ${trainingData.length} samples`,
-          });
+            description: `Model ${selectedModel} trained on ${trainingData.length} samples`});
           return 100;
         }
         return prev + 2;

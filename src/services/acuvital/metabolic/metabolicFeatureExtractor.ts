@@ -100,12 +100,9 @@ export function extractMetabolicFeatures(input: EstimationInput): MetabolicFeatu
       pulseAmplitudeVariability,
       peripheralPerfusionChange,
       spectralSlope,
-      postActivityResponse,
-    },
+      postActivityResponse},
     recovery: {
       recoverySlope,
-      respirationVariability,
-    },
-    timestamp: new Date().toISOString(),
-  };
+      respirationVariability},
+    timestamp: new Date().toISOString()};
 }

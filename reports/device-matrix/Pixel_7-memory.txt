@@ -1,0 +1,64 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 8751883 Realtime: 8751883
+
+** MEMINFO in pid 11059 [com.forecurahealthsignals.myapp] **
+                   Pss  Private  Private  SwapPss      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap    15455    15280       80     3490    16192    30896    23695     2824
+  Dalvik Heap     3476     3344        0      163     4144     8641     4321     4320
+ Dalvik Other     9435     3072       80       37    15872                           
+        Stack     1920     1920        0       16     1920                           
+       Ashmem      600      256        0        0     1456                           
+    Other dev      130       48        0        0      656                           
+     .so mmap     9743     1392     3696       21    37840                           
+    .jar mmap     8685        0     2944        0    43888                           
+    .apk mmap    20432      352     7392      480    48768                           
+    .ttf mmap      448        0      256        0      640                           
+    .dex mmap     8141     8064        0     6176     9248                           
+    .oat mmap      244        0       96        0     1904                           
+    .art mmap     8762     6400     1568     1713    19840                           
+   Other mmap     4103      288      160        0     9136                           
+      Unknown    10029     9776      112       43    10432                           
+        TOTAL   113742    50192    16384    12139   221936    39537    28016     7144
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    11312                          23984
+         Native Heap:    15280                          16192
+                Code:    24208                         154864
+               Stack:     1920                           1920
+            Graphics:        0                              0
+       Private Other:    13856
+              System:    47166
+             Unknown:                                   24976
+ 
+           TOTAL PSS:   113742            TOTAL RSS:   221936       TOTAL SWAP PSS:    12139
+ 
+ Objects
+               Views:        9         ViewRootImpl:        1
+         AppContexts:        6           Activities:        1
+              Assets:       21        AssetManagers:        0
+       Local Binders:       62        Proxy Binders:       69
+       Parcel memory:       14         Parcel count:       56
+    Death Recipients:        3             WebViews:        1
+ 
+ Native Allocations
+                         Count                       Total(kB)
+                        ------                         ------
+    Other (malloced):      347                             31
+ Other (nonmalloced):      144                             95
+   Bitmap (malloced):        2                             69
+ 
+ Mapped Bitmaps
+                         Count                       Size(KB)
+                        ------                         ------
+              Mapped:        0                              0
+              Unique:        0                              0
+ 
+ SQL
+         MEMORY_USED:        0
+  PAGECACHE_OVERFLOW:        0          MALLOC_SIZE:        0
+ 
+ 

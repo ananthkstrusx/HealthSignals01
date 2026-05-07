@@ -30,8 +30,7 @@ export const NavigationTile: React.FC<NavigationTileProps> = ({
   icon: Icon,
   isActive,
   onClick,
-  disabled = false,
-}) => {
+  disabled = false}) => {
   return (
     <button
       type="button"

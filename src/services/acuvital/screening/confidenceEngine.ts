@@ -41,7 +41,5 @@ export function computeScreeningConfidence(
       temporalStability: factors.temporalStability,
       sensorConsistency: factors.sensorConsistency,
       lighting: factors.lighting,
-      physiologicalPlausibility: factors.physiologicalPlausibility,
-    },
-  };
+      physiologicalPlausibility: factors.physiologicalPlausibility}};
 }

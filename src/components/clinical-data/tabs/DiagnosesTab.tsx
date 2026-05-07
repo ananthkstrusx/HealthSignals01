@@ -1,6 +1,6 @@
 
 
-import React, { useState, useEffect } from 'react';
+import React, { memo,  useState, useEffect  } from 'react';
 import { ClipboardList, PlusCircle, Calendar } from 'lucide-react';
 import DataCard from '../DataCard';
 import AddNewCard from '../AddNewCard';
@@ -223,8 +223,7 @@ const DiagnosesTab = ({ diagnoses: propDiagnoses }: DiagnosesTabProps) => {
         
         toast({
           title: "Success",
-          description: "Diagnosis added successfully",
-        });
+          description: "Diagnosis added successfully"});
       }
 
       setOpenDialog(false);

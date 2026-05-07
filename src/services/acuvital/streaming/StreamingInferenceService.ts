@@ -65,16 +65,14 @@ class StreamingInferenceService {
       Cholesterol: event.signals.cholesterol ?? null,
       Temperature: event.signals.temperature ?? null,
       Hemoglobin: event.signals.hemoglobin ?? null,
-      CPHI: event.signals.cphi ?? null,
-    };
+      CPHI: event.signals.cphi ?? null};
     const graphInsights = await riskGraphService.getGraphInsights(event.patientId, signalValues);
 
     // Attach graph insights to context
     context.graphInsights = graphInsights.riskPaths.map(p => ({
       path: p.labels,
       score: p.totalWeight,
-      relation: p.relations.join(' → '),
-    }));
+      relation: p.relations.join(' → ')}));
 
     // 3. Agent Decision
     const decision = await clinicalAgentService.evaluateRisk(context, event.signals);
@@ -101,8 +99,7 @@ class StreamingInferenceService {
         anomalyCount: context.anomalyHistory.length,
         rulesEvaluated: context.clinicalRules.length,
         graphPaths: graphInsights.riskPaths.length,
-        topNodes: graphInsights.topRiskNodes.slice(0, 3),
-      }
+        topNodes: graphInsights.topRiskNodes.slice(0, 3)}
     );
 
     const processingTimeMs = Date.now() - startTime;
@@ -112,8 +109,7 @@ class StreamingInferenceService {
       graphInsights,
       decision,
       explanation,
-      processingTimeMs,
-    };
+      processingTimeMs};
   }
 
   /**
@@ -183,8 +179,7 @@ class StreamingInferenceService {
     return {
       size: this.queue.length,
       processing: this.processing,
-      draining: this.drainIntervalId !== null,
-    };
+      draining: this.drainIntervalId !== null};
   }
 }
 

@@ -155,8 +155,7 @@ export async function fetchPatientTasks(
         ...task,
         status,
         assignee_profile: assignee_profile || undefined,
-        medication_info: medication_info || undefined,
-      } as CareTask;
+        medication_info: medication_info || undefined} as CareTask;
     })
   );
 
@@ -166,8 +165,7 @@ export async function fetchPatientTasks(
 // Get pending tasks
 export async function getPendingTasks(admissionId: string): Promise<CareTask[]> {
   return fetchPatientTasks(admissionId, {
-    status: ['pending', 'overdue'],
-  });
+    status: ['pending', 'overdue']});
 }
 
 // Get overdue tasks
@@ -175,8 +173,7 @@ export async function getOverdueTasks(admissionId: string): Promise<CareTask[]> 
   const now = new Date().toISOString();
   const tasks = await fetchPatientTasks(admissionId, {
     status: 'pending',
-    due_to: now,
-  });
+    due_to: now});
   return tasks.map(t => ({ ...t, status: 'overdue' as TaskStatus }));
 }
 
@@ -192,8 +189,7 @@ export async function completeTask(
       status: 'completed',
       completed_time: new Date().toISOString(),
       completed_by: completedBy,
-      notes: notes,
-    })
+      notes: notes})
     .eq('id', taskId);
 
   if (error) {
@@ -212,8 +208,7 @@ export async function assignTask(
   const { error } = await supabase
     .from('monitoring_care_tasks')
     .update({
-      assigned_to: userId,
-    })
+      assigned_to: userId})
     .eq('id', taskId);
 
   if (error) {
@@ -234,8 +229,7 @@ export async function escalateTask(
     .update({
       escalated_at: new Date().toISOString(),
       escalated_to: escalateTo,
-      priority: 'urgent',
-    })
+      priority: 'urgent'})
     .eq('id', taskId);
 
   if (error) {
@@ -252,8 +246,7 @@ export async function cancelTask(taskId: string, reason?: string): Promise<boole
     .from('monitoring_care_tasks')
     .update({
       status: 'cancelled',
-      notes: reason,
-    })
+      notes: reason})
     .eq('id', taskId);
 
   if (error) {
@@ -295,8 +288,7 @@ export async function createRecurringTasks(
       status: 'pending',
       is_recurring: true,
       recurrence_rule: `every_${schedule.frequency_hours}_hours`,
-      due_time: currentTime.toISOString(),
-    });
+      due_time: currentTime.toISOString()});
     currentTime = new Date(currentTime.getTime() + schedule.frequency_hours * 60 * 60 * 1000);
   }
 

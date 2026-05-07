@@ -78,13 +78,10 @@ export async function computeRCPL(input: TechniqueInput): Promise<RCPLResult> {
         computedAt: new Date(),
         inputsUsed,
         version: VERSION,
-        computeTimeMs,
-      },
+        computeTimeMs},
       internal: {
         phaseLockingStrength,
-        couplingStabilityFlag,
-      },
-    };
+        couplingStabilityFlag}};
   } catch (error) {
     console.error('[RCPL] Computation error:', error);
     return createFailedResult('RCPL', error instanceof Error ? error.message : 'Unknown error') as RCPLResult;
@@ -196,9 +193,7 @@ function calculateModifiers(plv: number, stable: boolean): TechniqueModifiers {
     ebraAmplification,
     scanGateWeight: 1, // RCPL doesn't gate scans
     riskBandInfluence: {
-      respiratory: plv < WEAK_COUPLING_THRESHOLD ? 0.15 : 0,
-    },
-  };
+      respiratory: plv < WEAK_COUPLING_THRESHOLD ? 0.15 : 0}};
 }
 
 export default computeRCPL;

@@ -19,8 +19,7 @@ interface CohortSummaryPanelProps {
 
 export const CohortSummaryPanel = ({
   summaries,
-  className,
-}: CohortSummaryPanelProps) => {
+  className}: CohortSummaryPanelProps) => {
   const latestSummary = summaries[0];
 
   const participantStats = latestSummary ? [

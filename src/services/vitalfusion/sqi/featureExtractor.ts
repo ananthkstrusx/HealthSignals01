@@ -55,8 +55,7 @@ export const getFacialFeatures = (videoFrame: ImageData): FacialFeatures => {
     microvascularPulsation: microvascular,
     opticalFlowMagnitude: opticalFlow,
     perfusionTexture,
-    roiFusion,
-  };
+    roiFusion};
 };
 
 /**
@@ -78,8 +77,7 @@ export const getRPPGFeatures = (odSignals: { green: number[] }): RPPGFeatures =>
     rawWaveform,
     snr,
     heartRateHarmonics: harmonics,
-    breathingInterference,
-  };
+    breathingInterference};
 };
 
 /**
@@ -92,8 +90,7 @@ export const mergeVitalFusionFeatures = (
   return {
     facial,
     rppg,
-    timestamp: new Date().toISOString(),
-  };
+    timestamp: new Date().toISOString()};
 };
 
 // Helper functions
@@ -243,8 +240,7 @@ const fuseROIRegions = (data: Uint8ClampedArray, width: number, height: number) 
   
   return {
     cheek: cheekCount > 0 ? cheekSum / cheekCount : 0,
-    forehead: foreheadCount > 0 ? foreheadSum / foreheadCount : 0,
-  };
+    forehead: foreheadCount > 0 ? foreheadSum / foreheadCount : 0};
 };
 
 // Import unified SNR calculator for consistent calculations

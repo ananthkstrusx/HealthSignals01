@@ -169,8 +169,7 @@ export function ThresholdEventsPanel({ rteResult }: { rteResult: RTEResult }) {
 // 6. Trajectory Mode
 export function TrajectoryModePanel({ modeResult }: { modeResult: TrajectoryModeResult }) {
   const modeColors: Record<string, string> = {
-    Exploratory: '#22c55e', Compensatory: '#f59e0b', Committed: '#3b82f6', Constrained: '#ef4444',
-  };
+    Exploratory: '#22c55e', Compensatory: '#f59e0b', Committed: '#3b82f6', Constrained: '#ef4444'};
   const color = modeColors[modeResult.mode] || GOLD;
   const ModeIcon = modeResult.mode === 'Exploratory' ? TrendingUp : modeResult.mode === 'Committed' ? TrendingUp : modeResult.mode === 'Compensatory' ? Minus : TrendingDown;
 
@@ -218,8 +217,7 @@ export function TrajectoryLiteracyPanel({ ptiState }: { ptiState: PTIState }) {
         ? 'Currently, your system is moving favorably, like favorable winds.'
         : ptiState.direction === 'drifting'
         ? 'Currently, the system is drifting, like a gradual current shift.'
-        : 'Currently, the system holds steady, like calm waters.',
-    },
+        : 'Currently, the system holds steady, like calm waters.'},
     {
       title: 'Understanding Reserves',
       metaphor: 'Reserves are like an energy budget. Your system spends and replenishes capacity continuously.',
@@ -227,15 +225,13 @@ export function TrajectoryLiteracyPanel({ ptiState }: { ptiState: PTIState }) {
         ? 'Your energy budget is balanced, spending and replenishing at a sustainable rate.'
         : ptiState.reserveState === 'depleting'
         ? 'Your energy budget is running a deficit. Spending outpaces replenishment.'
-        : 'Your energy budget is under some strain. Replenishment is not fully keeping pace.',
-    },
+        : 'Your energy budget is under some strain. Replenishment is not fully keeping pace.'},
     {
       title: 'Understanding Recovery',
       metaphor: 'Recovery is the system\'s ability to bounce back. Like a spring. Some return quickly, others take more time.',
       contextual: ptiState.adaptationEffort === 'low'
         ? 'Recovery is efficient. The system springs back with minimal delay.'
-        : 'Recovery requires increasing effort. The system takes more time to return to baseline.',
-    },
+        : 'Recovery requires increasing effort. The system takes more time to return to baseline.'},
   ];
 
   return (

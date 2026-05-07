@@ -7,8 +7,7 @@ import React from 'react';
 import {
   AccordionItem,
   AccordionTrigger,
-  AccordionContent,
-} from '@/components/ui/accordion';
+  AccordionContent} from '@/components/ui/accordion';
 import { cn } from '@/lib/utils';
 import { LucideIcon } from 'lucide-react';
 
@@ -29,8 +28,7 @@ export const AccordionSection: React.FC<AccordionSectionProps> = ({
   children,
   className,
   contentClassName,
-  disabled = false,
-}) => {
+  disabled = false}) => {
   return (
     <AccordionItem 
       value={sectionId} 

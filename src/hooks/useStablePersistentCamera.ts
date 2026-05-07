@@ -1,10 +1,14 @@
+// @deprecated UnifiedCameraProvider migration
 
 import { useRef, useState, useCallback, useEffect } from 'react';
+import { useUnifiedCamera } from '@/camera/useUnifiedCamera';
 
 export type CameraFacingMode = 'user' | 'environment';
 export type ScanCameraMode = 'face' | 'finger';
 
 export const useStablePersistentCamera = (initialScanMode: ScanCameraMode = 'face') => {
+  const { acquireCameraStream } = useUnifiedCamera();
+
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -104,7 +108,7 @@ export const useStablePersistentCamera = (initialScanMode: ScanCameraMode = 'fac
       console.log('📹 Camera constraints:', JSON.stringify(constraints.video));
       
       // Get camera stream with optimal settings
-      const stream = await navigator.mediaDevices.getUserMedia(constraints);
+      const stream = await acquireCameraStream(constraints);
 
       streamRef.current = stream;
       currentFacingModeRef.current = facingMode;

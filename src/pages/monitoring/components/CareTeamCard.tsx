@@ -25,8 +25,7 @@ export function CareTeamCard({
   onHandoff,
   onAddStaff,
   isLoading,
-  className,
-}: CareTeamCardProps) {
+  className}: CareTeamCardProps) {
   const getRoleIcon = (role: string) => {
     switch (role.toLowerCase()) {
       case 'duty_nurse':

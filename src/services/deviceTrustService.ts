@@ -57,8 +57,7 @@ export class DeviceTrustService {
         deviceId,
         email: email.toLowerCase(),
         trustedAt: now,
-        expiresAt,
-      };
+        expiresAt};
       
       localStorage.setItem(TRUST_STORAGE_KEY, JSON.stringify(trust));
       console.log('[DeviceTrust] Device trusted until:', new Date(expiresAt).toLocaleDateString());

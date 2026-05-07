@@ -79,8 +79,7 @@ const NotificationSender: React.FC = () => {
     if (usage) {
       await supabase.from("notification_channel_usage").update({
         count: (usage.count || 0) + 1,
-        updated_at: new Date().toISOString(),
-      }).eq("id", usage.id);
+        updated_at: new Date().toISOString()}).eq("id", usage.id);
     } else {
       await supabase.from("notification_channel_usage").insert([{
         organization_id: orgId,
@@ -88,8 +87,7 @@ const NotificationSender: React.FC = () => {
         usage_date: today,
         count: 1,
         created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString(),
-      }]);
+        updated_at: new Date().toISOString()}]);
     }
   };
 
@@ -106,8 +104,7 @@ const NotificationSender: React.FC = () => {
         status: "pending",
         template_id: templateId === "no_template" ? null : templateId,
         created_by: user.id,
-        scheduled_at: new Date(),
-      };
+        scheduled_at: new Date()};
       const sb: any = supabase;
       const { error } = await sb.from("organization_notifications").insert([insertObj]);
       if (error) throw error;
@@ -118,8 +115,7 @@ const NotificationSender: React.FC = () => {
       queryClient.invalidateQueries({ queryKey: ["organization_notifications", orgId] });
       queryClient.invalidateQueries({ queryKey: ["notification_channel_usage", orgId] });
     },
-    onError: () => setStatus("fail"),
-  });
+    onError: () => setStatus("fail")});
 
   return (
     <form

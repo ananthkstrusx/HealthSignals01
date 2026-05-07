@@ -69,8 +69,7 @@ export const BiometricDebugPanel: React.FC<BiometricDebugPanelProps> = ({ classN
           biometric_device_salt: localStorage.getItem('biometric_device_salt') ? '[SALT DATA]' : null,
           biometric_device_id: localStorage.getItem('biometric_device_id'),
           biometric_enabled: localStorage.getItem('biometric_enabled'),
-          biometric_rpid: localStorage.getItem('biometric_rpid'),
-        });
+          biometric_rpid: localStorage.getItem('biometric_rpid')});
       }
     } catch (error) {
       console.error('Validation error:', error);

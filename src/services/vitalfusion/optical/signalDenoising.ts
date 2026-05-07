@@ -164,8 +164,7 @@ export function applyWaveletDenoising(
     signalLength: originalLength,
     paddedLength: n,
     levels: decompositionLevels,
-    preservePeaks,
-  });
+    preservePeaks});
 
   return result;
 }

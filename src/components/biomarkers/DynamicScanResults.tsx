@@ -7,8 +7,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
-  TooltipTrigger,
-} from '@/components/ui/tooltip';
+  TooltipTrigger} from '@/components/ui/tooltip';
 import { AlertTriangle, Activity, Heart, Droplets, Thermometer, Wind, Zap, Info } from 'lucide-react';
 import { getParameterRange, isParameterOutOfRange } from '@/utils/biomarkerRanges';
 import { RedFlagIndicator } from './RedFlagIndicator';

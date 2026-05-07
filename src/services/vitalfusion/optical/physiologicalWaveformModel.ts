@@ -177,8 +177,7 @@ export function extractWaveformFeatures(signal: number[], fps: number): Waveform
     peakSharpness,
     systolicRiseSlope,
     diastolicDecaySlope,
-    spectralPeakStrength: computeSpectralPeakStrength(signal, fps),
-  };
+    spectralPeakStrength: computeSpectralPeakStrength(signal, fps)};
 }
 
 // ─── Pattern Matching ───────────────────────────────────────────────────────
@@ -346,8 +345,7 @@ function computeHRV(signal: number[], fps: number): { sdnn: number; rmssd: numbe
 // ─── Population Calibration ─────────────────────────────────────────────────
 
 const FITZPATRICK_AMPLITUDE_SCALE: Record<number, number> = {
-  1: 1.00, 2: 1.03, 3: 1.08, 4: 1.15, 5: 1.22, 6: 1.30,
-};
+  1: 1.00, 2: 1.03, 3: 1.08, 4: 1.15, 5: 1.22, 6: 1.30};
 
 function applyPopulationCalibration(signal: number[], params?: CalibrationParams): { calibrated: number[]; applied: boolean } {
   if (!params) return { calibrated: signal, applied: false };
@@ -432,8 +430,7 @@ export class PhysiologicalWaveformModel {
       reliability: reliabilityScore.toFixed(3),
       lowReliability,
       calibrated: calibrationApplied,
-      periodicity: features.periodicity.toFixed(3),
-    });
+      periodicity: features.periodicity.toFixed(3)});
 
     return {
       correctedWaveform,
@@ -443,8 +440,7 @@ export class PhysiologicalWaveformModel {
       similarityScore,
       features,
       calibrationApplied,
-      lowReliability,
-    };
+      lowReliability};
   }
 
   /** Recent analysis history for trend tracking */
@@ -465,7 +461,6 @@ export class PhysiologicalWaveformModel {
       similarityScore: 0,
       features: { peakToPeakAmplitude: 0, periodicity: 0, peakSharpness: 0, systolicRiseSlope: 0, diastolicDecaySlope: 0, spectralPeakStrength: 0 },
       calibrationApplied: false,
-      lowReliability: true,
-    };
+      lowReliability: true};
   }
 }

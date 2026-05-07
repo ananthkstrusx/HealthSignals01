@@ -42,16 +42,14 @@ const BAND_ORDER: Record<EBRABand, number> = {
   'Moderate': 2,
   'Deep': 3,
   'Critical': 4,
-  'Indeterminate': -1,
-};
+  'Indeterminate': -1};
 
 const BAND_FROM_ORDER: Record<number, EBRABand> = {
   0: 'Stable',
   1: 'Shallow Drift',
   2: 'Moderate',
   3: 'Deep',
-  4: 'Critical',
-};
+  4: 'Critical'};
 
 function reduceConfidence(conf: EBRAConfidence): EBRAConfidence {
   switch (conf) {
@@ -76,8 +74,7 @@ export function applyRecoverySuppression(input: RecoverySuppressionInput): Recov
       effectiveConfidence: input.confidence,
       suppressionApplied: false,
       updatedRecoveryCount: 0, // Reset on non-recovery
-      reason: 'No recovery detected — band maintained or worsened',
-    };
+      reason: 'No recovery detected — band maintained or worsened'};
   }
 
   // Recovery detected (band improving)
@@ -90,8 +87,7 @@ export function applyRecoverySuppression(input: RecoverySuppressionInput): Recov
       effectiveConfidence: reduceConfidence(input.confidence),
       suppressionApplied: true,
       updatedRecoveryCount: recoveryCount,
-      reason: 'First recovery scan — maintaining previous band with reduced confidence',
-    };
+      reason: 'First recovery scan — maintaining previous band with reduced confidence'};
   }
 
   if (recoveryCount === 2) {
@@ -103,8 +99,7 @@ export function applyRecoverySuppression(input: RecoverySuppressionInput): Recov
       effectiveConfidence: input.confidence, // Partial restore
       suppressionApplied: true,
       updatedRecoveryCount: recoveryCount,
-      reason: 'Second recovery scan — shifting band down one level',
-    };
+      reason: 'Second recovery scan — shifting band down one level'};
   }
 
   // Third+ recovery: allow full band change
@@ -113,6 +108,5 @@ export function applyRecoverySuppression(input: RecoverySuppressionInput): Recov
     effectiveConfidence: input.confidence,
     suppressionApplied: false,
     updatedRecoveryCount: recoveryCount,
-    reason: 'Third+ recovery scan — full band change allowed',
-  };
+    reason: 'Third+ recovery scan — full band change allowed'};
 }

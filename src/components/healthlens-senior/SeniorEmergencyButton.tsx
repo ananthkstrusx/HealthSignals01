@@ -9,8 +9,7 @@ import {
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
-  AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
+  AlertDialogTitle} from '@/components/ui/alert-dialog';
 
 const EMERGENCY_NUMBERS: Record<string, { number: string; country: string }> = {
   'en-US': { number: '911', country: 'United States' },
@@ -26,8 +25,7 @@ const EMERGENCY_NUMBERS: Record<string, { number: string; country: string }> = {
   'it-IT': { number: '112', country: 'Italy' },
   'ja-JP': { number: '119', country: 'Japan' },
   'zh-CN': { number: '120', country: 'China' },
-  'ko-KR': { number: '119', country: 'South Korea' },
-};
+  'ko-KR': { number: '119', country: 'South Korea' }};
 
 function getEmergencyInfo() {
   const locale = navigator.language || 'en-US';

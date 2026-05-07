@@ -1,3 +1,4 @@
+// @deprecated UnifiedCameraProvider migration
 
 import React, { useState, useRef } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -8,6 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Mic, Video, Brain, Activity, AlertCircle, CheckCircle, Play, Square } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
+import { useUnifiedCamera } from '@/camera/useUnifiedCamera';
 
 interface ENTAnalysisResult {
   confidence_score: number;
@@ -48,6 +50,7 @@ interface ENTAnalysisResult {
 const ENTDiagnosticsPanel: React.FC = () => {
   const { user } = useAuth();
   const [isRecording, setIsRecording] = useState(false);
+  const { acquireCameraStream } = useUnifiedCamera();
   const [analysisResult, setAnalysisResult] = useState<ENTAnalysisResult | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [currentPhase, setCurrentPhase] = useState<'idle' | 'audio' | 'video' | 'fusion' | 'complete'>('idle');
@@ -62,7 +65,7 @@ const ENTDiagnosticsPanel: React.FC = () => {
     
     try {
       // Request microphone and camera permissions
-      const stream = await navigator.mediaDevices.getUserMedia({ 
+      const stream = await acquireCameraStream({ 
         audio: true, 
         video: true 
       });

@@ -16,44 +16,37 @@ const allTiles: TileConfig[] = [
     id: 'overview',
     label: 'Overview',
     description: 'Patient data: Vitals, Metabolic, Cognitive',
-    icon: Activity,
-  },
+    icon: Activity},
   {
     id: 'signal',
     label: 'Signal',
     description: 'Signal quality analysis by patient',
-    icon: Signal,
-  },
+    icon: Signal},
   {
     id: 'acuvital-one',
     label: 'AcuVital One',
     description: 'Full health intelligence platform',
-    icon: Heart,
-  },
+    icon: Heart},
   {
     id: 'physiotrace',
     label: 'PhysioTrace',
     description: 'Longitudinal trajectory intelligence',
-    icon: Navigation,
-  },
+    icon: Navigation},
   {
     id: 'cphi',
     label: 'CPHI',
     description: 'Preventive health intelligence scores & trends',
-    icon: Brain,
-  },
+    icon: Brain},
   {
     id: 'consent',
     label: 'Consent',
     description: 'Manage data access permissions',
-    icon: Shield,
-  },
+    icon: Shield},
   {
     id: 'neurocognitive',
     label: 'NeuroCognitive',
     description: 'Brain-aligned cognitive intelligence',
-    icon: Brain,
-  },
+    icon: Brain},
 ];
 
 interface SeniorCareTileNavigatorProps {
@@ -65,8 +58,7 @@ interface SeniorCareTileNavigatorProps {
 export function SeniorCareTileNavigator({
   selectedTile,
   onTileSelect,
-  isSuperUser = false,
-}: SeniorCareTileNavigatorProps) {
+  isSuperUser = false}: SeniorCareTileNavigatorProps) {
   const tiles = allTiles.filter(
     (tile) => !tile.requiresSuperUser || isSuperUser
   );

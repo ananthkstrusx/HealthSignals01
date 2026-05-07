@@ -37,9 +37,7 @@ export const ACUVITAL_ALLOWED_TRAINING_SOURCES = {
     ],
     demographicBalanced: true,
     ageRanges: ['pediatric', 'adult', 'geriatric'],
-    ethnicities: ['diverse_cohort'],
-  },
-} as const;
+    ethnicities: ['diverse_cohort']}} as const;
 
 // Explicitly disallowed - HARD BLOCK on legacy data
 export const ACUVITAL_FORBIDDEN_DATA_SOURCES = [
@@ -114,8 +112,7 @@ export function getTrainingDataComplianceSummary() {
     forbiddenPatterns: ACUVITAL_FORBIDDEN_DATA_SOURCES,
     borrowedBehavior: BORROWED_BEHAVIORAL_PATTERNS,
     principle: 'AcuVital One learns from the world and simulations — never from legacy or external AI data.',
-    executivePrinciple: 'Synthetic data is used to teach the model robustness and restraint — not reality itself.',
-  };
+    executivePrinciple: 'Synthetic data is used to teach the model robustness and restraint — not reality itself.'};
 }
 
 // ============================================================================
@@ -153,8 +150,7 @@ export const ML_TRAINING_RATIO_QUICK_REFERENCE = {
   vit: { pretraining: 0.80, fineTuning: 0.00, minReal: 1.00 },
   '1d_cnn': { pretraining: 0.60, fineTuning: 0.25, minReal: 0.75 },
   rnn_lstm: { pretraining: 0.50, fineTuning: 0.20, minReal: 0.80 },
-  multimodal: { pretraining: 0.40, fineTuning: 0.15, minReal: 0.85 },
-} as const;
+  multimodal: { pretraining: 0.40, fineTuning: 0.15, minReal: 0.85 }} as const;
 
 /**
  * Curriculum Strategy (Quick Reference)
@@ -174,8 +170,7 @@ export const ML_TRAINING_RATIO_QUICK_REFERENCE = {
 export const CURRICULUM_STRATEGY_QUICK_REFERENCE = {
   warmup: { ratio: 0.15, syntheticAllowed: false },
   augmented: { ratio: 0.60, syntheticAllowed: true, maxSynthetic: 0.50 },
-  consolidation: { ratio: 0.25, syntheticAllowed: false },
-} as const;
+  consolidation: { ratio: 0.25, syntheticAllowed: false }} as const;
 
 /**
  * EXPLICIT RED LINES - DO NOT CROSS

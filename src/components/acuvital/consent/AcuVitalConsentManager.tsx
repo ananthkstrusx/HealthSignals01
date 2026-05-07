@@ -64,13 +64,11 @@ export function AcuVitalConsentManager({
 
     if (result.success) {
       toast.success('Access revoked', {
-        description: `${getRoleDisplayName(consent.grantee_role as any)} access has been revoked immediately.`,
-      });
+        description: `${getRoleDisplayName(consent.grantee_role as any)} access has been revoked immediately.`});
       fetchConsents();
     } else {
       toast.error('Failed to revoke', {
-        description: result.error,
-      });
+        description: result.error});
     }
   };
 

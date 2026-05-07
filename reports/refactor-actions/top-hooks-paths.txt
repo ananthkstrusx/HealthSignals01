@@ -1,0 +1,10 @@
+total
+src/hooks/useStreamPersistentScanLogic.ts
+src/hooks/useBiometricAuth.ts
+src/hooks/aibvm/useAIBVM.ts
+src/hooks/acuvital/useAcuVitalPipeline.ts
+src/hooks/useAppleHealthKit.ts
+src/hooks/useSyntheticPipelinePersistence.ts
+src/hooks/acuvital/useRealtimeVoice.ts
+src/hooks/impact-analyzer/useSyntheticImpactAnalysis.ts
+src/hooks/useLifestyleData.ts

@@ -20,8 +20,7 @@ const RefinedBiomarkerInfoPanel: React.FC<Props> = ({
   calibrationProfile,
   fitzType,
   saveLoading,
-  setSaveLoading,
-}) => {
+  setSaveLoading}) => {
   const { toast } = useToast();
 
   async function handleSaveResults() {
@@ -36,22 +35,19 @@ const RefinedBiomarkerInfoPanel: React.FC<Props> = ({
       {
         formulaVersion,
         calibrationProfile,
-        fitzType,
-      }
+        fitzType}
     );
     setSaveLoading(false);
     if (error) {
       toast({
         title: "Error saving results",
         description: error.message,
-        variant: "destructive",
-      });
+        variant: "destructive"});
     } else {
       toast({
         title: "Results Saved",
         description: "Your refined biomarker readings were saved.",
-        variant: "default",
-      });
+        variant: "default"});
     }
   }
 

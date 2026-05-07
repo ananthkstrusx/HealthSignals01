@@ -74,8 +74,7 @@ export const useLaboratory = () => {
       toast({
         title: "Error",
         description: "Failed to load laboratory data",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     } finally {
       setIsLoading(false);
     }
@@ -95,8 +94,7 @@ export const useLaboratory = () => {
       toast({
         title: "Error",
         description: "User not authenticated",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return null;
     }
     
@@ -107,8 +105,7 @@ export const useLaboratory = () => {
       if (result) {
         toast({
           title: "Success",
-          description: "Laboratory result added successfully",
-        });
+          description: "Laboratory result added successfully"});
         
         // Refresh the results
         console.log('Refreshing laboratory results...');
@@ -124,8 +121,7 @@ export const useLaboratory = () => {
       toast({
         title: "Error",
         description: "Could not add laboratory result",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return null;
     }
   };

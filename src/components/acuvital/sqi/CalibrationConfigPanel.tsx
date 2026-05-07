@@ -26,8 +26,7 @@ export const CalibrationConfigPanel: React.FC = () => {
   const handleSave = () => {
     toast({
       title: "Calibration Updated",
-      description: "A/B coefficients have been saved successfully.",
-    });
+      description: "A/B coefficients have been saved successfully."});
   };
 
   return (

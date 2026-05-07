@@ -92,8 +92,7 @@ const BASELINE_ACCURACY: Record<string, number> = {
   // Neuro
   lsli: 64.2, neuro_idx: 58.7, fall_risk: 66.4, parkinson: 61.3, mri: 69.8, cog_load: 62.5,
   // Circadian
-  rai: 67.3, chronotype: 72.5, ampm: 74.8, nri: 63.2, noct_dip: 68.9, phase_shift: 59.4,
-};
+  rai: 67.3, chronotype: 72.5, ampm: 74.8, nri: 63.2, noct_dip: 68.9, phase_shift: 59.4};
 
 // Map fairness metric names to parameter keys
 const METRIC_TO_KEY: Record<string, string> = {
@@ -116,8 +115,7 @@ const METRIC_TO_KEY: Record<string, string> = {
   'potassium': 'k', 'k': 'k',
   'chloride': 'cl', 'cl': 'cl',
   'bicarbonate': 'hco3', 'hco3': 'hco3',
-  'sqi': 'sqi', 'signal_quality': 'sqi',
-};
+  'sqi': 'sqi', 'signal_quality': 'sqi'};
 
 function computePostTrainingAccuracy(
   key: string,

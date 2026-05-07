@@ -64,6 +64,5 @@ export function detectSpike(
     delta,
     zScore,
     spikeScore,
-    triggered,
-  };
+    triggered};
 }

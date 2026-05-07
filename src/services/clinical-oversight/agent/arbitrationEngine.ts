@@ -36,8 +36,7 @@ function makeResult(
     hardFail,
     explanation,
     timestamp: new Date().toISOString(),
-    agentVersion: AGENT_VERSION,
-  };
+    agentVersion: AGENT_VERSION};
 }
 
 // ─── Signal Bounds ───
@@ -56,8 +55,7 @@ const SIGNAL_BOUNDS: Record<string, SignalBound> = {
   systolicBP:     { min: 80,  max: 200, mid: 120, range: 120 },
   diastolicBP:    { min: 50,  max: 120, mid: 80,  range: 70 },
   spO2:           { min: 88,  max: 100, mid: 97,  range: 12,  hardFailLow: 70 },
-  respiratoryRate: { min: 8,  max: 30,  mid: 16,  range: 22 },
-};
+  respiratoryRate: { min: 8,  max: 30,  mid: 16,  range: 22 }};
 
 // ─── Clinical Thresholds ───
 
@@ -66,8 +64,7 @@ const CRITICAL_THRESHOLDS: Record<string, { low?: number; high?: number; range: 
   systolicBP:     { low: 90,  high: 180, range: 40 },
   diastolicBP:    { low: 60,  high: 110, range: 25 },
   spO2:           { low: 92,  range: 8 },
-  respiratoryRate: { low: 10, high: 25,  range: 10 },
-};
+  respiratoryRate: { low: 10, high: 25,  range: 10 }};
 
 // ─── Demographic Norms (age-stratified population means) ───
 
@@ -77,16 +74,14 @@ function getDemographicNorms(age?: number): Record<string, { mean: number; std: 
       heartRate:  { mean: 72, std: 12 },
       systolicBP: { mean: 135, std: 18 },
       diastolicBP: { mean: 78, std: 10 },
-      spO2:       { mean: 95.5, std: 1.5 },
-    };
+      spO2:       { mean: 95.5, std: 1.5 }};
   }
   // General adult
   return {
     heartRate:  { mean: 72, std: 10 },
     systolicBP: { mean: 120, std: 14 },
     diastolicBP: { mean: 80, std: 9 },
-    spO2:       { mean: 97, std: 1.2 },
-  };
+    spO2:       { mean: 97, std: 1.2 }};
 }
 
 // ─── D1: Physiological Plausibility ───

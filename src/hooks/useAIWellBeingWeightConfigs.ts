@@ -213,8 +213,7 @@ export const useAIWellBeingWeightConfigs = () => {
       toast({
         title: "Error",
         description: "You must be logged in to save configurations",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return false;
     }
 
@@ -223,8 +222,7 @@ export const useAIWellBeingWeightConfigs = () => {
       toast({
         title: "Configuration Error",
         description: `Total weight must equal 100%. Current total: ${totalWeight}%`,
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return false;
     }
 
@@ -257,23 +255,20 @@ export const useAIWellBeingWeightConfigs = () => {
         toast({
           title: "Error",
           description: "Failed to save weight configuration",
-          variant: "destructive",
-        });
+          variant: "destructive"});
         return false;
       }
 
       toast({
         title: "Configuration Saved",
-        description: "Weight configuration has been successfully updated",
-      });
+        description: "Weight configuration has been successfully updated"});
       return true;
     } catch (error) {
       console.error('Unexpected error saving weight configs:', error);
       toast({
         title: "Error",
         description: "An unexpected error occurred",
-        variant: "destructive",
-      });
+        variant: "destructive"});
       return false;
     } finally {
       setIsLoading(false);
@@ -290,8 +285,7 @@ export const useAIWellBeingWeightConfigs = () => {
     setWeights(DEFAULT_WEIGHTS.map(w => ({ ...w })));
     toast({
       title: "Weights Reset",
-      description: "All weights have been reset to scientifically recommended defaults",
-    });
+      description: "All weights have been reset to scientifically recommended defaults"});
   };
 
   useEffect(() => {

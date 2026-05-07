@@ -82,15 +82,12 @@ export class MotionArtifactClassifierService {
             blinkContribution: Math.round(blink * 100) / 100,
             swayContribution: Math.round(sway * 100) / 100,
             speechContribution: Math.round(speech * 100) / 100,
-            totalMotionEnergy: Math.round(totalMotion * 100) / 100,
-          },
+            totalMotionEnergy: Math.round(totalMotion * 100) / 100},
           phenotype: {
             fitzpatrick: individual.fitzpatrick,
             bmi: individual.bmi,
-            age: individual.ageExact,
-          },
-          generatedAt: new Date().toISOString(),
-        });
+            age: individual.ageExact},
+          generatedAt: new Date().toISOString()});
       }
     }
     

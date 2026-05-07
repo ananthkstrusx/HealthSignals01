@@ -38,8 +38,7 @@ const logAuditEvent = async (
       p_action_type: actionType,
       p_entity_type: entityType,
       p_entity_id: entityId,
-      p_action_details: { ...actionDetails, performed_by_email: userEmail },
-    });
+      p_action_details: { ...actionDetails, performed_by_email: userEmail }});
   } catch (error) {
     console.error('Failed to log audit event:', error);
   }
@@ -70,8 +69,7 @@ export const useCreateProtocol = () => {
           irb_approval_number: data.irb_approval_number || null,
           description: data.description || null,
           is_active: true,
-          is_locked: false,
-        })
+          is_locked: false})
         .select()
         .single();
 
@@ -85,8 +83,7 @@ export const useCreateProtocol = () => {
         {
           protocol_id: data.protocol_id,
           protocol_name: data.protocol_name,
-          study_phase: data.study_phase,
-        },
+          study_phase: data.study_phase},
         user?.email || 'unknown'
       );
 
@@ -99,8 +96,7 @@ export const useCreateProtocol = () => {
     },
     onError: (error) => {
       toast.error(`Failed to create protocol: ${error.message}`);
-    },
-  });
+    }});
 };
 
 export const useUpdateProtocol = () => {
@@ -139,8 +135,7 @@ export const useUpdateProtocol = () => {
           principal_investigator: updateData.principal_investigator || null,
           irb_approval_number: updateData.irb_approval_number || null,
           description: updateData.description || null,
-          updated_at: new Date().toISOString(),
-        })
+          updated_at: new Date().toISOString()})
         .eq('id', id)
         .select()
         .single();
@@ -154,8 +149,7 @@ export const useUpdateProtocol = () => {
         id,
         {
           protocol_id: existing.protocol_id,
-          updated_fields: Object.keys(updateData),
-        },
+          updated_fields: Object.keys(updateData)},
         user?.email || 'unknown'
       );
 
@@ -168,8 +162,7 @@ export const useUpdateProtocol = () => {
     },
     onError: (error) => {
       toast.error(`Failed to update protocol: ${error.message}`);
-    },
-  });
+    }});
 };
 
 export const useLockProtocol = () => {
@@ -189,8 +182,7 @@ export const useLockProtocol = () => {
           is_locked: true,
           locked_at: new Date().toISOString(),
           locked_by: user.id,
-          updated_at: new Date().toISOString(),
-        })
+          updated_at: new Date().toISOString()})
         .eq('id', protocolId)
         .select()
         .single();
@@ -205,8 +197,7 @@ export const useLockProtocol = () => {
         {
           protocol_id: protocol.protocol_id,
           lock_reason: reason,
-          locked_by: user.email,
-        },
+          locked_by: user.email},
         user.email
       );
 
@@ -219,8 +210,7 @@ export const useLockProtocol = () => {
     },
     onError: (error) => {
       toast.error(`Failed to lock protocol: ${error.message}`);
-    },
-  });
+    }});
 };
 
 export const useDeleteProtocol = () => {
@@ -271,8 +261,7 @@ export const useDeleteProtocol = () => {
         protocolId,
         {
           protocol_id: existing.protocol_id,
-          deleted_by: user.email,
-        },
+          deleted_by: user.email},
         user.email
       );
 
@@ -285,6 +274,5 @@ export const useDeleteProtocol = () => {
     },
     onError: (error) => {
       toast.error(`Failed to delete protocol: ${error.message}`);
-    },
-  });
+    }});
 };

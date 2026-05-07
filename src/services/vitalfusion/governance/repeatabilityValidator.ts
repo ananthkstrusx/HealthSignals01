@@ -153,8 +153,7 @@ export function validateRepeatability(
       outputHash,
       timestamp: Date.now(),
       domain,
-      parameter,
-    });
+      parameter});
     
     // Clean cache periodically
     if (repeatabilityCache.size > MAX_CACHE_SIZE * 0.9) {
@@ -167,8 +166,7 @@ export function validateRepeatability(
       previousOutput: null,
       currentOutput,
       inputHash,
-      message: 'First computation for these inputs',
-    };
+      message: 'First computation for these inputs'};
   }
   
   // Compare with previous output
@@ -189,8 +187,7 @@ export function validateRepeatability(
     outputHash,
     timestamp: Date.now(),
     domain,
-    parameter,
-  });
+    parameter});
   
   return {
     isRepeatable: isIdentical,
@@ -200,8 +197,7 @@ export function validateRepeatability(
     inputHash,
     message: isIdentical 
       ? 'Output matches previous computation'
-      : 'REPEATABILITY VIOLATION: Output differs for identical inputs',
-  };
+      : 'REPEATABILITY VIOLATION: Output differs for identical inputs'};
 }
 
 /**
@@ -223,14 +219,12 @@ export function enforceRepeatability(
     return {
       valid: false,
       output: null,
-      error: `Repeatability violation for ${domain}.${parameter}: ${result.message}`,
-    };
+      error: `Repeatability violation for ${domain}.${parameter}: ${result.message}`};
   }
   
   return {
     valid: true,
-    output: currentOutput,
-  };
+    output: currentOutput};
 }
 
 /**
@@ -263,8 +257,7 @@ export function getRepeatabilityStats(): {
   return {
     cacheSize: repeatabilityCache.size,
     oldestEntry: oldest,
-    newestEntry: newest,
-  };
+    newestEntry: newest};
 }
 
 /**
@@ -322,6 +315,5 @@ export function validateDeterminism<T>(
     isDeterministic: deviation <= tolerance,
     output1,
     output2,
-    deviation,
-  };
+    deviation};
 }

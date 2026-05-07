@@ -21,14 +21,12 @@ interface SessionHistoryPanelProps {
 const sessionTypeConfig = {
   morning: { icon: Sunrise, label: 'Morning', color: 'bg-amber-100 text-amber-700 border-amber-300' },
   midday: { icon: Sun, label: 'Midday', color: 'bg-blue-100 text-blue-700 border-blue-300' },
-  evening: { icon: Moon, label: 'Evening', color: 'bg-indigo-100 text-indigo-700 border-indigo-300' },
-};
+  evening: { icon: Moon, label: 'Evening', color: 'bg-indigo-100 text-indigo-700 border-indigo-300' }};
 
 const statusConfig = {
   processed: { icon: CheckCircle, label: 'Processed', color: 'text-green-600' },
   pending: { icon: Loader2, label: 'Processing', color: 'text-amber-500 animate-spin' },
-  failed: { icon: AlertCircle, label: 'Failed', color: 'text-red-500' },
-};
+  failed: { icon: AlertCircle, label: 'Failed', color: 'text-red-500' }};
 
 export function SessionHistoryPanel({ sessions }: SessionHistoryPanelProps) {
   // Get last 7 sessions, sorted by most recent

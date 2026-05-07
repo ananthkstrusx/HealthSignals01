@@ -57,9 +57,7 @@ export class SymptomAssessmentService {
             analysis_version: 'pytorch_medalpaca_v2.1',
             enhancement_timestamp: new Date().toISOString(),
             medical_guidance_confidence: assessment.ai_analysis.medical_guidance_confidence || 0,
-            self_identification_support: assessment.ai_analysis.self_identification_support || {},
-          },
-        })
+            self_identification_support: assessment.ai_analysis.self_identification_support || {}}})
         .select()
         .single();
 

@@ -22,8 +22,7 @@ const PermissionTable: React.FC<PermissionTableProps> = ({
   roleDisplayNames,
   hasPermission,
   togglePermission,
-  canEditRole,
-}) => {
+  canEditRole}) => {
   const getRoleBadgeVariant = (role: string) => {
     switch (role) {
       case 'super_user': return 'destructive';

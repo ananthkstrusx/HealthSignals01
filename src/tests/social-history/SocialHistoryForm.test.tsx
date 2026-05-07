@@ -12,8 +12,7 @@ jest.mock('@/components/ui/form', () => ({
   FormLabel: ({ children }: { children: React.ReactNode }) => <label>{children}</label>,
   FormControl: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
   FormDescription: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
-  FormMessage: () => null,
-}));
+  FormMessage: () => null}));
 
 jest.mock('@/components/ui/select', () => ({
   Select: ({ children, onValueChange, value }: any) => (
@@ -26,8 +25,7 @@ jest.mock('@/components/ui/select', () => ({
     <div data-value={value}>{children}</div>
   ),
   SelectTrigger: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
-  SelectValue: () => <div>Select Value</div>,
-}));
+  SelectValue: () => <div>Select Value</div>}));
 
 jest.mock('@/components/social-history/form/TextField', () => ({
   __esModule: true,
@@ -36,8 +34,7 @@ jest.mock('@/components/social-history/form/TextField', () => ({
       <label>{label}</label>
       <input data-testid={`input-${label}`} onChange={(e) => onChange && onChange(e.target.value)} />
     </div>
-  ),
-}));
+  )}));
 
 jest.mock('@/components/social-history/form/DropdownField', () => ({
   __esModule: true,
@@ -48,8 +45,7 @@ jest.mock('@/components/social-history/form/DropdownField', () => ({
         <option value="option1">Option 1</option>
       </select>
     </div>
-  ),
-}));
+  )}));
 
 jest.mock('@/components/social-history/form/DateField', () => ({
   __esModule: true,
@@ -58,8 +54,7 @@ jest.mock('@/components/social-history/form/DateField', () => ({
       <label>{label}</label>
       <input type="date" data-testid={`date-${label}`} onChange={(e) => onChange && onChange(e.target.value)} />
     </div>
-  ),
-}));
+  )}));
 
 describe('SocialHistoryForm Component', () => {
   const mockOnSubmit = jest.fn().mockResolvedValue(true);
@@ -67,8 +62,7 @@ describe('SocialHistoryForm Component', () => {
   const defaultProps = {
     onSubmit: mockOnSubmit,
     onCancel: mockOnCancel,
-    isSubmitting: false,
-  };
+    isSubmitting: false};
 
   beforeEach(() => {
     jest.clearAllMocks();
@@ -99,8 +93,7 @@ describe('SocialHistoryForm Component', () => {
       frequency: 'weekly',
       impact_level: 'Moderate',
       started_on: '2022-01-01',
-      ended_on: '2022-12-31',
-    };
+      ended_on: '2022-12-31'};
     
     render(<SocialHistoryForm {...defaultProps} initialValues={initialValues} />);
     

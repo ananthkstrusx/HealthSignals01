@@ -16,8 +16,7 @@ const products = [
       'All signal interpretations require clinician review before clinical action',
       'Confidence scores below threshold trigger mandatory human review',
       'No auto-generated clinical recommendations — advisory only',
-    ],
-  },
+    ]},
   {
     name: 'PhysioTrace™',
     icon: Navigation,
@@ -28,8 +27,7 @@ const products = [
       'Recovery scores require clinician interpretation before care plan changes',
       'Trajectory predictions are advisory — clinician sign-off mandatory',
       'Functional milestones must be confirmed by clinical observation',
-    ],
-  },
+    ]},
   {
     name: 'TwinSphere',
     icon: Globe,
@@ -40,8 +38,7 @@ const products = [
       'Simulation assumptions must be reviewed by domain expert before use',
       'Risk forecasts carry mandatory uncertainty disclaimers',
       'All simulation parameters are auditable and version-controlled',
-    ],
-  },
+    ]},
 ];
 
 const AIPurposeBoundariesPage: React.FC = () => {

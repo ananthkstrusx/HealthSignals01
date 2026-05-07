@@ -14,8 +14,7 @@ import type {
   HbRecoveryEfficiencyResult,
   HbProxyEstimate,
   HbAlert,
-  HbAlertSeverity,
-} from './hbTypes';
+  HbAlertSeverity} from './hbTypes';
 
 // ============================================================================
 // ALERT GENERATION
@@ -40,15 +39,13 @@ export function generateHbAlerts(
       reasoning: `Fatigue index is ${fatigue.classification} (${fatigue.displayRange}) while Hb proxy is ${proxy.classification} (${proxy.displayRange}). This pattern suggests oxygen transport inefficiency.`,
       triggeringBands: {
         'Fatigue Index': fatigue.displayRange,
-        'Hb Proxy': proxy.displayRange,
-      },
+        'Hb Proxy': proxy.displayRange},
       suggestedActions: [
         'Consider clinical hemoglobin test',
         'Review nutrition and iron intake',
         'Monitor rest and recovery patterns',
       ],
-      timestamp: now,
-    });
+      timestamp: now});
   }
 
   // Alert 2: High stress + poor recovery (compensation phase)
@@ -60,15 +57,13 @@ export function generateHbAlerts(
       triggeringBands: {
         'Stress Load': stressLoad.displayRange,
         'Recovery Efficiency': recovery.displayRange,
-        'Fatigue Index': fatigue.displayRange,
-      },
+        'Fatigue Index': fatigue.displayRange},
       suggestedActions: [
         'Prioritize rest and recovery',
         'Consider clinical evaluation if persistent',
         'Monitor for worsening fatigue',
       ],
-      timestamp: now,
-    });
+      timestamp: now});
   }
 
   // Alert 3: Sustained declining trend
@@ -79,15 +74,13 @@ export function generateHbAlerts(
       reasoning: `Hb proxy shows a declining trend over ${trend.scanCount} scans (${trend.deltaDisplay}). Sustained decline may indicate progressive anemia risk.`,
       triggeringBands: {
         'Hb Trend': trend.deltaDisplay,
-        'Hb Proxy': proxy.displayRange,
-      },
+        'Hb Proxy': proxy.displayRange},
       suggestedActions: [
         'Schedule hemoglobin blood test',
         'Review dietary iron and B12 intake',
         'Consider rest intervention',
       ],
-      timestamp: now,
-    });
+      timestamp: now});
   }
 
   // Alert 4: High stress + high fatigue even if Hb appears stable
@@ -103,14 +96,12 @@ export function generateHbAlerts(
       triggeringBands: {
         'Stress Load': stressLoad.displayRange,
         'Fatigue Index': fatigue.displayRange,
-        'Hb Proxy': proxy.displayRange,
-      },
+        'Hb Proxy': proxy.displayRange},
       suggestedActions: [
         'Monitor closely over next 7-14 days',
         'Ensure adequate rest and nutrition',
       ],
-      timestamp: now,
-    });
+      timestamp: now});
   }
 
   return alerts;

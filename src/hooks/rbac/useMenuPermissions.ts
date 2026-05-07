@@ -32,8 +32,7 @@ export const ROLE_DISPLAY_NAMES: Record<string, string> = {
   pa_admin: 'PA Admin',
   patient: 'Patient',
   senior: 'Senior',
-  family_member: 'Family Member',
-};
+  family_member: 'Family Member'};
 
 /**
  * Derives RBAC permissions directly from sidebar menu definitions.
@@ -55,8 +54,7 @@ export const useMenuPermissions = (currentUserRole: UserRole) => {
         description: `Access to ${item.title}`,
         category: 'Main',
         categoryId: 'main',
-        defaultRoles: item.roles || [],
-      });
+        defaultRoles: item.roles || []});
     });
 
     menuGroups.forEach(group => {
@@ -67,8 +65,7 @@ export const useMenuPermissions = (currentUserRole: UserRole) => {
         description: `Access to ${group.title} menu group`,
         category: 'Menu Groups',
         categoryId: 'menu-groups',
-        defaultRoles: group.roles || [],
-      });
+        defaultRoles: group.roles || []});
 
       group.submenus.forEach(sub => {
         perms.push({
@@ -77,8 +74,7 @@ export const useMenuPermissions = (currentUserRole: UserRole) => {
           description: `Access to ${sub.title}`,
           category: group.title,
           categoryId: group.id,
-          defaultRoles: sub.roles || group.roles || [],
-        });
+          defaultRoles: sub.roles || group.roles || []});
       });
     });
 
@@ -116,8 +112,7 @@ export const useMenuPermissions = (currentUserRole: UserRole) => {
           // DB has saved permissions — use them as the source of truth
           const dbAssignments: MenuRoleAssignment[] = data.map(row => ({
             role: row.role,
-            permissionId: row.permission,
-          }));
+            permissionId: row.permission}));
           setRoleAssignments(dbAssignments);
         }
         // else: no saved data, keep hardcoded defaults
@@ -233,6 +228,5 @@ export const useMenuPermissions = (currentUserRole: UserRole) => {
     saving,
     dbLoaded,
     displayRoles: DISPLAY_ROLES,
-    roleDisplayNames: ROLE_DISPLAY_NAMES,
-  };
+    roleDisplayNames: ROLE_DISPLAY_NAMES};
 };

@@ -44,8 +44,7 @@ const PERIOD_LABELS: Record<UIPeriod, string> = {
   week: 'Week',
   month: 'Month',
   quarter: 'Quarter',
-  year: 'Year',
-};
+  year: 'Year'};
 
 function uiPeriodToApiPeriod(period: UIPeriod): TimePeriod {
   switch (period) {
@@ -86,9 +85,7 @@ export function MetabolicTrendsPanel({ userId }: MetabolicTrendsPanelProps) {
         trendData: trendData.map(d => ({
           timestamp: d.timestamp,
           value: d.value,
-          confidence: d.confidence,
-        })),
-      };
+          confidence: d.confidence}))};
     });
   }, [historicalData]);
 

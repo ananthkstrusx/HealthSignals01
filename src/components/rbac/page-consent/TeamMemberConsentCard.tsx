@@ -11,8 +11,7 @@ export const TeamMemberConsentCard: React.FC<TeamMemberConsentCardProps> = ({
   pagesByCategory,
   hasConsent,
   getConsentStatus,
-  onConsentChange,
-}) => {
+  onConsentChange}) => {
   return (
     <Card key={teamMember.id}>
       <CardHeader>

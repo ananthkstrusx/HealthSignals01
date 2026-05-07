@@ -54,8 +54,7 @@ export function NudgingHubProvider({ children }: NudgingHubProviderProps) {
         isSuperUser,
         isCareTeamMember,
         isBlockedRole,
-        loading,
-      }}
+        loading}}
     >
       {children}
     </NudgingHubContext.Provider>

@@ -30,15 +30,13 @@ export function evaluateCalibrationRelevance(
   const base: Omit<ChecklistItem, 'status' | 'explanation'> = {
     dimension: 'Calibration Relevance',
     timestamp: ts,
-    agentVersion: AGENT_VERSION,
-  };
+    agentVersion: AGENT_VERSION};
 
   if (calibrationHistory.length === 0) {
     return {
       ...base,
       status: 'reduced_confidence',
-      explanation: 'No calibration records found; estimation is based on population-level reference values only.',
-    };
+      explanation: 'No calibration records found; estimation is based on population-level reference values only.'};
   }
 
   // Find the most recent calibration
@@ -53,8 +51,7 @@ export function evaluateCalibrationRelevance(
     return {
       ...base,
       status: 'reduced_confidence',
-      explanation: `Calibration data is ${age} days old (threshold: ${CALIBRATION_MAX_AGE_DAYS} days); a recalibration is recommended for optimal accuracy.`,
-    };
+      explanation: `Calibration data is ${age} days old (threshold: ${CALIBRATION_MAX_AGE_DAYS} days); a recalibration is recommended for optimal accuracy.`};
   }
 
   // UT-03: Medication changed after last calibration
@@ -62,13 +59,11 @@ export function evaluateCalibrationRelevance(
     return {
       ...base,
       status: 'reduced_confidence',
-      explanation: 'A medication change has occurred since the last calibration; physiological reference points may have shifted.',
-    };
+      explanation: 'A medication change has occurred since the last calibration; physiological reference points may have shifted.'};
   }
 
   return {
     ...base,
     status: 'validated',
-    explanation: `Calibration is current (${age} day${age === 1 ? '' : 's'} ago) and no medication changes detected since last calibration.`,
-  };
+    explanation: `Calibration is current (${age} day${age === 1 ? '' : 's'} ago) and no medication changes detected since last calibration.`};
 }

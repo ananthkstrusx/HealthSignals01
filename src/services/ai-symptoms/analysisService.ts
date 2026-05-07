@@ -15,9 +15,7 @@ export class SymptomAnalysisService {
       const { data, error } = await supabase.functions.invoke('analyze-symptoms', {
         body: {
           symptoms: request.symptoms,
-          additionalInfo: request.additionalInfo,
-        },
-      });
+          additionalInfo: request.additionalInfo}});
 
       if (error) {
         secureLog.error('Supabase function error:', error);
@@ -42,8 +40,7 @@ export class SymptomAnalysisService {
             input_symptoms: request.symptoms,
             ai_response: data,
             processing_time_ms: processingTime,
-            confidence_score: data.confidence_score,
-          });
+            confidence_score: data.confidence_score});
         }
       }
 
@@ -72,8 +69,7 @@ export class SymptomAnalysisService {
           input_symptoms: analysis.input_symptoms,
           ai_response: analysis.ai_response,
           processing_time_ms: analysis.processing_time_ms,
-          confidence_score: analysis.confidence_score,
-        });
+          confidence_score: analysis.confidence_score});
 
       if (error) throw error;
     } catch (error) {

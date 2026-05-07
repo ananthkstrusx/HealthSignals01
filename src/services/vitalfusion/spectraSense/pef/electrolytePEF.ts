@@ -73,8 +73,7 @@ export function PEF_Sodium(
       source: 'SIGNAL_DERIVED',
       assessedAt: now,
       message: 'Lab baseline required for numeric estimate',
-      isEstimate: true,
-    };
+      isEstimate: true};
   }
   
   const tier = getOutputTier('sodium', context.labAnchor?.date ?? null, context.isDiabetic);
@@ -91,8 +90,7 @@ export function PEF_Sodium(
       hydrationIndex: input.hydrationIndex,
       spo2: input.spo2,
       spo2Variability: input.spo2Variability,
-      sqiGlobal: input.sqiGlobal,
-    });
+      sqiGlobal: input.sqiGlobal});
     
     secureLog.log(`🧂 PEF_Sodium: Tier 3 output, riskBand=${riskResult.riskBand}`);
     
@@ -104,8 +102,7 @@ export function PEF_Sodium(
       source: 'SIGNAL_DERIVED',
       assessedAt: now,
       message: 'Lab baseline required for numeric estimate',
-      isEstimate: true,
-    };
+      isEstimate: true};
   }
   
   // ═══════════════════════════════════════════════════════════════════════════
@@ -146,8 +143,7 @@ export function PEF_Sodium(
       source: 'DIAGNOSTIC_MEASURED',
       measuredAt: now,
       baselineMeasured: baselineDate,
-      isEstimate: true,
-    };
+      isEstimate: true};
   }
   
   if (tier === 1.5) {
@@ -160,8 +156,7 @@ export function PEF_Sodium(
       measuredAt: now,
       baselineMeasured: baselineDate,
       advisory: 'Recalibrate for best accuracy',
-      isEstimate: true,
-    };
+      isEstimate: true};
   }
   
   // Tier 2
@@ -175,8 +170,7 @@ export function PEF_Sodium(
     baselineMeasured: baselineDate,
     warning: 'Recalibration recommended',
     daysSinceBaseline: context.baselineAge ?? 0,
-    isEstimate: true,
-  };
+    isEstimate: true};
 }
 
 // ============================================================================
@@ -204,8 +198,7 @@ export function PEF_Potassium(
       source: 'SIGNAL_DERIVED',
       assessedAt: now,
       message: 'Lab baseline required for numeric estimate',
-      isEstimate: true,
-    };
+      isEstimate: true};
   }
   
   const tier = getOutputTier('potassium', context.labAnchor?.date ?? null, context.isDiabetic);
@@ -219,8 +212,7 @@ export function PEF_Potassium(
       hydrationIndex: input.hydrationIndex,
       spo2: input.spo2,
       spo2Variability: input.spo2Variability,
-      sqiGlobal: input.sqiGlobal,
-    });
+      sqiGlobal: input.sqiGlobal});
     
     return {
       tier: 3,
@@ -230,8 +222,7 @@ export function PEF_Potassium(
       source: 'SIGNAL_DERIVED',
       assessedAt: now,
       message: 'Lab baseline required for numeric estimate',
-      isEstimate: true,
-    };
+      isEstimate: true};
   }
   
   // AI/ML Enhanced Potassium Estimation
@@ -265,8 +256,7 @@ export function PEF_Potassium(
       source: 'DIAGNOSTIC_MEASURED',
       measuredAt: now,
       baselineMeasured: baselineDate,
-      isEstimate: true,
-    };
+      isEstimate: true};
   }
   
   if (tier === 1.5) {
@@ -279,8 +269,7 @@ export function PEF_Potassium(
       measuredAt: now,
       baselineMeasured: baselineDate,
       advisory: 'Recalibrate for best accuracy',
-      isEstimate: true,
-    };
+      isEstimate: true};
   }
   
   return {
@@ -293,8 +282,7 @@ export function PEF_Potassium(
     baselineMeasured: baselineDate,
     warning: 'Recalibration recommended',
     daysSinceBaseline: context.baselineAge ?? 0,
-    isEstimate: true,
-  };
+    isEstimate: true};
 }
 
 // ============================================================================
@@ -326,8 +314,7 @@ export function PEF_Hydration(
     source: 'CALIBRATION_WIZARD', // Signal-derived but always available
     measuredAt: now,
     baselineMeasured: now,
-    isEstimate: true,
-  };
+    isEstimate: true};
 }
 
 // ============================================================================

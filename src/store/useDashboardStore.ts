@@ -229,8 +229,7 @@ export const useDashboardStore = create<DashboardStore>((set, get) => ({
         digitaltwin: digitaltwinRes,
         healthdata: healthdataRes,
         biomarkers: biomarkersRes,
-        emr: emrRes,
-      });
+        emr: emrRes});
       
       // Build unified view model
       get().buildViewModel();
@@ -269,8 +268,7 @@ export const useDashboardStore = create<DashboardStore>((set, get) => ({
             event: 'INSERT',
             schema: 'public',
             table: 'acuvital_scans',
-            filter: `user_id=eq.${userId}`,
-          },
+            filter: `user_id=eq.${userId}`},
           (payload) => {
             console.log('🔄 AcuVital scan completed:', payload);
             get().refreshVitalFusion(userId);
@@ -282,8 +280,7 @@ export const useDashboardStore = create<DashboardStore>((set, get) => ({
             event: 'INSERT',
             schema: 'public',
             table: 'acuvital_outputs',
-            filter: `user_id=eq.${userId}`,
-          },
+            filter: `user_id=eq.${userId}`},
           async (payload) => {
             console.log('🔄 AcuVital outputs updated:', payload);
             const biomarkersData = await fetchBiomarkersData(userId);
@@ -354,12 +351,10 @@ export const useDashboardStore = create<DashboardStore>((set, get) => ({
       
       // Risk state from VitalFusion
       current_state: vitalfusion?.state || 'stable',
-      risk_scores: vitalfusion?.risk_scores || {},
-    };
+      risk_scores: vitalfusion?.risk_scores || {}};
     
     set({ viewModel });
-  },
-}));
+  }}));
 
 // Data fetching functions
 // TODO: Replace with real API data when available
@@ -441,20 +436,17 @@ async function fetchVitalFusionData(userId: string): Promise<VitalFusionData> {
           hrv: hrv || 0,
           temperature: temperature || 0,
           hydration: hydration,
-          hemoglobin: hemoglobin,
-        },
+          hemoglobin: hemoglobin},
         functional_health: computedRiskScores.stress !== undefined ? {
           autonomic_stress_score: computedRiskScores.stress,
           respiratory_dynamics_score: computedRiskScores.respiratory || 0,
           motion_fall_likelihood: computedRiskScores.motion || 0,
-          anomaly_detection_score: computedRiskScores.anomaly || 0,
-        } : null,
+          anomaly_detection_score: computedRiskScores.anomaly || 0} : null,
         activity_fusion: null, // Only populated from wearables
         ai_insights: heartRate ? ['Vital signs captured from VitalFusion AI scan'] : [],
         state: 'stable',
         risk_scores: computedRiskScores,
-        last_updated: (data as any).scan_timestamp,
-      };
+        last_updated: (data as any).scan_timestamp};
     }
   } catch (error) {
     console.log('VitalFusion data not available');
@@ -468,8 +460,7 @@ async function fetchVitalFusionData(userId: string): Promise<VitalFusionData> {
     ai_insights: ['Complete a VitalFusion AI scan to see your health data'],
     state: 'stable',
     risk_scores: {},
-    last_updated: new Date().toISOString(),
-  };
+    last_updated: new Date().toISOString()};
 }
 
 async function fetchDigitalTwinData(userId: string): Promise<DigitalTwinData | null> {
@@ -492,8 +483,7 @@ async function fetchDigitalTwinData(userId: string): Promise<DigitalTwinData | n
         messages: modelAny.messages || [],
         organ_systems: organSystems,
         avatar_state: healthScore >= 80 ? 'healthy' : healthScore >= 60 ? 'attention' : 'concern',
-        forecast_message: modelAny.forecast_message || '',
-      };
+        forecast_message: modelAny.forecast_message || ''};
     }
   } catch (error) {
     console.log('Digital Twin data not available');
@@ -510,8 +500,7 @@ async function fetchHealthDataManagement(userId: string): Promise<HealthDataMana
     activity_history: [],
     symptoms: [],
     appointments: [],
-    medications: [],
-  };
+    medications: []};
 }
 
 async function fetchBiomarkersData(userId: string): Promise<BiomarkersData | null> {
@@ -563,8 +552,7 @@ async function fetchBiomarkersData(userId: string): Promise<BiomarkersData | nul
       
       return {
         values,
-        last_scan_date: scan.scan_timestamp,
-      };
+        last_scan_date: scan.scan_timestamp};
     }
   } catch (error) {
     console.log('Biomarker data not available from AcuVital:', error);
@@ -591,8 +579,7 @@ async function fetchEMRData(userId: string): Promise<EMRData | null> {
         diagnoses: [],
         lab_results: [],
         medications_prescribed: [],
-        last_sync: integration.last_sync_at || integration.updated_at,
-      };
+        last_sync: integration.last_sync_at || integration.updated_at};
     }
   } catch (error) {
     console.log('EMR integration not available');

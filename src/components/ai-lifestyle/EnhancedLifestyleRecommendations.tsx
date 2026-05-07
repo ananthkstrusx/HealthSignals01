@@ -34,8 +34,7 @@ const EnhancedLifestyleRecommendations: React.FC = () => {
           stress_level: Math.random() * 5,
           activity_level: Math.random() * 5,
           diet_quality: Math.random() * 5,
-          social_interaction: Math.random() * 5,
-        };
+          social_interaction: Math.random() * 5};
 
         const generatedRecommendations = await PyTorchLifestyleEngine.generateRecommendations(
           user?.id || 'test_user',
@@ -51,8 +50,7 @@ const EnhancedLifestyleRecommendations: React.FC = () => {
               recommendation: item.recommendation_vector.actionable_item,
               reasoning: item.health_insights.reasoning,
               trustScore: item.trust_weight,
-              userAdoptionRate: item.user_adoption_rate,
-            })
+              userAdoptionRate: item.user_adoption_rate})
           );
           setRecommendations(mappedRecommendations);
         } else {

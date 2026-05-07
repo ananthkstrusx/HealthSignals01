@@ -73,8 +73,7 @@ const ValidationDashboard = () => {
       confirmed: 'default',
       rejected: 'destructive',
       flagged: 'secondary',
-      pending: 'outline',
-    };
+      pending: 'outline'};
     return <Badge variant={variants[status] || 'outline'}>{status}</Badge>;
   };
 
@@ -84,8 +83,7 @@ const ValidationDashboard = () => {
     rejected: validations.filter(v => v.status === 'rejected').length,
     flagged: validations.filter(v => v.status === 'flagged').length,
     pending: validations.filter(v => v.status === 'pending').length,
-    withinThreshold: validations.filter(v => v.within_threshold).length,
-  };
+    withinThreshold: validations.filter(v => v.within_threshold).length};
 
   const exportData = () => {
     const csvContent = [

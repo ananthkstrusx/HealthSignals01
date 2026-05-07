@@ -14,8 +14,7 @@ const LEVEL_CONFIG: Record<AfibRiskLevel, { label: string; color: string; badgeB
   LOW: { label: 'Low Risk', color: 'text-green-400', badgeBg: 'bg-green-500/20 text-green-400 border-green-500/40' },
   MODERATE: { label: 'Moderate Risk', color: 'text-yellow-400', badgeBg: 'bg-yellow-500/20 text-yellow-400 border-yellow-500/40' },
   HIGH: { label: 'High Risk', color: 'text-orange-400', badgeBg: 'bg-orange-500/20 text-orange-400 border-orange-500/40' },
-  CRITICAL: { label: 'Critical Risk', color: 'text-red-400', badgeBg: 'bg-red-500/20 text-red-400 border-red-500/40' },
-};
+  CRITICAL: { label: 'Critical Risk', color: 'text-red-400', badgeBg: 'bg-red-500/20 text-red-400 border-red-500/40' }};
 
 const ZONE_SEGMENTS = [
   { max: 0.25, label: 'Low', color: 'bg-green-500' },

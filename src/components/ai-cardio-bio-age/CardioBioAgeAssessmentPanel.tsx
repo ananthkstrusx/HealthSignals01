@@ -70,8 +70,7 @@ const CardioBioAgeAssessmentPanel: React.FC<CardioBioAgeAssessmentPanelProps> = 
 
       toast({
         title: "✨ Forecura Age Index Computed",
-        description: `FAI: ${data.forecura_bio_age_index?.toFixed(1)} yrs | Cardiac: ${data.cardiac_age?.toFixed(1)} | Bio: ${data.biological_age?.toFixed(1)} | Metabolic: ${data.composite_features?.metabolic_age?.toFixed(1)} | Neuro: ${data.composite_features?.neurovascular_age?.toFixed(1)}`,
-      });
+        description: `FAI: ${data.forecura_bio_age_index?.toFixed(1)} yrs | Cardiac: ${data.cardiac_age?.toFixed(1)} | Bio: ${data.biological_age?.toFixed(1)} | Metabolic: ${data.composite_features?.metabolic_age?.toFixed(1)} | Neuro: ${data.composite_features?.neurovascular_age?.toFixed(1)}`});
 
     } catch (error: any) {
       console.error('Assessment error:', error);

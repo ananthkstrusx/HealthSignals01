@@ -32,8 +32,7 @@ export const deriveEncryptionKey = async (
       name: 'PBKDF2',
       salt: salt as Uint8Array<ArrayBuffer>,
       iterations,
-      hash: 'SHA-256',
-    },
+      hash: 'SHA-256'},
     keyMaterial,
     { name: 'AES-GCM', length: 256 },
     false, // Non-extractable - cannot be exported
@@ -97,16 +96,14 @@ export const encryptData = async (
   const encrypted = await crypto.subtle.encrypt(
     {
       name: 'AES-GCM',
-      iv,
-    },
+      iv},
     key,
     encodedData
   );
 
   return {
     ciphertext: arrayBufferToBase64(encrypted),
-    iv: uint8ArrayToHex(iv),
-  };
+    iv: uint8ArrayToHex(iv)};
 };
 
 /**
@@ -123,8 +120,7 @@ export const decryptData = async (
   const decrypted = await crypto.subtle.decrypt(
     {
       name: 'AES-GCM',
-      iv: ivArray as Uint8Array<ArrayBuffer>,
-    },
+      iv: ivArray as Uint8Array<ArrayBuffer>},
     key,
     encrypted
   );

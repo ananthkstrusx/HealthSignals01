@@ -67,8 +67,7 @@ export const CATEGORY_CONFIG: Record<string, { label: string; icon: string; colo
   renal: { label: 'Renal', icon: 'Droplets', color: 'text-blue-600' },
   circadian: { label: 'Circadian', icon: 'Moon', color: 'text-purple-600' },
   neuro: { label: 'Neuro Risk', icon: 'Brain', color: 'text-pink-600' },
-  indices: { label: 'Indices', icon: 'BarChart3', color: 'text-indigo-600' },
-};
+  indices: { label: 'Indices', icon: 'BarChart3', color: 'text-indigo-600' }};
 
 /**
  * Calculate Bland-Altman metrics for a single parameter
@@ -115,8 +114,7 @@ export function calculateParameterAgreement(
   const plotData = means.map((mean, i) => ({
     mean,
     diff: differences[i],
-    subgroup: subgroupLabels?.[i],
-  }));
+    subgroup: subgroupLabels?.[i]}));
 
   // Flag determination
   const { flag, flagReason } = determineFlag(
@@ -145,8 +143,7 @@ export function calculateParameterAgreement(
     plotData,
     flag,
     flagReason,
-    clinicalThreshold: config.clinicalThreshold,
-  };
+    clinicalThreshold: config.clinicalThreshold};
 }
 
 /**
@@ -216,8 +213,7 @@ function computeSubgroupWidening(
       loaWidth: sgLoAWidth,
       baselineLoaWidth: overallLoAWidth,
       wideningPercent,
-      flagged: wideningPercent > 20,
-    };
+      flagged: wideningPercent > 20};
   });
 }
 
@@ -286,8 +282,7 @@ export function generateSimulatedPairs(
     renal: 0.05,
     circadian: 0.10,
     neuro: 0.12,
-    indices: 0.08,
-  };
+    indices: 0.08};
 
   const baseVariation = variationScale[config.category] || 0.08;
 
@@ -333,5 +328,4 @@ export default {
   BLAND_ALTMAN_PARAMETERS,
   CATEGORY_CONFIG,
   calculateParameterAgreement,
-  generateSimulatedPairs,
-};
+  generateSimulatedPairs};

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { memo,  useState  } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -39,8 +39,7 @@ const SymptomAssessmentTab = () => {
       toast({
         title: 'Error',
         description: 'You must be logged in to submit symptoms',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -48,8 +47,7 @@ const SymptomAssessmentTab = () => {
       toast({
         title: 'Validation Error',
         description: 'Please describe your symptoms',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -94,8 +92,7 @@ const SymptomAssessmentTab = () => {
 
       toast({
         title: 'Success',
-        description: 'Symptom assessment recorded successfully',
-      });
+        description: 'Symptom assessment recorded successfully'});
 
       // Reset form
       setFormData({
@@ -114,8 +111,7 @@ const SymptomAssessmentTab = () => {
       toast({
         title: 'Error',
         description: error.message || 'Failed to record symptom assessment',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setIsSubmitting(false);
     }

@@ -18,8 +18,7 @@ const tileComponents: Record<CPHITileId, React.LazyExoticComponent<React.FC>> = 
   'clinician': CPHIClinicianDashboard,
   'population': CPHIPopulationAnalytics,
   'command-control': CPHICommandControl,
-  'consent': ConsentDashboard,
-};
+  'consent': ConsentDashboard};
 
 const CPHIDashboardPage: React.FC = () => {
   const [selectedTile, setSelectedTile] = useState<CPHITileId | null>('patient');

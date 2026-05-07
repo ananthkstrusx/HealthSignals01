@@ -27,8 +27,7 @@ const ProfileAccessConsent: React.FC<ProfileAccessConsentProps> = ({
     research_consent: false,
     analytics_consent: false,
     marketing_consent: false,
-    consent_valid_until: '',
-  });
+    consent_valid_until: ''});
   const [submitting, setSubmitting] = useState(false);
   const [accessLogs, setAccessLogs] = useState<any[]>([]);
   const [loadingLogs, setLoadingLogs] = useState(false);
@@ -43,8 +42,7 @@ const ProfileAccessConsent: React.FC<ProfileAccessConsentProps> = ({
         research_consent: profileData.consent.research || false,
         analytics_consent: profileData.consent.analytics || false,
         marketing_consent: profileData.consent.marketing || false,
-        consent_valid_until: profileData.consent.valid_until || '',
-      });
+        consent_valid_until: profileData.consent.valid_until || ''});
     }
   }, [profileData]);
 
@@ -106,8 +104,7 @@ const ProfileAccessConsent: React.FC<ProfileAccessConsentProps> = ({
       
       toast({
         title: "Success",
-        description: "Consent settings updated successfully",
-      });
+        description: "Consent settings updated successfully"});
     } catch (error) {
       console.error("Error updating consent:", error);
       toast({

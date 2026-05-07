@@ -66,9 +66,7 @@ export class FairnessEmergencyModeService {
         hrErrorDeltaRequired: FAIRNESS_THRESHOLDS.required.hrErrorDelta,
         sqiDeltaRequired: FAIRNESS_THRESHOLDS.required.sqiDelta,
         falseCrisisDeltaRequired: FAIRNESS_THRESHOLDS.required.falseCrisisDelta,
-        allMet: true,
-      },
-    };
+        allMet: true}};
   }
   
   private getDefaultRemediationConfig(): EmergencyRemediationConfig {
@@ -92,16 +90,13 @@ export class FairnessEmergencyModeService {
       triggeredBy: {
         hrErrorDelta: failure.hrErrorDelta,
         sqiDelta: failure.sqiDelta,
-        falseCrisisDelta: failure.falseCrisisDelta,
-      },
+        falseCrisisDelta: failure.falseCrisisDelta},
       remediationAttempts: 0,
       exitRequirements: {
         hrErrorDeltaRequired: FAIRNESS_THRESHOLDS.required.hrErrorDelta,
         sqiDeltaRequired: FAIRNESS_THRESHOLDS.required.sqiDelta,
         falseCrisisDeltaRequired: FAIRNESS_THRESHOLDS.required.falseCrisisDelta,
-        allMet: false,
-      },
-    };
+        allMet: false}};
     
     // Apply emergency remediations
     this.applyEmergencyRemediations();
@@ -116,8 +111,7 @@ export class FairnessEmergencyModeService {
       return {
         success: true,
         reason: 'Not in emergency mode',
-        remainingViolations: [],
-      };
+        remainingViolations: []};
     }
     
     const violations: string[] = [];
@@ -147,15 +141,13 @@ export class FairnessEmergencyModeService {
       return {
         success: true,
         reason: 'All fairness deltas within threshold',
-        remainingViolations: [],
-      };
+        remainingViolations: []};
     }
     
     return {
       success: false,
       reason: 'Fairness violations remain',
-      remainingViolations: violations,
-    };
+      remainingViolations: violations};
   }
   
   /**
@@ -241,8 +233,7 @@ export class FairnessEmergencyModeService {
       calibrationGap: report.calibrationGap,
       outcomeConsistency: report.outcomeConsistency,
       compositeVerdict: report.compositeVerdict,
-      failedMetrics,
-    };
+      failedMetrics};
   }
   
   /**

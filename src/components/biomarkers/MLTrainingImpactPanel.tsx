@@ -46,8 +46,7 @@ const ICON_MAP: Record<string, React.ReactNode> = {
   flask: <FlaskConical className="h-5 w-5" />,
   atom: <Atom className="h-5 w-5" />,
   brain: <Brain className="h-5 w-5" />,
-  sun: <Sun className="h-5 w-5" />,
-};
+  sun: <Sun className="h-5 w-5" />};
 
 // Helper to get icon from category data
 const getCategoryIcon = (iconType: string) => ICON_MAP[iconType] || <Brain className="h-5 w-5" />;
@@ -70,8 +69,7 @@ const StatusBadge: React.FC<{ status: ParameterImpact['status'] }> = ({ status }
   const config = {
     improved: { label: 'Improved', className: 'bg-green-100 text-green-700 border-green-200' },
     stable: { label: 'Stable', className: 'bg-blue-100 text-blue-700 border-blue-200' },
-    'needs-attention': { label: 'Review', className: 'bg-amber-100 text-amber-700 border-amber-200' },
-  };
+    'needs-attention': { label: 'Review', className: 'bg-amber-100 text-amber-700 border-amber-200' }};
   
   return (
     <Badge variant="outline" className={cn("text-xs", config[status].className)}>

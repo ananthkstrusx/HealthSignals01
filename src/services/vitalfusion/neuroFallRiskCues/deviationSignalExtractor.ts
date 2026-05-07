@@ -44,8 +44,7 @@ export class DeviationSignalExtractor {
       recoveryDelayAfterImbalance: this.computeRecoveryDelay(motion),
       cognitiveMotorDecoupling: this.computeCognitiveMotorDecoupling(activity),
       source,
-      timestamp: new Date().toISOString(),
-    };
+      timestamp: new Date().toISOString()};
     
     console.log(`[${FALL_RISK_GOVERNOR_IDS.DEVIATION_SIGNALS}] Deviations extracted: gait=${deviations.gaitVariabilityTrend.toFixed(2)}, sway=${deviations.posturalSwayTrend.toFixed(2)}, asymmetry=${deviations.stepAsymmetry.toFixed(2)}`);
     

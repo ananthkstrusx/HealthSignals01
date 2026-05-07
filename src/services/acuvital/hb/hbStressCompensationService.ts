@@ -15,8 +15,7 @@ import type {
   HbStressLoadResult,
   HbRecoveryEfficiencyResult,
   StressLoadLevel,
-  RecoveryEfficiency,
-} from './hbTypes';
+  RecoveryEfficiency} from './hbTypes';
 
 // ============================================================================
 // STRESS LOAD SCORE
@@ -80,8 +79,7 @@ export function computeStressLoad(
     displayRange: `${bandMin}–${bandMax}`,
     confidence: Math.max(0.40, fatigueResult.confidence * 0.8),
     compensationPhaseDetected,
-    contributingFactors,
-  };
+    contributingFactors};
 }
 
 // ============================================================================
@@ -122,6 +120,5 @@ export function computeRecoveryEfficiency(
     value: parseFloat(score.toFixed(2)),
     valueRange: { min: bandMin, max: bandMax },
     displayRange: `${bandMin}–${bandMax}`,
-    confidence: Math.max(0.35, fatigueResult.confidence * 0.7),
-  };
+    confidence: Math.max(0.35, fatigueResult.confidence * 0.7)};
 }

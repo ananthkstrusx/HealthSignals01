@@ -84,8 +84,7 @@ export class SyntheticPipelinePersistenceService {
         target_count: targetCount,
         schema_version: '1.2',
         module_statuses: JSON.stringify([]),
-        is_active: true,
-      } as never)
+        is_active: true} as never)
       .select('id')
       .single();
 
@@ -132,8 +131,7 @@ export class SyntheticPipelinePersistenceService {
       schema_locked: run.schema_locked as boolean,
       is_active: run.is_active as boolean,
       created_at: run.created_at as string,
-      updated_at: run.updated_at as string,
-    };
+      updated_at: run.updated_at as string};
   }
 
   /**
@@ -170,8 +168,7 @@ export class SyntheticPipelinePersistenceService {
         run_id: runId,
         batch_index: batchIndex,
         individuals: JSON.stringify(individuals),
-        record_count: individuals.length,
-      } as never, {
+        record_count: individuals.length} as never, {
         onConflict: 'run_id,batch_index'
       });
 
@@ -199,8 +196,7 @@ export class SyntheticPipelinePersistenceService {
         batch_index: batchIndex,
         ecg_ground_truth: JSON.stringify(ecgData),
         ecg_labels: JSON.stringify(labels),
-        record_count: ecgData.length,
-      } as never, {
+        record_count: ecgData.length} as never, {
         onConflict: 'run_id,batch_index'
       });
 
@@ -232,8 +228,7 @@ export class SyntheticPipelinePersistenceService {
           p_run_id: runId,
           p_batch_index: batchIndex,
           p_rppg_outputs: JSON.stringify(rppgData),
-          p_record_count: rppgData.length,
-        } as never);
+          p_record_count: rppgData.length} as never);
 
          // 30s timeout per attempt — RPC payloads are large JSONB, 8s was too aggressive
          const timeoutPromise = new Promise<{ error: { message: string } }>((resolve) => {
@@ -286,8 +281,7 @@ export class SyntheticPipelinePersistenceService {
         run_id: runId,
         batch_index: batchIndex,
         bp_outputs: JSON.stringify(bpData),
-        record_count: bpData.length,
-      } as never, {
+        record_count: bpData.length} as never, {
         onConflict: 'run_id,batch_index'
       });
 
@@ -313,8 +307,7 @@ export class SyntheticPipelinePersistenceService {
         run_id: runId,
         batch_index: batchIndex,
         circadian_outputs: JSON.stringify(circadianData),
-        record_count: circadianData.length,
-      } as never, {
+        record_count: circadianData.length} as never, {
         onConflict: 'run_id,batch_index'
       });
 
@@ -487,8 +480,7 @@ export class SyntheticPipelinePersistenceService {
    */
   static async getLastRPPGBatchIndex(runId: string): Promise<number> {
     const { data, error } = await supabase.rpc('get_rppg_last_batch_index' as never, {
-      p_run_id: runId,
-    } as never);
+      p_run_id: runId} as never);
 
     if (error) {
       console.warn('⚠️ getLastRPPGBatchIndex RPC failed, using fallback:', error.message);
@@ -515,8 +507,7 @@ export class SyntheticPipelinePersistenceService {
     
     // Use DB-side aggregate RPC — no pagination needed
     const { data, error } = await supabase.rpc('get_rppg_record_count' as never, {
-      p_run_id: runId,
-    } as never);
+      p_run_id: runId} as never);
 
     if (!error && data !== null) {
       const count = Number(data);
@@ -561,8 +552,7 @@ export class SyntheticPipelinePersistenceService {
   static async verifyBatchExists(runId: string, batchIndex: number): Promise<boolean> {
     const { data, error } = await supabase.rpc('verify_rppg_batch_exists' as never, {
       p_run_id: runId,
-      p_batch_index: batchIndex,
-    } as never);
+      p_batch_index: batchIndex} as never);
 
     if (error) {
       console.warn(`⚠️ verifyBatchExists RPC failed for batch ${batchIndex}:`, error.message);
@@ -846,8 +836,7 @@ export class SyntheticPipelinePersistenceService {
     const record = data[0] as { ecg_ground_truth: unknown; ecg_labels: unknown };
     return {
       ecgData: parseJsonField<ECGGroundTruth[]>(record.ecg_ground_truth, []),
-      labels: parseJsonField<ECGDerivedLabels[]>(record.ecg_labels, []),
-    };
+      labels: parseJsonField<ECGDerivedLabels[]>(record.ecg_labels, [])};
   }
 
   /**
@@ -952,8 +941,7 @@ export class SyntheticPipelinePersistenceService {
   static async getDataCounts(runId: string): Promise<PipelineDataCounts> {
     // Use DB-side aggregate RPC for authoritative counts
     const { data, error } = await supabase.rpc('get_pipeline_data_counts' as never, {
-      p_run_id: runId,
-    } as never);
+      p_run_id: runId} as never);
 
     if (!error && data && (data as any[]).length > 0) {
       const row = (data as any[])[0];
@@ -963,8 +951,7 @@ export class SyntheticPipelinePersistenceService {
         rppg: Number(row.rppg_count || 0),
         bp: Number(row.bp_count || 0),
         circadian: Number(row.circadian_count || 0),
-        nce: Number(row.nce_count || 0),
-      };
+        nce: Number(row.nce_count || 0)};
       console.log(`✅ getDataCounts (RPC): pop=${counts.population}, ecg=${counts.ecg}, rppg=${counts.rppg}, bp=${counts.bp}, circ=${counts.circadian}`);
       return counts;
     }
@@ -1017,8 +1004,7 @@ export class SyntheticPipelinePersistenceService {
       rppg: results[2],
       bp: results[3],
       circadian: results[4],
-      nce: results[5],
-    };
+      nce: results[5]};
   }
 
   /**
@@ -1120,8 +1106,7 @@ export class SyntheticPipelinePersistenceService {
         run_id: runId,
         batch_index: batchIndex,
         nce_outputs: JSON.stringify(nceData),
-        record_count: nceData.length,
-      } as never, {
+        record_count: nceData.length} as never, {
         onConflict: 'run_id,batch_index'
       });
 
@@ -1209,8 +1194,7 @@ export class SyntheticPipelinePersistenceService {
       rppg: 'acuvital_synthetic_rppg_data',
       bp: 'acuvital_synthetic_bp_data',
       circadian: 'acuvital_synthetic_circadian_data',
-      nce: 'acuvital_synthetic_nce_data',
-    };
+      nce: 'acuvital_synthetic_nce_data'};
 
     const tableName = tableMap[module];
     const DELETE_BATCH_SIZE = 100; // Delete 100 records at a time to avoid timeout
@@ -1335,8 +1319,7 @@ export class SyntheticPipelinePersistenceService {
         valid: false, 
         errors: ['No population data found for validation'], 
         warnings: [],
-        canProceed: false,
-      };
+        canProceed: false};
     }
     
     // Flatten batches
@@ -1351,8 +1334,7 @@ export class SyntheticPipelinePersistenceService {
         valid: false,
         errors: ['Parsed population data is empty'],
         warnings: [],
-        canProceed: false,
-      };
+        canProceed: false};
     }
     
     console.log(`🔍 Pre-release validation: Checking ${individuals.length} individuals`);
@@ -1400,8 +1382,7 @@ export class SyntheticPipelinePersistenceService {
     const phenotypeDistribution = {
       fitzpatrick: Object.fromEntries(Object.entries(fitzCount).map(([k, v]) => [k, v / total])),
       bmiCategory: Object.fromEntries(Object.entries(bmiCount).map(([k, v]) => [k, v / total])),
-      vascularCompliance: Object.fromEntries(Object.entries(vascularCount).map(([k, v]) => [k, v / total])),
-    };
+      vascularCompliance: Object.fromEntries(Object.entries(vascularCount).map(([k, v]) => [k, v / total]))};
     
     const isValid = errors.length === 0;
     
@@ -1416,8 +1397,7 @@ export class SyntheticPipelinePersistenceService {
       errors, 
       warnings,
       canProceed: isValid,
-      phenotypeDistribution,
-    };
+      phenotypeDistribution};
   }
 }
 

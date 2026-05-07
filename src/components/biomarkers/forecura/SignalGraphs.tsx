@@ -5,8 +5,7 @@ const COLORS: Record<string, string> = {
   R: "#ef4444",
   G: "#22c55e",
   B: "#3b82f6",
-  Y: "#eab308",
-};
+  Y: "#eab308"};
 
 function renderGraph(label: string, data: number[], color: string) {
   if (!data.length) return null;

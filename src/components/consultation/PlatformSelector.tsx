@@ -14,8 +14,7 @@ interface PlatformSelectorProps {
 export const PlatformSelector: React.FC<PlatformSelectorProps> = ({
   selectedPlatform,
   onPlatformChange,
-  onSavePreference,
-}) => {
+  onSavePreference}) => {
   return (
     <Card>
       <CardHeader>

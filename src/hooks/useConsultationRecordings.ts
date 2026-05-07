@@ -51,8 +51,7 @@ export const useConsultationRecordings = () => {
       toast({
         title: 'Error',
         description: 'Failed to fetch consultation recordings',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }
@@ -92,8 +91,7 @@ export const useConsultationRecordings = () => {
       toast({
         title: 'Error',
         description: 'Failed to update recording status',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   };
 
@@ -106,6 +104,5 @@ export const useConsultationRecordings = () => {
     loading,
     fetchRecordings,
     getTranscriptionSegments,
-    updateRecordingStatus,
-  };
+    updateRecordingStatus};
 };

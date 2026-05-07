@@ -13,8 +13,7 @@ import {
   ArrhythmiaEpisode,
   RhythmType,
   RHYTHM_DISTRIBUTION,
-  VALIDATION_CONSTRAINTS,
-} from '@/types/syntheticPipelineTypes';
+  VALIDATION_CONSTRAINTS} from '@/types/syntheticPipelineTypes';
 
 export interface ECGGenerationConfig {
   durationSeconds: number;
@@ -25,8 +24,7 @@ export interface ECGGenerationConfig {
 const DEFAULT_ECG_CONFIG: ECGGenerationConfig = {
   durationSeconds: 300, // 5 minutes
   samplingRateHz: 250,
-  seed: 42,
-};
+  seed: 42};
 
 export class ECGGroundTruthService {
   private config: ECGGenerationConfig;
@@ -67,8 +65,7 @@ export class ECGGroundTruthService {
       baselineRhythm,
       arrhythmiaEpisodes,
       signalQuality: rng.range(0.7, 0.99),
-      noiseLevel: rng.range(0.01, 0.15),
-    };
+      noiseLevel: rng.range(0.01, 0.15)};
   }
 
   /**
@@ -248,8 +245,7 @@ export class ECGGroundTruthService {
         startIndex,
         endIndex,
         durationMs,
-        confidence: rng.range(0.7, 0.95),
-      });
+        confidence: rng.range(0.7, 0.95)});
     }
     
     // Sort by start index
@@ -343,8 +339,7 @@ export class ECGGroundTruthService {
       qtInterval: Math.round(qtInterval),
       qtcInterval: Math.round(qtcInterval),
       prInterval: Math.round(prInterval),
-      qrsDuration: Math.round(qrsDuration),
-    };
+      qrsDuration: Math.round(qrsDuration)};
   }
 
   private calculateInstantHR(rrMs: number[]): number {
@@ -410,8 +405,7 @@ export class ECGGroundTruthService {
       sdnn: Math.round(sdnn * 10) / 10,
       rmssd: Math.round(rmssd * 10) / 10,
       pnn50: Math.round(pnn50 * 10) / 10,
-      lfHfRatio: Math.round(lfHfRatio * 100) / 100,
-    };
+      lfHfRatio: Math.round(lfHfRatio * 100) / 100};
   }
 
   /**

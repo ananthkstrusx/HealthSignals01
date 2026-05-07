@@ -1,0 +1,16 @@
+src/types/user.ts:import { UserMetadata } from '@supabase/supabase-js';
+src/contexts/auth/authService.ts:import { createClient } from '@supabase/supabase-js';
+src/contexts/auth/AuthProvider.tsx:import { Session, User } from '@supabase/supabase-js';
+src/runtime/loadRealtime.ts:  return await import('@supabase/supabase-js');
+src/integrations/supabase/client.ts:import { createClient } from '@supabase/supabase-js';
+src/hooks/useMonitoringRealtime.ts:import { RealtimeChannel } from '@supabase/supabase-js';
+src/hooks/useAuth.ts:import { User } from '@supabase/supabase-js';
+src/lazy/loadSupabaseRealtime.ts:  return await import('@supabase/supabase-js');
+src/runtime/loadOCR.ts:  return await import('tesseract.js');
+src/utils/aadhar/ocrProcessor.ts:import { createWorker } from 'tesseract.js';
+src/utils/lazy/loadTesseract.ts:  const Tesseract = await import('tesseract.js');
+src/components/multi-scan/AadharScanner.tsx:import Tesseract from 'tesseract.js';
+src/components/aibvm/AadharCardScanner.tsx:import Tesseract from 'tesseract.js';
+src/hooks/useDocumentIntelligence/ocrService.ts:import { createWorker } from 'tesseract.js';
+src/hooks/useAadharScanner.ts:import Tesseract from 'tesseract.js';
+src/lazy/loadTesseract.ts:  return await import('tesseract.js');

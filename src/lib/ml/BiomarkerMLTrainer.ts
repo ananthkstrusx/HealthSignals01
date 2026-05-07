@@ -47,8 +47,7 @@ const fitzpatrickEncoder = {
       'III': [0, 0, 1, 0, 0, 0],
       'IV': [0, 0, 0, 1, 0, 0],
       'V': [0, 0, 0, 0, 1, 0],
-      'VI': [0, 0, 0, 0, 0, 1],
-    };
+      'VI': [0, 0, 0, 0, 0, 1]};
     return typeMap[type] || [0, 0, 1, 0, 0, 0]; // Default to III
   }
 };

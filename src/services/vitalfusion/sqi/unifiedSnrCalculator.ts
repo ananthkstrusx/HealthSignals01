@@ -85,15 +85,13 @@ function welchPSD(
     }
     return {
       psd: Array.from(psd),
-      freqs: Array.from({ length: halfN }, (_, k) => (k * fs) / N),
-    };
+      freqs: Array.from({ length: halfN }, (_, k) => (k * fs) / N)};
   }
 
   for (let k = 0; k < halfNfft; k++) psdAccum[k] /= segCount;
   return {
     psd: Array.from(psdAccum),
-    freqs: Array.from({ length: halfNfft }, (_, k) => (k * fs) / nfft),
-  };
+    freqs: Array.from({ length: halfNfft }, (_, k) => (k * fs) / nfft)};
 }
 
 // ─── Frequency-domain SNR ────────────────────────────────────────────────────
@@ -160,8 +158,7 @@ function calculateFrequencyDomainSNRInternal(
     signalPower,
     noisePower,
     isValid: snr_db > 0,
-    method: 'frequency',
-  };
+    method: 'frequency'};
 }
 
 // ─── Time-domain differential (fallback for short signals) ───────────────────
@@ -194,8 +191,7 @@ function calculateDifferentialSNR(signal: number[]): SNRCalculationResult {
     signalPower,
     noisePower,
     isValid: snr_db > 0,
-    method: 'differential',
-  };
+    method: 'differential'};
 }
 
 // ─── Public API ──────────────────────────────────────────────────────────────

@@ -29,8 +29,7 @@ export interface MonitoringAIInsightCardProps {
 const riskColors: Record<RiskLevel, string> = {
   low: 'bg-green-600 text-white',
   medium: 'bg-warning text-warning-foreground',
-  high: 'bg-destructive text-destructive-foreground',
-};
+  high: 'bg-destructive text-destructive-foreground'};
 
 export function MonitoringAIInsightCard({
   title,
@@ -42,8 +41,7 @@ export function MonitoringAIInsightCard({
   explanation,
   disabled = false,
   disabledReason,
-  className,
-}: MonitoringAIInsightCardProps) {
+  className}: MonitoringAIInsightCardProps) {
   return (
     <Card className={cn(
       'p-4 border transition-all duration-200 relative',

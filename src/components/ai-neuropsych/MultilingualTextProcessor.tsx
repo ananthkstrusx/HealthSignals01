@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { memo,  useState, useEffect  } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -113,8 +113,7 @@ const MultilingualTextProcessor = () => {
         setResults(data.result);
         toast({
           title: "PyTorch Processing Complete",
-          description: `Text processed in ${data.result.processing_time_ms}ms with cultural context preserved`,
-        });
+          description: `Text processed in ${data.result.processing_time_ms}ms with cultural context preserved`});
         loadProcessingHistory();
       }
     } catch (error) {

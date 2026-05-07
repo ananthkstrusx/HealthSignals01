@@ -130,8 +130,7 @@ function createEmptyBaselines(): Baselines {
     hba1c: null,
     hba1cSource: null,
     cholesterol: null,
-    cholesterolSource: null,
-  };
+    cholesterolSource: null};
 }
 
 function parseVitals(vitals: any): HistoricalScan['vitals'] {
@@ -147,8 +146,7 @@ function parseVitals(vitals: any): HistoricalScan['vitals'] {
     spo2: vitals.spo2 ?? null,
     respiratoryRate: vitals.respiratory_rate ?? vitals.respiratoryRate ?? null,
     temperature: vitals.temperature ?? null,
-    hrv: vitals.hrv ?? null,
-  };
+    hrv: vitals.hrv ?? null};
 }
 
 function parseMetabolic(metabolic: any): HistoricalScan['metabolic'] {
@@ -160,8 +158,7 @@ function parseMetabolic(metabolic: any): HistoricalScan['metabolic'] {
     hemoglobin: metabolic.hemoglobin ?? null,
     glucose: metabolic.glucose ?? null,
     hba1c: metabolic.hba1c ?? null,
-    cholesterol: metabolic.cholesterol ?? null,
-  };
+    cholesterol: metabolic.cholesterol ?? null};
 }
 
 export function useLongitudinalData(userId: string | undefined): LongitudinalDataResult {
@@ -254,8 +251,7 @@ export function useLongitudinalData(userId: string | undefined): LongitudinalDat
           labResults: labResultsRes.data || [],
           bloodWork: bloodWorkRes.data || [],
           labBaselines: labBaselineRes.data || [],
-          labTestNames,
-        };
+          labTestNames};
       } catch (err) {
         console.warn('[useLongitudinalData] Error fetching data:', err);
         return null;
@@ -295,8 +291,7 @@ export function useLongitudinalData(userId: string | undefined): LongitudinalDat
         hasEnoughData: false,
         hasTrendData: false,
         isLoading,
-        error: error as Error | null,
-      };
+        error: error as Error | null};
     }
 
     // Group outputs by scan
@@ -343,9 +338,7 @@ export function useLongitudinalData(userId: string | undefined): LongitudinalDat
         vitals,
         metabolic,
         qualityMetrics: {
-          confidenceScore: row.signal_quality_score,
-        },
-      };
+          confidenceScore: row.signal_quality_score}};
     });
 
     // Parse clinical vitals
@@ -359,8 +352,7 @@ export function useLongitudinalData(userId: string | undefined): LongitudinalDat
       spo2: row.oxygen_saturation,
       respiratoryRate: row.respiratory_rate,
       temperature: row.temperature,
-      sourceType: row.source_type,
-    }));
+      sourceType: row.source_type}));
 
     // Parse lab results
     const labResults: LabResult[] = data.labResults.map((row: any) => ({
@@ -370,8 +362,7 @@ export function useLongitudinalData(userId: string | undefined): LongitudinalDat
       parameter: data.labTestNames[row.test_id] || 'Unknown',
       value: row.numeric_value,
       unit: row.unit,
-      isAbnormal: row.is_abnormal || false,
-    }));
+      isAbnormal: row.is_abnormal || false}));
 
     // Calculate baselines from lab baselines table
     const baselines = createEmptyBaselines();
@@ -414,12 +405,10 @@ export function useLongitudinalData(userId: string | undefined): LongitudinalDat
         aiScans: scans.length,
         emrVitals: clinicalVitals.length,
         labResults: labResults.length,
-        labBaselines: data.labBaselines.length,
-      },
+        labBaselines: data.labBaselines.length},
       hasEnoughData: scans.length >= 1 || clinicalVitals.length >= 1,
       hasTrendData: scans.length >= 3 || clinicalVitals.length >= 3,
       isLoading,
-      error: error as Error | null,
-    };
+      error: error as Error | null};
   }, [data, isLoading, error]);
 }

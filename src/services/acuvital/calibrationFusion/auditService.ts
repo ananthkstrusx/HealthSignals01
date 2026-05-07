@@ -30,13 +30,11 @@ export async function logCalibrationAudit(entry: AuditEntry): Promise<boolean> {
           previous_value: entry.previousValue,
           new_value: entry.newValue,
           source: entry.source,
-          ...entry.metadata,
-        },
+          ...entry.metadata},
         created_at: entry.timestamp,
         patient_visible: false,
         admin_phi_visible: true,
-        compliance_visible: true,
-      });
+        compliance_visible: true});
 
     return true;
   } catch (error) {
@@ -70,8 +68,7 @@ export async function getCalibrationAuditLog(
       newValue: (d.event_details as Record<string, unknown>)?.new_value as number,
       source: (d.event_details as Record<string, unknown>)?.source as string || 'unknown',
       timestamp: d.created_at || new Date().toISOString(),
-      metadata: d.event_details as Record<string, unknown>,
-    }));
+      metadata: d.event_details as Record<string, unknown>}));
   } catch (error) {
     console.error('Failed to get calibration audit log:', error);
     return [];
@@ -90,8 +87,7 @@ export async function logLabUpload(
       metricType: param.name,
       newValue: param.value,
       source,
-      timestamp: new Date().toISOString(),
-    });
+      timestamp: new Date().toISOString()});
   }
 }
 
@@ -107,9 +103,7 @@ export async function logCalibrationReset(
     timestamp: new Date().toISOString(),
     metadata: {
       category,
-      removed_count: removedCount,
-    },
-  });
+      removed_count: removedCount}});
 }
 
 // Additional exports for useCalibration hook compatibility
@@ -128,8 +122,7 @@ export function logScanAccepted(
     newValue: quality.signalQuality,
     source: 'scan',
     timestamp: new Date().toISOString(),
-    metadata: { scanId, quality: quality.signalQuality },
-  });
+    metadata: { scanId, quality: quality.signalQuality }});
 }
 
 export function logScanRejected(
@@ -163,6 +156,5 @@ export function getAuditSummary(userId: string): {
     personalizationUpdates: 0,
     stateTransitions: 0,
     resets: 0,
-    lastActivity: null,
-  };
+    lastActivity: null};
 }

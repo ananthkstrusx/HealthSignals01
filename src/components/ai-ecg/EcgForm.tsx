@@ -16,8 +16,7 @@ import { EnhancedPipelineTab } from "./components/EnhancedPipelineTab";
 
 const formSchema = z.object({
   ecgType: z.enum(["1-lead", "12-lead"], { required_error: "Please select ECG type" }),
-  aiModel: z.string().default("ECG-DL"),
-});
+  aiModel: z.string().default("ECG-DL")});
 
 type FormValues = z.infer<typeof formSchema>;
 
@@ -41,9 +40,7 @@ export function EcgForm({ onSubmit, isLoading, generateSimulatedEcgData }: EcgFo
     resolver: zodResolver(formSchema),
     defaultValues: {
       ecgType: "1-lead",
-      aiModel: "ECG-DL",
-    },
-  });
+      aiModel: "ECG-DL"}});
   
   const handleEcgTypeChange = (value: "1-lead" | "12-lead") => {
     form.setValue("ecgType", value);

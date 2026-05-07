@@ -29,14 +29,12 @@ const TEST_NAME_TO_PARAMETER: Record<string, RenalParameter> = {
   'Creatinine': 'CREATININE',
   'Blood Urea Nitrogen': 'BUN',
   'BUN': 'BUN',
-  'Urea': 'BUN',
-};
+  'Urea': 'BUN'};
 
 // Default units for each renal parameter
 const DEFAULT_UNITS: Record<RenalParameter, string> = {
   'CREATININE': 'mg/dL',
-  'BUN': 'mg/dL',
-};
+  'BUN': 'mg/dL'};
 
 export function useRenalBaselines(userId: string | undefined): RenalBaselinesResult {
   const { data, isLoading, error, refetch } = useQuery({
@@ -87,8 +85,7 @@ export function useRenalBaselines(userId: string | undefined): RenalBaselinesRes
             unit: row.unit || DEFAULT_UNITS[parameter],
             testDate: row.test_date,
             sourceTable: 'laboratory_results',
-            isValid: true,
-          });
+            isValid: true});
         }
       }
 
@@ -103,8 +100,7 @@ export function useRenalBaselines(userId: string | undefined): RenalBaselinesRes
     baselines: data || new Map(),
     isLoading,
     error: error as Error | null,
-    refetch,
-  };
+    refetch};
 }
 
 /**
@@ -173,7 +169,6 @@ export function calculateRenalRisk(
 export function getRenalLabel(parameter: RenalParameter): string {
   const labels: Record<RenalParameter, string> = {
     'CREATININE': 'Creatinine',
-    'BUN': 'Blood Urea Nitrogen',
-  };
+    'BUN': 'Blood Urea Nitrogen'};
   return labels[parameter];
 }

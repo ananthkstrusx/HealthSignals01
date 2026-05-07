@@ -77,8 +77,7 @@ export default function AuthRateLimitChart({ timeRange, detailed = false }: Auth
 
       const chartData: ChartData[] = Array.from(buckets.entries()).map(([timestamp, counts]) => ({
         timestamp,
-        ...counts,
-      }));
+        ...counts}));
 
       setData(chartData);
     } catch (error) {

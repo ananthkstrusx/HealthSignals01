@@ -35,8 +35,7 @@ export function getDefaultContextProfile(): ExtendedContextProfile {
     caffeineIntake: false,
     hydrationLevel: 'normal',
     stressLevel: 'moderate',
-    exerciseIntensity: 'none',
-  };
+    exerciseIntensity: 'none'};
 }
 
 export function calculatePersonalizationFactors(
@@ -110,8 +109,7 @@ export function calculatePersonalizationFactors(
     bpAdjustment,
     rrAdjustment,
     metabolicAdjustment,
-    confidenceModifier: Math.min(confidenceModifier, 1.15),
-  };
+    confidenceModifier: Math.min(confidenceModifier, 1.15)};
 }
 
 /**
@@ -170,8 +168,7 @@ export function applyPersonalization(
   return {
     personalizedValue,
     params: { alpha, beta },
-    gammaApplied: gamma,
-  };
+    gammaApplied: gamma};
 }
 
 export function applyPersonalizationLegacy(

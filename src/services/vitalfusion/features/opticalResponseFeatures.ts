@@ -34,8 +34,7 @@ export function extractOpticalResponseFeatures(
   return {
     chrominanceTransferSlope,
     specularToDiffuseRatio,
-    wavelengthDominanceIndex,
-  };
+    wavelengthDominanceIndex};
 }
 
 /**
@@ -177,6 +176,5 @@ function createEmptyOpticalResponse(): OpticalResponseFeatures {
   return {
     chrominanceTransferSlope: 0,
     specularToDiffuseRatio: 1,
-    wavelengthDominanceIndex: 1,
-  };
+    wavelengthDominanceIndex: 1};
 }

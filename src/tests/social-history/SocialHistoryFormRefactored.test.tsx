@@ -9,8 +9,7 @@ import FormActions from '@/components/social-history/form/FormActions';
 
 // Mock the necessary components and functions
 jest.mock('@/components/ui/form', () => ({
-  Form: ({ children }: { children: React.ReactNode }) => <div data-testid="form">{children}</div>,
-}));
+  Form: ({ children }: { children: React.ReactNode }) => <div data-testid="form">{children}</div>}));
 
 jest.mock('@/components/ui/select', () => ({
   Select: ({ children, onValueChange, value, disabled }: any) => (
@@ -23,8 +22,7 @@ jest.mock('@/components/ui/select', () => ({
     <div data-value={value}>{children}</div>
   ),
   SelectTrigger: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
-  SelectValue: ({ placeholder }: { placeholder: string }) => <div>{placeholder}</div>,
-}));
+  SelectValue: ({ placeholder }: { placeholder: string }) => <div>{placeholder}</div>}));
 
 jest.mock('@/components/social-history/form/TextField', () => ({
   __esModule: true,
@@ -38,8 +36,7 @@ jest.mock('@/components/social-history/form/TextField', () => ({
         onChange={(e) => onChange && onChange(e.target.value)} 
       />
     </div>
-  ),
-}));
+  )}));
 
 jest.mock('@/components/social-history/form/DropdownField', () => ({
   __esModule: true,
@@ -56,8 +53,7 @@ jest.mock('@/components/social-history/form/DropdownField', () => ({
         <option value="Former">Former</option>
       </select>
     </div>
-  ),
-}));
+  )}));
 
 jest.mock('@/components/social-history/form/DateField', () => ({
   __esModule: true,
@@ -72,12 +68,10 @@ jest.mock('@/components/social-history/form/DateField', () => ({
         onChange={(e) => onChange && onChange(e.target.value)} 
       />
     </div>
-  ),
-}));
+  )}));
 
 jest.mock('@/components/ui/separator', () => ({
-  Separator: () => <hr data-testid="separator" />,
-}));
+  Separator: () => <hr data-testid="separator" />}));
 
 describe('Refactored Social History Form Components', () => {
   const mockOnSubmit = jest.fn().mockResolvedValue(true);
@@ -85,8 +79,7 @@ describe('Refactored Social History Form Components', () => {
   const defaultProps = {
     onSubmit: mockOnSubmit,
     onCancel: mockOnCancel,
-    isSubmitting: false,
-  };
+    isSubmitting: false};
 
   beforeEach(() => {
     jest.clearAllMocks();
@@ -271,8 +264,7 @@ describe('Refactored Social History Form Components', () => {
         frequency: 'Daily',
         impact_level: 'High',
         started_on: '2024-01-01',
-        ended_on: '',
-      };
+        ended_on: ''};
       
       render(<SocialHistoryForm {...defaultProps} initialValues={initialValues} />);
       
@@ -287,8 +279,7 @@ describe('Refactored Social History Form Components', () => {
         category: 'lifestyle' as const,
         subcategory: 'physical_activity' as const,
         status: 'Current',
-        details: 'Regular gym sessions',
-      };
+        details: 'Regular gym sessions'};
       
       render(<SocialHistoryForm {...defaultProps} initialValues={initialValues} />);
       

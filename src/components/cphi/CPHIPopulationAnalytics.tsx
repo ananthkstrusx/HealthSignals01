@@ -30,8 +30,7 @@ const CPHIPopulationAnalytics: React.FC = () => {
     return {
       vsi: (population.reduce((s, p) => s + p.vsi.score, 0) / population.length * 100).toFixed(0),
       mbi: (population.reduce((s, p) => s + p.mbi.score, 0) / population.length * 100).toFixed(0),
-      nrc: (population.reduce((s, p) => s + p.nrc.score, 0) / population.length * 100).toFixed(0),
-    };
+      nrc: (population.reduce((s, p) => s + p.nrc.score, 0) / population.length * 100).toFixed(0)};
   }, [population]);
 
   if (isLoading) {

@@ -80,17 +80,14 @@ const HistoricalScanResultsPanel: React.FC<HistoricalScanResultsPanelProps> = ({
             systolic_bp: getMetric('systolic_bp'),
             diastolic_bp: getMetric('diastolic_bp'),
             hrv: getMetric('hrv'),
-            temperature: getMetric('temperature'),
-          },
+            temperature: getMetric('temperature')},
           biomarkers: {
             hemoglobin: getMetric('hemoglobin'),
             hba1c: getMetric('hba1c'),
             blood_glucose: getMetric('glucose'),
             total_cholesterol: getMetric('cholesterol'),
-            bilirubin: getMetric('bilirubin'),
-          },
-          confidence_score: scan.signal_quality_score ? scan.signal_quality_score * 100 : 85,
-        };
+            bilirubin: getMetric('bilirubin')},
+          confidence_score: scan.signal_quality_score ? scan.signal_quality_score * 100 : 85};
       });
 
       console.log('Fetched scan results:', transformedResults);
@@ -218,8 +215,7 @@ const HistoricalScanResultsPanel: React.FC<HistoricalScanResultsPanelProps> = ({
               respiratoryRate: rawVitals.respiratoryRate ?? rawVitals.respiration_rate,
               bloodPressure: {
                 systolic: rawVitals.bloodPressure?.systolic ?? rawVitals.systolic_bp,
-                diastolic: rawVitals.bloodPressure?.diastolic ?? rawVitals.diastolic_bp,
-              },
+                diastolic: rawVitals.bloodPressure?.diastolic ?? rawVitals.diastolic_bp},
               hrv: rawVitals.hrv ?? rawVitals.sdnn ?? rawVitals.rmssd
             };
             const rawBiomarkers = result.biomarkers || {};

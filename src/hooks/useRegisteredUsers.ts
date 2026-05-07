@@ -60,17 +60,14 @@ export const useRegisteredUsers = (roleFilter?: UserRole | UserRole[]) => {
           first_name: profile.first_name,
           last_name: profile.last_name,
           full_name: fullName,
-          contact_phone: profile.contact_phone,
-        };
+          contact_phone: profile.contact_phone};
       });
 
       return users;
-    },
-  });
+    }});
 
   return {
     users: users || [],
     isLoading,
-    error,
-  };
+    error};
 };

@@ -15,20 +15,17 @@ export const mockECGResults: ECGAnalysisResult[] = [
     patientId: 'P-1042', patientName: 'James Robertson', rhythm: 'Sinus Tachycardia',
     arrhythmiaDetected: false, ischemiaRisk: 'moderate', confidence: 0.94, samplingRate: 500,
     analyzedAt: '2026-03-16T14:20:00Z',
-    findings: ['Elevated ST segment in leads II, III, aVF', 'Heart rate 112 bpm'],
-  },
+    findings: ['Elevated ST segment in leads II, III, aVF', 'Heart rate 112 bpm']},
   {
     patientId: 'P-3011', patientName: 'Ahmad Hassan', rhythm: 'Atrial Fibrillation',
     arrhythmiaDetected: true, ischemiaRisk: 'high', confidence: 0.97, samplingRate: 500,
     analyzedAt: '2026-03-16T14:18:00Z',
-    findings: ['Irregularly irregular rhythm', 'ST depression V4-V6', 'Rapid ventricular response'],
-  },
+    findings: ['Irregularly irregular rhythm', 'ST depression V4-V6', 'Rapid ventricular response']},
   {
     patientId: 'P-4055', patientName: 'Lisa Chen', rhythm: 'Normal Sinus',
     arrhythmiaDetected: false, ischemiaRisk: 'low', confidence: 0.99, samplingRate: 500,
     analyzedAt: '2026-03-16T14:15:00Z',
-    findings: ['Normal sinus rhythm', 'No ST changes'],
-  },
+    findings: ['Normal sinus rhythm', 'No ST changes']},
 ];
 
 // SVG path data for a mock ECG waveform

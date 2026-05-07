@@ -47,8 +47,7 @@ export interface ConfidenceWeights {
 export const DEFAULT_CONFIDENCE_WEIGHTS: ConfidenceWeights = {
   modelProbability: 0.6,
   signalQuality: 0.25,
-  featureStability: 0.15,
-};
+  featureStability: 0.15};
 
 export const ACURHYTHM_DISCLAIMER =
   'AI Estimate — Not for Diagnostics. This is a wellness screening tool and does not replace professional medical evaluation.';

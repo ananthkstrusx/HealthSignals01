@@ -109,8 +109,7 @@ export function useVitalFusionFineTuning(
         fitzpatrickIndex: parseInt(input.fitzpatrickType.match(/\d+/)?.[0] || '3'),
         bmi: input.bmi,
         lqi: latest.lightingConditions?.qualityIndex || 0.8,
-        vpq: latest.vitals?.signalQuality || 0.7,
-      };
+        vpq: latest.vitals?.signalQuality || 0.7};
 
       // Apply layered correction for all biomarkers
       const rppgBiomarkers: BiomarkerValues = {

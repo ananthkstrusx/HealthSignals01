@@ -36,8 +36,7 @@ export const aiImagingAnalysisSchema = z.object({
     .string()
     .trim()
     .max(2000, 'Notes must be less than 2000 characters')
-    .optional(),
-});
+    .optional()});
 
 // Cancer imaging analysis validation
 export const cancerImagingAnalysisSchema = z.object({
@@ -78,8 +77,7 @@ export const cancerImagingAnalysisSchema = z.object({
     .string()
     .trim()
     .max(2000, 'Clinical notes must be less than 2000 characters')
-    .optional(),
-});
+    .optional()});
 
 // Dermatology analysis validation
 export const dermatologyAnalysisSchema = z.object({
@@ -114,23 +112,19 @@ export const dermatologyAnalysisSchema = z.object({
     .string()
     .trim()
     .max(100, 'Duration must be less than 100 characters')
-    .optional(),
-});
+    .optional()});
 
 // File upload validation
 export const imageFileSchema = z.object({
   file: z
     .instanceof(File, { message: 'Valid image file is required' })
     .refine((file) => file.size <= 10 * 1024 * 1024, {
-      message: 'File size must be less than 10MB',
-    })
+      message: 'File size must be less than 10MB'})
     .refine(
       (file) => ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'].includes(file.type),
       {
-        message: 'File must be a JPEG, PNG, or WebP image',
-      }
-    ),
-});
+        message: 'File must be a JPEG, PNG, or WebP image'}
+    )});
 
 // Type exports
 export type AiImagingAnalysis = z.infer<typeof aiImagingAnalysisSchema>;

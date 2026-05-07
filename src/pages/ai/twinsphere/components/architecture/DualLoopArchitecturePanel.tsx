@@ -18,14 +18,12 @@ import {
   Activity,
   Database,
   GitBranch,
-  Layers,
-} from "lucide-react";
+  Layers} from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   ARCHITECTURE_COMPONENT_NAMES,
   ARCHITECTURE_SUMMARY,
-  type DualLoopArchitectureState,
-} from "../../types/dualLoopArchitecture";
+  type DualLoopArchitectureState} from "../../types/dualLoopArchitecture";
 
 interface DualLoopArchitecturePanelProps {
   className?: string;
@@ -42,31 +40,26 @@ const getArchitectureState = (): DualLoopArchitectureState => ({
     ],
     recentInferences: [],
     gatingEngineStatus: 'operational',
-    lastInferenceTimestamp: new Date().toISOString(),
-  },
+    lastInferenceTimestamp: new Date().toISOString()},
   shadowLoop: {
     status: 'idle',
     isNonClinical: true,
     recentArtifacts: [],
     pendingPromotions: [],
-    lastProcessingTimestamp: new Date(Date.now() - 3600000).toISOString(),
-  },
+    lastProcessingTimestamp: new Date(Date.now() - 3600000).toISOString()},
   isolationGuard: {
     status: 'enforced',
     recentViolationAttempts: [],
-    lastCheckTimestamp: new Date().toISOString(),
-  },
+    lastCheckTimestamp: new Date().toISOString()},
   compliance: {
     isCompliant: true,
     lastAuditTimestamp: new Date().toISOString(),
     undocumentedChanges: 0,
     silentDriftDetected: false,
     crossLoopContamination: false,
-    violations: [],
-  },
+    violations: []},
   systemHealth: 'healthy',
-  lastUpdated: new Date().toISOString(),
-});
+  lastUpdated: new Date().toISOString()});
 
 interface ComponentCardProps {
   name: string;
@@ -84,22 +77,19 @@ function ComponentCard({ name, icon: Icon, status, loop, responsibilities, const
   const loopColors = {
     A: 'from-teal-500/10 to-cyan-500/10 border-teal-500/20',
     B: 'from-violet-500/10 to-purple-500/10 border-violet-500/20',
-    guard: 'from-amber-500/10 to-orange-500/10 border-amber-500/20',
-  };
+    guard: 'from-amber-500/10 to-orange-500/10 border-amber-500/20'};
   
   const loopLabels = {
     A: 'Clinical Loop',
     B: 'Shadow Loop',
-    guard: 'Isolation Guard',
-  };
+    guard: 'Isolation Guard'};
   
   const statusColors = {
     active: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
     operational: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
     idle: 'bg-slate-500/10 text-slate-600 dark:text-slate-400',
     enforced: 'bg-amber-500/10 text-amber-600 dark:text-amber-400',
-    compliant: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
-  };
+    compliant: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'};
 
   return (
     <Card className={cn(
@@ -201,8 +191,7 @@ export function DualLoopArchitecturePanel({ className, defaultExpanded = false }
         'NEVER retrain or adapt ML models',
         'NEVER consume outputs from Shadow Learning',
         'NEVER change inference behavior based on historical outcomes',
-      ],
-    },
+      ]},
     {
       name: ARCHITECTURE_COMPONENT_NAMES.GATING_ENGINE,
       icon: Shield,
@@ -219,8 +208,7 @@ export function DualLoopArchitecturePanel({ className, defaultExpanded = false }
         'Do NOT hallucinate values',
         'Deterministic and rule-driven only',
         'No ML adaptation allowed',
-      ],
-    },
+      ]},
     {
       name: ARCHITECTURE_COMPONENT_NAMES.SHADOW_LEARNING,
       icon: Database,
@@ -237,8 +225,7 @@ export function DualLoopArchitecturePanel({ className, defaultExpanded = false }
         'NEVER modify production parameters',
         'NEVER trigger deployment actions',
         'NEVER access patient identity',
-      ],
-    },
+      ]},
     {
       name: ARCHITECTURE_COMPONENT_NAMES.ARTIFACT_GENERATOR,
       icon: FileCheck,
@@ -255,8 +242,7 @@ export function DualLoopArchitecturePanel({ className, defaultExpanded = false }
         'Artifacts cannot be auto-applied',
         'Must be versioned and traceable',
         'Stored for regulatory audit',
-      ],
-    },
+      ]},
     {
       name: ARCHITECTURE_COMPONENT_NAMES.PROMOTION_ORCHESTRATOR,
       icon: Rocket,
@@ -273,8 +259,7 @@ export function DualLoopArchitecturePanel({ className, defaultExpanded = false }
         'Every model must be versioned and frozen',
         'Rollout must be explicit and logged',
         'No automatic shadow model replacement',
-      ],
-    },
+      ]},
     {
       name: ARCHITECTURE_COMPONENT_NAMES.AUDIT_GUARD,
       icon: Eye,
@@ -291,8 +276,7 @@ export function DualLoopArchitecturePanel({ className, defaultExpanded = false }
         'Prevent silent behavior drift',
         'Prevent cross-loop data contamination',
         'All logs must be immutable',
-      ],
-    },
+      ]},
   ];
 
   return (

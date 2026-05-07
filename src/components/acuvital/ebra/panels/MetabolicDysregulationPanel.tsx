@@ -15,8 +15,7 @@ import {
   type MDCState,
   type MDCResult,
   getMDCStateLabel,
-  getMDCStateConfig,
-} from '@/services/acuvital/metabolicDysregulationService';
+  getMDCStateConfig} from '@/services/acuvital/metabolicDysregulationService';
 
 interface MetabolicDysregulationPanelProps {
   className?: string;
@@ -29,8 +28,7 @@ const getSimulatedMDC = (): MDCResult => ({
   confidence: 0.62,
   ebraVigilanceModifier: 0,
   narrative: 'Recovery patterns show some variability after metabolic load. Continued observation is recommended.',
-  gatingPassed: true,
-});
+  gatingPassed: true});
 
 export function MetabolicDysregulationPanel({ className }: MetabolicDysregulationPanelProps) {
   const data = getSimulatedMDC();

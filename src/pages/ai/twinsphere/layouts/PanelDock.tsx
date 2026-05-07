@@ -6,8 +6,7 @@ import {
   RecoveryVsStrainPanel,
   CircadianAlignmentPanel,
   SignalReliabilityPanel,
-  GentleGuidancePanel,
-} from "../panels/Intelligence";
+  GentleGuidancePanel} from "../panels/Intelligence";
 
 // Panel dock that displays intelligence panels in a responsive grid
 // Non-breaking: sits alongside existing tabs/panels

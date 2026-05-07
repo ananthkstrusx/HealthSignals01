@@ -122,8 +122,7 @@ const COPDRiskScorePanel: React.FC = () => {
 
       toast({
         title: "Success",
-        description: "COPD risk score calculated and saved successfully",
-      });
+        description: "COPD risk score calculated and saved successfully"});
 
       // Refresh data
       await fetchData();

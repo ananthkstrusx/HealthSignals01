@@ -71,8 +71,7 @@ const RadiologyTestForm: React.FC<RadiologyTestFormProps> = ({
       fatty_liver_stage: initialData?.fatty_liver_stage || '',
       referring_physician: initialData?.referring_physician || '',
       notes: initialData?.notes || '',
-      source: initialData?.source || 'patient',
-    }
+      source: initialData?.source || 'patient'}
   });
 
   const handleLiverImagingChange = (checked: boolean) => {

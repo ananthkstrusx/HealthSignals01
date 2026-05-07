@@ -27,8 +27,7 @@ import {
   Zap,
   Heart,
   Thermometer,
-  Wind,
-} from 'lucide-react';
+  Wind} from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useUnifiedAnchors } from '@/hooks/acuvital/useUnifiedAnchors';
 import { RISK_BAND_COLORS, type RiskBandLevel } from '@/config/acuvitalRiskBands.config';
@@ -56,8 +55,7 @@ const METRIC_DISPLAY: Record<string, { label: string; icon: React.ElementType }>
   magnesium: { label: 'Magnesium', icon: Zap },
   creatinine: { label: 'Creatinine', icon: Droplets },
   bun: { label: 'BUN', icon: Droplets },
-  egfr: { label: 'eGFR', icon: Droplets },
-};
+  egfr: { label: 'eGFR', icon: Droplets }};
 
 // Category grouping
 const CATEGORY_LABELS: Record<string, { label: string; color: string }> = {
@@ -65,8 +63,7 @@ const CATEGORY_LABELS: Record<string, { label: string; color: string }> = {
   metabolic: { label: 'Metabolic', color: 'bg-united-blue/20 text-united-navy border-united-blue' },
   electrolyte: { label: 'Electrolyte', color: 'bg-purple-100 text-purple-800 border-purple-300' },
   renal: { label: 'Renal', color: 'bg-orange-100 text-orange-800 border-orange-300' },
-  composite: { label: 'Composite', color: 'bg-gray-100 text-gray-800 border-gray-300' },
-};
+  composite: { label: 'Composite', color: 'bg-gray-100 text-gray-800 border-gray-300' }};
 
 // Source type display
 const SOURCE_LABELS: Record<string, string> = {
@@ -74,8 +71,7 @@ const SOURCE_LABELS: Record<string, string> = {
   diagnostic: 'Diagnostic',
   prescreening: 'Health Prescreening',
   user_calibration: 'Manual Entry',
-  scan: 'AcuVital Scan',
-};
+  scan: 'AcuVital Scan'};
 
 interface UnifiedAnchorsTableProps {
   onAddCalibration?: () => void;
@@ -90,8 +86,7 @@ export function UnifiedAnchorsTable({ onAddCalibration }: UnifiedAnchorsTablePro
     lastReconciled,
     error,
     formatSource,
-    formatDate,
-  } = useUnifiedAnchors();
+    formatDate} = useUnifiedAnchors();
 
   // Group anchors by category
   const groupedAnchors = React.useMemo(() => {
@@ -100,8 +95,7 @@ export function UnifiedAnchorsTable({ onAddCalibration }: UnifiedAnchorsTablePro
       metabolic: [],
       electrolyte: [],
       renal: [],
-      composite: [],
-    };
+      composite: []};
     
     anchors.forEach(anchor => {
       const category = anchor.metricCategory || 'composite';
@@ -249,8 +243,7 @@ export function UnifiedAnchorsTable({ onAddCalibration }: UnifiedAnchorsTablePro
                         {categoryAnchors.map((anchor) => {
                           const display = METRIC_DISPLAY[anchor.metricType] || {
                             label: anchor.metricType.replace(/_/g, ' '),
-                            icon: Target,
-                          };
+                            icon: Target};
                           const Icon = display.icon;
                           const riskColors = RISK_BAND_COLORS[anchor.riskBand as RiskBandLevel] || RISK_BAND_COLORS.Low;
                           

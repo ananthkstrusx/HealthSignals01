@@ -235,8 +235,7 @@ export const ECGImageAnalysis: React.FC = () => {
       toast({
         title: "Analysis Failed",
         description: error instanceof Error ? error.message : "Failed to analyze ECG image. Please try again.",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     }
   };
 

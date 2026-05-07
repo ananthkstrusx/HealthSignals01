@@ -58,8 +58,7 @@ const getAuthStorage = () => {
         } catch (error) {
           console.error('[iOS Auth Storage] removeItem error:', key, error);
         }
-      },
-    };
+      }};
   }
 
   return {
@@ -102,8 +101,7 @@ const getAuthStorage = () => {
       if (typeof window !== 'undefined') {
         window.localStorage.removeItem(key);
       }
-    },
-  };
+    }};
 };
 
 export const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
@@ -112,6 +110,4 @@ export const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABL
     autoRefreshToken: true,
     persistSession: true,
     detectSessionInUrl: true,
-    flowType: 'pkce',
-  },
-});
+    flowType: 'pkce'}});

@@ -113,15 +113,13 @@ export const useRoleBasedConsents = () => {
       
       toast({
         title: 'Consents Initialized',
-        description: 'Default permissions have been set based on team member role.',
-      });
+        description: 'Default permissions have been set based on team member role.'});
     } catch (err) {
       console.error('Error initializing consents:', err);
       toast({
         title: 'Error',
         description: 'Failed to initialize default permissions.',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   }, [fetchPatientConsents, toast]);
 
@@ -145,8 +143,7 @@ export const useRoleBasedConsents = () => {
           granted_at: granted ? new Date().toISOString() : null,
           revoked_at: granted ? null : new Date().toISOString(),
           expires_at: expiresAt || null,
-          notes: notes || null,
-        })
+          notes: notes || null})
         .select();
 
       if (error) throw error;
@@ -156,15 +153,13 @@ export const useRoleBasedConsents = () => {
 
       toast({
         title: granted ? 'Consent Granted' : 'Consent Revoked',
-        description: `Permission ${granted ? 'granted' : 'revoked'} successfully.`,
-      });
+        description: `Permission ${granted ? 'granted' : 'revoked'} successfully.`});
     } catch (err) {
       console.error('Error updating consent:', err);
       toast({
         title: 'Error',
         description: 'Failed to update consent.',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   }, [user, fetchPatientConsents, toast]);
 
@@ -179,8 +174,7 @@ export const useRoleBasedConsents = () => {
         .upsert({
           role,
           page_key: pageKey,
-          default_granted: defaultGranted,
-        })
+          default_granted: defaultGranted})
         .select();
 
       if (error) throw error;
@@ -190,15 +184,13 @@ export const useRoleBasedConsents = () => {
 
       toast({
         title: 'Role Default Updated',
-        description: `Default permission for ${role} updated successfully.`,
-      });
+        description: `Default permission for ${role} updated successfully.`});
     } catch (err) {
       console.error('Error updating role default:', err);
       toast({
         title: 'Error',
         description: 'Failed to update role default.',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     }
   }, [fetchRoleDefaults, toast]);
 

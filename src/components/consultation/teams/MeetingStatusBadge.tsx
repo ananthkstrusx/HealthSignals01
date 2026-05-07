@@ -10,34 +10,29 @@ interface MeetingStatusBadgeProps {
 
 export const MeetingStatusBadge: React.FC<MeetingStatusBadgeProps> = ({
   status,
-  startTime,
-}) => {
+  startTime}) => {
   const getStatusConfig = () => {
     switch (status) {
       case 'pending':
         return {
           icon: <Circle className="h-3 w-3" />,
           text: 'Ready to Start',
-          variant: 'secondary' as const,
-        };
+          variant: 'secondary' as const};
       case 'active':
         return {
           icon: <Play className="h-3 w-3" />,
           text: startTime ? `Active (${startTime.toLocaleTimeString()})` : 'Active',
-          variant: 'default' as const,
-        };
+          variant: 'default' as const};
       case 'ended':
         return {
           icon: <Square className="h-3 w-3" />,
           text: 'Ended',
-          variant: 'outline' as const,
-        };
+          variant: 'outline' as const};
       default:
         return {
           icon: <Circle className="h-3 w-3" />,
           text: 'Unknown',
-          variant: 'secondary' as const,
-        };
+          variant: 'secondary' as const};
     }
   };
 

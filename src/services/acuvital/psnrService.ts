@@ -74,8 +74,7 @@ const OSNR_LOW_THRESHOLD = 0.50;
 const DEFAULT_WEIGHTS: PSNRChannelWeights = {
   green: 0.50,
   red: 0.30,
-  chrom: 0.20,
-};
+  chrom: 0.20};
 
 // ─── Hann Window ─────────────────────────────────────────────────────────────
 
@@ -353,8 +352,7 @@ export function computePSNR(input: PSNRInput): PSNRResult {
     opticalSNR = 1.0,
     previousPSNR,
     motionIndex = 0,
-    stabilizer,
-  } = input;
+    stabilizer} = input;
 
   const osnrLow = opticalSNR < OSNR_LOW_THRESHOLD;
   const cardiacUpperHz = osnrLow ? CARDIAC_UPPER_HZ_OSNR_CAP : CARDIAC_UPPER_HZ_DEFAULT;
@@ -363,8 +361,7 @@ export function computePSNR(input: PSNRInput): PSNRResult {
   const weights: PSNRChannelWeights = {
     green: osnrLow ? DEFAULT_WEIGHTS.green * 0.60 : DEFAULT_WEIGHTS.green,
     red: osnrLow ? DEFAULT_WEIGHTS.red + 0.20 : DEFAULT_WEIGHTS.red,
-    chrom: DEFAULT_WEIGHTS.chrom,
-  };
+    chrom: DEFAULT_WEIGHTS.chrom};
   const wTotal = weights.green + weights.red + weights.chrom;
   weights.green /= wTotal;
   weights.red /= wTotal;
@@ -431,8 +428,7 @@ export function computePSNR(input: PSNRInput): PSNRResult {
     weights: { g: weights.green.toFixed(2), r: weights.red.toFixed(2), c: weights.chrom.toFixed(2) },
     osnrLow,
     isOpticalArtifact,
-    stabilized: !!stabilizer,
-  });
+    stabilized: !!stabilizer});
 
   return {
     psnr,
@@ -442,8 +438,7 @@ export function computePSNR(input: PSNRInput): PSNRResult {
     cardiacBandPower: { green: resG.cardiacPower, red: resR.cardiacPower, chrom: resC.cardiacPower },
     cardiacBandUpperHz: cardiacUpperHz,
     allowsEBRAEscalation,
-    allowsNumericInference,
-  };
+    allowsNumericInference};
 }
 
 // ─── Display eligibility helpers (unchanged) ─────────────────────────────────

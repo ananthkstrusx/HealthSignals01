@@ -26,8 +26,7 @@ export const DEFAULT_CPI_WEIGHTS: CPIWeights = {
   executive: 0.20,
   language: 0.15,
   visuospatial: 0.10,
-  processing_speed: 0.10,
-};
+  processing_speed: 0.10};
 
 // Baseline drift correction using last up-to-3 prior tests
 export function computeBaselineAdjustedScores(
@@ -54,8 +53,7 @@ export function computeBaselineAdjustedScores(
     executive: adjust(current.executive, 'executive'),
     language: adjust(current.language, 'language'),
     visuospatial: adjust(current.visuospatial, 'visuospatial'),
-    processing_speed: adjust(current.processing_speed, 'processing_speed'),
-  };
+    processing_speed: adjust(current.processing_speed, 'processing_speed')};
 }
 
 export function computeCPI(

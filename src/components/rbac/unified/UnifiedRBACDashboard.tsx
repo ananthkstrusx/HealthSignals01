@@ -46,8 +46,7 @@ export const UnifiedRBACDashboard: React.FC = () => {
     trialUsers: 0,
     expiredTrialUsers: 0,
     totalOrganizations: 0,
-    recentActivity: 0,
-  });
+    recentActivity: 0});
   const [recentUsers, setRecentUsers] = useState<RecentUser[]>([]);
   const [loading, setLoading] = useState(true);
   
@@ -114,8 +113,7 @@ export const UnifiedRBACDashboard: React.FC = () => {
         trialUsers: activeTrials.length,
         expiredTrialUsers: expiredTrials.length,
         totalOrganizations: totalOrgs || 0,
-        recentActivity: recentData?.length || 0,
-      });
+        recentActivity: recentData?.length || 0});
 
       setRecentUsers(recentData);
     } catch (error: any) {
@@ -165,48 +163,42 @@ export const UnifiedRBACDashboard: React.FC = () => {
       value: stats.totalUsers,
       icon: Users,
       description: 'All registered users',
-      color: 'text-blue-500',
-    },
+      color: 'text-blue-500'},
     {
       id: 'activeUsers',
       title: 'Active Users',
       value: stats.activeUsers,
       icon: CheckCircle,
       description: 'Users with valid access',
-      color: 'text-green-500',
-    },
+      color: 'text-green-500'},
     {
       id: 'trialUsers',
       title: 'Trial Users',
       value: stats.trialUsers,
       icon: Clock,
       description: 'Active trial periods',
-      color: 'text-yellow-500',
-    },
+      color: 'text-yellow-500'},
     {
       id: 'organizations',
       title: 'Organizations',
       value: stats.totalOrganizations,
       icon: Building2,
       description: 'Registered organizations',
-      color: 'text-purple-500',
-    },
+      color: 'text-purple-500'},
     {
       id: 'expiredTrials',
       title: 'Expired Trials',
       value: stats.expiredTrialUsers,
       icon: AlertTriangle,
       description: 'Require attention',
-      color: 'text-red-500',
-    },
+      color: 'text-red-500'},
     {
       id: 'recentActivity',
       title: 'Recent Activity',
       value: stats.recentActivity,
       icon: Activity,
       description: 'New users (7 days)',
-      color: 'text-indigo-500',
-    },
+      color: 'text-indigo-500'},
   ];
 
   return (

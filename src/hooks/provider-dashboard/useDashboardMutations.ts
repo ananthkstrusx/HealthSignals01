@@ -24,16 +24,14 @@ export const useDashboardMutations = () => {
       queryClient.invalidateQueries({ queryKey: ['provider-dashboard-metrics'] });
       toast({
         title: "Dashboard metrics saved",
-        description: "Your dashboard metrics have been successfully saved.",
-      });
+        description: "Your dashboard metrics have been successfully saved."});
     },
     onError: (error) => {
       console.error('Error saving metrics:', error);
       toast({
         variant: "destructive",
         title: "Error saving metrics",
-        description: "Failed to save dashboard metrics. Please try again.",
-      });
+        description: "Failed to save dashboard metrics. Please try again."});
     }
   });
 

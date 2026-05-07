@@ -14,42 +14,35 @@ const strengthConfig = {
     color: 'bg-destructive',
     textColor: 'text-destructive',
     icon: AlertTriangle,
-    progress: 20,
-  },
+    progress: 20},
   1: {
     label: 'Weak',
     color: 'bg-orange-500',
     textColor: 'text-orange-600',
     icon: AlertTriangle,
-    progress: 40,
-  },
+    progress: 40},
   2: {
     label: 'Fair',
     color: 'bg-yellow-500',
     textColor: 'text-yellow-600',
     icon: Shield,
-    progress: 60,
-  },
+    progress: 60},
   3: {
     label: 'Good',
     color: 'bg-blue-500',
     textColor: 'text-blue-600',
     icon: Shield,
-    progress: 80,
-  },
+    progress: 80},
   4: {
     label: 'Strong',
     color: 'bg-green-500',
     textColor: 'text-green-600',
     icon: CheckCircle2,
-    progress: 100,
-  },
-};
+    progress: 100}};
 
 export const PasswordStrengthMeter: React.FC<PasswordStrengthMeterProps> = ({
   password,
-  userInputs = [],
-}) => {
+  userInputs = []}) => {
   const analysis = useMemo(() => {
     if (!password) {
       return null;

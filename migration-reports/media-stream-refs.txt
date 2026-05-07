@@ -1,0 +1,16 @@
+src/components/biomarkers/forecura/hooks/useCameraManager.ts:  const streamRef = useRef<MediaStream | null>(null);
+src/components/biomarkers/forecura/FaceDetectionScanner.tsx:  const streamRef = useRef<MediaStream | null>(null);
+src/components/ai-eye/GazeTrackingPanel.tsx:  const streamRef = useRef<MediaStream | null>(null);
+src/hooks/useIPadMacCamera.ts:  const streamRef = useRef<MediaStream | null>(null);
+src/hooks/usePersistentCamera.ts:  const streamRef = useRef<MediaStream | null>(null);
+src/hooks/useIOSCamera.ts:  const streamRef = useRef<MediaStream | null>(null);
+src/hooks/useStablePersistentCamera.ts:  const streamRef = useRef<MediaStream | null>(null);
+src/hooks/useCleanCamera.ts:  const streamRef = useRef<MediaStream | null>(null);
+src/hooks/useOptimizedCamera.ts:  const streamRef = useRef<MediaStream | null>(null);
+src/hooks/useEmotionalClipRecorder.ts:  const streamRef = useRef<MediaStream | null>(null);
+src/hooks/useStreamPersistentCamera.ts:  const streamRef = useRef<MediaStream | null>(null);
+src/hooks/useAndroidCamera.ts:  const streamRef = useRef<MediaStream | null>(null);
+src/hooks/useCamera.ts:  const streamRef = useRef<MediaStream | null>(null);
+src/hooks/useFacialRecordingCamera.ts:  const streamRef = useRef<MediaStream | null>(null);
+src/hooks/acuvital/useRealtimeVoice.ts:  const streamRef = useRef<MediaStream | null>(null);
+src/pages/ai/asd-360/components/MultimodalCapture.tsx:  const streamRef = useRef<MediaStream | null>(null);

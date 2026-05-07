@@ -1,6 +1,8 @@
+// @deprecated UnifiedCameraProvider migration
 import { useState, useRef, useCallback, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
+import { useUnifiedCamera } from '@/camera/useUnifiedCamera';
 
 const MAX_DURATION_SECONDS = 180; // 3 minutes
 
@@ -25,6 +27,8 @@ interface UseEmotionalClipRecorderReturn {
 }
 
 export function useEmotionalClipRecorder(): UseEmotionalClipRecorderReturn {
+  const { acquireCameraStream } = useUnifiedCamera();
+
   const { user } = useAuth();
   const [clipType, setClipType] = useState<'voice' | 'video' | null>(null);
   const [isRecording, setIsRecording] = useState(false);
@@ -72,7 +76,7 @@ export function useEmotionalClipRecorder(): UseEmotionalClipRecorderReturn {
         ? { video: { facingMode: 'user', width: 640, height: 480 }, audio: true }
         : { audio: true };
 
-      const stream = await navigator.mediaDevices.getUserMedia(constraints);
+      const stream = await acquireCameraStream(constraints);
       streamRef.current = stream;
 
       // For video, show preview

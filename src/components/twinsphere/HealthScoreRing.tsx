@@ -13,8 +13,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
-  TooltipTrigger,
-} from '@/components/ui/tooltip';
+  TooltipTrigger} from '@/components/ui/tooltip';
 
 interface HealthScoreRingProps {
   score: number;
@@ -57,8 +56,7 @@ export const HealthScoreRing = ({
   lastUpdated,
   size = 140,
   strokeWidth = 10,
-  className,
-}: HealthScoreRingProps) => {
+  className}: HealthScoreRingProps) => {
   const [displayScore, setDisplayScore] = useState(previousScore ?? score);
   const { trend, trendIcon, trendLabel } = useTwinDelta(score, previousScore);
 

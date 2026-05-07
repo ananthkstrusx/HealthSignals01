@@ -14,8 +14,7 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+  SelectValue} from '@/components/ui/select';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { 
   Eye, 
@@ -53,8 +52,7 @@ export function AcuVitalPatientAuditTrail({
     const data = await AcuVitalAuditLogger.getPatientAuditTrail(patientId, {
       limit,
       onlyDenied: filter === 'denied',
-      onlyEmergency: filter === 'emergency',
-    });
+      onlyEmergency: filter === 'emergency'});
     setLogs(data);
     setLoading(false);
   };
@@ -103,8 +101,7 @@ export function AcuVitalPatientAuditTrail({
       denied: 'Access denied',
       emergency_access: 'Emergency access',
       consent_grant: 'Consent granted',
-      consent_revoke: 'Consent revoked',
-    };
+      consent_revoke: 'Consent revoked'};
     return labels[action] || action;
   };
 

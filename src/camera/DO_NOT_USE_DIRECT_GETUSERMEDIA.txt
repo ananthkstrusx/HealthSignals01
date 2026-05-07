@@ -1,0 +1,2 @@
+All camera access must route through UnifiedCameraProvider.
+Direct getUserMedia calls are prohibited.

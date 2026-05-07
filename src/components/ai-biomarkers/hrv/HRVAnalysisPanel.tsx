@@ -100,8 +100,7 @@ const HRVAnalysisPanel: React.FC = () => {
       if (hrvFromBiomarkers && hrvFromBiomarkers.length > 0) {
         toast({
           title: "HRV Analysis Updated",
-          description: `Converted ${hrvFromBiomarkers.length} biomarker readings to HRV analysis`,
-        });
+          description: `Converted ${hrvFromBiomarkers.length} biomarker readings to HRV analysis`});
         
         // Refresh data
         await fetchHRVData();

@@ -11,8 +11,7 @@ export const PageConsentCard: React.FC<PageConsentCardProps> = ({
   teams,
   hasConsent,
   getConsentStatus,
-  onConsentChange,
-}) => {
+  onConsentChange}) => {
   return (
     <div key={page.page_key} className="border rounded-lg p-4">
       <div className="flex items-center justify-between mb-3">

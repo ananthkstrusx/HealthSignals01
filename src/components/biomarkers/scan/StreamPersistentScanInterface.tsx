@@ -201,8 +201,7 @@ export const StreamPersistentScanInterface: React.FC<StreamPersistentScanInterfa
           if (store.latestScan) {
             store.setLatestScan({
               ...store.latestScan,
-              nceFeatures: { faceInput, eyeInput },
-            });
+              nceFeatures: { faceInput, eyeInput }});
           }
           
           // Dispatch event for downstream NCE consumers
@@ -486,8 +485,7 @@ export const StreamPersistentScanInterface: React.FC<StreamPersistentScanInterfa
             
             toast({
               title: "Processing Circadian Data",
-              description: "Calculating your RAI score...",
-            });
+              description: "Calculating your RAI score..."});
             
             try {
               await circadian.processRppgData(scan.finalScanResults);
@@ -495,15 +493,13 @@ export const StreamPersistentScanInterface: React.FC<StreamPersistentScanInterfa
               
               toast({
                 title: "Circadian Analysis Complete",
-                description: "Your RAI score has been updated.",
-              });
+                description: "Your RAI score has been updated."});
             } catch (error) {
               console.error('❌ Circadian processing failed:', error);
               toast({
                 variant: "destructive",
                 title: "Circadian Processing Error",
-                description: "Failed to update RAI score. Please try again.",
-              });
+                description: "Failed to update RAI score. Please try again."});
             } finally {
               setIsProcessingCircadian(false);
             }
@@ -534,15 +530,13 @@ export const StreamPersistentScanInterface: React.FC<StreamPersistentScanInterfa
             angle: 60,
             spread: 55,
             origin: { x: 0, y: 0.7 },
-            colors,
-          });
+            colors});
           confetti({
             particleCount: 3,
             angle: 120,
             spread: 55,
             origin: { x: 1, y: 0.7 },
-            colors,
-          });
+            colors});
           if (Date.now() < end) requestAnimationFrame(frame);
         };
         // Big initial burst
@@ -550,8 +544,7 @@ export const StreamPersistentScanInterface: React.FC<StreamPersistentScanInterfa
           particleCount: 80,
           spread: 100,
           origin: { y: 0.6 },
-          colors,
-        });
+          colors});
         frame();
       };
       // Use a ref-flag so it only fires once per scan completion

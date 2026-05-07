@@ -40,8 +40,7 @@ export function getDeviceProfile(): DeviceProfile {
     isNative,
     screenSize,
     hasHighRefreshRate: false, // Would need actual detection
-    estimatedPerformance,
-  };
+    estimatedPerformance};
 }
 
 export function getPlatformFactors(): PlatformFactors {
@@ -79,8 +78,7 @@ export function getPlatformFactors(): PlatformFactors {
     cameraQualityFactor,
     lightingSensitivity,
     frameRateFactor,
-    processingCapability,
-  };
+    processingCapability};
 }
 
 export function applyPlatformCalibration(
@@ -125,8 +123,7 @@ export function getOptimalScanSettings(): {
     targetFps,
     resolution,
     exposureLock: profile.isNative, // Only lock on native platforms
-    whiteBalanceLock: true,
-  };
+    whiteBalanceLock: true};
 }
 
 // Additional exports for baselinePlausibility compatibility
@@ -157,8 +154,7 @@ export async function loadPlatformVitalStats(): Promise<PlatformVitalStats> {
       systolic: [],
       diastolic: [],
       spo2: [],
-      rr: [],
-    };
+      rr: []};
 
     for (const anchor of anchors) {
       switch (anchor.metric_type) {
@@ -185,8 +181,7 @@ export async function loadPlatformVitalStats(): Promise<PlatformVitalStats> {
       systolic: calculateStats(stats.systolic, 120),
       diastolic: calculateStats(stats.diastolic, 80),
       spo2: calculateStats(stats.spo2, 98),
-      rr: calculateStats(stats.rr, 16),
-    };
+      rr: calculateStats(stats.rr, 16)};
   } catch (error) {
     console.error('Failed to load platform vital stats:', error);
     return getDefaultPlatformStats();
@@ -211,6 +206,5 @@ function getDefaultPlatformStats(): PlatformVitalStats {
     systolic: { mean: 120, std: 12, count: 0 },
     diastolic: { mean: 80, std: 8, count: 0 },
     spo2: { mean: 98, std: 1.5, count: 0 },
-    rr: { mean: 16, std: 2, count: 0 },
-  };
+    rr: { mean: 16, std: 2, count: 0 }};
 }

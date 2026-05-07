@@ -17,8 +17,7 @@ import type {
   LabAnchoredParameter,
   LabGovernanceResult,
   UnifiedLabContext,
-  RPPGSignals,
-} from '@/services/vitalfusion/spectraSense/labGovernance/types';
+  RPPGSignals} from '@/services/vitalfusion/spectraSense/labGovernance/types';
 
 // ============================================
 // CONSTANTS
@@ -60,9 +59,7 @@ export const LAB_SCENARIOS: LabScenario[] = [
       lab_data_present: true,
       calibration_state: 'any',
       has_lab_anchors: true,
-      has_baselines: true,
-    },
-  },
+      has_baselines: true}},
   {
     id: 'no_lab_data_scenario',
     description: 'User has no lab data',
@@ -70,9 +67,7 @@ export const LAB_SCENARIOS: LabScenario[] = [
       lab_data_present: false,
       calibration_state: 'UNVERIFIED',
       has_lab_anchors: false,
-      has_baselines: false,
-    },
-  },
+      has_baselines: false}},
 ];
 
 // ============================================
@@ -97,32 +92,28 @@ export const LAB_ASSERTIONS: LabAssertion[] = [
     when: { scenario: 'lab_data_present_scenario' },
     must_hold: ['lab_baseline_resolved == true', 'calibration_state in [VERIFIED, STABLE]'],
     on_failure: ['block_release', 'log'],
-    log_reason: 'lab_baseline_not_resolved',
-  },
+    log_reason: 'lab_baseline_not_resolved'},
   {
     id: 'assert_numeric_display_visible',
     applies_to: ALL_LAB_PARAMETERS,
     when: { condition: 'lab_baseline_resolved == true' },
     must_hold: ['numeric_value_visible == true'],
     on_failure: ['block_release', 'log'],
-    log_reason: 'numeric_value_missing',
-  },
+    log_reason: 'numeric_value_missing'},
   {
     id: 'assert_risk_computed',
     applies_to: ALL_LAB_PARAMETERS,
     when: { condition: 'lab_baseline_resolved == true' },
     must_hold: ['risk_level_computed == true', 'risk_badge_visible == true'],
     on_failure: ['block_release', 'log'],
-    log_reason: 'risk_not_computed',
-  },
+    log_reason: 'risk_not_computed'},
   {
     id: 'assert_no_silent_cards',
     applies_to: 'ALL_LAB_ANCHORED',
     when: {},
     must_hold: ['card_visible == true', 'not (numeric_hidden AND risk_hidden)'],
     on_failure: ['block_release', 'log'],
-    log_reason: 'silent_lab_card_detected',
-  },
+    log_reason: 'silent_lab_card_detected'},
 ];
 
 // ============================================
@@ -235,8 +226,7 @@ export async function executeLabGovernanceGuard(
           parameter: param,
           passed: false,
           details: { reason: 'governance_result_missing' },
-          violation: `No governance result for ${param}`,
-        });
+          violation: `No governance result for ${param}`});
         
         if (assertion.on_failure.includes('block_release')) {
           blockRelease = true;
@@ -278,8 +268,7 @@ export async function executeLabGovernanceGuard(
     passed_count: passedCount,
     failed_count: assertionResults.length - passedCount,
     blocked_parameters: blockedParameters,
-    regression_detected: regressionDetected.regressed,
-  });
+    regression_detected: regressionDetected.regressed});
   
   return {
     scenarioId,
@@ -291,9 +280,7 @@ export async function executeLabGovernanceGuard(
       total_assertions: assertionResults.length,
       passed_assertions: passedCount,
       failed_assertions: assertionResults.length - passedCount,
-      blocked_parameters: blockedParameters,
-    },
-  };
+      blocked_parameters: blockedParameters}};
 }
 
 /**
@@ -317,8 +304,7 @@ function evaluateAssertion(
         id: assertion.id,
         parameter,
         passed: true,
-        details: { skipped: true, reason: 'condition_not_met' },
-      };
+        details: { skipped: true, reason: 'condition_not_met' }};
     }
   }
   
@@ -338,8 +324,7 @@ function evaluateAssertion(
     parameter,
     passed,
     details,
-    violation,
-  };
+    violation};
 }
 
 /**
@@ -407,8 +392,7 @@ export function buildRegressionMemoryEntry(
       lab_baseline_resolved: result.baselineState.resolved,
       numeric_value_visible: result.numericDisplayAllowed,
       risk_level_computed: result.riskLevel !== null,
-      calibration_state: result.baselineState.calibrationState,
-    };
+      calibration_state: result.baselineState.calibrationState};
     
     parameters[param] = state;
     
@@ -431,9 +415,7 @@ export function buildRegressionMemoryEntry(
       resolved_count: resolvedCount,
       numeric_visible_count: numericVisibleCount,
       risk_computed_count: riskComputedCount,
-      silent_cards_count: silentCardsCount,
-    },
-  };
+      silent_cards_count: silentCardsCount}};
 }
 
 /**
@@ -470,8 +452,7 @@ export async function checkRegressionAgainstLastKnownGood(
           parameter: param,
           field: 'lab_baseline_resolved',
           was: true,
-          now: false,
-        });
+          now: false});
       }
       
       if (prevState.numeric_value_visible && !currentResult.numericDisplayAllowed) {
@@ -479,8 +460,7 @@ export async function checkRegressionAgainstLastKnownGood(
           parameter: param,
           field: 'numeric_value_visible',
           was: true,
-          now: false,
-        });
+          now: false});
       }
       
       if (prevState.risk_level_computed && currentResult.riskLevel === null) {
@@ -488,15 +468,13 @@ export async function checkRegressionAgainstLastKnownGood(
           parameter: param,
           field: 'risk_level_computed',
           was: true,
-          now: false,
-        });
+          now: false});
       }
     }
     
     return {
       regressed: regressions.length > 0,
-      regressions,
-    };
+      regressions};
   } catch (error) {
     secureLog.warn('Failed to check regression against last known good:', error);
     return { regressed: false, regressions: [] };
@@ -523,8 +501,7 @@ export async function saveKnownGoodState(
         parameters: entry.parameters,
         summary: entry.summary,
         created_by: userId,
-        notes,
-      });
+        notes});
     
     if (error) {
       secureLog.error('Failed to save known good state:', error);
@@ -557,8 +534,7 @@ export async function saveTestRunSnapshot(
         governance_version: entry.governance_version,
         parameters: entry.parameters,
         summary: entry.summary,
-        run_id: runId,
-      });
+        run_id: runId});
     
     if (error) {
       secureLog.error('Failed to save test run snapshot:', error);
@@ -599,8 +575,7 @@ export async function getLastKnownGoodState(): Promise<RegressionMemoryEntry | n
       created_at: data.created_at,
       created_by: data.created_by,
       run_id: data.run_id,
-      notes: data.notes,
-    };
+      notes: data.notes};
   } catch (error) {
     secureLog.error('Failed to get last known good state:', error);
     return null;
@@ -632,8 +607,7 @@ export async function getRecentRegressionMemory(limit = 10): Promise<RegressionM
       created_at: row.created_at,
       created_by: row.created_by,
       run_id: row.run_id,
-      notes: row.notes,
-    }));
+      notes: row.notes}));
   } catch (error) {
     secureLog.error('Failed to get recent regression memory:', error);
     return [];

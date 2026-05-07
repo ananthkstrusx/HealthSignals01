@@ -31,8 +31,7 @@ export const MedicalTeamTabs: React.FC<MedicalTeamTabsProps> = ({
   uniqueSpecialties,
   uniqueRegions,
   onEditMember,
-  onDeleteMember,
-}) => {
+  onDeleteMember}) => {
   return (
     <div className="space-y-6">
       <SearchAndFilters

@@ -115,8 +115,7 @@ const LLMInterpretationPanel: React.FC = () => {
           setIsTraining(false);
           toast({
             title: "Interpretation Complete",
-            description: "LLM model has been successfully configured for eye analysis interpretation",
-          });
+            description: "LLM model has been successfully configured for eye analysis interpretation"});
           return 100;
         }
         return prev + Math.random() * 15;

@@ -56,8 +56,7 @@ export const usePatientMedicalTeamConsents = () => {
       toast({
         title: 'Error',
         description: 'Failed to load consent settings',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setLoading(false);
     }
@@ -78,8 +77,7 @@ export const usePatientMedicalTeamConsents = () => {
           notes: consentData.notes,
           expires_at: consentData.expires_at,
           consent_date: consentData.consent_granted ? new Date().toISOString() : null,
-          revoked_date: !consentData.consent_granted ? new Date().toISOString() : null,
-        }, {
+          revoked_date: !consentData.consent_granted ? new Date().toISOString() : null}, {
           onConflict: 'patient_id,medical_team_member_id'
         })
         .select()
@@ -99,8 +97,7 @@ export const usePatientMedicalTeamConsents = () => {
         title: 'Success',
         description: consentData.consent_granted 
           ? 'Consent granted successfully' 
-          : 'Consent revoked successfully',
-      });
+          : 'Consent revoked successfully'});
 
       return data;
     } catch (err) {
@@ -108,8 +105,7 @@ export const usePatientMedicalTeamConsents = () => {
       toast({
         title: 'Error',
         description: 'Failed to update consent',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       throw err;
     }
   }, [user, toast]);
@@ -117,8 +113,7 @@ export const usePatientMedicalTeamConsents = () => {
   const revokeConsent = useCallback(async (medicalTeamMemberId: string) => {
     return grantConsent({
       medical_team_member_id: medicalTeamMemberId,
-      consent_granted: false,
-    });
+      consent_granted: false});
   }, [grantConsent]);
 
   const hasConsent = useCallback((medicalTeamMemberId: string): boolean => {
@@ -149,6 +144,5 @@ export const usePatientMedicalTeamConsents = () => {
     revokeConsent,
     hasConsent,
     getConsentDetails,
-    refetch: fetchConsents,
-  };
+    refetch: fetchConsents};
 };

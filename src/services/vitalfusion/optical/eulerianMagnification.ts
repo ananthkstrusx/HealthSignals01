@@ -66,8 +66,7 @@ export function applyEulerianMagnification(
     pyramidLevels: NUM_LEVELS,
     amplification,
     band: `${lowCutoff}-${highCutoff} Hz`,
-    signalLength: n,
-  });
+    signalLength: n});
 
   return { magnifiedSignal: result, pyramidLevels: NUM_LEVELS, amplification };
 }

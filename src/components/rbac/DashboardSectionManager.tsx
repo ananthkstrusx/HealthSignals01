@@ -34,8 +34,7 @@ const ALL_ROLES: UserRole[] = ['patient', 'physician', 'nurse', 'pa_admin', 'org
 const DASHBOARD_LABELS: Record<string, { label: string; icon: React.ReactNode }> = {
   main: { label: 'Main Dashboard', icon: <LayoutDashboard className="h-4 w-4" /> },
   twinsphere: { label: 'TwinSphere Dashboard', icon: <Globe className="h-4 w-4" /> },
-  senior_care: { label: 'Senior Care Dashboard', icon: <Users className="h-4 w-4" /> },
-};
+  senior_care: { label: 'Senior Care Dashboard', icon: <Users className="h-4 w-4" /> }};
 
 export const DashboardSectionManager: React.FC = () => {
   const { user } = useAuth();
@@ -101,8 +100,7 @@ export const DashboardSectionManager: React.FC = () => {
             allowed_roles: section.allowed_roles,
             is_enabled: section.is_enabled,
             default_collapsed: section.default_collapsed,
-            section_order: section.section_order,
-          })
+            section_order: section.section_order})
           .eq('id', section.id);
 
         if (error) throw error;

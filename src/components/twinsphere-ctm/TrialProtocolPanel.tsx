@@ -19,8 +19,7 @@ import {
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
-  AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
+  AlertDialogTitle} from '@/components/ui/alert-dialog';
 import { cn } from '@/lib/utils';
 import { TrialProtocol } from '@/hooks/useCTMData';
 import { TrialProtocolConfigDialog } from './TrialProtocolConfigDialog';
@@ -52,8 +51,7 @@ export const TrialProtocolPanel = ({
   onSelectProtocol,
   isAuthorizedController = false,
   canEdit = false,
-  className,
-}: TrialProtocolPanelProps) => {
+  className}: TrialProtocolPanelProps) => {
   const [configDialogOpen, setConfigDialogOpen] = useState(false);
   const [lockDialogOpen, setLockDialogOpen] = useState(false);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);

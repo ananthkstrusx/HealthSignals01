@@ -22,5 +22,4 @@ export const ICD_CODE_MAPPINGS: Record<string, string> = {
   'depression': 'F32.9',
   'hypertension': 'I10',
   'diabetes': 'E11.9',
-  'asthma': 'J45.9',
-};
+  'asthma': 'J45.9'};

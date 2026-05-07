@@ -27,8 +27,7 @@ export default function SecurityMonitoring() {
         toast({
           title: "Access Denied",
           description: "You must be logged in to access this page.",
-          variant: "destructive",
-        });
+          variant: "destructive"});
         return;
       }
 
@@ -45,16 +44,14 @@ export default function SecurityMonitoring() {
         toast({
           title: "Access Denied",
           description: "Admin privileges required to view security monitoring.",
-          variant: "destructive",
-        });
+          variant: "destructive"});
       }
     } catch (error) {
       console.error("Error checking admin access:", error);
       toast({
         title: "Error",
         description: "Failed to verify access permissions.",
-        variant: "destructive",
-      });
+        variant: "destructive"});
     } finally {
       setLoading(false);
     }

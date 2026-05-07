@@ -30,8 +30,7 @@ import {
   Gauge,
   Scale,
   Brain,
-  Moon,
-} from 'lucide-react';
+  Moon} from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { 
   syntheticToCoefficientsService, 
@@ -47,8 +46,7 @@ import type {
   RPPGSynthesisOutput,
   FairnessReport,
   DataSourceStatus,
-  NCESyntheticRecord,
-} from '@/types/syntheticPipelineTypes';
+  NCESyntheticRecord} from '@/types/syntheticPipelineTypes';
 import type { BPVascularOutput } from './BPVascularPanel';
 import { realDataIntegrationService } from '@/services/acuvital/syntheticPipeline/RealDataIntegrationService';
 import { loadBatchesInParallel, meetsMinimumThreshold } from '@/utils/parallelBatchLoader';
@@ -101,8 +99,7 @@ export function CoefficientDeploymentPanel({
   getECGBatchCount,
   loadECGBatch,
   getBPBatchCount,
-  loadBPBatch,
-}: CoefficientDeploymentPanelProps) {
+  loadBPBatch}: CoefficientDeploymentPanelProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
   const [isDeploying, setIsDeploying] = useState(false);
@@ -307,8 +304,7 @@ export function CoefficientDeploymentPanel({
         maxRetries: 2,                   // NEW: Retry failed batches
         delayBetweenChunks: 200,         // NEW: 200ms pause between chunks
         continueOnChunkFailure: true,    // NEW: Don't abort on failures
-        onProgress: (pct) => setGenerationProgress(Math.round(pct * 0.20)),
-      });
+        onProgress: (pct) => setGenerationProgress(Math.round(pct * 0.20))});
       
       const allIndividuals = populationResult.data;
       console.log(`📊 Loaded ${allIndividuals.length} individuals (${populationResult.completedBatches}/${popBatchCount} batches, ${populationResult.failedChunks} failed chunks)`);
@@ -333,8 +329,7 @@ export function CoefficientDeploymentPanel({
         maxRetries: 2,                   // Retry failed batches with backoff
         delayBetweenChunks: 200,         // 200ms pause between chunks (reduced from 300ms)
         continueOnChunkFailure: true,    // Don't abort on failures
-        onProgress: (pct) => setGenerationProgress(20 + Math.round(pct * 0.30)),
-      });
+        onProgress: (pct) => setGenerationProgress(20 + Math.round(pct * 0.30))});
       
       const allRPPG = rppgResult.data;
       console.log(`📊 Loaded ${allRPPG.length} rPPG records (${rppgResult.completedBatches}/${rppgBatchCount} batches, ${rppgResult.failedChunks} failed chunks)`);
@@ -365,8 +360,7 @@ export function CoefficientDeploymentPanel({
           maxRetries: 2,
           delayBetweenChunks: 200,
           continueOnChunkFailure: true,
-          onProgress: (pct) => setGenerationProgress(50 + Math.round(pct * 0.10)),
-        });
+          onProgress: (pct) => setGenerationProgress(50 + Math.round(pct * 0.10))});
         allECGLabels = ecgResult.data;
         console.log(`📊 Loaded ${allECGLabels.length} ECG labels (${ecgResult.completedBatches}/${ecgBatchCount} batches, ${ecgResult.failedChunks} failed chunks)`);
       }
@@ -385,8 +379,7 @@ export function CoefficientDeploymentPanel({
           maxRetries: 2,
           delayBetweenChunks: 200,
           continueOnChunkFailure: true,
-          onProgress: (pct) => setGenerationProgress(60 + Math.round(pct * 0.10)),
-        });
+          onProgress: (pct) => setGenerationProgress(60 + Math.round(pct * 0.10))});
         allBP = bpResult.data;
         console.log(`📊 Loaded ${allBP.length} BP records (${bpResult.completedBatches}/${bpBatchCount} batches, ${bpResult.failedChunks} failed chunks)`);
       }
@@ -535,8 +528,7 @@ export function CoefficientDeploymentPanel({
         // Update local state
         setCoefficients(prev => prev.map(c => ({
           ...c,
-          is_active: c.id === coefficientId,
-        })));
+          is_active: c.id === coefficientId})));
         
         toast.success('Coefficients deployed to production! 🚀');
       } else {

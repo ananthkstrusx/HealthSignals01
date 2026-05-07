@@ -17,9 +17,7 @@ export class EnhancedPyTorchMedalpacaService {
           symptoms: request.symptoms,
           additionalInfo: request.additionalInfo,
           analysisType: 'proprietary_enhanced_comprehensive',
-          enableProprietaryFeatures: true,
-        },
-      });
+          enableProprietaryFeatures: true}});
 
       if (error) {
         console.error('Supabase function error:', error);
@@ -176,8 +174,7 @@ export class EnhancedPyTorchMedalpacaService {
             sdoh_integration_enabled: true,
             causal_reasoning_enabled: true,
             nudging_system_enabled: true
-          },
-        });
+          }});
 
       if (error) {
         console.error('Error storing proprietary analysis:', error);

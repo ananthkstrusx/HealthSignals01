@@ -53,13 +53,11 @@ class ScreeningConfigLoaderService {
       anomalyConfidenceFilter: data.anomaly_confidence_filter as any,
       cohortDistributions: data.cohort_distributions as any,
       distributionBlend: data.distribution_blend as any,
-      testingOverrides: data.testing_overrides as any,
-    };
+      testingOverrides: data.testing_overrides as any};
 
     this.cache = {
       config,
-      expiresAt: new Date(Date.now() + CACHE_TTL_MS),
-    };
+      expiresAt: new Date(Date.now() + CACHE_TTL_MS)};
 
     console.log('✅ ScreeningConfigLoader: Loaded config', config.configVersion);
     return config;

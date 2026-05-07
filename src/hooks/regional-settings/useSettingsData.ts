@@ -150,8 +150,7 @@ export const useSettingsData = () => {
         setSettings(data as RegionalSettings);
         toast({
           title: 'Settings updated',
-          description: 'Your regional settings have been updated successfully',
-        });
+          description: 'Your regional settings have been updated successfully'});
       } else {
         // Fallback to manually updating local state if no data returned
         console.log('Settings updated, refreshing local state');
@@ -161,8 +160,7 @@ export const useSettingsData = () => {
         });
         toast({
           title: 'Settings updated',
-          description: 'Your regional settings have been updated successfully',
-        });
+          description: 'Your regional settings have been updated successfully'});
       }
     } catch (error: any) {
       console.error('Error updating regional settings:', error.message);

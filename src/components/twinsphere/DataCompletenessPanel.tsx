@@ -50,8 +50,7 @@ export const DataCompletenessPanel = ({
   observationCounts,
   overallCoverage,
   windowDays = 30,
-  className,
-}: DataCompletenessPanelProps) => {
+  className}: DataCompletenessPanelProps) => {
   // Build sources from coverage data if not provided
   const buildSources = (): DataSource[] => {
     if (!coverage) {
@@ -68,29 +67,25 @@ export const DataCompletenessPanel = ({
         coverage: coverage.vitalSigns, 
         status: coverage.vitalSigns >= 50 ? 'active' : coverage.vitalSigns > 0 ? 'pending' : 'stale',
         icon: <Heart className="h-3 w-3" />,
-        count: observationCounts?.vitalSignsCount,
-      },
+        count: observationCounts?.vitalSignsCount},
       { 
         name: 'Blood Work', 
         coverage: coverage.bloodWork, 
         status: coverage.bloodWork >= 50 ? 'active' : coverage.bloodWork > 0 ? 'pending' : 'stale',
         icon: <Beaker className="h-3 w-3" />,
-        count: observationCounts?.bloodWorkCount,
-      },
+        count: observationCounts?.bloodWorkCount},
       { 
         name: 'Measurements', 
         coverage: coverage.measurements, 
         status: coverage.measurements >= 50 ? 'active' : coverage.measurements > 0 ? 'pending' : 'stale',
         icon: <Scale className="h-3 w-3" />,
-        count: observationCounts?.measurementsCount,
-      },
+        count: observationCounts?.measurementsCount},
       { 
         name: 'AI Scans', 
         coverage: observationCounts ? Math.min(100, Math.round((observationCounts.aiScansCount / 15) * 100)) : 0, 
         status: observationCounts && observationCounts.aiScansCount >= 5 ? 'active' : 'pending',
         icon: <Activity className="h-3 w-3" />,
-        count: observationCounts?.aiScansCount,
-      },
+        count: observationCounts?.aiScansCount},
     ];
   };
 

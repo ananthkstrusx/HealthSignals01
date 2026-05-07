@@ -5,8 +5,7 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogFooter,
-} from '@/components/ui/dialog';
+  DialogFooter} from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
@@ -25,8 +24,7 @@ interface AgenticSenderDialogProps {
 export const AgenticSenderDialog: React.FC<AgenticSenderDialogProps> = ({
   open,
   onOpenChange,
-  agent,
-}) => {
+  agent}) => {
   const [selectedSeniorIds, setSelectedSeniorIds] = useState<string[]>([]);
   const [context, setContext] = useState('');
   const [sending, setSending] = useState(false);
@@ -41,8 +39,7 @@ export const AgenticSenderDialog: React.FC<AgenticSenderDialogProps> = ({
       toast({
         title: 'No Seniors Selected',
         description: 'Please select at least one senior to send nudges to',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -50,8 +47,7 @@ export const AgenticSenderDialog: React.FC<AgenticSenderDialogProps> = ({
       toast({
         title: 'Context Required',
         description: 'Please provide context for the AI to generate personalized nudges',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
       return;
     }
 
@@ -66,8 +62,7 @@ export const AgenticSenderDialog: React.FC<AgenticSenderDialogProps> = ({
 
       toast({
         title: '✅ Nudges Sent Successfully',
-        description: `Sent ${result.totalSent} AI-generated nudges to ${selectedSeniorIds.length} senior(s)`,
-      });
+        description: `Sent ${result.totalSent} AI-generated nudges to ${selectedSeniorIds.length} senior(s)`});
 
       // Reset and close
       setSelectedSeniorIds([]);
@@ -78,8 +73,7 @@ export const AgenticSenderDialog: React.FC<AgenticSenderDialogProps> = ({
       toast({
         title: 'Error Sending Nudges',
         description: error.message || 'Failed to send AI nudges',
-        variant: 'destructive',
-      });
+        variant: 'destructive'});
     } finally {
       setSending(false);
     }

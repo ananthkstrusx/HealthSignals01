@@ -63,8 +63,7 @@ const mapAcuVitalOutputsToReading = (outputs: any[], scanTimestamp?: string) => 
     biomarkers,
     risk_scores: {},
     confidence_score: avgConfidence,
-    scan_date: scanTimestamp,
-  };
+    scan_date: scanTimestamp};
 };
 
 export const useParticipantScans = (participantId?: string) => {
@@ -136,8 +135,7 @@ export const useParticipantScans = (participantId?: string) => {
             ai_biomarker_readings: mapAcuVitalOutputsToReading(
               outputs || [], 
               acuvitalScan?.scan_timestamp || scan.scan_date
-            ),
-          };
+            )};
         })
       );
       
@@ -198,8 +196,7 @@ export const useParticipantScans = (participantId?: string) => {
         signal_quality_score: scanMetadata.signal_quality_score || 0.85,
         lighting_score: scanMetadata.lighting_score || 0.85,
         motion_stability_score: scanMetadata.motion_stability_score || 0.85,
-        device_id: scanMetadata.device_id || 'web-app',
-      };
+        device_id: scanMetadata.device_id || 'web-app'};
       
       const { data, error } = await supabase
         .from('participant_scans')
@@ -216,8 +213,7 @@ export const useParticipantScans = (participantId?: string) => {
       
       toast({
         title: 'Scan Completed',
-        description: `Scan ID: ${data.scan_id}`,
-      });
+        description: `Scan ID: ${data.scan_id}`});
 
       // Update participant scan count
       await supabase
@@ -272,8 +268,7 @@ export const useParticipantScans = (participantId?: string) => {
       const enrichedData = {
         ...data,
         acuvital_outputs: outputs || [],
-        ai_biomarker_readings: mapAcuVitalOutputsToReading(outputs || [], data.scan_date),
-      };
+        ai_biomarker_readings: mapAcuVitalOutputsToReading(outputs || [], data.scan_date)};
       
       return enrichedData;
     } catch (error) {

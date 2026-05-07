@@ -201,5 +201,4 @@ export const DEFAULT_DIMENSION_WEIGHTS: DimensionWeights = {
   demographic_alignment: 0.05,
   calibration_integrity: 0.10,
   context_consistency: 0.10,
-  graph_coherence: 0.10,
-};
+  graph_coherence: 0.10};

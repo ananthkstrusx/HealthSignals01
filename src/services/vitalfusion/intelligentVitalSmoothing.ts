@@ -13,8 +13,7 @@ import {
   type SmoothingParameter,
   executeGovernedSmoothing,
   createDefaultSmoothingContext,
-  isLargeDeviation,
-} from './governance/smoothingGovernors';
+  isLargeDeviation} from './governance/smoothingGovernors';
 
 export interface RawVitals {
   hr: number | null;

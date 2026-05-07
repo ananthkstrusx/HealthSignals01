@@ -96,8 +96,7 @@ const initialOffsets: CalibrationOffsets = {
   hrv_offset: 0,
   stress_level_offset: 0,
   hydration_offset: 0,
-  fatigue_offset: 0,
-};
+  fatigue_offset: 0};
 
 export const AccuracyCalibrator: React.FC<AccuracyCalibratorProps> = ({
   currentReadings,

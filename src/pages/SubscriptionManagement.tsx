@@ -42,16 +42,14 @@ const SubscriptionManagement: React.FC = () => {
   const handlePayForConsultation = (serviceId: string, price: number, currency: string) => {
     toast({
       title: 'Redirecting to Payment',
-      description: `Processing payment for ${currency} ${price.toFixed(2)} consultation. Payment gateway integration will be enabled shortly.`,
-    });
+      description: `Processing payment for ${currency} ${price.toFixed(2)} consultation. Payment gateway integration will be enabled shortly.`});
     
     // Here you would integrate with your payment processor
     // For now, we'll just show a success message
     setTimeout(() => {
       toast({
         title: 'Payment Successful',
-        description: 'Your consultation has been booked. You will receive confirmation shortly. Online consultation is now available.',
-      });
+        description: 'Your consultation has been booked. You will receive confirmation shortly. Online consultation is now available.'});
     }, 2000);
   };
 

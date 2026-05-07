@@ -126,9 +126,7 @@ export class MetabolicProxyNode implements ProcessingNode<MetabolicProxyInput, M
       calibrationBaseline: context.calibrationState?.baselines?.glucoseBaseline,
       labAnchor: context.calibrationState?.labAnchors?.glucose ? {
         value: context.calibrationState.labAnchors.glucose.value,
-        date: context.calibrationState.labAnchors.glucose.date ?? now,
-      } : undefined,
-    };
+        date: context.calibrationState.labAnchors.glucose.date ?? now} : undefined};
     
     secureLog.log('🍬 PEF context:', { isDiabetic, hasLabBaseline: pefContext.hasLabBaseline, baselineAge: pefContext.baselineAge });
     
@@ -142,8 +140,7 @@ export class MetabolicProxyNode implements ProcessingNode<MetabolicProxyInput, M
       sqiGlobal: input.sqiGlobal,
       hydrationIndex: input.hydrationIndex ?? 75,
       spo2: input.spo2 ?? 97,
-      spo2Variability: input.spo2Variability ?? 0.01,
-    }, pefContext);
+      spo2Variability: input.spo2Variability ?? 0.01}, pefContext);
     
     // ════════════════════════════════════════════════════════════════════════
     // HbA1c - SpectraSense 2.0 PEF
@@ -158,9 +155,7 @@ export class MetabolicProxyNode implements ProcessingNode<MetabolicProxyInput, M
       calibrationBaseline: context.calibrationState?.baselines?.hba1cBaseline,
       labAnchor: context.calibrationState?.labAnchors?.hbA1c ? {
         value: context.calibrationState.labAnchors.hbA1c.value,
-        date: context.calibrationState.labAnchors.hbA1c.date ?? now,
-      } : undefined,
-    };
+        date: context.calibrationState.labAnchors.hbA1c.date ?? now} : undefined};
     
     const hba1cResult = PEF_HbA1c({
       perfusionIndex: input.perfusionIndex,
@@ -169,8 +164,7 @@ export class MetabolicProxyNode implements ProcessingNode<MetabolicProxyInput, M
       sqiGlobal: input.sqiGlobal,
       hydrationIndex: input.hydrationIndex ?? 75,
       spo2: input.spo2 ?? 97,
-      spo2Variability: input.spo2Variability ?? 0.01,
-    }, hba1cContext);
+      spo2Variability: input.spo2Variability ?? 0.01}, hba1cContext);
     
     // ════════════════════════════════════════════════════════════════════════
     // HEMOGLOBIN - SpectraSense 2.0 PEF (optional)
@@ -184,9 +178,7 @@ export class MetabolicProxyNode implements ProcessingNode<MetabolicProxyInput, M
       calibrationBaseline: context.calibrationState?.baselines?.hemoglobinBaseline,
       labAnchor: context.calibrationState?.labAnchors?.hemoglobin ? {
         value: context.calibrationState.labAnchors.hemoglobin.value,
-        date: context.calibrationState.labAnchors.hemoglobin.date ?? now,
-      } : undefined,
-    };
+        date: context.calibrationState.labAnchors.hemoglobin.date ?? now} : undefined};
     
     const hemoglobinResult = PEF_Hemoglobin({
       perfusionIndex: input.perfusionIndex,
@@ -195,8 +187,7 @@ export class MetabolicProxyNode implements ProcessingNode<MetabolicProxyInput, M
       sqiGlobal: input.sqiGlobal,
       hydrationIndex: input.hydrationIndex ?? 75,
       spo2: input.spo2 ?? 97,
-      spo2Variability: input.spo2Variability ?? 0.01,
-    }, hemoglobinContext);
+      spo2Variability: input.spo2Variability ?? 0.01}, hemoglobinContext);
     
     // ════════════════════════════════════════════════════════════════════════
     // CHOLESTEROL - SpectraSense 2.0 PEF (optional)
@@ -210,9 +201,7 @@ export class MetabolicProxyNode implements ProcessingNode<MetabolicProxyInput, M
       calibrationBaseline: context.calibrationState?.baselines?.cholesterolBaseline,
       labAnchor: context.calibrationState?.labAnchors?.cholesterol ? {
         value: context.calibrationState.labAnchors.cholesterol.value,
-        date: context.calibrationState.labAnchors.cholesterol.date ?? now,
-      } : undefined,
-    };
+        date: context.calibrationState.labAnchors.cholesterol.date ?? now} : undefined};
     
     const cholesterolResult = PEF_Cholesterol({
       perfusionIndex: input.perfusionIndex,
@@ -221,8 +210,7 @@ export class MetabolicProxyNode implements ProcessingNode<MetabolicProxyInput, M
       sqiGlobal: input.sqiGlobal,
       hydrationIndex: input.hydrationIndex ?? 75,
       spo2: input.spo2 ?? 97,
-      spo2Variability: input.spo2Variability ?? 0.01,
-    }, cholesterolContext);
+      spo2Variability: input.spo2Variability ?? 0.01}, cholesterolContext);
     
     // ════════════════════════════════════════════════════════════════════════
     // LAB GOVERNANCE v1.1.0 - Apply unified lab baseline and risk governance
@@ -231,8 +219,7 @@ export class MetabolicProxyNode implements ProcessingNode<MetabolicProxyInput, M
       userId: context.userId ?? '',
       calibrationState: context.calibrationState,
       isDiabetic,
-      timestamp: now,
-    };
+      timestamp: now};
     
     // Build rPPG signals input for risk stratification
     const rppgSignals = {
@@ -242,8 +229,7 @@ export class MetabolicProxyNode implements ProcessingNode<MetabolicProxyInput, M
       hydrationIndex: input.hydrationIndex ?? 75,
       spo2: input.spo2 ?? 97,
       spo2Variability: input.spo2Variability ?? 0.01,
-      sqiGlobal: input.sqiGlobal,
-    };
+      sqiGlobal: input.sqiGlobal};
     
     // Apply lab governance to metabolic parameters
     const glucoseGovernance = applyLabGovernance('GLUCOSE', labGovernanceContext, rppgSignals);
@@ -255,8 +241,7 @@ export class MetabolicProxyNode implements ProcessingNode<MetabolicProxyInput, M
       glucoseTier: glucoseGovernance.displayTier,
       hba1cTier: hba1cGovernance.displayTier,
       hemoglobinTier: hemoglobinGovernance.displayTier,
-      cholesterolTier: cholesterolGovernance.displayTier,
-    });
+      cholesterolTier: cholesterolGovernance.displayTier});
     
     // Update glucose history for trend tracking
     if (glucoseResult.value !== null) {
@@ -276,8 +261,7 @@ export class MetabolicProxyNode implements ProcessingNode<MetabolicProxyInput, M
       physiologicConsistency: glucoseResult.value && hba1cResult.value 
         ? this.checkPhysiologicConsistency(glucoseResult.value, hba1cResult.value) 
         : 0.5,
-      crossRoiAgreement: rppgStability,
-    });
+      crossRoiAgreement: rppgStability});
     
     const processingTimeMs = performance.now() - startTime;
     
@@ -295,8 +279,7 @@ export class MetabolicProxyNode implements ProcessingNode<MetabolicProxyInput, M
           glucose: glucoseGovernance,
           hba1c: hba1cGovernance,
           hemoglobin: hemoglobinGovernance,
-          cholesterol: cholesterolGovernance,
-        },
+          cholesterol: cholesterolGovernance},
         // Legacy compatibility
         glucoseLegacy: glucoseResult.value !== null ? {
           value: glucoseResult.value,
@@ -304,14 +287,11 @@ export class MetabolicProxyNode implements ProcessingNode<MetabolicProxyInput, M
             clamp(50, 400, glucoseResult.value - 10),
             clamp(50, 400, glucoseResult.value + 10),
           ],
-          confidence: glucoseResult.confidence,
-        } : undefined,
+          confidence: glucoseResult.confidence} : undefined,
         hbA1cLegacy: hba1cResult.value !== null ? {
           value: hba1cResult.value,
           ewmaTrend: 0,
-          confidence: hba1cResult.confidence,
-        } : undefined,
-      },
+          confidence: hba1cResult.confidence} : undefined},
       confidence,
       uncertainty: 1 - confidence,
       metadata: {
@@ -326,10 +306,7 @@ export class MetabolicProxyNode implements ProcessingNode<MetabolicProxyInput, M
           glucose: glucoseResult.tier,
           hba1c: hba1cResult.tier,
           hemoglobin: hemoglobinResult.tier,
-          cholesterol: cholesterolResult.tier,
-        },
-      },
-    };
+          cholesterol: cholesterolResult.tier}}};
   }
 
   private mapToOutput(result: SpectraSenseOutput<number>): SpectraSenseMetabolicOutput {
@@ -343,8 +320,7 @@ export class MetabolicProxyNode implements ProcessingNode<MetabolicProxyInput, M
       advisory: 'advisory' in result ? result.advisory : undefined,
       warning: 'warning' in result ? result.warning : undefined,
       message: 'message' in result ? result.message : undefined,
-      isEstimate: result.isEstimate,
-    };
+      isEstimate: result.isEstimate};
   }
 
   getRequiredInputs(): string[] {

@@ -53,8 +53,7 @@ const VITAL_RANGES = {
   spo2: { min: 95, max: 100, unit: '%', label: 'SpO₂' },
   respiratory_rate: { min: 12, max: 20, unit: '/min', label: 'Resp Rate' },
   hrv: { min: 20, max: 100, unit: 'ms', label: 'HRV' },
-  temperature: { min: 36.1, max: 37.2, unit: '°C', label: 'Temperature' },
-};
+  temperature: { min: 36.1, max: 37.2, unit: '°C', label: 'Temperature' }};
 
 const getVitalStatus = (value: number, range: { min: number; max: number }): 'normal' | 'low' | 'high' => {
   if (value < range.min) return 'low';
@@ -65,8 +64,7 @@ const getVitalStatus = (value: number, range: { min: number; max: number }): 'no
 const STATUS_COLORS = {
   normal: 'text-green-600 bg-green-50',
   low: 'text-blue-600 bg-blue-50',
-  high: 'text-orange-600 bg-orange-50',
-};
+  high: 'text-orange-600 bg-orange-50'};
 
 export function VitalsPanel({ vitals, vitalsHistory, predictions, emrLabResults }: VitalsPanelProps) {
   // Only use real historical data - no mock data
@@ -76,8 +74,7 @@ export function VitalsPanel({ vitals, vitalsHistory, predictions, emrLabResults 
         heart_rate: v.heart_rate,
         spo2: v.spo2,
         prediction_upper: 80,
-        prediction_lower: 65,
-      }))
+        prediction_lower: 65}))
     : [];
   
   const hasHistoricalData = trendData.length > 0;

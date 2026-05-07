@@ -49,9 +49,7 @@ export async function runNeuralRppgInference(
       body: {
         roiData: input.roiData,
         timestamps: input.timestamps,
-        samplingRate: input.samplingRate,
-      },
-    });
+        samplingRate: input.samplingRate}});
 
     if (error) {
       console.warn('🧠 Neural rPPG: Edge function error (graceful skip):', error.message);
@@ -66,15 +64,13 @@ export async function runNeuralRppgInference(
     console.log('🧠 Neural rPPG: Inference complete', {
       waveformLength: data.predictedWaveform.length,
       confidence: data.confidence,
-      modelVersion: data.modelVersion,
-    });
+      modelVersion: data.modelVersion});
 
     return {
       predictedWaveform: data.predictedWaveform,
       confidence: data.confidence ?? 0,
       modelVersion: data.modelVersion ?? 'unknown',
-      serverProcessingMs: data.serverProcessingMs ?? 0,
-    };
+      serverProcessingMs: data.serverProcessingMs ?? 0};
   } catch (err) {
     console.warn('🧠 Neural rPPG: Request failed (graceful skip):', err);
     return null;

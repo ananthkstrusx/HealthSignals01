@@ -25,8 +25,7 @@ export function DeviceReadingCard({
   showTrend,
   trendDirection,
   previousValue,
-  className,
-}: DeviceReadingCardProps) {
+  className}: DeviceReadingCardProps) {
   const threshold = checkThreshold(parameter, value);
   const thresholdColor = getThresholdColor(threshold.status);
   const frequency = getMonitoringFrequency(parameter, mode);

@@ -104,8 +104,7 @@ const HRVAnalysisPanel: React.FC = () => {
         await loadHRVData();
         toast({
           title: "HRV Analysis Complete",
-          description: `Analysis generated from SpectraSense scan (${(windowSamples / fs).toFixed(0)}s @ ${fs}Hz).`,
-        });
+          description: `Analysis generated from SpectraSense scan (${(windowSamples / fs).toFixed(0)}s @ ${fs}Hz).`});
       }
     } catch (error) {
       console.error('Failed to generate HRV:', error);

@@ -33,43 +33,37 @@ export const AI_SERVICES: AIServiceInfo[] = [
     name: 'AI Biomarkers',
     description: 'Blood and metabolic biomarker analysis from facial video',
     parameters: ['hemoglobin', 'spo2', 'glucose', 'blood_pressure_systolic', 'blood_pressure_diastolic', 'heart_rate', 'hrv', 'hba1c', 'cholesterol'],
-    icon: 'Droplet',
-  },
+    icon: 'Droplet'},
   {
     id: 'ai_ecg',
     name: 'AI ECG',
     description: 'Electrocardiogram analysis and arrhythmia detection',
     parameters: ['heart_rate', 'qt_interval', 'pr_interval', 'qrs_duration', 'rhythm_classification'],
-    icon: 'Activity',
-  },
+    icon: 'Activity'},
   {
     id: 'ai_dermatology',
     name: 'AI Dermatology',
     description: 'Skin condition analysis and classification',
     parameters: ['skin_condition', 'severity_score', 'malignancy_risk'],
-    icon: 'Scan',
-  },
+    icon: 'Scan'},
   {
     id: 'ai_cognitive',
     name: 'AI Cognitive',
     description: 'Cognitive assessment and neuropsychological analysis',
     parameters: ['mmse_score', 'attention_score', 'memory_score', 'executive_function', 'cas_plus_plus'],
-    icon: 'Brain',
-  },
+    icon: 'Brain'},
   {
     id: 'ai_vitals',
     name: 'AI Vitals',
     description: 'Real-time vital signs monitoring',
     parameters: ['respiratory_rate', 'temperature', 'pulse_rate'],
-    icon: 'Heart',
-  },
+    icon: 'Heart'},
   {
     id: 'vitalfusion',
     name: 'VitalFusion',
     description: 'Multi-modal health signal fusion',
     parameters: ['health_score', 'stress_index', 'recovery_index'],
-    icon: 'Layers',
-  },
+    icon: 'Layers'},
 ];
 
 // Fetch all AI service validation summaries
@@ -122,9 +116,7 @@ export async function triggerMLFeedback(validationRecordId: string, triggerTrain
   const { data, error } = await supabase.functions.invoke('monitoring-ml-feedback', {
     body: {
       validation_record_id: validationRecordId,
-      trigger_training: triggerTraining,
-    },
-  });
+      trigger_training: triggerTraining}});
 
   if (error) throw error;
   return data;
@@ -134,8 +126,7 @@ export async function triggerMLFeedback(validationRecordId: string, triggerTrain
 export async function fetchMLFeedbackStats(aiService?: string, parameterName?: string): Promise<any> {
   const { data, error } = await supabase.functions.invoke('monitoring-ml-feedback', {
     body: {},
-    method: 'GET',
-  });
+    method: 'GET'});
 
   // Direct query for GET requests
   let query = supabase
@@ -205,9 +196,7 @@ export async function exportValidationPackage(
     audit_trail: auditTrail || [],
     metadata: {
       total_validations: validations?.length || 0,
-      export_version: '1.0',
-    },
-  };
+      export_version: '1.0'}};
 
   return new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
 }

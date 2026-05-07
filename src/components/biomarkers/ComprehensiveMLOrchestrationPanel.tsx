@@ -98,8 +98,7 @@ const ComprehensiveMLOrchestrationPanel: React.FC = () => {
 
       toast({
         title: "Training Complete",
-        description: "Comprehensive ML training completed successfully. Live scans will now use enhanced models.",
-      });
+        description: "Comprehensive ML training completed successfully. Live scans will now use enhanced models."});
     } catch (error) {
       console.error('Training failed:', error);
       toast({
