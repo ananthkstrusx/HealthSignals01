@@ -30,3 +30,5 @@ android/play-console-key.json
 .env.local
 *.keystore
 *.jks
+vendor/
+vendor/
